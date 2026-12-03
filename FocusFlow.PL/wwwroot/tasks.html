@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tasks — Focus Flow</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#6D28D9">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="tasks">
+  <header id="app-nav"></header>
+  <main class="container page">
+    <div class="page-header">
+      <div class="page-header-main">
+        <h1 class="page-title">Tasks</h1>
+        <p class="page-subtitle">Plan the day, then give it your full attention.</p>
+      </div>
+      <button class="btn btn-primary btn-lg" type="button" id="start-focus">Start Focus</button>
+    </div>
+
+    <div class="tasks-layout">
+      <section class="card add-task-card">
+        <form id="add-task-form" novalidate>
+          <div class="add-task-row">
+            <div class="field grow">
+              <label for="task-title">New task</label>
+              <input class="input" id="task-title" type="text" maxlength="200" placeholder="What needs your focus?" autocomplete="off" required>
+            </div>
+            <div class="field">
+              <label for="task-priority">Priority</label>
+              <select class="select" id="task-priority">
+                <option value="High">High</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Low">Low</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="task-due">Due date</label>
+              <input class="input" id="task-due" type="date">
+            </div>
+            <button class="btn btn-primary" type="submit" id="add-task-submit">Add task</button>
+          </div>
+        </form>
+      </section>
+
+      <section>
+        <div class="filter-tabs" role="tablist" aria-label="Filter tasks">
+          <button class="filter-tab active" type="button" role="tab" data-filter="today" aria-selected="true">Today</button>
+          <button class="filter-tab" type="button" role="tab" data-filter="upcoming" aria-selected="false">Upcoming</button>
+          <button class="filter-tab" type="button" role="tab" data-filter="done" aria-selected="false">Done</button>
+          <button class="filter-tab" type="button" role="tab" data-filter="all" aria-selected="false">All</button>
+        </div>
+        <div id="task-groups" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@microsoft/signalr@8.0.7/dist/browser/signalr.min.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/tasks.js" defer></script>
+</body>
+</html>

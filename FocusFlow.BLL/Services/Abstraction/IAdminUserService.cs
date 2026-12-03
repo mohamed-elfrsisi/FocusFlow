@@ -1,0 +1,10 @@
+namespace FocusFlow.BLL.Services.Abstraction;
+
+public interface IAdminUserService
+{
+    Task<AdminOverviewDto> GetOverviewAsync(CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<AdminUserDto>> GetUsersAsync(string? search, CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<AdminAuditLogDto>> GetAuditLogsAsync(CancellationToken cancellationToken = default);
+    Task<AdminUserDto> PromoteAsync(int adminUserId, int targetUserId, CancellationToken cancellationToken = default);
+    Task<AdminUserDto> DemoteAsync(int adminUserId, int targetUserId, CancellationToken cancellationToken = default);
+}

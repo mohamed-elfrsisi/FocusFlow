@@ -1,0 +1,139 @@
+# API.md — REST endpoints and SignalR contract
+
+Base path `/api`. JSON, camelCase. Auth = the `FocusFlow.Auth` HttpOnly cookie unless marked **public**. Errors use the shape in `Arch.md` §4.2. Enums are strings.
+
+## 1. Auth (public unless noted)
+
+| Method | Route | Body | Result |
+|---|---|---|---|
+| POST | /auth/signup | `{fullName,email,password}` | 201 `{message}`; sends verification email |
+| POST | /auth/verify-email | `{token}` | 200 |
+| POST | /auth/resend-verification | `{email}` | 200 (generic) |
+| POST | /auth/login | `{email,password}` | 200 `{user}` + Set-Cookie; 403 `email_not_verified` if not verified |
+| GET | /auth/me | — | Current authenticated user |
+| POST | /auth/logout | — | Clears authentication cookie |
+| POST | /auth/forgot-password | `{email}` | 200 (always generic) |
+| POST | /auth/reset-password | `{token,newPassword}` | 200 |
+| POST | /auth/change-password | `{currentPassword,newPassword}` | 200 (auth) |
+
+## 2. Tasks (auth)
+
+| Method | Route | Notes |
+|---|---|---|
+| GET | /tasks?date=&status= | list own tasks, grouped by client. `status` = all/open/done |
+| POST | /tasks | `{title,priority,dueDate}` |
+| PUT | /tasks/{id} | edit title, priority, dueDate |
+| PATCH | /tasks/{id}/done | `{isDone}` sets/clears CompletedAt |
+| DELETE | /tasks/{id} | |
+
+## 3. Goals and dashboard (auth)
+
+| Method | Route | Notes |
+|---|---|---|
+| GET | /goals | `[ {goalType,targetTasks} ]` |
+| PUT | /goals/{goalType} | `{targetTasks}` for `Daily` or `Weekly` |
+| GET | /dashboard | `{ goals:{daily:{target,done},weekly:{target,done}}, weekChart:[{date,count}], teams:[{teamId,name,totalCompleted}], libraryCount, openTasksCount }` |
+
+## 4. Solo and shared session endpoints (auth)
+
+| Method | Route | Notes |
+|---|---|---|
+| POST | /sessions | `{timerMode,focusMinutes?,breakMinutes?,longBreakMinutes?,teamId?}`. No `teamId` = solo. Team: caller must be a member, 409 if team already has an active session. Creates the starter's participant row. Team start triggers notifications. |
+| GET | /sessions/{id} | full room state: session, timerState, host, participants with their boxes (tasks grouped High/Medium/Low), shared team tasks |
+| POST | /sessions/{id}/join | team members only; creates/reactivates participant |
+| POST | /sessions/{id}/leave | sets LeftAt; Acting Host transfer if needed |
+| POST | /sessions/{id}/close | Owner or Acting Host only (solo: starter). Computes results, ranks, cumulative totals. Returns `{results:[{userId,name,tasksCompleted,rank}]}` |
+| POST | /sessions/{id}/timer | `{action:"pause"|"resume"|"skipBreak"}` (host only in team sessions) |
+| GET | /sessions/{id}/timer | TimerState |
+| POST | /sessions/{id}/tasks | add a task to caller's own box: `{title,priority,dueDate?}` (creates Task if new, or `{taskId}` to attach an existing one) |
+| PATCH | /sessions/{id}/tasks/{taskId}/check | `{isChecked}`; only the box owner; also updates Tasks.IsDone/CompletedAt |
+| DELETE | /sessions/{id}/tasks/{taskId} | remove from own box |
+| GET | /sessions/active | the caller's active solo or team session if any |
+
+Solo session start default task list: caller's tasks that are not done and due today or earlier (client may also choose a subset: `taskIds` in POST /sessions).
+
+## 5. Teams (auth)
+
+| Method | Route | Notes |
+|---|---|---|
+| GET | /teams | teams of the caller with `{teamId,name,role,hasActiveSession,activeSessionId,memberCount}` |
+| POST | /teams | `{teamName,studyMode}`; 409 if name taken |
+| GET | /teams/search?name= | `[ {teamId,teamName,memberCount} ]` partial, case-insensitive; empty list → UI shows "Team not found" |
+| POST | /teams/{id}/join-request | search flow, creates Pending invitation (409 if already member or pending) |
+| GET | /teams/invite/{joinToken} | preview `{teamId,teamName,accessMode}` |
+| POST | /teams/invite/{joinToken}/join | Open: adds member, returns `{status:"joined"}`; Closed: creates request, returns `{status:"pending"}` |
+| GET | /teams/{id} | team room data: info, members ranked by TotalCompleted (with `rank`), `lastSessionWinner`, active session summary, `inviteLink` (owner only), pending requests count (owner only) |
+| PUT | /teams/{id}/access | owner: `{accessMode:"Open"|"Closed"}` |
+| GET | /teams/{id}/requests | owner: pending requests |
+| POST | /teams/{id}/requests/{invitationId}/accept | owner |
+| POST | /teams/{id}/requests/{invitationId}/reject | owner |
+| POST | /teams/{id}/leave | member; ownership transfer rule applies |
+| GET | /teams/{id}/messages?before=&limit=50 | chat history |
+| POST | /teams/{id}/messages | `{content}` (also broadcast) |
+| GET | /teams/{id}/tasks | shared team tasks |
+| POST | /teams/{id}/tasks | `{title,priority}` any member |
+| PATCH | /teams/{id}/tasks/{taskId} | `{title?,priority?,isDone?}` any member |
+| DELETE | /teams/{id}/tasks/{taskId} | any member |
+| GET | /teams/{id}/leaderboard | `[ {userId,name,avatar,totalCompleted,rank} ]` |
+
+## 6. Library (auth)
+
+| Method | Route | Notes |
+|---|---|---|
+| GET | /library | list own items |
+| POST | /library | multipart: `name`, `file`; validates type and 20 MB |
+| PUT | /library/{id} | `{name}` rename |
+| GET | /library/{id}/download | owner only |
+| DELETE | /library/{id} | deletes row and file |
+
+## 7. Profile (auth)
+
+| Method | Route | Notes |
+|---|---|---|
+| GET | /profile | `{userId,fullName,email,profileImageUrl,emailNotificationsEnabled}` |
+| PUT | /profile | `{fullName?,emailNotificationsEnabled?}` |
+| POST | /profile/picture | multipart `file` (png/jpg, max 2 MB) |
+| DELETE | /profile | delete account; body `{password}` for confirmation |
+| GET | /profile/picture/{userId} | avatar stream (any authenticated user, for team lists) |
+
+## 8. Notifications (auth)
+
+| Method | Route | Notes |
+|---|---|---|
+| GET | /notifications?unreadOnly= | latest 50 |
+| POST | /notifications/{id}/read | |
+| POST | /notifications/read-all | |
+
+## 9. SignalR
+
+Hub URLs: `/hubs/team` and `/hubs/session`. The `FocusFlow.Auth` HttpOnly cookie is sent automatically by same-origin SignalR connections.
+
+### TeamHub (`/hubs/team`)
+Client → server: `JoinTeam(teamId)`, `LeaveTeamGroup(teamId)`, `SendMessage(teamId, content)`.
+Server → client: `MessageReceived(msg)`, `SessionStarted({teamId,teamName,sessionId,startedByName})`, `SessionClosed({teamId,sessionId})`, `MemberJoined(member)`, `MemberLeft(userId)`, `JoinRequestReceived(request)`, `LeaderboardUpdated(list)`, `NotificationReceived(notification)`.
+Users are auto-added to groups for every team they belong to on connect (so the session banner and notifications work from any page).
+
+### SessionHub (`/hubs/session`)
+Client → server: `EnterSession(sessionId)`, `LeaveSession(sessionId)`, `AddTask(sessionId, {title,priority,taskId?})`, `CheckTask(sessionId, taskId, isChecked)`, `RemoveTask(sessionId, taskId)`, `AddSharedTask(sessionId, {title,priority})`, `UpdateSharedTask(sessionId, teamTaskId, patch)`, `RemoveSharedTask(sessionId, teamTaskId)`, `TimerAction(sessionId, action)`, `CloseSession(sessionId)`, `SendMessage(sessionId, content)`.
+Server → client: `RoomState(state)` (to the caller after Enter), `ParticipantJoined(p)`, `ParticipantLeft(userId)`, `BoxChanged({userId,box})`, `SharedBoxChanged(tasks)`, `TimerState(state)`, `PhaseChanged({phase,message})`, `HostChanged(userId)`, `SessionClosed({results})`, `MessageReceived(msg)`.
+
+Rules: `AddTask/CheckTask/RemoveTask` act only on the caller's own box (server ignores any userId from the client). `TimerAction` and `CloseSession` require host. Every method returns a `{ok,error?}` result.
+
+## 10. Admin (Phase A1)
+
+All routes require the `FocusFlow.Auth` HttpOnly authentication cookie and a **database** role of `Admin` (policy `AdminOnly`), plus the stricter `admin` rate-limit policy. A suspended account receives `403 account_suspended` before any controller runs. The role is re-read from the database on every request, so a demotion applies on the next call.
+
+Authentication uses a 14-day sliding HttpOnly cookie (`Secure` in production, `SameSite=Lax`). Login and OAuth callbacks issue the cookie; `POST /api/auth/logout` clears it and `GET /api/auth/me` returns the current user. Browser JavaScript never reads or stores an access token. Same-origin API and SignalR requests use the cookie automatically.
+
+| Method | Route | Body | Result |
+|---|---|---|---|
+| GET | /admin/overview | — | `AdminOverviewDto` |
+| GET | /admin/users?search= | Optional name/email search | `AdminUserDto[]` (up to 200) |
+| GET | /admin/audit-logs | — | Latest 50 `AdminAuditLogDto` records |
+| POST | /admin/users/{id}/promote | — | `AdminUserDto` |
+| POST | /admin/users/{id}/demote | — | `AdminUserDto` |
+
+`AdminUserDto`: `{userId, fullName, email, profileImageUrl, role, isActive, emailVerified, createdAt, lastLoginAt, lastActiveAt}`. It never contains a password hash, token, task title or file path.
+
+`AuthResponse.user` now also includes `role` (`User` / `Admin`). Auth events, email logs, reports, analytics, teams, moderation and announcements are added in later phases.
+

@@ -1,0 +1,12 @@
+namespace FocusFlow.DAL.Entities;
+
+public class AuthEvent
+{
+    public int AuthEventId { get; set; }
+    public int? UserId { get; set; }
+    public string? Email { get; set; }
+    public AuthEventType EventType { get; set; }
+    public string? Provider { get; set; }
+    public string? IpAddress { get; set; }
+    public DateTime CreatedAt { get; set; }
+}

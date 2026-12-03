@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard — Focus Flow</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#6D28D9">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="dashboard">
+  <header id="app-nav"></header>
+  <main class="container page">
+    <div class="dash-hero">
+      <div>
+        <h1 class="dash-greeting" id="greeting">Hello there</h1>
+        <p class="dash-date" id="today-label"></p>
+      </div>
+      <div class="goal-pills" id="goal-pills">
+        <div class="goal-pill"><div class="goal-pill-label">Daily</div><div class="goal-pill-value" id="daily-pill">0 / 0</div><div class="progress"><div class="progress-bar" id="daily-bar" style="width:0"></div></div></div>
+        <div class="goal-pill"><div class="goal-pill-label">Weekly</div><div class="goal-pill-value" id="weekly-pill">0 / 0</div><div class="progress"><div class="progress-bar" id="weekly-bar" style="width:0"></div></div></div>
+      </div>
+    </div>
+
+    <div class="dash-grid">
+      <section class="card card-pad">
+        <div class="row between mb-4">
+          <div>
+            <h2 class="card-title">This week</h2>
+            <p class="small muted">Tasks finished per day</p>
+          </div>
+          <button class="btn btn-sm" type="button" id="edit-goals">Edit goals</button>
+        </div>
+        <div class="chart-box">
+          <canvas id="week-chart" role="img" aria-label="Bar chart of tasks finished each day this week"></canvas>
+          <div class="chart-empty" id="week-chart-empty" hidden>No finished tasks yet this week. A small start counts.</div>
+        </div>
+        <div class="goal-ring-row mt-4">
+          <div class="goal-ring">
+            <div class="ring" id="daily-ring" style="--pct:0"><span class="ring-value" id="daily-ring-value">0%</span></div>
+            <div><div class="strong small">Daily goal</div><div class="ring-label" id="daily-ring-label">0 of 0 tasks</div></div>
+          </div>
+          <div class="goal-ring">
+            <div class="ring" id="weekly-ring" style="--pct:0"><span class="ring-value" id="weekly-ring-value">0%</span></div>
+            <div><div class="strong small">Weekly goal</div><div class="ring-label" id="weekly-ring-label">0 of 0 tasks</div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card card-pad">
+        <div class="row between mb-4">
+          <div>
+            <h2 class="card-title">My teams</h2>
+            <p class="small muted">Your completed tasks per team</p>
+          </div>
+          <a class="btn btn-sm" href="teams.html">All teams</a>
+        </div>
+        <div class="chart-box" id="team-chart-box">
+          <canvas id="team-chart" role="img" aria-label="Column chart of your completed tasks in each team"></canvas>
+          <div class="chart-empty" id="team-chart-empty" hidden>You are not in any team yet.</div>
+        </div>
+        <div class="mt-4" id="team-list"></div>
+      </section>
+    </div>
+
+    <div class="dash-grid-bottom">
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">Today's tasks</h2>
+          <a class="btn btn-sm" href="tasks.html">Open tasks</a>
+        </div>
+        <div class="card-body" id="today-tasks"></div>
+      </section>
+
+      <section class="card card-pad">
+        <div class="row between mb-4">
+          <h2 class="card-title">Library</h2>
+          <a class="btn btn-sm btn-primary" href="library.html">Add items</a>
+        </div>
+        <div class="library-card-row">
+          <div class="library-icon" aria-hidden="true">▤</div>
+          <div>
+            <div class="library-count" id="library-count">0</div>
+            <div class="small muted" id="library-caption">items saved</div>
+          </div>
+        </div>
+        <div class="mt-4">
+          <div class="small muted mb-2">Open tasks</div>
+          <div class="strong" id="open-tasks-count">0</div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@microsoft/signalr@8.0.7/dist/browser/signalr.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/dashboard.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile — Focus Flow</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#6D28D9">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="profile">
+  <header id="app-nav"></header>
+  <main class="container page">
+    <div class="page-header">
+      <div class="page-header-main">
+        <h1 class="page-title">Profile</h1>
+        <p class="muted">Your account, your pace.</p>
+      </div>
+      <button class="btn" type="button" id="logout">Log out</button>
+    </div>
+
+    <div id="profile-loading" class="loading-center">
+      <span class="spinner" aria-hidden="true"></span>
+      <span>Loading your profile…</span>
+    </div>
+    <div id="profile-error" hidden></div>
+
+    <div class="profile-grid" id="profile-content" hidden>
+      <div class="stack">
+        <section class="card card-pad">
+          <div class="profile-avatar-card">
+            <div id="profile-avatar"></div>
+            <div class="profile-details">
+              <div class="strong" id="profile-display-name"></div>
+              <div class="profile-email" id="profile-display-email"></div>
+            </div>
+            <div class="profile-avatar-actions">
+              <button class="btn btn-sm" type="button" id="change-picture">Change picture</button>
+              <input id="picture-input" type="file" accept="image/png,image/jpeg" hidden>
+              <span class="small muted">PNG or JPG, up to 2 MB.</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card card-pad">
+          <h2 class="card-title mb-4">Account details</h2>
+          <form id="profile-form" novalidate>
+            <div class="field">
+              <label for="full-name">Full name</label>
+              <input class="input" id="full-name" type="text" maxlength="100" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input class="input" id="email" type="email" readonly>
+              <div class="hint">Email changes are not available yet.</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="email-notifications"> Email notifications</label>
+            <div class="row mt-4">
+              <button class="btn btn-primary" type="submit" id="save-profile">Save changes</button>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <div class="stack">
+        <section class="card card-pad">
+          <h2 class="card-title mb-4">Change password</h2>
+          <form id="password-form" novalidate>
+            <div class="field">
+              <label for="current-password">Current password</label>
+              <input class="input" id="current-password" type="password" autocomplete="current-password" required>
+            </div>
+            <div class="field">
+              <label for="new-password">New password</label>
+              <input class="input" id="new-password" type="password" autocomplete="new-password" required>
+              <div class="hint">At least 8 characters with a letter and a number.</div>
+            </div>
+            <div class="field">
+              <label for="confirm-password">Confirm new password</label>
+              <input class="input" id="confirm-password" type="password" autocomplete="new-password" required>
+            </div>
+            <div class="row mt-4">
+              <button class="btn btn-primary" type="submit" id="change-password">Update password</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="danger-zone">
+          <h3>Danger zone</h3>
+          <p>Deleting your account removes your tasks, library, teams and focus history. This cannot be undone.</p>
+          <button class="btn btn-danger" type="button" id="delete-account">Delete account</button>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/api.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/profile.js" defer></script>
+</body>
+</html>
