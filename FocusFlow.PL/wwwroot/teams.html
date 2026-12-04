@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teams — Focus Flow</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#6D28D9">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="teams">
+  <header id="app-nav"></header>
+  <main class="container page">
+    <div class="page-header">
+      <div class="page-header-main">
+        <h1 class="page-title">Teams</h1>
+        <p class="page-subtitle">Study alongside people who keep you going.</p>
+      </div>
+      <div class="row row-wrap">
+        <button class="btn" type="button" id="join-team">Join a Team</button>
+        <button class="btn btn-primary" type="button" id="create-team">Create Team</button>
+      </div>
+    </div>
+
+    <div id="teams-loading" class="loading-center"><span class="spinner" aria-hidden="true"></span><span>Loading your teams…</span></div>
+    <div id="teams-content" hidden>
+      <div class="teams-grid" id="teams-grid"></div>
+      <div id="pending-section" hidden class="mt-6">
+        <h2 class="card-title mb-2">Pending requests</h2>
+        <div class="card card-pad" id="pending-list"></div>
+      </div>
+    </div>
+    <div id="teams-error" hidden></div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@microsoft/signalr@8.0.7/dist/browser/signalr.min.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/teams.js" defer></script>
+</body>
+</html>

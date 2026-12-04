@@ -1,0 +1,80 @@
+@page "/register"
+@model FocusFlow.PL.Pages.Auth.RegisterModel
+@{
+    ViewData["Title"] = "Create account";
+}
+
+@if (Model.Registered)
+{
+  <section class="auth-state" aria-live="polite">
+    <div class="state-icon" aria-hidden="true">✉</div>
+    <h1>Check your email</h1>
+    <p>We sent a verification link to <strong>@Model.RegisteredEmail</strong>. Open it to activate your account.</p>
+
+    @if (!string.IsNullOrEmpty(Model.Notice))
+    {
+      <div class="alert alert-info" role="status">@Model.Notice</div>
+    }
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+      <div class="alert alert-error" role="alert">@Model.ErrorMessage</div>
+    }
+
+    <form method="post" asp-page-handler="resend" data-loading-text="Sending…">
+      <input type="hidden" name="email" value="@Model.RegisteredEmail" />
+      <button class="btn-secondary" type="submit">Resend verification email</button>
+    </form>
+    <p class="auth-switch"><a href="/login">Back to login</a></p>
+  </section>
+}
+else
+{
+  <header class="auth-head">
+    <h1>Create your account</h1>
+    <p>A calmer way to plan, focus and study together.</p>
+  </header>
+
+  @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+  {
+    <div class="alert alert-error" role="alert">@Model.ErrorMessage</div>
+  }
+
+  <form method="post" class="auth-form" data-loading-text="Creating account…">
+    <div class="field">
+      <label asp-for="Input.FullName">Full name</label>
+      <input asp-for="Input.FullName" class="input" autocomplete="name" placeholder="Your name" maxlength="100" autofocus />
+      <span asp-validation-for="Input.FullName" class="field-error"></span>
+    </div>
+
+    <div class="field">
+      <label asp-for="Input.Email">Email</label>
+      <input asp-for="Input.Email" class="input" type="email" autocomplete="email" placeholder="you@example.com" />
+      <span asp-validation-for="Input.Email" class="field-error"></span>
+    </div>
+
+    <div class="field">
+      <label asp-for="Input.Password">Password</label>
+      <div class="input-wrap">
+        <input asp-for="Input.Password" class="input" type="password" autocomplete="new-password" placeholder="At least 8 characters" data-password-input />
+        <button type="button" class="reveal" data-toggle-password aria-pressed="false" aria-label="Show password">Show</button>
+      </div>
+      <div class="password-hint">
+        <div class="password-meter" data-password-meter><span></span></div>
+        <span data-password-label>8+ characters with a letter and a number.</span>
+      </div>
+      <span asp-validation-for="Input.Password" class="field-error"></span>
+    </div>
+
+    <div class="field">
+      <label asp-for="Input.ConfirmPassword">Confirm password</label>
+      <input asp-for="Input.ConfirmPassword" class="input" type="password" autocomplete="new-password" placeholder="Repeat your password" />
+      <span asp-validation-for="Input.ConfirmPassword" class="field-error"></span>
+    </div>
+
+    <button class="btn-primary" type="submit">Create account</button>
+  </form>
+
+  <partial name="_OAuthButtons" />
+
+  <p class="auth-switch">Already have an account? <a href="/login">Log in</a></p>
+}

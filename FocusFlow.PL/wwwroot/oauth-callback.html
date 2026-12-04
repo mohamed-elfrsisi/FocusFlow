@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signing in — Focus Flow</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#6D28D9">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="oauth-callback">
+  <main class="auth-page">
+    <div class="auth-box">
+      <a class="auth-logo" href="index.html">
+        <span class="logo-mark" aria-hidden="true">
+          <img src="favicon-192x192.png" alt="" width="48" height="48">
+        </span>
+        <span>Focus Flow</span>
+      </a>
+      <div class="auth-panel">
+        <div class="state-panel" id="oauth-loading">
+          <div class="loading-center">
+            <span class="spinner" aria-hidden="true"></span>
+            <span>Finishing your sign-in…</span>
+          </div>
+        </div>
+        <div class="state-panel" id="oauth-failure" hidden>
+          <div class="state-icon error" aria-hidden="true">!</div>
+          <h2>Sign-in failed</h2>
+          <p id="oauth-error">We couldn't finish signing you in. Please try again.</p>
+          <a class="btn btn-primary" href="/login">Back to login</a>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="js/api.js" defer></script>
+  <script src="js/oauth-callback.js" defer></script>
+</body>
+</html>

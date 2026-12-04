@@ -1,0 +1,160 @@
+using System.Threading.RateLimiting;
+using FocusFlow.BLL;
+using FocusFlow.BLL.Seed;
+using FocusFlow.PL.Json;
+using FocusFlow.PL.Middleware;
+using FocusFlow.PL.Authorization;
+using Microsoft.AspNetCore.Http.Features;
+using Serilog;
+
+var builder = WebApplication.CreateBuilder(args);
+
+builder.Host.UseSerilog((context, services, configuration) => configuration
+    .ReadFrom.Configuration(context.Configuration)
+    .Enrich.FromLogContext()
+    .WriteTo.Console()
+    .WriteTo.File("logs/focusflow-.log", rollingInterval: RollingInterval.Day));
+
+builder.Services.AddBusinessLayer(builder.Configuration, builder.Environment, builder.Environment.ContentRootPath);
+builder.Services.AddSingleton<IRealtimeNotifier, SignalRRealtimeNotifier>();
+
+builder.Services.AddFocusFlowAuthentication(builder.Environment);
+
+builder.Services.AddAuthorization(options => options.AddFocusFlowPolicies());
+builder.Services.AddSignalR().AddJsonProtocol(options =>
+{
+    options.PayloadSerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase;
+    options.PayloadSerializerOptions.Converters.Add(new JsonStringEnumConverter());
+    options.PayloadSerializerOptions.Converters.Add(new UtcDateTimeJsonConverter());
+    options.PayloadSerializerOptions.Converters.Add(new NullableUtcDateTimeJsonConverter());
+});
+
+builder.Services.AddRazorPages();
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase;
+        options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
+        options.JsonSerializerOptions.Converters.Add(new UtcDateTimeJsonConverter());
+        options.JsonSerializerOptions.Converters.Add(new NullableUtcDateTimeJsonConverter());
+    })
+    .ConfigureApiBehaviorOptions(options =>
+    {
+        options.InvalidModelStateResponseFactory = context =>
+        {
+            var details = context.ModelState
+                .Where(entry => entry.Value?.Errors.Count > 0)
+                .ToDictionary(
+                    entry => entry.Key,
+                    entry => entry.Value!.Errors.Select(error =>
+                        string.IsNullOrWhiteSpace(error.ErrorMessage) ? "Invalid value." : error.ErrorMessage).ToArray());
+            return new BadRequestObjectResult(new
+            {
+                error = "validation_error",
+                message = "Please check the submitted values.",
+                details
+            });
+        };
+    });
+
+var appOrigin = builder.Configuration["App:BaseUrl"] ?? "http://localhost:5080";
+if (Uri.TryCreate(appOrigin, UriKind.Absolute, out var appUri))
+{
+    appOrigin = appUri.GetLeftPart(UriPartial.Authority);
+}
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("App", policy => policy
+        .WithOrigins(appOrigin)
+        .AllowAnyHeader()
+        .AllowAnyMethod()
+        .AllowCredentials());
+});
+
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    options.OnRejected = async (context, cancellationToken) =>
+    {
+        context.HttpContext.Response.ContentType = "application/json";
+        await context.HttpContext.Response.WriteAsJsonAsync(new
+        {
+            error = "rate_limited",
+            message = "Too many attempts. Please wait a moment and try again."
+        }, cancellationToken);
+    };
+    options.AddPolicy("auth", httpContext => RateLimitPartition.GetFixedWindowLimiter(
+        partitionKey: httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+        factory: _ => new FixedWindowRateLimiterOptions
+        {
+            PermitLimit = 20,
+            Window = TimeSpan.FromMinutes(1),
+            QueueLimit = 0,
+            AutoReplenishment = true
+        }));
+    options.AddPolicy("admin", httpContext => RateLimitPartition.GetFixedWindowLimiter(
+        partitionKey: httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+        factory: _ => new FixedWindowRateLimiterOptions
+        {
+            PermitLimit = 120,
+            Window = TimeSpan.FromMinutes(1),
+            QueueLimit = 0,
+            AutoReplenishment = true
+        }));
+});
+
+builder.Services.Configure<FormOptions>(options =>
+{
+    options.MultipartBodyLengthLimit = 25 * 1024 * 1024;
+});
+
+var app = builder.Build();
+
+app.UseSerilogRequestLogging();
+app.UseMiddleware<ExceptionHandlingMiddleware>();
+
+app.Use(async (context, next) =>
+{
+    context.Response.Headers["X-Content-Type-Options"] = "nosniff";
+    context.Response.Headers["X-Frame-Options"] = "DENY";
+    context.Response.Headers["Referrer-Policy"] = "no-referrer";
+    context.Response.Headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()";
+    context.Response.Headers["Content-Security-Policy"] =
+        "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; " +
+        "img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' ws: wss:; " +
+        "object-src 'none'; base-uri 'self'; frame-ancestors 'none'";
+    await next();
+});
+
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHsts();
+    app.UseHttpsRedirection();
+}
+
+app.UseDefaultFiles();
+app.UseStaticFiles();
+app.UseRouting();
+app.UseCors("App");
+app.UseRateLimiter();
+app.UseAuthentication();
+app.UseMiddleware<UserAccessMiddleware>();
+app.UseAuthorization();
+
+app.MapRazorPages();
+app.MapControllers();
+
+// Old static entry points keep working and land on the Razor pages.
+app.MapGet("/login.html", (HttpContext context) => Results.Redirect("/login" + context.Request.QueryString));
+app.MapGet("/signup.html", (HttpContext context) => Results.Redirect("/register" + context.Request.QueryString));
+app.MapHub<TeamHub>("/hubs/team");
+app.MapHub<SessionHub>("/hubs/session");
+
+await AdminSeeder.SeedAsync(app.Services);
+
+app.Run();
+
+public partial class Program
+{
+}

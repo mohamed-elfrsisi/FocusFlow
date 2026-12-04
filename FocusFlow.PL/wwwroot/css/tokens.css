@@ -1,0 +1,16 @@
+:root{
+  --font: "Inter", "Segoe UI", system-ui, sans-serif;
+  --c-primary:#5B5BD6; --c-primary-dark:#4747B8; --c-primary-soft:#EEEEFC;
+  --c-bg:#F7F7FB; --c-surface:#FFFFFF; --c-border:#E4E4EE;
+  --c-text:#1F2033; --c-text-muted:#6B6C85;
+  --c-high:#E5484D; --c-high-soft:#FDECEC;
+  --c-medium:#F5A524; --c-medium-soft:#FEF3DC;
+  --c-low:#30A46C; --c-low-soft:#E6F6EE;
+  --c-success:#30A46C; --c-danger:#E5484D;
+  --c-gold:#E8B923; --c-silver:#9AA0AE; --c-bronze:#C27A3E;
+  --radius:12px; --radius-sm:8px; --shadow:0 2px 10px rgba(31,32,51,.08);
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-6:24px; --space-8:32px;
+  --fs-sm:13px; --fs-md:15px; --fs-lg:18px; --fs-xl:24px; --fs-timer:72px;
+  --shadow-lg:0 18px 50px rgba(31,32,51,.16);
+  --nav-height:64px;
+}

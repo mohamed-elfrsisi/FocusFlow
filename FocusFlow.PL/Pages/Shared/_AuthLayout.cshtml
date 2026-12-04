@@ -1,0 +1,50 @@
+@{
+    var title = ViewData["Title"] as string ?? "Focus Flow";
+}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>@title — Focus Flow</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#5B5BD6">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/auth.css" asp-append-version="true">
+</head>
+<body class="auth-body">
+  <div class="auth-split">
+    <aside class="auth-hero" aria-label="About Focus Flow">
+      <a class="auth-brand" href="/index.html">
+        <img src="/favicon-192x192.png" alt="" width="44" height="44">
+        <span>Focus Flow</span>
+      </a>
+      <div class="auth-hero-copy">
+        <h2>Study together.<br>Stay focused.</h2>
+        <p>Plan your tasks, run Pomodoro sessions and keep each other going in live team rooms.</p>
+        <ul class="auth-points">
+          <li><span class="dot" aria-hidden="true">✓</span><span><b>Plan</b> your day with priorities and due dates</span></li>
+          <li><span class="dot" aria-hidden="true">✓</span><span><b>Focus</b> with a timer that survives a refresh</span></li>
+          <li><span class="dot" aria-hidden="true">✓</span><span><b>Grow</b> with a team leaderboard and shared sessions</span></li>
+        </ul>
+      </div>
+      <p class="auth-hero-foot">Focused study, calmer days.</p>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-card">
+        <a class="auth-brand auth-brand-compact" href="/index.html">
+          <img src="/favicon-192x192.png" alt="" width="36" height="36">
+          <span>Focus Flow</span>
+        </a>
+        @RenderBody()
+      </div>
+    </main>
+  </div>
+  <script src="/js/auth-pages.js" defer></script>
+</body>
+</html>
