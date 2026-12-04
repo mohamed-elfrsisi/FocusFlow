@@ -24,6 +24,8 @@ public class AdminUserService : IAdminUserService
     {
         var (safePage, safeSize, skip) = AdminHelpers.Paging(page, pageSize);
         var bannedIds = await ActiveBanUserIdsAsync(cancellationToken);
+        var suspendedIds = await AdminHelpers.ActiveRestrictionUserIdsAsync(
+            _uow, RestrictionType.Suspension, _clock.UtcNow, cancellationToken);
 
         var query = _uow.Users.Query().AsNoTracking();
 
@@ -46,7 +48,7 @@ public class AdminUserService : IAdminUserService
             }
             else if (status.Equals("Suspended", StringComparison.OrdinalIgnoreCase))
             {
-                query = query.Where(u => !u.IsActive && !bannedIds.Contains(u.UserId));
+                query = query.Where(u => suspendedIds.Contains(u.UserId));
             }
             else if (status.Equals("Active", StringComparison.OrdinalIgnoreCase))
             {

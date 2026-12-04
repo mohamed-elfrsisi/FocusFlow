@@ -26,7 +26,13 @@ public class AdminDashboardService : IAdminDashboardService
             .Select(r => r.UserId)
             .Distinct()
             .CountAsync(cancellationToken);
-        var suspendedUsers = Math.Max(0, totalUsers - activeUsers - bannedUsers);
+        var suspendedUsers = await _uow.UserRestrictions.Query().AsNoTracking()
+            .Where(r => r.IsActive
+                && r.Type == RestrictionType.Suspension
+                && (r.ExpiresAt == null || r.ExpiresAt > now))
+            .Select(r => r.UserId)
+            .Distinct()
+            .CountAsync(cancellationToken);
 
         var totalTeams = await _uow.Teams.CountAsync(_ => true, cancellationToken);
         var lockedTeams = await _uow.Teams.CountAsync(t => t.IsLocked, cancellationToken);
