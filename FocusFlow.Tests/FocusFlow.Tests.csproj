@@ -9,7 +9,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="11.0.0" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.2" />
+    <PackageReference Include="Moq" Version="4.20.72" />
+    <PackageReference Include="Testcontainers.MsSql" Version="4.17.0" />
     <PackageReference Include="xunit" Version="2.9.3" />
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
     <PackageReference Include="coverlet.collector" Version="6.0.4" />
@@ -19,6 +22,7 @@
   <ItemGroup>
     <ProjectReference Include="..\FocusFlow.BLL\FocusFlow.BLL.csproj" />
     <ProjectReference Include="..\FocusFlow.DAL\FocusFlow.DAL.csproj" />
+    <ProjectReference Include="..\FocusFlow.PL\FocusFlow.PL.csproj" />
   </ItemGroup>
 
 </Project>

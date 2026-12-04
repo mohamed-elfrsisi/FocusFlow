@@ -2,6 +2,19 @@ namespace FocusFlow.BLL.Services.Implementation;
 
 internal static class AdminHelpers
 {
+    public static async Task<List<string>> ActiveRestrictionUserIdsAsync(
+        IUnitOfWork uow,
+        RestrictionType type,
+        DateTime nowUtc,
+        CancellationToken cancellationToken)
+        => await uow.UserRestrictions.Query().AsNoTracking()
+            .Where(r => r.IsActive
+                && r.Type == type
+                && (r.ExpiresAt == null || r.ExpiresAt > nowUtc))
+            .Select(r => r.UserId)
+            .Distinct()
+            .ToListAsync(cancellationToken);
+
     public static (int Page, int PageSize, int Skip) Paging(int page, int pageSize)
     {
         var safePage = page < 1 ? 1 : page;
