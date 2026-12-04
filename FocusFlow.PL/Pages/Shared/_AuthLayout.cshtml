@@ -11,40 +11,42 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#5B5BD6">
-  <link rel="stylesheet" href="/css/tokens.css">
-  <link rel="stylesheet" href="/css/base.css">
-  <link rel="stylesheet" href="/css/auth.css" asp-append-version="true">
+  <meta name="theme-color" content="#6C63FF">
+  <link rel="stylesheet" href="/css/site.css" asp-append-version="true">
 </head>
-<body class="auth-body">
-  <div class="auth-split">
-    <aside class="auth-hero" aria-label="About Focus Flow">
-      <a class="auth-brand" href="/index.html">
-        <img src="/favicon-192x192.png" alt="" width="44" height="44">
-        <span>Focus Flow</span>
-      </a>
-      <div class="auth-hero-copy">
-        <h2>Study together.<br>Stay focused.</h2>
-        <p>Plan your tasks, run Pomodoro sessions and keep each other going in live team rooms.</p>
-        <ul class="auth-points">
-          <li><span class="dot" aria-hidden="true">✓</span><span><b>Plan</b> your day with priorities and due dates</span></li>
-          <li><span class="dot" aria-hidden="true">✓</span><span><b>Focus</b> with a timer that survives a refresh</span></li>
-          <li><span class="dot" aria-hidden="true">✓</span><span><b>Grow</b> with a team leaderboard and shared sessions</span></li>
-        </ul>
-      </div>
-      <p class="auth-hero-foot">Focused study, calmer days.</p>
-    </aside>
+<body class="auth-shell min-h-screen text-slate-100 antialiased">
+  <main class="mx-auto flex min-h-screen max-w-7xl items-center justify-center px-4 py-10 sm:px-6">
+    <div class="grid w-full overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.03] shadow-2xl shadow-black/50 lg:grid-cols-[1.05fr_1fr]">
+      <aside class="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-indigo-600/25 via-slate-950 to-slate-950 p-10 lg:flex">
+        <div class="absolute -left-24 -top-24 h-72 w-72 rounded-full bg-indigo-500/20 blur-3xl"></div>
+        <div class="absolute -bottom-28 -right-20 h-80 w-80 rounded-full bg-amber-400/10 blur-3xl"></div>
+        <a class="relative flex items-center gap-3" href="/index.html">
+          <img src="/favicon-192x192.png" alt="" width="44" height="44" class="rounded-xl">
+          <span class="text-lg font-semibold tracking-tight text-white">Focus Flow</span>
+        </a>
+        <div class="relative max-w-md">
+          <p class="mb-4 text-xs font-bold uppercase tracking-[0.22em] text-ff-accent">Study with intention</p>
+          <h2 class="text-4xl font-semibold leading-tight tracking-tight text-white">Study together.<br>Stay focused.</h2>
+          <p class="mt-4 text-sm leading-6 text-slate-400">Plan your tasks, run Pomodoro sessions and keep each other going in live team rooms.</p>
+          <ul class="mt-8 space-y-4 text-sm text-slate-300">
+            <li class="flex gap-3"><span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-ff-mint/15 text-xs font-bold text-ff-mint">1</span><span><b class="text-white">Plan</b> your day with priorities and due dates</span></li>
+            <li class="flex gap-3"><span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-indigo-500/20 text-xs font-bold text-indigo-300">2</span><span><b class="text-white">Focus</b> with a timer that survives a refresh</span></li>
+            <li class="flex gap-3"><span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-amber-400/15 text-xs font-bold text-ff-accent">3</span><span><b class="text-white">Grow</b> with a team leaderboard and shared sessions</span></li>
+          </ul>
+        </div>
+        <p class="relative text-xs text-slate-500">Focused study, calmer days.</p>
+      </aside>
 
-    <main class="auth-main">
-      <div class="auth-card">
-        <a class="auth-brand auth-brand-compact" href="/index.html">
-          <img src="/favicon-192x192.png" alt="" width="36" height="36">
-          <span>Focus Flow</span>
+      <section class="bg-slate-950/80 p-6 sm:p-10 lg:p-12">
+        <a class="mb-8 flex items-center gap-3 lg:hidden" href="/index.html">
+          <img src="/favicon-192x192.png" alt="" width="36" height="36" class="rounded-lg">
+          <span class="font-semibold tracking-tight text-white">Focus Flow</span>
         </a>
         @RenderBody()
-      </div>
-    </main>
-  </div>
+      </section>
+    </div>
+  </main>
   <script src="/js/auth-pages.js" defer></script>
+  @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

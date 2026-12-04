@@ -27,7 +27,13 @@ public class UnitOfWork : IUnitOfWork
         IGenericRepository<Entities.AuditLog> auditLogs,
         IGenericRepository<Entities.EmailLog> emailLogs,
         IGenericRepository<Entities.AuthEvent> authEvents,
-        IGenericRepository<Entities.Report> reports)
+        IGenericRepository<Entities.Report> reports,
+        IGenericRepository<Entities.ModerationCase> moderationCases,
+        IGenericRepository<Entities.UserWarning> userWarnings,
+        IGenericRepository<Entities.UserRestriction> userRestrictions,
+        IGenericRepository<Entities.ModerationAppeal> moderationAppeals,
+        IGenericRepository<Entities.MessageInspection> messageInspections,
+        IGenericRepository<Entities.PageVisit> pageVisits)
     {
         _context = context;
         Users = users;
@@ -49,6 +55,12 @@ public class UnitOfWork : IUnitOfWork
         EmailLogs = emailLogs;
         AuthEvents = authEvents;
         Reports = reports;
+        ModerationCases = moderationCases;
+        UserWarnings = userWarnings;
+        UserRestrictions = userRestrictions;
+        ModerationAppeals = moderationAppeals;
+        MessageInspections = messageInspections;
+        PageVisits = pageVisits;
     }
 
     public IUserRepository Users { get; }
@@ -70,6 +82,12 @@ public class UnitOfWork : IUnitOfWork
     public IGenericRepository<Entities.EmailLog> EmailLogs { get; }
     public IGenericRepository<Entities.AuthEvent> AuthEvents { get; }
     public IGenericRepository<Entities.Report> Reports { get; }
+    public IGenericRepository<Entities.ModerationCase> ModerationCases { get; }
+    public IGenericRepository<Entities.UserWarning> UserWarnings { get; }
+    public IGenericRepository<Entities.UserRestriction> UserRestrictions { get; }
+    public IGenericRepository<Entities.ModerationAppeal> ModerationAppeals { get; }
+    public IGenericRepository<Entities.MessageInspection> MessageInspections { get; }
+    public IGenericRepository<Entities.PageVisit> PageVisits { get; }
 
     public Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
         => _context.SaveChangesAsync(cancellationToken);

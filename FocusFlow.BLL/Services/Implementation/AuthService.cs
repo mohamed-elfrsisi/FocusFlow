@@ -236,7 +236,7 @@ public class AuthService : IAuthService
                 }, cancellationToken);
                 await _uow.SaveChangesAsync(cancellationToken);
 
-                var link = $"{_appOptions.BaseUrl.TrimEnd('/')}/reset-password.html?token={Uri.EscapeDataString(rawToken)}";
+                var link = $"{_appOptions.BaseUrl.TrimEnd('/')}/reset-password?token={Uri.EscapeDataString(rawToken)}";
                 _emailQueue.Enqueue(new EmailJob(
                     user.Email,
                     "Reset your Focus Flow password",
@@ -346,7 +346,7 @@ public class AuthService : IAuthService
 
     private void SendVerificationEmail(User user, string rawToken)
     {
-        var link = $"{_appOptions.BaseUrl.TrimEnd('/')}/verify.html?token={Uri.EscapeDataString(rawToken)}";
+        var link = $"{_appOptions.BaseUrl.TrimEnd('/')}/verify?token={Uri.EscapeDataString(rawToken)}";
         _emailQueue.Enqueue(new EmailJob(
             user.Email,
             "Verify your Focus Flow email",

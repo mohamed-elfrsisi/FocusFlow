@@ -1,9 +1,13 @@
 using System.Threading.RateLimiting;
 using FocusFlow.BLL;
+using FocusFlow.BLL.Exception;
 using FocusFlow.BLL.Seed;
+using FocusFlow.DAL.UnitOfWork.Abstraction;
 using FocusFlow.PL.Json;
 using FocusFlow.PL.Middleware;
 using FocusFlow.PL.Authorization;
+using FocusFlow.PL.Audience;
+using FocusFlow.PL.Services;
 using Microsoft.AspNetCore.Http.Features;
 using Serilog;
 
@@ -21,6 +25,13 @@ builder.Services.AddSingleton<IRealtimeNotifier, SignalRRealtimeNotifier>();
 builder.Services.AddFocusFlowAuthentication(builder.Environment);
 
 builder.Services.AddAuthorization(options => options.AddFocusFlowPolicies());
+builder.Services.Configure<AudienceOptions>(builder.Configuration.GetSection("Audience"));
+builder.Services.AddMemoryCache();
+builder.Services.AddHttpClient<IGeoIpService, IpWhoIsGeoIpService>();
+builder.Services.AddSingleton<IPageVisitQueue, PageVisitQueue>();
+builder.Services.AddHostedService<PageVisitWriter>();
+builder.Services.AddScoped<IAuthEventLogger, AuthEventLogger>();
+
 builder.Services.AddSignalR().AddJsonProtocol(options =>
 {
     options.PayloadSerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase;
@@ -112,6 +123,7 @@ builder.Services.Configure<FormOptions>(options =>
 var app = builder.Build();
 
 app.UseSerilogRequestLogging();
+app.UseMiddleware<RequestMetricsMiddleware>();
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 
 app.Use(async (context, next) =>
@@ -141,6 +153,7 @@ app.UseRateLimiter();
 app.UseAuthentication();
 app.UseMiddleware<UserAccessMiddleware>();
 app.UseAuthorization();
+app.UseMiddleware<AudienceTrackingMiddleware>();
 
 app.MapRazorPages();
 app.MapControllers();
@@ -148,6 +161,37 @@ app.MapControllers();
 // Old static entry points keep working and land on the Razor pages.
 app.MapGet("/login.html", (HttpContext context) => Results.Redirect("/login" + context.Request.QueryString));
 app.MapGet("/signup.html", (HttpContext context) => Results.Redirect("/register" + context.Request.QueryString));
+app.MapGet("/admin.html", (HttpContext context) => Results.Redirect("/admin" + context.Request.QueryString));
+app.MapGet("/forgot-password.html", (HttpContext context) => Results.Redirect("/forgot-password" + context.Request.QueryString));
+app.MapGet("/reset-password.html", (HttpContext context) => Results.Redirect("/reset-password" + context.Request.QueryString));
+app.MapGet("/verify.html", (HttpContext context) => Results.Redirect("/verify" + context.Request.QueryString));
+app.MapGet("/oauth-callback.html", (HttpContext context) => Results.Redirect("/oauth-callback" + context.Request.QueryString));
+
+app.MapGet("/health", async (IUnitOfWork uow, CancellationToken cancellationToken) =>
+{
+    try
+    {
+        await uow.Users.CountAsync(_ => true, cancellationToken);
+        return Results.Ok(new
+        {
+            status = "Healthy",
+            application = "responding",
+            database = "reachable",
+            checkedAtUtc = DateTime.UtcNow
+        });
+    }
+    catch (System.Exception ex)
+    {
+        return Results.Json(new
+        {
+            status = "Unhealthy",
+            application = "responding",
+            database = "unreachable",
+            detail = ex.GetType().Name,
+            checkedAtUtc = DateTime.UtcNow
+        }, statusCode: StatusCodes.Status503ServiceUnavailable);
+    }
+});
 app.MapHub<TeamHub>("/hubs/team");
 app.MapHub<SessionHub>("/hubs/session");
 

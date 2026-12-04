@@ -1,0 +1,23 @@
+@{
+    var title = ViewData["Title"] as string ?? "Admin";
+}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B0B14">
+  <title>@title · Focus Flow</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/css/site.css" asp-append-version="true">
+</head>
+<body class="admin-body">
+  <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <nav class="mb-6 flex flex-wrap items-center gap-3 text-sm">
+      <a class="rounded-lg border border-ff-border bg-ff-surface px-3 py-2 font-medium text-slate-300 transition hover:border-ff-primary hover:text-white" href="/admin">← Admin console</a>
+      <a class="rounded-lg border border-ff-border bg-ff-surface px-3 py-2 font-medium text-slate-300 transition hover:border-ff-primary hover:text-white" href="/admin/audience">Audience &amp; locations</a>
+    </nav>
+    @RenderBody()
+  </main>
+</body>
+</html>

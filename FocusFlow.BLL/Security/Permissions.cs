@@ -36,6 +36,11 @@ public static class Permissions
     public const string SuspendAccounts = "SuspendAccounts";
     public const string BanAccounts = "BanAccounts";
     public const string ReviewAppeals = "ReviewAppeals";
+    public const string ModerateContent = "ModerateContent";
+    public const string ManageReports = "ManageReports";
+    public const string ManageWarnings = "ManageWarnings";
+    public const string ManageRestrictions = "ManageRestrictions";
+    public const string ManageAppeals = "ManageAppeals";
 
     // Analytics
     public const string ViewDashboard = "ViewDashboard";
@@ -55,6 +60,7 @@ public static class Permissions
         ViewTeams, CreateTeams, UpdateTeams, DeleteTeams, ManageTeamMembers, LockTeams, UnlockTeams, TransferOwnership,
         ViewReports, ReviewMessageReports, ReviewTeamReports, ViewReportedMessageContext,
         IssueWarnings, IssueStrikes, SuspendAccounts, BanAccounts, ReviewAppeals,
+        ModerateContent, ManageReports, ManageWarnings, ManageRestrictions, ManageAppeals,
         ViewDashboard, ViewUserAnalytics, ViewTeamAnalytics, ViewGlobalAnalytics, ViewGeographicAnalytics, ViewPerformanceAnalytics,
         ViewAuditLogs, ManagePlatformSettings
     };

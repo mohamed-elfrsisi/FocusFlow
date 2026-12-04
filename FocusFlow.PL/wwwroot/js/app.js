@@ -26,7 +26,7 @@
     { page: "library", href: "library.html", label: "Library" },
     { page: "profile", href: "profile.html", label: "Profile" }
   ];
-  if (page === "admin" || (currentUser && currentUser.role === "Admin")) links.push({ page: "admin", href: "admin.html", label: "Admin" });
+  if (page === "admin" || (currentUser && currentUser.role === "Admin")) links.push({ page: "admin", href: "/admin", label: "Admin" });
 
   let notifications = [];
   let unreadCount = 0;

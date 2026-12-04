@@ -96,7 +96,66 @@ public enum AuthEventType
 
 public enum ReportStatus
 {
-    Open,
+    Pending,
+    UnderReview,
     Resolved,
-    Dismissed
+    Dismissed,
+    Escalated,
+    Open
+}
+
+public enum ReportTargetType
+{
+    Message,
+    Team
+}
+
+public enum ViolationType
+{
+    Spam,
+    Harassment,
+    Bullying,
+    HateSpeech,
+    InappropriateContent,
+    MaliciousLinks,
+    Threats,
+    Impersonation,
+    Other
+}
+
+public enum ModerationCaseStatus
+{
+    Open,
+    UnderReview,
+    Resolved,
+    Dismissed,
+    Escalated
+}
+
+public enum WarningStatus
+{
+    Active,
+    Cancelled,
+    Reversed
+}
+
+public enum RestrictionType
+{
+    Suspension,
+    Ban
+}
+
+public enum AppealStatus
+{
+    Pending,
+    UnderReview,
+    Approved,
+    Rejected
+}
+
+public enum AccountStatusKind
+{
+    Active,
+    Suspended,
+    Banned
 }

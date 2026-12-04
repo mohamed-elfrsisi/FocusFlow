@@ -1,0 +1,176 @@
+@page "/admin/audience"
+@model FocusFlow.PL.Pages.Admin.AudienceModel
+@{
+    Layout = "_AdminSimpleLayout";
+    ViewData["Title"] = "Audience & locations";
+    var maxCountry = Model.Audience.Countries.Count == 0 ? 1 : Model.Audience.Countries.Max(c => c.Visitors);
+    var maxDevice = Model.Audience.DeviceDistribution.Count == 0 ? 1 : Model.Audience.DeviceDistribution.Max(d => d.Value);
+    var maxBrowser = Model.Audience.BrowserDistribution.Count == 0 ? 1 : Model.Audience.BrowserDistribution.Max(d => d.Value);
+}
+
+<header class="mb-8 flex flex-col gap-5 rounded-3xl border border-ff-border bg-white/[0.03] p-6 shadow-2xl shadow-black/30 lg:flex-row lg:items-end lg:justify-between">
+  <div>
+    <p class="text-xs font-bold uppercase tracking-[0.18em] text-ff-accent">Audience intelligence</p>
+    <h1 class="mt-2 text-3xl font-semibold tracking-tight text-white">Where the web is opened</h1>
+    <p class="mt-2 max-w-2xl text-sm leading-6 text-slate-400">Real page openings resolved from public IP addresses. Private and local addresses are grouped as Local network; addresses that cannot be resolved stay Unknown. No country data is fabricated.</p>
+  </div>
+  <form method="get" class="flex flex-wrap items-end gap-3">
+    <label class="flex flex-col gap-1 text-xs font-semibold text-slate-400">From
+      <input type="date" name="From" value="@(Model.From?.ToString("yyyy-MM-dd"))" class="rounded-lg border border-ff-border bg-ff-surface px-3 py-2 text-sm text-white outline-none focus:border-ff-primary">
+    </label>
+    <label class="flex flex-col gap-1 text-xs font-semibold text-slate-400">To
+      <input type="date" name="To" value="@(Model.To?.ToString("yyyy-MM-dd"))" class="rounded-lg border border-ff-border bg-ff-surface px-3 py-2 text-sm text-white outline-none focus:border-ff-primary">
+    </label>
+    <button type="submit" class="rounded-lg bg-ff-primary px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-950/40 transition hover:bg-indigo-500">Apply range</button>
+  </form>
+</header>
+
+<section class="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+  <article class="rounded-2xl border border-ff-border bg-ff-surface p-5">
+    <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Page visits</p>
+    <p class="mt-2 text-3xl font-semibold text-white">@Model.Audience.TotalVisits.ToString("N0")</p>
+    <p class="mt-1 text-xs text-slate-500">Recorded in the selected range</p>
+  </article>
+  <article class="rounded-2xl border border-ff-border bg-ff-surface p-5">
+    <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Unique visitors</p>
+    <p class="mt-2 text-3xl font-semibold text-white">@Model.Audience.UniqueVisitors.ToString("N0")</p>
+    <p class="mt-1 text-xs text-slate-500">Distinct hashed IPs</p>
+  </article>
+  <article class="rounded-2xl border border-ff-border bg-ff-surface p-5">
+    <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Countries reached</p>
+    <p class="mt-2 text-3xl font-semibold text-white">@Model.Audience.Countries.Count.ToString("N0")</p>
+    <p class="mt-1 text-xs text-slate-500">Resolved country names</p>
+  </article>
+  <article class="rounded-2xl border border-ff-border bg-ff-surface p-5">
+    <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Latest visit</p>
+    <p class="mt-2 text-lg font-semibold text-white">@(Model.Audience.RecentVisits.FirstOrDefault()?.VisitedAt.ToLocalTime().ToString("MMM d, HH:mm") ?? "No visits yet")</p>
+    <p class="mt-1 text-xs text-slate-500">Browser page opening</p>
+  </article>
+</section>
+
+@if (!string.IsNullOrWhiteSpace(Model.Audience.Note))
+{
+  <div class="mb-6 rounded-2xl border border-dashed border-ff-border bg-white/[0.03] p-4 text-sm leading-6 text-slate-400">@Model.Audience.Note</div>
+}
+
+<div class="grid gap-6 xl:grid-cols-[1.45fr_1fr]">
+  <section class="rounded-3xl border border-ff-border bg-white/[0.03] p-6">
+    <div class="mb-5 flex items-start justify-between gap-4">
+      <div>
+        <h2 class="text-lg font-semibold text-white">Countries</h2>
+        <p class="mt-1 text-sm text-slate-400">Visitors and registered users by resolved country.</p>
+      </div>
+      <span class="rounded-full border border-ff-border bg-ff-surface px-3 py-1 text-xs font-semibold text-slate-400">@Model.Audience.Countries.Count countries</span>
+    </div>
+    @if (Model.Audience.Countries.Count == 0)
+    {
+      <p class="rounded-xl border border-dashed border-ff-border p-8 text-center text-sm text-slate-500">No countries resolved yet. Open a page in another browser/network and refresh after the background geolocation finishes.</p>
+    }
+    else
+    {
+      <div class="space-y-3">
+        @foreach (var country in Model.Audience.Countries)
+        {
+          <div class="grid grid-cols-[auto_1fr_auto] items-center gap-4 rounded-xl border border-white/5 bg-ff-surface/70 px-4 py-3">
+            <span class="grid h-9 w-11 place-items-center rounded-lg bg-ff-primary/15 text-xs font-bold tracking-wider text-indigo-300">@country.CountryCode</span>
+            <div class="min-w-0">
+              <div class="flex items-baseline justify-between gap-3">
+                <strong class="truncate text-sm text-white">@country.Country</strong>
+                <span class="shrink-0 text-xs text-slate-400">@country.Visitors visitors</span>
+              </div>
+              <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10">
+                <div class="h-full rounded-full bg-ff-mint" style="width:@((country.Visitors * 100.0 / maxCountry).ToString("0.#"))%"></div>
+              </div>
+              <p class="mt-1 text-xs text-slate-500">@country.ActiveUsers signed-in visitors · @country.NewRegistrations new registrations</p>
+            </div>
+            <span class="text-sm font-semibold text-slate-300">@country.Visitors</span>
+          </div>
+        }
+      </div>
+    }
+  </section>
+
+  <div class="space-y-6">
+    <section class="rounded-3xl border border-ff-border bg-white/[0.03] p-6">
+      <h2 class="text-lg font-semibold text-white">Devices</h2>
+      <p class="mt-1 text-sm text-slate-400">Page visits by device class.</p>
+      <div class="mt-4 space-y-3">
+        @foreach (var device in Model.Audience.DeviceDistribution)
+        {
+          <div>
+            <div class="mb-1 flex justify-between text-sm"><span class="text-slate-300">@device.Label</span><span class="font-semibold text-white">@device.Value</span></div>
+            <div class="h-2 overflow-hidden rounded-full bg-white/10"><div class="h-full rounded-full bg-ff-accent" style="width:@((device.Value * 100 / maxDevice).ToString("0.#"))%"></div></div>
+          </div>
+        }
+        @if (Model.Audience.DeviceDistribution.Count == 0)
+        {
+          <p class="text-sm text-slate-500">No device data yet.</p>
+        }
+      </div>
+    </section>
+
+    <section class="rounded-3xl border border-ff-border bg-white/[0.03] p-6">
+      <h2 class="text-lg font-semibold text-white">Browsers</h2>
+      <p class="mt-1 text-sm text-slate-400">Page visits by browser family.</p>
+      <div class="mt-4 space-y-3">
+        @foreach (var browser in Model.Audience.BrowserDistribution)
+        {
+          <div>
+            <div class="mb-1 flex justify-between text-sm"><span class="text-slate-300">@browser.Label</span><span class="font-semibold text-white">@browser.Value</span></div>
+            <div class="h-2 overflow-hidden rounded-full bg-white/10"><div class="h-full rounded-full bg-ff-primary" style="width:@((browser.Value * 100 / maxBrowser).ToString("0.#"))%"></div></div>
+          </div>
+        }
+        @if (Model.Audience.BrowserDistribution.Count == 0)
+        {
+          <p class="text-sm text-slate-500">No browser data yet.</p>
+        }
+      </div>
+    </section>
+  </div>
+</div>
+
+<section class="mt-6 rounded-3xl border border-ff-border bg-white/[0.03] p-6">
+  <div class="mb-4 flex items-start justify-between gap-4">
+    <div>
+      <h2 class="text-lg font-semibold text-white">Recent page openings</h2>
+      <p class="mt-1 text-sm text-slate-400">Latest tracked visits with resolved city and device.</p>
+    </div>
+    <span class="rounded-full border border-ff-border bg-ff-surface px-3 py-1 text-xs font-semibold text-slate-400">Newest first</span>
+  </div>
+  <div class="overflow-x-auto">
+    <table class="min-w-full text-left text-sm">
+      <thead class="text-xs uppercase tracking-wider text-slate-500">
+        <tr class="border-b border-ff-border">
+          <th class="px-3 py-3 font-bold">Country</th>
+          <th class="px-3 py-3 font-bold">City</th>
+          <th class="px-3 py-3 font-bold">Page</th>
+          <th class="px-3 py-3 font-bold">Device</th>
+          <th class="px-3 py-3 font-bold">Browser</th>
+          <th class="px-3 py-3 font-bold">User</th>
+          <th class="px-3 py-3 font-bold">When</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-white/5 text-slate-400">
+        @if (Model.Audience.RecentVisits.Count == 0)
+        {
+          <tr><td colspan="7" class="px-3 py-10 text-center text-slate-500">No recent visits recorded yet.</td></tr>
+        }
+        else
+        {
+          @foreach (var visit in Model.Audience.RecentVisits)
+          {
+            <tr class="transition hover:bg-white/[0.03]">
+              <td class="px-3 py-3"><span class="font-semibold text-white">@visit.Country</span> <span class="text-xs text-slate-500">@visit.CountryCode</span></td>
+              <td class="px-3 py-3">@(visit.City ?? "—")</td>
+              <td class="px-3 py-3 font-mono text-xs text-slate-300">@visit.Path</td>
+              <td class="px-3 py-3">@visit.DeviceType</td>
+              <td class="px-3 py-3">@visit.Browser</td>
+              <td class="px-3 py-3">@(visit.Authenticated ? "Signed in" : "Guest")</td>
+              <td class="px-3 py-3 whitespace-nowrap">@visit.VisitedAt.ToLocalTime().ToString("MMM d, HH:mm")</td>
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

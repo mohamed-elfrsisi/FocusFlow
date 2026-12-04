@@ -64,6 +64,12 @@ public static class DependencyInjection
         services.AddScoped<IProfileService, ProfileService>();
         services.AddScoped<IAuditLogWriter, AuditLogWriter>();
         services.AddScoped<IAdminUserService, AdminUserService>();
+        services.AddScoped<IAdminDashboardService, AdminDashboardService>();
+        services.AddScoped<IAdminTeamService, AdminTeamService>();
+        services.AddScoped<IAdminModerationService, AdminModerationService>();
+        services.AddScoped<IAdminAnalyticsService, AdminAnalyticsService>();
+        services.AddScoped<IAdminPerformanceService, AdminPerformanceService>();
+        services.AddSingleton<IRequestMetricsCollector, RequestMetricsCollector>();
 
         services.AddHostedService<EmailBackgroundService>();
         services.AddHostedService<SessionTimerBackgroundService>();

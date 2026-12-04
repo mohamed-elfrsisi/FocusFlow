@@ -37,3 +37,7 @@ secrets.json
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Tailwind / npm
+node_modules/
+npm-debug.log*

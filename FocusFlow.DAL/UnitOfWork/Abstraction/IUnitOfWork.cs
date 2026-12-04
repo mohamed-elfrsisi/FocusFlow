@@ -21,6 +21,12 @@ public interface IUnitOfWork
     IGenericRepository<Entities.EmailLog> EmailLogs { get; }
     IGenericRepository<Entities.AuthEvent> AuthEvents { get; }
     IGenericRepository<Entities.Report> Reports { get; }
+    IGenericRepository<Entities.ModerationCase> ModerationCases { get; }
+    IGenericRepository<Entities.UserWarning> UserWarnings { get; }
+    IGenericRepository<Entities.UserRestriction> UserRestrictions { get; }
+    IGenericRepository<Entities.ModerationAppeal> ModerationAppeals { get; }
+    IGenericRepository<Entities.MessageInspection> MessageInspections { get; }
+    IGenericRepository<Entities.PageVisit> PageVisits { get; }
 
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
     Task<IUnitOfWorkTransaction> BeginTransactionAsync(CancellationToken cancellationToken = default);

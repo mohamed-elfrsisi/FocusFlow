@@ -209,6 +209,26 @@ CREATE INDEX IX_AuthEvents_CreatedAt ON AuthEvents(CreatedAt);
 CREATE INDEX IX_AuthEvents_EventType ON AuthEvents(EventType);
 CREATE INDEX IX_AuthEvents_Provider ON AuthEvents(Provider);
 
+CREATE TABLE PageVisits (
+    PageVisitId BIGINT IDENTITY(1,1) PRIMARY KEY,
+    UserId      NVARCHAR(450) NULL,                 -- nullable; FK SetNull so visit history survives account deletion
+    Path        NVARCHAR(300) NOT NULL,
+    IpHash      NVARCHAR(64) NULL,                  -- SHA-256 hash only; raw IP is never persisted
+    CountryCode NVARCHAR(2) NULL,
+    CountryName NVARCHAR(100) NULL,
+    Region      NVARCHAR(120) NULL,
+    City        NVARCHAR(120) NULL,
+    DeviceType  NVARCHAR(20) NULL,
+    Browser     NVARCHAR(30) NULL,
+    Referrer    NVARCHAR(500) NULL,
+    VisitedAt   DATETIME2 NOT NULL,
+    CONSTRAINT FK_PageVisits_Users_UserId FOREIGN KEY (UserId) REFERENCES Users(UserId) ON DELETE SET NULL
+);
+CREATE INDEX IX_PageVisits_VisitedAt ON PageVisits(VisitedAt);
+CREATE INDEX IX_PageVisits_CountryCode ON PageVisits(CountryCode);
+CREATE INDEX IX_PageVisits_UserId ON PageVisits(UserId);
+CREATE INDEX IX_PageVisits_IpHash ON PageVisits(IpHash);
+
 CREATE TABLE Reports (
     ReportId         INT IDENTITY(1,1) PRIMARY KEY,
     ReporterId       NVARCHAR(450) NOT NULL,         -- snapshot, no FK so reports survive account deletion
