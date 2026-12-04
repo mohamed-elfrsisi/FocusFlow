@@ -145,6 +145,14 @@ NOT: notification (in app and email) when a session starts; owner notified of jo
 - FR-ADMIN-08 The initial admin is seeded from `Admin:Email` / `Admin:Password`; no credentials are hardcoded or committed.
 - FR-ADMIN-09 Admin DTOs never expose password hashes, tokens, task titles, message bodies or library file paths.
 - FR-ADMIN-10 Admins may act only through server-enforced authorization; the UI guard is cosmetic.
+- FR-ADMIN-11 Admin console offers a dark operations UI with sidebar sections for overview, users, teams, reports, warnings, restrictions, appeals, analytics, performance, activity log, health and settings.
+- FR-ADMIN-12 Suspensions may be temporary (days) or indefinite; bans deactivate restrictions, add a ban record, notify the user, write an audit entry and transfer owned teams to the earliest-joined eligible active member (or mark the team ownerless and locked).
+- FR-ADMIN-13 Warnings and strikes are numbered; 3 active warnings or 2 active strikes trigger an automatic ban through `EnforcementPolicy`.
+- FR-ADMIN-14 Message reports show only the reported message and a small surrounding context; every inspection writes a `MessageInspection` row and an audit entry.
+- FR-ADMIN-15 Appeals can be approved (reversing the warning/restriction) or rejected, with a mandatory reason.
+- FR-ADMIN-16 Account deletion anonymizes the user but preserves reports, warnings, restrictions, inspections and audit history.
+- FR-ADMIN-17 Analytics are computed from real data; geographic/device/browser panels state that no telemetry provider is configured rather than inventing figures.
+- FR-ADMIN-18 Performance monitoring reports real in-process request latency, throughput, endpoint hotspots, process memory and health; database/infrastructure metrics that are not instrumented are labelled unavailable.
 
 ## 3. Non-functional requirements
 

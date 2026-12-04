@@ -121,22 +121,52 @@ Rules: `AddTask/CheckTask/RemoveTask` act only on the caller's own box (server i
 
 ## 10. Admin (Phase A1)
 
-All routes require the `FocusFlow.Auth` HttpOnly authentication cookie and a **database** role of `Admin` (policy `AdminOnly`), plus the stricter `admin` rate-limit policy. A suspended account receives `403 account_suspended` before any controller runs. The role is re-read from the database on every request, so a demotion applies on the next call.
+All routes require the `FocusFlow.Auth` HttpOnly authentication cookie (or JWT bearer) and a **database** role of `Admin` (one policy per `Permissions` constant), plus the stricter `admin` rate-limit policy. A suspended account receives `403 account_suspended` before any controller runs. The role is re-read from the database on every request, so a demotion applies on the next call.
 
-Authentication uses a 14-day sliding HttpOnly cookie (`Secure` in production, `SameSite=Lax`). Login and OAuth callbacks issue the cookie; `POST /api/auth/logout` clears it and `GET /api/auth/me` returns the current user. Browser JavaScript never reads or stores an access token. Same-origin API and SignalR requests use the cookie automatically.
+| Method | Route | Purpose |
+|---|---|---|
+| GET | /api/admin/overview | Platform totals, moderation and audit counters |
+| GET | /api/admin/audit-logs?search=&action=&page=&pageSize= | Paged audit trail |
+| GET | /api/admin/performance | In-process request metrics, latency percentiles, health |
+| GET | /api/admin/users?search=&role=&status=&sort=&page=&pageSize= | Paged user list with per-user counts |
+| GET | /api/admin/users/{id} | User detail: teams, warnings, reports, audit |
+| POST | /api/admin/users | Create account |
+| PUT | /api/admin/users/{id} | Update display name / email preference |
+| POST | /api/admin/users/{id}/role | Set role (`User` / `Admin`) |
+| POST | /api/admin/users/{id}/promote, /demote | Role shortcuts |
+| POST | /api/admin/users/{id}/suspend | `{reason, days?}` — temporary or indefinite suspension |
+| POST | /api/admin/users/{id}/ban | `{reason}` — ban + ownership transfer |
+| POST | /api/admin/users/{id}/restore | `{reason}` — reactivate account |
+| DELETE | /api/admin/users/{id}?reason= | Anonymize account, preserving moderation evidence |
+| GET | /api/admin/teams?search=&status=&page=&pageSize= | Paged team list |
+| GET | /api/admin/teams/{id} | Team detail: members, reports, audit |
+| POST | /api/admin/teams/{id}/lock, /unlock | `{reason}` |
+| POST | /api/admin/teams/{id}/transfer-ownership | `{newOwnerUserId, reason}` |
+| DELETE | /api/admin/teams/{id}?reason= | Delete team and its content |
+| GET | /api/admin/moderation/reports?search=&status=&reason=&targetType=&page=&pageSize= | Report queue |
+| GET | /api/admin/moderation/reports/{id}?reviewReason= | Report detail + audited message context |
+| POST | /api/admin/moderation/reports/{id}/action | `{action, reason, violationType?, isStrike?}` |
+| GET | /api/admin/moderation/queue | Combined pending queue |
+| GET | /api/admin/moderation/warnings?search= | Warnings |
+| POST | /api/admin/moderation/warnings/{id}/cancel | `{reason}` |
+| GET | /api/admin/moderation/restrictions?search= | Suspensions and bans |
+| GET | /api/admin/moderation/appeals?status= | Appeals |
+| POST | /api/admin/moderation/appeals/{id}/decision | `{decision: Approved|Rejected, reason}` |
+| GET | /api/admin/analytics/global?from=&to= | Platform trends, feature usage, device/browser/country distribution |
+| GET | /api/admin/analytics/audience?from=&to= | Real page visits, unique hashed visitors, countries, devices/browsers and recent locations |
+| GET | /api/admin/analytics/users/{id}?from=&to= | Per-user analytics |
+| GET | /api/admin/analytics/teams/{id}?from=&to= | Per-team analytics |
 
-| Method | Route | Body | Result |
-|---|---|---|---|
-| GET | /admin/overview | — | `AdminOverviewDto` |
-| GET | /admin/users?search= | Optional name/email search | `AdminUserDto[]` (up to 200) |
-| GET | /admin/audit-logs | — | Latest 50 `AdminAuditLogDto` records |
-| POST | /admin/users/{id}/promote | — | `AdminUserDto` |
-| POST | /admin/users/{id}/demote | — | `AdminUserDto` |
+Moderation action values: `underreview`, `resolve`, `dismiss`, `escalate`, `deletemessage`, `warn`, `strike`, `suspend`, `ban`, `lockteam`, `deleteteam`. Warning escalation bans automatically at 3 active warnings or 2 active strikes.
 
-`AdminUserDto`: `{userId, fullName, email, profileImageUrl, role, isActive, emailVerified, createdAt, lastLoginAt, lastActiveAt}`. It never contains a password hash, token, task title or file path.
+### User-facing moderation
+| Method | Route | Purpose |
+|---|---|---|
+| POST | /api/moderation/reports | Submit `{targetType, targetId, reason, details?}` |
+| POST | /api/moderation/appeals | Submit `{warningId?, restrictionId?, reason}` |
 
-`AuthResponse.user` now also includes `role` (`User` / `Admin`). Auth events, email logs, reports, analytics, teams, moderation and announcements are added in later phases.
-
+### Health
+`GET /health` (anonymous) returns `{status, application, database, checkedAtUtc}`; `503` when the database is unreachable. The admin performance endpoint reports real in-process metrics and explicitly marks unavailable infrastructure metrics instead of fabricating values.
 
 ---
 

@@ -1,0 +1,31 @@
+@import "tailwindcss";
+@import "./admin.css";
+
+@source "../FocusFlow.PL/Pages/**/*.cshtml";
+@source "../FocusFlow.PL/wwwroot/js/**/*.js";
+
+@theme {
+  --color-ff-ink: #08080f;
+  --color-ff-surface: #12121f;
+  --color-ff-border: #272740;
+  --color-ff-primary: #6c63ff;
+  --color-ff-accent: #f7b955;
+  --color-ff-mint: #4ade9a;
+  --color-ff-danger: #ff6b6b;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  :root {
+    --c-danger: #ff6b6b;
+    --c-medium: #f7b955;
+    --c-success: #4ade9a;
+  }
+
+  .auth-shell {
+    background:
+      radial-gradient(900px 560px at 12% -18%, rgba(108, 99, 255, 0.22), transparent 60%),
+      radial-gradient(720px 500px at 100% 0%, rgba(247, 185, 85, 0.08), transparent 55%),
+      #08080f;
+  }
+}

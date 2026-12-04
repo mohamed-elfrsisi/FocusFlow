@@ -25,6 +25,12 @@ public class FocusFlowDbContext : DbContext
     public DbSet<EmailLog> EmailLogs => Set<EmailLog>();
     public DbSet<AuthEvent> AuthEvents => Set<AuthEvent>();
     public DbSet<Report> Reports => Set<Report>();
+    public DbSet<ModerationCase> ModerationCases => Set<ModerationCase>();
+    public DbSet<UserWarning> UserWarnings => Set<UserWarning>();
+    public DbSet<UserRestriction> UserRestrictions => Set<UserRestriction>();
+    public DbSet<ModerationAppeal> ModerationAppeals => Set<ModerationAppeal>();
+    public DbSet<MessageInspection> MessageInspections => Set<MessageInspection>();
+    public DbSet<PageVisit> PageVisits => Set<PageVisit>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

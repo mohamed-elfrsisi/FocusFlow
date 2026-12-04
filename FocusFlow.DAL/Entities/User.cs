@@ -27,4 +27,10 @@ public class User
     public ICollection<TeamMessage> TeamMessages { get; set; } = new List<TeamMessage>();
     public ICollection<SessionParticipant> SessionParticipations { get; set; } = new List<SessionParticipant>();
     public ICollection<FocusSession> StartedSessions { get; set; } = new List<FocusSession>();
+    public ICollection<Report> SubmittedReports { get; set; } = new List<Report>();
+    public ICollection<Report> ReportedIn { get; set; } = new List<Report>();
+    public ICollection<ModerationCase> ModerationCases { get; set; } = new List<ModerationCase>();
+    public ICollection<UserWarning> Warnings { get; set; } = new List<UserWarning>();
+    public ICollection<UserRestriction> Restrictions { get; set; } = new List<UserRestriction>();
+    public ICollection<ModerationAppeal> Appeals { get; set; } = new List<ModerationAppeal>();
 }

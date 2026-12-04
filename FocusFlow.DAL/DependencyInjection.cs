@@ -39,6 +39,12 @@ public static class DependencyInjection
         services.AddScoped<IGenericRepository<FocusFlow.DAL.Entities.EmailLog>, GenericRepository<FocusFlow.DAL.Entities.EmailLog>>();
         services.AddScoped<IGenericRepository<FocusFlow.DAL.Entities.AuthEvent>, GenericRepository<FocusFlow.DAL.Entities.AuthEvent>>();
         services.AddScoped<IGenericRepository<FocusFlow.DAL.Entities.Report>, GenericRepository<FocusFlow.DAL.Entities.Report>>();
+        services.AddScoped<IGenericRepository<FocusFlow.DAL.Entities.ModerationCase>, GenericRepository<FocusFlow.DAL.Entities.ModerationCase>>();
+        services.AddScoped<IGenericRepository<FocusFlow.DAL.Entities.UserWarning>, GenericRepository<FocusFlow.DAL.Entities.UserWarning>>();
+        services.AddScoped<IGenericRepository<FocusFlow.DAL.Entities.UserRestriction>, GenericRepository<FocusFlow.DAL.Entities.UserRestriction>>();
+        services.AddScoped<IGenericRepository<FocusFlow.DAL.Entities.ModerationAppeal>, GenericRepository<FocusFlow.DAL.Entities.ModerationAppeal>>();
+        services.AddScoped<IGenericRepository<FocusFlow.DAL.Entities.MessageInspection>, GenericRepository<FocusFlow.DAL.Entities.MessageInspection>>();
+        services.AddScoped<IGenericRepository<FocusFlow.DAL.Entities.PageVisit>, GenericRepository<FocusFlow.DAL.Entities.PageVisit>>();
         services.AddScoped<IUnitOfWork, UnitOfWorkImpl>();
 
         return services;

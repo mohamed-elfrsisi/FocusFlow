@@ -14,12 +14,14 @@ public class AuthController : ControllerBase
     private readonly IAuthService _auth;
     private readonly IOAuthService _oauth;
     private readonly IJwtTokenService _jwt;
+    private readonly IAuthEventLogger _authEvents;
 
-    public AuthController(IAuthService auth, IOAuthService oauth, IJwtTokenService jwt)
+    public AuthController(IAuthService auth, IOAuthService oauth, IJwtTokenService jwt, IAuthEventLogger authEvents)
     {
         _auth = auth;
         _oauth = oauth;
         _jwt = jwt;
+        _authEvents = authEvents;
     }
 
     [HttpPost("signup")]
@@ -43,9 +45,20 @@ public class AuthController : ControllerBase
     [HttpPost("login")]
     public async Task<IActionResult> Login([FromBody] LoginRequest request, CancellationToken cancellationToken)
     {
-        var result = await _auth.LoginAsync(request, cancellationToken);
-        await HttpContext.SignInUserAsync(result.User);
-        return Ok(new { user = result.User });
+        try
+        {
+            var result = await _auth.LoginAsync(request, cancellationToken);
+            await HttpContext.SignInUserAsync(result.User);
+            await _authEvents.LogAsync(HttpContext, FocusFlow.DAL.Entities.AuthEventType.LoginSuccess,
+                result.User.UserId, result.User.Email, "password", cancellationToken);
+            return Ok(new { user = result.User });
+        }
+        catch
+        {
+            await _authEvents.LogAsync(HttpContext, FocusFlow.DAL.Entities.AuthEventType.LoginFailed,
+                null, request.Email, "password", cancellationToken);
+            throw;
+        }
     }
 
     /// <summary>
@@ -56,6 +69,8 @@ public class AuthController : ControllerBase
     public async Task<IActionResult> Token([FromBody] LoginRequest request, CancellationToken cancellationToken)
     {
         var result = await _auth.LoginAsync(request, cancellationToken);
+        await _authEvents.LogAsync(HttpContext, FocusFlow.DAL.Entities.AuthEventType.LoginSuccess,
+            result.User.UserId, result.User.Email, "token", cancellationToken);
         var token = _jwt.CreateToken(result.User);
         return Ok(new
         {
@@ -127,10 +142,14 @@ public class AuthController : ControllerBase
         {
             var result = await _oauth.HandleCallbackAsync(provider, code ?? string.Empty, state, cancellationToken);
             await HttpContext.SignInUserAsync(result.Auth.User);
+            await _authEvents.LogAsync(HttpContext, FocusFlow.DAL.Entities.AuthEventType.OAuthSuccess,
+                result.Auth.User.UserId, result.Auth.User.Email, provider, cancellationToken);
             return Redirect(result.RedirectUrl);
         }
         catch (AppException ex)
         {
+            await _authEvents.LogAsync(HttpContext, FocusFlow.DAL.Entities.AuthEventType.OAuthFailure,
+                null, null, provider, cancellationToken);
             return Redirect(_oauth.BuildErrorRedirect(ex.Message));
         }
     }

@@ -16,7 +16,7 @@ partial class FocusFlowDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261204040436_InitialAdminDash";
+    public override string LastMigrationId => "20261204053731_AddAudienceAnalytics";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -408,6 +408,171 @@ partial class FocusFlowDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("LibraryItems");
             });
 
+        modelBuilder.Entity("FocusFlow.DAL.Entities.MessageInspection", b =>
+            {
+                var messageInspectionId = b.Property<int>("MessageInspectionId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(messageInspectionId);
+
+                b.Property<DateTime>("AccessedAt")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("datetime2")
+                    .HasDefaultValueSql("SYSUTCDATETIME()");
+
+                b.Property<string>("AdminUserId")
+                    .IsRequired()
+                    .HasMaxLength(450)
+                    .HasColumnType("nvarchar(450)");
+
+                b.Property<int>("MessageId")
+                    .HasColumnType("int");
+
+                b.Property<int?>("ReportId")
+                    .HasColumnType("int");
+
+                b.Property<string>("ReviewReason")
+                    .IsRequired()
+                    .HasMaxLength(500)
+                    .HasColumnType("nvarchar(500)");
+
+                b.HasKey("MessageInspectionId");
+
+                b.HasIndex("AccessedAt")
+                    .HasDatabaseName("IX_MessageInspections_AccessedAt");
+
+                b.HasIndex("AdminUserId")
+                    .HasDatabaseName("IX_MessageInspections_Admin");
+
+                b.HasIndex("ReportId")
+                    .HasDatabaseName("IX_MessageInspections_Report");
+
+                b.ToTable("MessageInspections");
+            });
+
+        modelBuilder.Entity("FocusFlow.DAL.Entities.ModerationAppeal", b =>
+            {
+                var moderationAppealId = b.Property<int>("ModerationAppealId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(moderationAppealId);
+
+                b.Property<DateTime>("CreatedAt")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("datetime2")
+                    .HasDefaultValueSql("SYSUTCDATETIME()");
+
+                b.Property<string>("DecisionReason")
+                    .HasMaxLength(2000)
+                    .HasColumnType("nvarchar(2000)");
+
+                b.Property<string>("Reason")
+                    .IsRequired()
+                    .HasMaxLength(2000)
+                    .HasColumnType("nvarchar(2000)");
+
+                b.Property<DateTime?>("ReviewedAt")
+                    .HasColumnType("datetime2");
+
+                b.Property<string>("ReviewedByUserId")
+                    .HasMaxLength(450)
+                    .HasColumnType("nvarchar(450)");
+
+                b.Property<string>("Status")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(16)
+                    .HasColumnType("nvarchar(16)")
+                    .HasDefaultValueSql("'Pending'");
+
+                b.Property<string>("UserId")
+                    .IsRequired()
+                    .HasMaxLength(450)
+                    .HasColumnType("nvarchar(450)");
+
+                b.Property<int?>("UserRestrictionId")
+                    .HasColumnType("int");
+
+                b.Property<int?>("UserWarningId")
+                    .HasColumnType("int");
+
+                b.HasKey("ModerationAppealId");
+
+                b.HasIndex("Status")
+                    .HasDatabaseName("IX_ModerationAppeals_Status");
+
+                b.HasIndex("UserId")
+                    .HasDatabaseName("IX_ModerationAppeals_User");
+
+                b.HasIndex("UserRestrictionId");
+
+                b.HasIndex("UserWarningId");
+
+                b.ToTable("ModerationAppeals", t =>
+                    {
+                        t.HasCheckConstraint("CK_ModerationAppeals_Status", "[Status] IN ('Pending','UnderReview','Approved','Rejected')");
+                    });
+            });
+
+        modelBuilder.Entity("FocusFlow.DAL.Entities.ModerationCase", b =>
+            {
+                var moderationCaseId = b.Property<int>("ModerationCaseId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(moderationCaseId);
+
+                b.Property<DateTime?>("ClosedAt")
+                    .HasColumnType("datetime2");
+
+                b.Property<DateTime>("OpenedAt")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("datetime2")
+                    .HasDefaultValueSql("SYSUTCDATETIME()");
+
+                b.Property<int?>("ReportId")
+                    .HasColumnType("int");
+
+                b.Property<string>("Status")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(16)
+                    .HasColumnType("nvarchar(16)")
+                    .HasDefaultValueSql("'Open'");
+
+                b.Property<string>("Summary")
+                    .IsRequired()
+                    .HasMaxLength(2000)
+                    .HasColumnType("nvarchar(2000)");
+
+                b.Property<int?>("TeamId")
+                    .HasColumnType("int");
+
+                b.Property<string>("UserId")
+                    .IsRequired()
+                    .HasMaxLength(450)
+                    .HasColumnType("nvarchar(450)");
+
+                b.HasKey("ModerationCaseId");
+
+                b.HasIndex("ReportId");
+
+                b.HasIndex("Status")
+                    .HasDatabaseName("IX_ModerationCases_Status");
+
+                b.HasIndex("TeamId");
+
+                b.HasIndex("UserId")
+                    .HasDatabaseName("IX_ModerationCases_User");
+
+                b.ToTable("ModerationCases", t =>
+                    {
+                        t.HasCheckConstraint("CK_ModerationCases_Status", "[Status] IN ('Open','UnderReview','Resolved','Dismissed','Escalated')");
+                    });
+            });
+
         modelBuilder.Entity("FocusFlow.DAL.Entities.Notification", b =>
             {
                 var notificationId = b.Property<int>("NotificationId")
@@ -459,6 +624,75 @@ partial class FocusFlowDbContextModelSnapshot : ModelSnapshot
                     });
             });
 
+        modelBuilder.Entity("FocusFlow.DAL.Entities.PageVisit", b =>
+            {
+                var pageVisitId = b.Property<long>("PageVisitId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("bigint");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(pageVisitId);
+
+                b.Property<string>("Browser")
+                    .HasMaxLength(30)
+                    .HasColumnType("nvarchar(30)");
+
+                b.Property<string>("City")
+                    .HasMaxLength(120)
+                    .HasColumnType("nvarchar(120)");
+
+                b.Property<string>("CountryCode")
+                    .HasMaxLength(2)
+                    .HasColumnType("nvarchar(2)");
+
+                b.Property<string>("CountryName")
+                    .HasMaxLength(100)
+                    .HasColumnType("nvarchar(100)");
+
+                b.Property<string>("DeviceType")
+                    .HasMaxLength(20)
+                    .HasColumnType("nvarchar(20)");
+
+                b.Property<string>("IpHash")
+                    .HasMaxLength(64)
+                    .HasColumnType("nvarchar(64)");
+
+                b.Property<string>("Path")
+                    .IsRequired()
+                    .HasMaxLength(300)
+                    .HasColumnType("nvarchar(300)");
+
+                b.Property<string>("Referrer")
+                    .HasMaxLength(500)
+                    .HasColumnType("nvarchar(500)");
+
+                b.Property<string>("Region")
+                    .HasMaxLength(120)
+                    .HasColumnType("nvarchar(120)");
+
+                b.Property<string>("UserId")
+                    .HasMaxLength(450)
+                    .HasColumnType("nvarchar(450)");
+
+                b.Property<DateTime>("VisitedAt")
+                    .HasColumnType("datetime2");
+
+                b.HasKey("PageVisitId");
+
+                b.HasIndex("CountryCode")
+                    .HasDatabaseName("IX_PageVisits_CountryCode");
+
+                b.HasIndex("IpHash")
+                    .HasDatabaseName("IX_PageVisits_IpHash");
+
+                b.HasIndex("UserId")
+                    .HasDatabaseName("IX_PageVisits_UserId");
+
+                b.HasIndex("VisitedAt")
+                    .HasDatabaseName("IX_PageVisits_VisitedAt");
+
+                b.ToTable("PageVisits");
+            });
+
         modelBuilder.Entity("FocusFlow.DAL.Entities.Report", b =>
             {
                 var reportId = b.Property<int>("ReportId")
@@ -466,6 +700,14 @@ partial class FocusFlowDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("int");
 
                 SqlServerPropertyBuilderExtensions.UseIdentityColumn(reportId);
+
+                b.Property<string>("AdminDecision")
+                    .HasMaxLength(64)
+                    .HasColumnType("nvarchar(64)");
+
+                b.Property<string>("AdminReason")
+                    .HasMaxLength(2000)
+                    .HasColumnType("nvarchar(2000)");
 
                 b.Property<DateTime>("CreatedAt")
                     .ValueGeneratedOnAdd()
@@ -476,10 +718,17 @@ partial class FocusFlowDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(2000)
                     .HasColumnType("nvarchar(2000)");
 
+                b.Property<int?>("MessageId")
+                    .HasColumnType("int");
+
                 b.Property<string>("Reason")
                     .IsRequired()
                     .HasMaxLength(200)
                     .HasColumnType("nvarchar(200)");
+
+                b.Property<string>("ReportedUserId")
+                    .HasMaxLength(450)
+                    .HasColumnType("nvarchar(450)");
 
                 b.Property<string>("ReporterId")
                     .IsRequired()
@@ -497,35 +746,55 @@ partial class FocusFlowDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(450)
                     .HasColumnType("nvarchar(450)");
 
+                b.Property<DateTime?>("ReviewedAt")
+                    .HasColumnType("datetime2");
+
+                b.Property<string>("ReviewedByUserId")
+                    .HasMaxLength(450)
+                    .HasColumnType("nvarchar(450)");
+
                 b.Property<string>("Status")
                     .IsRequired()
                     .ValueGeneratedOnAdd()
                     .HasMaxLength(16)
                     .HasColumnType("nvarchar(16)")
-                    .HasDefaultValueSql("'Open'");
+                    .HasDefaultValueSql("'Pending'");
 
                 b.Property<int>("TargetId")
                     .HasColumnType("int");
 
                 b.Property<string>("TargetType")
                     .IsRequired()
-                    .HasMaxLength(32)
-                    .HasColumnType("nvarchar(32)");
+                    .HasMaxLength(16)
+                    .HasColumnType("nvarchar(16)");
+
+                b.Property<int?>("TeamId")
+                    .HasColumnType("int");
 
                 b.HasKey("ReportId");
 
                 b.HasIndex("CreatedAt")
                     .HasDatabaseName("IX_Reports_CreatedAt");
 
+                b.HasIndex("MessageId");
+
+                b.HasIndex("ReportedUserId")
+                    .HasDatabaseName("IX_Reports_ReportedUser");
+
+                b.HasIndex("ReporterId");
+
                 b.HasIndex("Status")
                     .HasDatabaseName("IX_Reports_Status");
+
+                b.HasIndex("TeamId")
+                    .HasDatabaseName("IX_Reports_Team");
 
                 b.HasIndex("TargetType", "TargetId")
                     .HasDatabaseName("IX_Reports_Target");
 
                 b.ToTable("Reports", t =>
                     {
-                        t.HasCheckConstraint("CK_Reports_Status", "[Status] IN ('Open','Resolved','Dismissed')");
+                        t.HasCheckConstraint("CK_Reports_Status", "[Status] IN ('Pending','UnderReview','Resolved','Dismissed','Escalated','Open')");
                     });
             });
 
@@ -665,10 +934,27 @@ partial class FocusFlowDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("datetime2")
                     .HasDefaultValueSql("SYSUTCDATETIME()");
 
+                b.Property<bool>("IsLocked")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("bit")
+                    .HasDefaultValue(false);
+
+                b.Property<bool>("IsOwnerless")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("bit")
+                    .HasDefaultValue(false);
+
                 b.Property<string>("JoinToken")
                     .IsRequired()
                     .HasMaxLength(64)
                     .HasColumnType("nvarchar(64)");
+
+                b.Property<string>("LockReason")
+                    .HasMaxLength(500)
+                    .HasColumnType("nvarchar(500)");
+
+                b.Property<DateTime?>("LockedAt")
+                    .HasColumnType("datetime2");
 
                 b.Property<string>("OwnerId")
                     .IsRequired()
@@ -955,6 +1241,71 @@ partial class FocusFlowDbContextModelSnapshot : ModelSnapshot
                     });
             });
 
+        modelBuilder.Entity("FocusFlow.DAL.Entities.UserRestriction", b =>
+            {
+                var userRestrictionId = b.Property<int>("UserRestrictionId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(userRestrictionId);
+
+                b.Property<DateTime?>("ExpiresAt")
+                    .HasColumnType("datetime2");
+
+                b.Property<bool>("IsActive")
+                    .HasColumnType("bit");
+
+                b.Property<DateTime>("IssuedAt")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("datetime2")
+                    .HasDefaultValueSql("SYSUTCDATETIME()");
+
+                b.Property<string>("IssuedByUserId")
+                    .IsRequired()
+                    .HasMaxLength(450)
+                    .HasColumnType("nvarchar(450)");
+
+                b.Property<string>("Reason")
+                    .IsRequired()
+                    .HasMaxLength(2000)
+                    .HasColumnType("nvarchar(2000)");
+
+                b.Property<int?>("ReportId")
+                    .HasColumnType("int");
+
+                b.Property<DateTime?>("RevokedAt")
+                    .HasColumnType("datetime2");
+
+                b.Property<string>("RevokedByUserId")
+                    .HasMaxLength(450)
+                    .HasColumnType("nvarchar(450)");
+
+                b.Property<string>("Type")
+                    .IsRequired()
+                    .HasMaxLength(16)
+                    .HasColumnType("nvarchar(16)");
+
+                b.Property<string>("UserId")
+                    .IsRequired()
+                    .HasMaxLength(450)
+                    .HasColumnType("nvarchar(450)");
+
+                b.HasKey("UserRestrictionId");
+
+                b.HasIndex("ReportId");
+
+                b.HasIndex("UserId")
+                    .HasDatabaseName("IX_UserRestrictions_User");
+
+                b.HasIndex("Type", "IsActive")
+                    .HasDatabaseName("IX_UserRestrictions_TypeActive");
+
+                b.ToTable("UserRestrictions", t =>
+                    {
+                        t.HasCheckConstraint("CK_UserRestrictions_Type", "[Type] IN ('Suspension','Ban')");
+                    });
+            });
+
         modelBuilder.Entity("FocusFlow.DAL.Entities.UserToken", b =>
             {
                 var tokenId = b.Property<int>("TokenId")
@@ -995,6 +1346,88 @@ partial class FocusFlowDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("UserTokens", t =>
                     {
                         t.HasCheckConstraint("CK_UserTokens_TokenType", "[TokenType] IN ('Verify','Reset')");
+                    });
+            });
+
+        modelBuilder.Entity("FocusFlow.DAL.Entities.UserWarning", b =>
+            {
+                var userWarningId = b.Property<int>("UserWarningId")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int");
+
+                SqlServerPropertyBuilderExtensions.UseIdentityColumn(userWarningId);
+
+                b.Property<string>("CancellationReason")
+                    .HasMaxLength(2000)
+                    .HasColumnType("nvarchar(2000)");
+
+                b.Property<DateTime?>("CancelledAt")
+                    .HasColumnType("datetime2");
+
+                b.Property<string>("EvidenceReference")
+                    .HasMaxLength(500)
+                    .HasColumnType("nvarchar(500)");
+
+                b.Property<bool>("IsStrike")
+                    .HasColumnType("bit");
+
+                b.Property<DateTime>("IssuedAt")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("datetime2")
+                    .HasDefaultValueSql("SYSUTCDATETIME()");
+
+                b.Property<string>("IssuedByUserId")
+                    .IsRequired()
+                    .HasMaxLength(450)
+                    .HasColumnType("nvarchar(450)");
+
+                b.Property<int>("ModerationCaseId")
+                    .HasColumnType("int");
+
+                b.Property<string>("Reason")
+                    .IsRequired()
+                    .HasMaxLength(2000)
+                    .HasColumnType("nvarchar(2000)");
+
+                b.Property<int?>("ReportId")
+                    .HasColumnType("int");
+
+                b.Property<string>("Status")
+                    .IsRequired()
+                    .ValueGeneratedOnAdd()
+                    .HasMaxLength(16)
+                    .HasColumnType("nvarchar(16)")
+                    .HasDefaultValueSql("'Active'");
+
+                b.Property<string>("UserId")
+                    .IsRequired()
+                    .HasMaxLength(450)
+                    .HasColumnType("nvarchar(450)");
+
+                b.Property<string>("ViolationType")
+                    .IsRequired()
+                    .HasMaxLength(32)
+                    .HasColumnType("nvarchar(32)");
+
+                b.Property<int>("WarningNumber")
+                    .HasColumnType("int");
+
+                b.HasKey("UserWarningId");
+
+                b.HasIndex("ModerationCaseId")
+                    .HasDatabaseName("IX_UserWarnings_Case");
+
+                b.HasIndex("ReportId");
+
+                b.HasIndex("Status")
+                    .HasDatabaseName("IX_UserWarnings_Status");
+
+                b.HasIndex("UserId")
+                    .HasDatabaseName("IX_UserWarnings_User");
+
+                b.ToTable("UserWarnings", t =>
+                    {
+                        t.HasCheckConstraint("CK_UserWarnings_Status", "[Status] IN ('Active','Cancelled','Reversed')");
                     });
             });
 
@@ -1056,6 +1489,56 @@ partial class FocusFlowDbContextModelSnapshot : ModelSnapshot
                 b.Navigation("User");
             });
 
+        modelBuilder.Entity("FocusFlow.DAL.Entities.ModerationAppeal", b =>
+            {
+                b.HasOne("FocusFlow.DAL.Entities.User", "User")
+                    .WithMany("Appeals")
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.NoAction)
+                    .IsRequired();
+
+                b.HasOne("FocusFlow.DAL.Entities.UserRestriction", "Restriction")
+                    .WithMany("Appeals")
+                    .HasForeignKey("UserRestrictionId")
+                    .OnDelete(DeleteBehavior.NoAction);
+
+                b.HasOne("FocusFlow.DAL.Entities.UserWarning", "Warning")
+                    .WithMany("Appeals")
+                    .HasForeignKey("UserWarningId")
+                    .OnDelete(DeleteBehavior.NoAction);
+
+                b.Navigation("Restriction");
+
+                b.Navigation("User");
+
+                b.Navigation("Warning");
+            });
+
+        modelBuilder.Entity("FocusFlow.DAL.Entities.ModerationCase", b =>
+            {
+                b.HasOne("FocusFlow.DAL.Entities.Report", "Report")
+                    .WithMany()
+                    .HasForeignKey("ReportId")
+                    .OnDelete(DeleteBehavior.NoAction);
+
+                b.HasOne("FocusFlow.DAL.Entities.Team", "Team")
+                    .WithMany()
+                    .HasForeignKey("TeamId")
+                    .OnDelete(DeleteBehavior.NoAction);
+
+                b.HasOne("FocusFlow.DAL.Entities.User", "User")
+                    .WithMany("ModerationCases")
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.NoAction)
+                    .IsRequired();
+
+                b.Navigation("Report");
+
+                b.Navigation("Team");
+
+                b.Navigation("User");
+            });
+
         modelBuilder.Entity("FocusFlow.DAL.Entities.Notification", b =>
             {
                 b.HasOne("FocusFlow.DAL.Entities.User", "User")
@@ -1065,6 +1548,48 @@ partial class FocusFlowDbContextModelSnapshot : ModelSnapshot
                     .IsRequired();
 
                 b.Navigation("User");
+            });
+
+        modelBuilder.Entity("FocusFlow.DAL.Entities.PageVisit", b =>
+            {
+                b.HasOne("FocusFlow.DAL.Entities.User", "User")
+                    .WithMany()
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.SetNull);
+
+                b.Navigation("User");
+            });
+
+        modelBuilder.Entity("FocusFlow.DAL.Entities.Report", b =>
+            {
+                b.HasOne("FocusFlow.DAL.Entities.TeamMessage", "Message")
+                    .WithMany()
+                    .HasForeignKey("MessageId")
+                    .OnDelete(DeleteBehavior.NoAction);
+
+                b.HasOne("FocusFlow.DAL.Entities.User", "ReportedUser")
+                    .WithMany("ReportedIn")
+                    .HasForeignKey("ReportedUserId")
+                    .OnDelete(DeleteBehavior.NoAction);
+
+                b.HasOne("FocusFlow.DAL.Entities.User", "Reporter")
+                    .WithMany("SubmittedReports")
+                    .HasForeignKey("ReporterId")
+                    .OnDelete(DeleteBehavior.NoAction)
+                    .IsRequired();
+
+                b.HasOne("FocusFlow.DAL.Entities.Team", "Team")
+                    .WithMany("Reports")
+                    .HasForeignKey("TeamId")
+                    .OnDelete(DeleteBehavior.NoAction);
+
+                b.Navigation("Message");
+
+                b.Navigation("ReportedUser");
+
+                b.Navigation("Reporter");
+
+                b.Navigation("Team");
             });
 
         modelBuilder.Entity("FocusFlow.DAL.Entities.SessionParticipant", b =>
@@ -1195,6 +1720,24 @@ partial class FocusFlowDbContextModelSnapshot : ModelSnapshot
                 b.Navigation("Team");
             });
 
+        modelBuilder.Entity("FocusFlow.DAL.Entities.UserRestriction", b =>
+            {
+                b.HasOne("FocusFlow.DAL.Entities.Report", "Report")
+                    .WithMany()
+                    .HasForeignKey("ReportId")
+                    .OnDelete(DeleteBehavior.NoAction);
+
+                b.HasOne("FocusFlow.DAL.Entities.User", "User")
+                    .WithMany("Restrictions")
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.NoAction)
+                    .IsRequired();
+
+                b.Navigation("Report");
+
+                b.Navigation("User");
+            });
+
         modelBuilder.Entity("FocusFlow.DAL.Entities.UserToken", b =>
             {
                 b.HasOne("FocusFlow.DAL.Entities.User", "User")
@@ -1206,9 +1749,42 @@ partial class FocusFlowDbContextModelSnapshot : ModelSnapshot
                 b.Navigation("User");
             });
 
+        modelBuilder.Entity("FocusFlow.DAL.Entities.UserWarning", b =>
+            {
+                b.HasOne("FocusFlow.DAL.Entities.ModerationCase", "ModerationCase")
+                    .WithMany("Warnings")
+                    .HasForeignKey("ModerationCaseId")
+                    .OnDelete(DeleteBehavior.NoAction)
+                    .IsRequired();
+
+                b.HasOne("FocusFlow.DAL.Entities.Report", null)
+                    .WithMany("Warnings")
+                    .HasForeignKey("ReportId");
+
+                b.HasOne("FocusFlow.DAL.Entities.User", "User")
+                    .WithMany("Warnings")
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.NoAction)
+                    .IsRequired();
+
+                b.Navigation("ModerationCase");
+
+                b.Navigation("User");
+            });
+
         modelBuilder.Entity("FocusFlow.DAL.Entities.FocusSession", b =>
             {
                 b.Navigation("Participants");
+            });
+
+        modelBuilder.Entity("FocusFlow.DAL.Entities.ModerationCase", b =>
+            {
+                b.Navigation("Warnings");
+            });
+
+        modelBuilder.Entity("FocusFlow.DAL.Entities.Report", b =>
+            {
+                b.Navigation("Warnings");
             });
 
         modelBuilder.Entity("FocusFlow.DAL.Entities.SessionParticipant", b =>
@@ -1224,6 +1800,8 @@ partial class FocusFlowDbContextModelSnapshot : ModelSnapshot
 
                 b.Navigation("Messages");
 
+                b.Navigation("Reports");
+
                 b.Navigation("Sessions");
 
                 b.Navigation("Tasks");
@@ -1231,19 +1809,29 @@ partial class FocusFlowDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("FocusFlow.DAL.Entities.User", b =>
             {
+                b.Navigation("Appeals");
+
                 b.Navigation("ExternalLogins");
 
                 b.Navigation("Goals");
 
                 b.Navigation("LibraryItems");
 
+                b.Navigation("ModerationCases");
+
                 b.Navigation("Notifications");
 
                 b.Navigation("OwnedTeams");
 
+                b.Navigation("ReportedIn");
+
+                b.Navigation("Restrictions");
+
                 b.Navigation("SessionParticipations");
 
                 b.Navigation("StartedSessions");
+
+                b.Navigation("SubmittedReports");
 
                 b.Navigation("Tasks");
 
@@ -1252,6 +1840,18 @@ partial class FocusFlowDbContextModelSnapshot : ModelSnapshot
                 b.Navigation("TeamMessages");
 
                 b.Navigation("Tokens");
+
+                b.Navigation("Warnings");
+            });
+
+        modelBuilder.Entity("FocusFlow.DAL.Entities.UserRestriction", b =>
+            {
+                b.Navigation("Appeals");
+            });
+
+        modelBuilder.Entity("FocusFlow.DAL.Entities.UserWarning", b =>
+            {
+                b.Navigation("Appeals");
             });
 #pragma warning restore 612, 618
     }

@@ -1,9 +1,9 @@
 # Database.md — Focus Flow database design
 
-Engine: **SQL Server**. Database name: `FocusFlowDb`. Access: EF Core in the DAL (code-first entities must match this schema exactly; or run `schema.sql` and scaffold).
+Engine: **SQL Server**. Database name: `FocusFlowDb`. Access: EF Core in the DAL. The authoritative DDL is [`schema.sql`](schema.sql) (string user ids); section 7 below is kept as a legacy int-id reference.
 Source ERD: `focusflow_erd.drawio` / `focusflow_erd.png` (Chen notation). This file is the relational mapping of that ERD.
 
-## 1. Tables (18)
+## 1. Core tables (18)
 
 | Table | Purpose | Key | Foreign keys |
 |---|---|---|---|
@@ -87,7 +87,9 @@ Source ERD: `focusflow_erd.drawio` / `focusflow_erd.png` (Chen notation). This f
 
 The optional administrator is seeded from configuration (`Admin:Email`, `Admin:Password`, `Admin:TimeZone`) by `AdminSeeder`. If either credential is empty the seeder is skipped. No password is ever hardcoded in source or checked into `appsettings.json`; configure via environment variables or user-secrets. Existing data is never deleted by seeding.
 
-## 7. Full SQL (`schema.sql`)
+## 7. Legacy SQL reference (int-id)
+
+> Superseded. Use [`schema.sql`](schema.sql) for the current string-id schema. This block is retained only to describe the original design.
 
 ```sql
 -- Focus Flow - SQL Server schema (run once on an empty database "FocusFlowDb")
@@ -326,3 +328,23 @@ CREATE INDEX IX_Reports_Target ON Reports(TargetType, TargetId);
 `Users.UserId` is `nvarchar(450)` (a GUID string generated in code, `ValueGeneratedNever`), 450 chars matching ASP.NET Core Identity's key size so a later Identity adoption needs no key change.
 Every column that references a user is `nvarchar(450)`: `ExternalLogins.UserId`, `UserTokens.UserId`, `Tasks.UserId`, `Goals.UserId`, `LibraryItems.UserId`, `Notifications.UserId`, `TeamMembers.UserId`, `TeamInvitations.UserId`, `SessionParticipants.UserId`, `Teams.OwnerId`, `TeamMessages.SenderId`, `FocusSessions.StartedBy`, `FocusSessions.HostUserId`, plus the snapshot columns `AuditLogs.AdminUserId`, `AuthEvents.UserId`, `Reports.ReporterId`, `Reports.ResolvedByUserId` (no FK, so history survives account deletion).
 The previous int-based migrations were removed; create a fresh `InitialCreate` (see README setup notes). `Seed/DemoSeed.sql` and `docs/schema.sql` were updated for string ids.
+
+
+---
+
+## Admin & moderation tables (implemented)
+
+The admin module extends `Reports` and adds the following tables. All user foreign keys are `nvarchar(450)` and use `ON DELETE NO ACTION` where moderation evidence must survive account deletion.
+
+| Table | Purpose | Key columns |
+|---|---|---|
+| `Reports` | User-submitted report of a message, user or team | `ReporterId`, `ReportedUserId`, `MessageId`, `TeamId`, `TargetType`, `Reason`, `Status`, `AdminDecision`, `AdminReason`, `ReviewedByUserId`, `ResolvedByUserId`, timestamps |
+| `ModerationCases` | One resolved case per confirmed violation | `UserId`, `TeamId?`, `ReportId?`, `Status`, `Summary`, `OpenedAt`, `ClosedAt` |
+| `UserWarnings` | Numbered warning or strike | `UserId`, `ModerationCaseId`, `WarningNumber`, `ViolationType`, `IsStrike`, `Reason`, `EvidenceReference`, `Status`, `IssuedByUserId`, `IssuedAt` |
+| `UserRestrictions` | Suspension or ban | `UserId`, `Type` (`Suspension`/`Ban`/`FeatureRestriction`), `Reason`, `ReportReference`, `IssuedByUserId`, `IssuedAt`, `ExpiresAt`, `IsActive`, `RevokedAt`, `RevokedByUserId` |
+| `ModerationAppeals` | Appeal against a warning or restriction | `UserId`, `WarningId?`, `RestrictionId?`, `Reason`, `Status`, `ReviewedByUserId`, `ReviewedAt`, `DecisionReason` |
+| `MessageInspections` | Audited access to reported message content | `AdminUserId`, `ReportId`, `MessageId`, `ReviewReason`, `AccessedAt` |
+
+`Teams` gains `IsLocked`, `LockReason`, `LockedAt` and `IsOwnerless`. The `Reports` status check constraint now covers `Pending`, `UnderReview`, `Resolved`, `Dismissed`, `Escalated` and `Open`.
+
+Migration: `20261204050152_AdminModeration`, applied after `InitialCreate` (string user ids) and the empty `InitialAdminDash` marker. `20261204053731_AddAudienceAnalytics` adds `PageVisits` for real audience/geography analytics. The obsolete int-id migration set was removed so a fresh database can be created without an identity-column conversion.
