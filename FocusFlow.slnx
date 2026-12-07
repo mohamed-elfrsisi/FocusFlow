@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="FocusFlow.BLL/FocusFlow.BLL.csproj" />
+  <Project Path="FocusFlow.DAL/FocusFlow.DAL.csproj" />
+  <Project Path="FocusFlow.PL/FocusFlow.PL.csproj" />
+</Solution>
