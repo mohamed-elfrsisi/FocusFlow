@@ -41,3 +41,19 @@ Thumbs.db
 # Tailwind / npm
 node_modules/
 npm-debug.log*
+
+# Publish output
+publish/
+publishin/
+*.zip
+
+# Build
+bin/
+obj/
+.vs/
+node_modules/
+
+# Secrets / production config
+appsettings.Production.json
+appsettings.*.local.json
+*.sql
