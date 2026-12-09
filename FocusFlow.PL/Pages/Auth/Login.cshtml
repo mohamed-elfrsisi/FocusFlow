@@ -4,16 +4,9 @@
     ViewData["Title"] = Localizer["Sign in"].Value;
 }
 
-<div class="login-anim" id="login-anim">
-  <div class="login-orbs" aria-hidden="true">
-    <span class="login-orb orb-1"></span>
-    <span class="login-orb orb-2"></span>
-    <span class="login-orb orb-3"></span>
-  </div>
-
-  <p class="login-badge">@Localizer["Study together · Stay focused"]</p>
+<div>
   <h1 class="sl-h1">@Localizer["Sign in to Focus Flow"]</h1>
-  <p class="sl-sub">@Localizer["Use the"] <strong>@Localizer["email address you signed up with"]</strong>@Localizer[", or continue with your account below."]</p>
+  <p class="sl-sub">@Localizer["Sign in to continue"]</p>
 
   @if (!string.IsNullOrEmpty(Model.Notice))
   {
@@ -48,7 +41,7 @@
       <span asp-validation-for="Input.Password" class="sl-error"></span>
     </div>
 
-    <button class="sl-btn login-cta" type="submit">@Localizer["Sign In With Email"]</button>
+    <button class="sl-btn" type="submit">@Localizer["Sign In With Email"]</button>
 
     @if (Model.ShowResend)
     {
@@ -59,7 +52,3 @@
   <p class="sl-note">@Localizer["New to Focus Flow?"] <a href="/register">@Localizer["Create an account"]</a></p>
 </div>
 
-@section Scripts {
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-  <script src="~/js/auth-login.js" asp-append-version="true" defer></script>
-}

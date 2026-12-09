@@ -6,10 +6,10 @@
     ViewData["OAuthVerb"] = Localizer["Sign up with"].Value;
 }
 
+<div>
 @if (Model.Registered)
 {
   <section class="sl-state" aria-live="polite">
-    <div class="sl-state-icon ok" aria-hidden="true">✓</div>
     <h1 class="sl-h1">@Localizer["Check your email"]</h1>
     <p class="sl-sub">@Localizer["We sent a verification link to"] <strong>@Model.RegisteredEmail</strong>@Localizer[". Open it to activate your account."]</p>
 
@@ -32,7 +32,7 @@
 else
 {
   <h1 class="sl-h1">@Localizer["Create your account"]</h1>
-  <p class="sl-sub">@Localizer["A calmer way to plan, focus and"] <strong>@Localizer["study together"]</strong>.</p>
+  <p class="sl-sub">@Localizer["Study together. Stay focused."]</p>
 
   @if (!string.IsNullOrEmpty(Model.ErrorMessage))
   {
@@ -62,10 +62,6 @@ else
         <input asp-for="Input.Password" class="sl-input" type="password" autocomplete="new-password" placeholder="@Localizer["At least 8 characters"]" data-password-input />
         <button type="button" class="reveal" data-toggle-password aria-pressed="false" aria-label="@Localizer["Show password"]">@Localizer["Show"]</button>
       </div>
-      <div class="sl-meter-row">
-        <div class="sl-meter" data-password-meter><span></span></div>
-        <span class="sl-hint" data-password-label>@Localizer["8+ characters with a letter and a number."]</span>
-      </div>
       <span asp-validation-for="Input.Password" class="sl-error"></span>
     </div>
 
@@ -80,3 +76,5 @@ else
 
   <p class="sl-note">@Localizer["Already using Focus Flow?"] <a href="/login">@Localizer["Sign in"]</a></p>
 }
+</div>
+

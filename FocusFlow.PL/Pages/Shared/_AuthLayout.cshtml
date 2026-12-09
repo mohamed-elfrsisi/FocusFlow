@@ -11,10 +11,27 @@
   <partial name="_Favicons" />
   <link rel="stylesheet" href="/css/slack-auth.css" asp-append-version="true">
 </head>
-<body class="sl-auth">
+<body class="sl-auth" data-page="@(altLogin ? "register" : "login")">
+
+  @* Background: the favicon shape drawn as a snake (animated by /js/auth-fx.js) *@
+  <div class="ff-snake" aria-hidden="true">
+    <svg id="ffSnakeSvg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ffPurple" gradientUnits="userSpaceOnUse" x1="560" y1="200" x2="1040" y2="720">
+          <stop offset="0" stop-color="#A47BFF" />
+          <stop offset="1" stop-color="#6D28D9" />
+        </linearGradient>
+      </defs>
+      <g id="ffSnakeGroup">
+        <path id="ffSnakeShadow" stroke="#FBBF24" stroke-width="54" transform="translate(16 14)" />
+        <path id="ffSnakeBody" stroke="url(#ffPurple)" stroke-width="54" />
+      </g>
+    </svg>
+  </div>
+
   <header class="sl-top">
     <a class="sl-logo" href="/login" aria-label="Focus Flow">
-      <img src="/favicon.svg" alt="" width="96" height="62">
+      <img src="/favicon-96x96.png" alt="" width="48" height="48">
       <span>Focus Flow</span>
     </a>
     <p class="sl-top-alt">
@@ -31,6 +48,49 @@
 
   <main class="sl-main">
     <div class="sl-card">
+
+      @* Bemo, the little guide *@
+      <div class="bemo-wrap">
+        <div class="bemo" id="bemo" role="img" aria-label="Bemo">
+          <svg viewBox="0 0 200 220" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bemoBody" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#D9C4FB" />
+                <stop offset="1" stop-color="#A98BE8" />
+              </linearGradient>
+            </defs>
+            <ellipse cx="100" cy="206" rx="58" ry="8" fill="#6D28D9" opacity=".12" />
+            <g id="bemoRoot">
+              <g id="bemoAntenna">
+                <rect x="97" y="22" width="6" height="22" rx="3" fill="#B79CF0" />
+                <circle id="bemoBulb" cx="100" cy="18" r="11" fill="#C7AEF5" />
+              </g>
+              <path d="M38 122 C38 62 68 40 100 40 C132 40 162 62 162 122 L162 180 C162 192 152 198 142 198 L130 198 C120 198 116 188 112 182 C107 177 93 177 88 182 C84 188 80 198 70 198 L58 198 C48 198 38 192 38 180 Z" fill="url(#bemoBody)" />
+              <ellipse cx="100" cy="112" rx="54" ry="40" fill="#FFF5E4" />
+              <g id="bemoEyes">
+                <g id="bemoEyesOpen">
+                  <ellipse id="bemoEyeL" cx="78" cy="110" rx="10" ry="13" fill="#1D1620" />
+                  <ellipse id="bemoEyeR" cx="122" cy="110" rx="10" ry="13" fill="#1D1620" />
+                  <circle id="bemoGlintL" cx="81" cy="105" r="3.2" fill="#fff" />
+                  <circle id="bemoGlintR" cx="125" cy="105" r="3.2" fill="#fff" />
+                </g>
+                <g id="bemoEyesHappy" opacity="0" fill="none" stroke="#1D1620" stroke-width="4.5" stroke-linecap="round">
+                  <path d="M68 114 Q78 100 88 114" />
+                  <path d="M112 114 Q122 100 132 114" />
+                </g>
+                <g id="bemoEyesClosed" opacity="0" fill="none" stroke="#1D1620" stroke-width="4.5" stroke-linecap="round">
+                  <path d="M68 110 Q78 120 88 110" />
+                  <path d="M112 110 Q122 120 132 110" />
+                </g>
+              </g>
+              <ellipse id="bemoArmL" cx="40" cy="152" rx="17" ry="23" fill="#B79CF0" />
+              <ellipse id="bemoArmR" cx="160" cy="152" rx="17" ry="23" fill="#B79CF0" />
+            </g>
+          </svg>
+        </div>
+        <div class="bemo-bubble" id="bemoBubble" role="status" aria-live="polite"></div>
+      </div>
+
       @RenderBody()
     </div>
   </main>
@@ -41,7 +101,9 @@
     <span>@Localizer["Study together. Stay focused."]</span>
   </footer>
 
-  <script src="/js/auth-pages.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="/js/auth-pages.js" asp-append-version="true" defer></script>
+  <script src="/js/auth-fx.js" asp-append-version="true" defer></script>
   @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
