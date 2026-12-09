@@ -34,6 +34,18 @@ public class AiController : ControllerBase
     public async Task<IActionResult> SummarizeLibrary([FromBody] AiLibrarySummaryRequest request, CancellationToken cancellationToken)
         => await RunAsync(() => _assistant.SummarizeLibraryAsync(User.GetUserId(), request, cancellationToken));
 
+    [HttpPost("me/report")]
+    public async Task<IActionResult> SelfReport([FromBody] AiSelfReportRequest request, CancellationToken cancellationToken)
+        => await RunAsync(() => _assistant.SelfReportAsync(User.GetUserId(), request, cancellationToken));
+
+    [HttpPost("team/coach")]
+    public async Task<IActionResult> TeamCoach([FromBody] AiTeamCoachRequest request, CancellationToken cancellationToken)
+        => await RunAsync(() => _assistant.TeamCoachAsync(User.GetUserId(), request, cancellationToken));
+
+    [HttpPost("team/spam-report")]
+    public async Task<IActionResult> SpamReport([FromBody] AiSpamReportRequest request, CancellationToken cancellationToken)
+        => await RunAsync(() => _assistant.SpamReportAsync(User.GetUserId(), request, cancellationToken));
+
     private async Task<IActionResult> RunAsync<T>(Func<Task<T?>> action) where T : class
     {
         try

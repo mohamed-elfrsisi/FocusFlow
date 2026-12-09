@@ -1,6 +1,6 @@
 @page "/friends"
 @{
-    ViewData["Title"] = "Friends";
+    ViewData["Title"] = Localizer["Friends"].Value;
     ViewData["Page"] = "friends";
     ViewData["SignalR"] = true;
 }
@@ -12,8 +12,8 @@
 <main class="container page">
   <div class="page-header">
     <div class="page-header-main">
-      <h1 class="page-title">Friends &amp; messages</h1>
-      <p class="page-subtitle">Add people by nickname or user id and chat privately. <span id="friends-conn" class="badge">…</span></p>
+      <h1 class="page-title">@Localizer["Friends & messages"]</h1>
+      <p class="page-subtitle">@Localizer["Add people by nickname or user id and chat privately."] <span id="friends-conn" class="badge">…</span></p>
     </div>
   </div>
   <div class="card card-pad cm-friends-page" id="friends-root"></div>

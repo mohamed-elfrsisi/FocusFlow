@@ -4,8 +4,11 @@
 
   let tasks = [];
   let filter = "today";
+  let view = "matrix";
   let openCount = 0;
   const groupsEl = document.getElementById("task-groups");
+  const matrixEl = document.getElementById("task-matrix");
+  const filtersEl = document.getElementById("task-filters");
   const startButton = document.getElementById("start-focus");
   const summaryButton = document.getElementById("ai-tasks-summary");
   const summaryOut = document.getElementById("ai-tasks-summary-out");
@@ -168,7 +171,71 @@
     ]);
   }
 
+  const QUADRANTS = [
+    { key: "do", title: "Do first", hint: "Important · Urgent", className: "q1" },
+    { key: "schedule", title: "Schedule", hint: "Important · Not urgent", className: "q2" },
+    { key: "delegate", title: "Delegate", hint: "Not important · Urgent", className: "q3" },
+    { key: "eliminate", title: "Eliminate", hint: "Not important · Not urgent", className: "q4" }
+  ];
+
+  function tr(text) {
+    return window.FocusFlowI18n && typeof window.FocusFlowI18n.t === "function"
+      ? window.FocusFlowI18n.t(text)
+      : text;
+  }
+
+  function quadrantOf(task) {
+    const urgent = task.dueDate <= UI.todayDate();
+    const important = task.priority !== "Low";
+    if (important) return urgent ? "do" : "schedule";
+    return urgent ? "delegate" : "eliminate";
+  }
+
+  function renderMatrix() {
+    UI.clear(matrixEl);
+    const open = tasks
+      .filter((task) => !task.isDone)
+      .sort((a, b) => a.dueDate.localeCompare(b.dueDate) || a.taskId - b.taskId);
+
+    if (!open.length) {
+      matrixEl.appendChild(UI.emptyState("✓", tr("Nothing left to plan"), tr("Add a task above and it will land in the right quadrant."), {
+        label: tr("Add a task"),
+        onClick: () => document.getElementById("task-title").focus()
+      }));
+      return;
+    }
+
+    const grid = UI.el("div", { class: "eisenhower-grid" });
+    QUADRANTS.forEach((quadrant) => {
+      const items = open.filter((task) => quadrantOf(task) === quadrant.key);
+      const card = UI.el("section", { class: "quadrant " + quadrant.className });
+      card.appendChild(UI.el("div", { class: "quadrant-head" }, [
+        UI.el("span", { class: "quadrant-title", text: tr(quadrant.title) }),
+        UI.el("span", { class: "quadrant-count", text: String(items.length) })
+      ]));
+      card.appendChild(UI.el("div", { class: "quadrant-hint", text: tr(quadrant.hint) }));
+      if (!items.length) {
+        card.appendChild(UI.el("p", { class: "quadrant-empty", text: tr("Nothing here.") }));
+      } else {
+        items.forEach((task) => card.appendChild(taskRow(task)));
+      }
+      grid.appendChild(card);
+    });
+    matrixEl.appendChild(grid);
+  }
+
   function render() {
+    if (view === "matrix") {
+      if (filtersEl) filtersEl.hidden = true;
+      groupsEl.hidden = true;
+      matrixEl.hidden = false;
+      renderMatrix();
+      return;
+    }
+
+    if (filtersEl) filtersEl.hidden = false;
+    matrixEl.hidden = true;
+    groupsEl.hidden = false;
     UI.clear(groupsEl);
     const list = filteredTasks();
     if (!list.length) {
@@ -272,18 +339,30 @@
   }
 
   async function load() {
-    UI.clear(groupsEl);
-    groupsEl.appendChild(UI.loadingBlock("Loading tasks…"));
+    const target = view === "matrix" ? matrixEl : groupsEl;
+    UI.clear(target);
+    target.appendChild(UI.loadingBlock("Loading tasks…"));
     try {
       tasks = await Api.get("/tasks?status=all");
       openCount = tasks.filter((task) => !task.isDone).length;
       updateStartButton();
       render();
     } catch (error) {
-      UI.clear(groupsEl);
-      groupsEl.appendChild(UI.errorBlock(error.message, load));
+      UI.clear(target);
+      target.appendChild(UI.errorBlock(error.message, load));
     }
   }
+
+  document.querySelectorAll(".view-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      view = tab.dataset.view;
+      document.querySelectorAll(".view-tab").forEach((other) => {
+        other.classList.toggle("active", other === tab);
+        other.setAttribute("aria-selected", other === tab ? "true" : "false");
+      });
+      render();
+    });
+  });
 
   document.querySelectorAll(".filter-tab").forEach((tab) => {
     tab.addEventListener("click", () => {

@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Dashboard" xml:space="preserve"><value>Dashboard</value></data>
+  <data name="Hello there" xml:space="preserve"><value>Hello there</value></data>
+  <data name="Start focus" xml:space="preserve"><value>Start focus</value></data>
+  <data name="New task" xml:space="preserve"><value>New task</value></data>
+  <data name="Add friend by ID" xml:space="preserve"><value>Add friend by ID</value></data>
+  <data name="Up next" xml:space="preserve"><value>Up next</value></data>
+  <data name="Overdue first, then by due date and priority" xml:space="preserve"><value>Overdue first, then by due date and priority</value></data>
+  <data name="All tasks" xml:space="preserve"><value>All tasks</value></data>
+  <data name="Add a task for today and press Enter" xml:space="preserve"><value>Add a task for today and press Enter</value></data>
+  <data name="Add" xml:space="preserve"><value>Add</value></data>
+  <data name="Your coach" xml:space="preserve"><value>Your coach</value></data>
+  <data name="Your status, what to do next, and a short report about you." xml:space="preserve"><value>Your status, what to do next, and a short report about you.</value></data>
+  <data name="Get my report" xml:space="preserve"><value>Get my report</value></data>
+  <data name="Explain my numbers" xml:space="preserve"><value>Explain my numbers</value></data>
+  <data name="Minutes available" xml:space="preserve"><value>Minutes available</value></data>
+  <data name="Plan my day" xml:space="preserve"><value>Plan my day</value></data>
+  <data name="More insights" xml:space="preserve"><value>More insights</value></data>
+  <data name="This week, activity, teams, people, task mix" xml:space="preserve"><value>This week, activity, teams, people, task mix</value></data>
+  <data name="This week" xml:space="preserve"><value>This week</value></data>
+  <data name="Tasks finished per day" xml:space="preserve"><value>Tasks finished per day</value></data>
+  <data name="Edit goals" xml:space="preserve"><value>Edit goals</value></data>
+  <data name="Last 12 weeks" xml:space="preserve"><value>Last 12 weeks</value></data>
+  <data name="Every square is a day. Darker means more tasks finished." xml:space="preserve"><value>Every square is a day. Darker means more tasks finished.</value></data>
+  <data name="Less" xml:space="preserve"><value>Less</value></data>
+  <data name="More" xml:space="preserve"><value>More</value></data>
+  <data name="My teams" xml:space="preserve"><value>My teams</value></data>
+  <data name="Your rank and live sessions" xml:space="preserve"><value>Your rank and live sessions</value></data>
+  <data name="Open" xml:space="preserve"><value>Open</value></data>
+  <data name="People" xml:space="preserve"><value>People</value></data>
+  <data name="Friends and requests" xml:space="preserve"><value>Friends and requests</value></data>
+  <data name="Friends" xml:space="preserve"><value>Friends</value></data>
+  <data name="Open tasks by priority" xml:space="preserve"><value>Open tasks by priority</value></data>
+  <data name="Library" xml:space="preserve"><value>Library</value></data>
+  <data name="Tasks" xml:space="preserve"><value>Tasks</value></data>
+  <data name="Plan the day, then give it your full attention." xml:space="preserve"><value>Plan the day, then give it your full attention.</value></data>
+  <data name="Summarize &amp; suggest" xml:space="preserve"><value>Summarize &amp; suggest</value></data>
+  <data name="What needs your focus?" xml:space="preserve"><value>What needs your focus?</value></data>
+  <data name="Priority" xml:space="preserve"><value>Priority</value></data>
+  <data name="Due date" xml:space="preserve"><value>Due date</value></data>
+  <data name="Add task" xml:space="preserve"><value>Add task</value></data>
+  <data name="Eisenhower matrix" xml:space="preserve"><value>Eisenhower matrix</value></data>
+  <data name="List" xml:space="preserve"><value>List</value></data>
+  <data name="Today" xml:space="preserve"><value>Today</value></data>
+  <data name="Upcoming" xml:space="preserve"><value>Upcoming</value></data>
+  <data name="Done" xml:space="preserve"><value>Done</value></data>
+  <data name="All" xml:space="preserve"><value>All</value></data>
+  <data name="Do first" xml:space="preserve"><value>Do first</value></data>
+  <data name="Important · Urgent" xml:space="preserve"><value>Important · Urgent</value></data>
+  <data name="Schedule" xml:space="preserve"><value>Schedule</value></data>
+  <data name="Important · Not urgent" xml:space="preserve"><value>Important · Not urgent</value></data>
+  <data name="Delegate" xml:space="preserve"><value>Delegate</value></data>
+  <data name="Not important · Urgent" xml:space="preserve"><value>Not important · Urgent</value></data>
+  <data name="Eliminate" xml:space="preserve"><value>Eliminate</value></data>
+  <data name="Not important · Not urgent" xml:space="preserve"><value>Not important · Not urgent</value></data>
+  <data name="Focus session" xml:space="preserve"><value>Focus session</value></data>
+  <data name="Opening your session…" xml:space="preserve"><value>Opening your session…</value></data>
+  <data name="Focus" xml:space="preserve"><value>Focus</value></data>
+  <data name="Pause" xml:space="preserve"><value>Pause</value></data>
+  <data name="Skip break" xml:space="preserve"><value>Skip break</value></data>
+  <data name="End session" xml:space="preserve"><value>End session</value></data>
+  <data name="Your focus box" xml:space="preserve"><value>Your focus box</value></data>
+  <data name="Solo" xml:space="preserve"><value>Solo</value></data>
+  <data name="Add a task to this session" xml:space="preserve"><value>Add a task to this session</value></data>
+  <data name="Back to tasks" xml:space="preserve"><value>Back to tasks</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="Sign in" xml:space="preserve"><value>Sign in</value></data>
+  <data name="Study together · Stay focused" xml:space="preserve"><value>Study together · Stay focused</value></data>
+  <data name="Sign in to Focus Flow" xml:space="preserve"><value>Sign in to Focus Flow</value></data>
+  <data name="Use the" xml:space="preserve"><value>Use the</value></data>
+  <data name="email address you signed up with" xml:space="preserve"><value>email address you signed up with</value></data>
+  <data name=", or continue with your account below." xml:space="preserve"><value>, or continue with your account below.</value></data>
+  <data name="Email address" xml:space="preserve"><value>Email address</value></data>
+  <data name="Password" xml:space="preserve"><value>Password</value></data>
+  <data name="Forgot password?" xml:space="preserve"><value>Forgot password?</value></data>
+  <data name="Your password" xml:space="preserve"><value>Your password</value></data>
+  <data name="Show password" xml:space="preserve"><value>Show password</value></data>
+  <data name="Show" xml:space="preserve"><value>Show</value></data>
+  <data name="Sign In With Email" xml:space="preserve"><value>Sign In With Email</value></data>
+  <data name="Signing in…" xml:space="preserve"><value>Signing in…</value></data>
+  <data name="Resend verification email" xml:space="preserve"><value>Resend verification email</value></data>
+  <data name="New to Focus Flow?" xml:space="preserve"><value>New to Focus Flow?</value></data>
+  <data name="Create an account" xml:space="preserve"><value>Create an account</value></data>
+  <data name="Create account" xml:space="preserve"><value>Create account</value></data>
+  <data name="Sign up with" xml:space="preserve"><value>Sign up with</value></data>
+  <data name="Check your email" xml:space="preserve"><value>Check your email</value></data>
+  <data name="We sent a verification link to" xml:space="preserve"><value>We sent a verification link to</value></data>
+  <data name=". Open it to activate your account." xml:space="preserve"><value>. Open it to activate your account.</value></data>
+  <data name="Sending…" xml:space="preserve"><value>Sending…</value></data>
+  <data name="Back to sign in" xml:space="preserve"><value>Back to sign in</value></data>
+  <data name="Create your account" xml:space="preserve"><value>Create your account</value></data>
+  <data name="A calmer way to plan, focus and" xml:space="preserve"><value>A calmer way to plan, focus and</value></data>
+  <data name="study together" xml:space="preserve"><value>study together</value></data>
+  <data name="Creating account…" xml:space="preserve"><value>Creating account…</value></data>
+  <data name="Full name" xml:space="preserve"><value>Full name</value></data>
+  <data name="Your name" xml:space="preserve"><value>Your name</value></data>
+  <data name="At least 8 characters" xml:space="preserve"><value>At least 8 characters</value></data>
+  <data name="8+ characters with a letter and a number." xml:space="preserve"><value>8+ characters with a letter and a number.</value></data>
+  <data name="Confirm password" xml:space="preserve"><value>Confirm password</value></data>
+  <data name="Repeat your password" xml:space="preserve"><value>Repeat your password</value></data>
+  <data name="Already using Focus Flow?" xml:space="preserve"><value>Already using Focus Flow?</value></data>
+  <data name="Forgot password" xml:space="preserve"><value>Forgot password</value></data>
+  <data name="Check your inbox" xml:space="preserve"><value>Check your inbox</value></data>
+  <data name="If" xml:space="preserve"><value>If</value></data>
+  <data name="is registered, a reset link is on its way. The link expires after one hour." xml:space="preserve"><value>is registered, a reset link is on its way. The link expires after one hour.</value></data>
+  <data name="Reset your password" xml:space="preserve"><value>Reset your password</value></data>
+  <data name="Enter the email address you signed up with and we'll send you a reset link." xml:space="preserve"><value>Enter the email address you signed up with and we'll send you a reset link.</value></data>
+  <data name="Send Reset Link" xml:space="preserve"><value>Send Reset Link</value></data>
+  <data name="Remembered it?" xml:space="preserve"><value>Remembered it?</value></data>
+  <data name="Reset password" xml:space="preserve"><value>Reset password</value></data>
+  <data name="Password updated" xml:space="preserve"><value>Password updated</value></data>
+  <data name="You can now sign in with your new password." xml:space="preserve"><value>You can now sign in with your new password.</value></data>
+  <data name="This reset link is incomplete" xml:space="preserve"><value>This reset link is incomplete</value></data>
+  <data name="Request a fresh link and try again." xml:space="preserve"><value>Request a fresh link and try again.</value></data>
+  <data name="Request a New Link" xml:space="preserve"><value>Request a New Link</value></data>
+  <data name="Choose a new password" xml:space="preserve"><value>Choose a new password</value></data>
+  <data name="Make it strong and different from your old one." xml:space="preserve"><value>Make it strong and different from your old one.</value></data>
+  <data name="New password" xml:space="preserve"><value>New password</value></data>
+  <data name="Confirm new password" xml:space="preserve"><value>Confirm new password</value></data>
+  <data name="Repeat the new password" xml:space="preserve"><value>Repeat the new password</value></data>
+  <data name="Save New Password" xml:space="preserve"><value>Save New Password</value></data>
+  <data name="Saving…" xml:space="preserve"><value>Saving…</value></data>
+  <data name="Verify email" xml:space="preserve"><value>Verify email</value></data>
+  <data name="Email verified" xml:space="preserve"><value>Email verified</value></data>
+  <data name="Your account is ready. Sign in and start your first focus session." xml:space="preserve"><value>Your account is ready. Sign in and start your first focus session.</value></data>
+  <data name="Continue to Sign In" xml:space="preserve"><value>Continue to Sign In</value></data>
+  <data name="Confirm your email" xml:space="preserve"><value>Confirm your email</value></data>
+  <data name="Click the button below to finish verifying this address. The link can only be used once." xml:space="preserve"><value>Click the button below to finish verifying this address. The link can only be used once.</value></data>
+  <data name="This link is invalid or expired" xml:space="preserve"><value>This link is invalid or expired</value></data>
+  <data name="Verification links can only be used once and expire after 24 hours." xml:space="preserve"><value>Verification links can only be used once and expire after 24 hours.</value></data>
+  <data name="Send a New Link" xml:space="preserve"><value>Send a New Link</value></data>
+  <data name="Keep your notes, slides and references in one calm place." xml:space="preserve"><value>Keep your notes, slides and references in one calm place.</value></data>
+  <data name="Add item" xml:space="preserve"><value>Add item</value></data>
+  <data name="Loading your library…" xml:space="preserve"><value>Loading your library…</value></data>
+  <data name="Get study report" xml:space="preserve"><value>Get study report</value></data>
+  <data name="Opening your library…" xml:space="preserve"><value>Opening your library…</value></data>
+  <data name="Friends &amp; messages" xml:space="preserve"><value>Friends &amp; messages</value></data>
+  <data name="Add people by nickname or user id and chat privately." xml:space="preserve"><value>Add people by nickname or user id and chat privately.</value></data>
+  <data name="Profile" xml:space="preserve"><value>Profile</value></data>
+  <data name="Your account, your pace." xml:space="preserve"><value>Your account, your pace.</value></data>
+  <data name="Admin console" xml:space="preserve"><value>Admin console</value></data>
+  <data name="Log out" xml:space="preserve"><value>Log out</value></data>
+  <data name="Loading your profile…" xml:space="preserve"><value>Loading your profile…</value></data>
+  <data name="Change picture" xml:space="preserve"><value>Change picture</value></data>
+  <data name="PNG or JPG, up to 2 MB." xml:space="preserve"><value>PNG or JPG, up to 2 MB.</value></data>
+  <data name="Your ID" xml:space="preserve"><value>Your ID</value></data>
+  <data name="Share your ID or friend link. Anyone who has it can send you a friend request in one tap." xml:space="preserve"><value>Share your ID or friend link. Anyone who has it can send you a friend request in one tap.</value></data>
+  <data name="Copy ID" xml:space="preserve"><value>Copy ID</value></data>
+  <data name="Copy friend link" xml:space="preserve"><value>Copy friend link</value></data>
+  <data name="Add a friend by ID" xml:space="preserve"><value>Add a friend by ID</value></data>
+  <data name="Account details" xml:space="preserve"><value>Account details</value></data>
+  <data name="Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Email changes are not available yet." xml:space="preserve"><value>Email changes are not available yet.</value></data>
+  <data name="Email notifications" xml:space="preserve"><value>Email notifications</value></data>
+  <data name="Save changes" xml:space="preserve"><value>Save changes</value></data>
+  <data name="Preferences" xml:space="preserve"><value>Preferences</value></data>
+  <data name="Appearance and language, saved on this device." xml:space="preserve"><value>Appearance and language, saved on this device.</value></data>
+  <data name="Personal" xml:space="preserve"><value>Personal</value></data>
+  <data name="Appearance" xml:space="preserve"><value>Appearance</value></data>
+  <data name="Choose the workspace light or dark look." xml:space="preserve"><value>Choose the workspace light or dark look.</value></data>
+  <data name="Light" xml:space="preserve"><value>Light</value></data>
+  <data name="Dark" xml:space="preserve"><value>Dark</value></data>
+  <data name="Language" xml:space="preserve"><value>Language</value></data>
+  <data name="Switch the whole workspace between English and Arabic." xml:space="preserve"><value>Switch the whole workspace between English and Arabic.</value></data>
+  <data name="English" xml:space="preserve"><value>English</value></data>
+  <data name="Change password" xml:space="preserve"><value>Change password</value></data>
+  <data name="Current password" xml:space="preserve"><value>Current password</value></data>
+  <data name="At least 8 characters with a letter and a number." xml:space="preserve"><value>At least 8 characters with a letter and a number.</value></data>
+  <data name="Update password" xml:space="preserve"><value>Update password</value></data>
+  <data name="Danger zone" xml:space="preserve"><value>Danger zone</value></data>
+  <data name="Deleting your account removes your tasks, library, teams and focus history. This cannot be undone." xml:space="preserve"><value>Deleting your account removes your tasks, library, teams and focus history. This cannot be undone.</value></data>
+  <data name="Delete account" xml:space="preserve"><value>Delete account</value></data>
+  <data name="Session room" xml:space="preserve"><value>Session room</value></data>
+  <data name="Reconnecting… your timer keeps running on the server." xml:space="preserve"><value>Reconnecting… your timer keeps running on the server.</value></data>
+  <data name="Joining the session…" xml:space="preserve"><value>Joining the session…</value></data>
+  <data name="← Back to team" xml:space="preserve"><value>← Back to team</value></data>
+  <data name="Hide chat" xml:space="preserve"><value>Hide chat</value></data>
+  <data name="Pomodoro" xml:space="preserve"><value>Pomodoro</value></data>
+  <data name="Focus boxes" xml:space="preserve"><value>Focus boxes</value></data>
+  <data name="Shared team box" xml:space="preserve"><value>Shared team box</value></data>
+  <data name="Everyone can add, tick and edit these tasks." xml:space="preserve"><value>Everyone can add, tick and edit these tasks.</value></data>
+  <data name="Add a shared task" xml:space="preserve"><value>Add a shared task</value></data>
+  <data name="Shared task title" xml:space="preserve"><value>Shared task title</value></data>
+  <data name="Leave session" xml:space="preserve"><value>Leave session</value></data>
+  <data name="Close session" xml:space="preserve"><value>Close session</value></data>
+  <data name="Session chat" xml:space="preserve"><value>Session chat</value></data>
+  <data name="Live" xml:space="preserve"><value>Live</value></data>
+  <data name="Write a message…" xml:space="preserve"><value>Write a message…</value></data>
+  <data name="Message" xml:space="preserve"><value>Message</value></data>
+  <data name="Send" xml:space="preserve"><value>Send</value></data>
+  <data name="Team room" xml:space="preserve"><value>Team room</value></data>
+  <data name="Opening the team room…" xml:space="preserve"><value>Opening the team room…</value></data>
+  <data name="← All teams" xml:space="preserve"><value>← All teams</value></data>
+  <data name="Team" xml:space="preserve"><value>Team</value></data>
+  <data name="Enter Session" xml:space="preserve"><value>Enter Session</value></data>
+  <data name="Start Session" xml:space="preserve"><value>Start Session</value></data>
+  <data name="Leave Team" xml:space="preserve"><value>Leave Team</value></data>
+  <data name="Members" xml:space="preserve"><value>Members</value></data>
+  <data name="Chat" xml:space="preserve"><value>Chat</value></data>
+  <data name="Shared tasks" xml:space="preserve"><value>Shared tasks</value></data>
+  <data name="Members &amp; leaderboard" xml:space="preserve"><value>Members &amp; leaderboard</value></data>
+  <data name="Community" xml:space="preserve"><value>Community</value></data>
+  <data name="Text channels, threads, voice rooms, screen sharing, friends and private messages for this team." xml:space="preserve"><value>Text channels, threads, voice rooms, screen sharing, friends and private messages for this team.</value></data>
+  <data name="Open team chat" xml:space="preserve"><value>Open team chat</value></data>
+  <data name="Teams" xml:space="preserve"><value>Teams</value></data>
+  <data name="Opening your workspace…" xml:space="preserve"><value>Opening your workspace…</value></data>
+  <data name="Your study workspace" xml:space="preserve"><value>Your study workspace</value></data>
+  <data name="Teams work like Slack workspaces: channels for chat, voice huddles, threads, direct messages and shared focus sessions." xml:space="preserve"><value>Teams work like Slack workspaces: channels for chat, voice huddles, threads, direct messages and shared focus sessions.</value></data>
+  <data name="Create a team" xml:space="preserve"><value>Create a team</value></data>
+  <data name="Join a team" xml:space="preserve"><value>Join a team</value></data>
+  <data name="Team menu" xml:space="preserve"><value>Team menu</value></data>
+  <data name="Create" xml:space="preserve"><value>Create</value></data>
+  <data name="Search this team" xml:space="preserve"><value>Search this team</value></data>
+  <data name="Spam protection" xml:space="preserve"><value>Spam protection</value></data>
+  <data name="Direct messages" xml:space="preserve"><value>Direct messages</value></data>
+  <data name="Messages" xml:space="preserve"><value>Messages</value></data>
+  <data name="Show channels" xml:space="preserve"><value>Show channels</value></data>
+  <data name="Show members" xml:space="preserve"><value>Show members</value></data>
+  <data name="Threads" xml:space="preserve"><value>Threads</value></data>
+  <data name="AI recap" xml:space="preserve"><value>AI recap</value></data>
+  <data name="My report" xml:space="preserve"><value>My report</value></data>
+  <data name="Huddle" xml:space="preserve"><value>Huddle</value></data>
+  <data name="Thread" xml:space="preserve"><value>Thread</value></data>
+  <data name="Archive" xml:space="preserve"><value>Archive</value></data>
+  <data name="Close thread" xml:space="preserve"><value>Close thread</value></data>
+  <data name="High" xml:space="preserve"><value>High</value></data>
+  <data name="Medium" xml:space="preserve"><value>Medium</value></data>
+  <data name="Low" xml:space="preserve"><value>Low</value></data>
+  <data name="AI recap of this channel" xml:space="preserve"><value>AI recap of this channel</value></data>
+  <data name="AI report on your own messages" xml:space="preserve"><value>AI report on your own messages</value></data>
+  <data name="Sign in with" xml:space="preserve"><value>Sign in with</value></data>
+  <data name="OR" xml:space="preserve"><value>OR</value></data>
+  <data name="Study together. Stay focused." xml:space="preserve"><value>Study together. Stay focused.</value></data>
+</root>

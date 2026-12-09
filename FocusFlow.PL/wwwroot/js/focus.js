@@ -2,7 +2,8 @@
 (function () {
   "use strict";
 
-  const sessionId = Number(UI.getParam("sessionId"));
+  const sessionParam = UI.getParam("sessionId");
+  const sessionId = sessionParam ? Number(sessionParam) : NaN;
   const loading = document.getElementById("session-loading");
   const content = document.getElementById("session-content");
   const errorBox = document.getElementById("session-error");
@@ -330,7 +331,34 @@
     if (!document.hidden && session && session.status === "Active") refreshTimer();
   });
 
-  if (!sessionId || Number.isNaN(sessionId)) {
+  async function resolveSessionFromLinks() {
+    try {
+      const active = await Api.get("/sessions/active");
+      if (active) {
+        location.replace((active.teamId ? "/session-room" : "/focus") + "?sessionId=" + active.sessionId);
+        return;
+      }
+      const created = await Api.post("/sessions", { timerMode: "Pomodoro" });
+      location.replace("/focus?sessionId=" + created.sessionId);
+    } catch (error) {
+      if (error.code === "solo_session_active" || error.code === "team_session_active") {
+        try {
+          const active = await Api.get("/sessions/active");
+          if (active) {
+            location.replace((active.teamId ? "/session-room" : "/focus") + "?sessionId=" + active.sessionId);
+            return;
+          }
+        } catch {
+          /* fall through */
+        }
+      }
+      showError(error.message);
+    }
+  }
+
+  if (!sessionParam) {
+    resolveSessionFromLinks();
+  } else if (!sessionId || Number.isNaN(sessionId)) {
     showError("This session link is incomplete.");
   } else {
     loadSession(true);

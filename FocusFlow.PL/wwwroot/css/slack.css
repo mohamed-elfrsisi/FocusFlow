@@ -442,6 +442,28 @@ html[dir="rtl"] .notif-panel{left:auto;right:calc(var(--ff-rail-w) + 10px)}
 @media(max-width:1180px){.dx-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.dx-grid{grid-template-columns:1fr}}
 @media(max-width:700px){.dx-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.dx-week{grid-template-columns:1fr}.dx-rings{flex-direction:row;flex-wrap:wrap}}
 
+/* Simplified dashboard: focus on tasks + coach, hide the rest behind one toggle */
+.dx-focus{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);gap:16px;align-items:start}
+.dx-more-panel{border:1px solid var(--c-border);border-radius:16px;background:var(--c-surface);padding:0 18px 18px}
+.dx-more-summary{display:flex;align-items:center;gap:10px;padding:16px 0;cursor:pointer;list-style:none;font-size:15px;font-weight:750;user-select:none}
+.dx-more-summary::-webkit-details-marker{display:none}
+.dx-more-summary::after{content:"＋";margin-left:auto;font-weight:800;color:var(--c-text-muted)}
+.dx-more-panel[open]>.dx-more-summary::after{content:"−"}
+.dx-more-hint{font-size:12px;font-weight:600;color:var(--c-text-muted)}
+.dx-more-panel .dx-grid{margin-top:2px}
+@media(max-width:1180px){.dx-focus{grid-template-columns:1fr}}
+@media(max-width:640px){.dx-more-hint{display:none}.dx-more-panel{padding:0 14px 14px}}
+
+/* Readable accents and secondary text on the dark dashboard */
+body.user-dark .dx-sub,body.user-dark .dx-card-sub,body.user-dark .dx-more-hint{color:#C2C6CC}
+body.user-dark .dx-kpi{background:#262A2F;border-color:#454950;border-left-color:#B06AC0}
+body.user-dark .dx-kpi.good{border-left-color:var(--c-success,#2EB67D)}
+body.user-dark .dx-kpi.danger{border-left-color:var(--c-danger,#E01E5A)}
+body.user-dark .dx-kpi-label{color:#C9CDD3}
+body.user-dark .dx-kpi-sub{color:#B4B8BE}
+body.user-dark .dx-card,body.user-dark .dx-more-panel{border-color:#454950}
+
+
 /* =====================================================================
    Profile & friends: my ID card
    ===================================================================== */
@@ -465,3 +487,23 @@ body.user-dark .dx-card-sub a{color:#D9B3E6}
 /* The old fixed top bar is gone, so sticky offsets that referenced it no longer need to leave room for it. */
 :root{--nav-height:0px}
 @media(max-width:900px){:root{--nav-height:50px}}
+
+/* Coach card: a short, scannable "do this next" list and a readable self report. */
+.dx-next{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.dx-next-title{margin:0 0 2px;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--c-text-muted)}
+.dx-step{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--c-border);border-radius:12px;background:var(--c-bg)}
+.dx-step.danger{border-color:var(--c-danger,#E01E5A)}
+.dx-step.today{border-color:#ECB22E}
+.dx-step.good{border-color:var(--c-success,#2EB67D)}
+.dx-step-num{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;font-size:12px;font-weight:800;color:#fff;background:var(--c-primary-dark)}
+.dx-step-main{display:flex;flex-direction:column;gap:2px;min-width:0}
+.dx-step-main strong{font-size:13.5px}
+.dx-step-main small{color:var(--c-text-muted);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.dx-next .btn{align-self:flex-start;margin-top:2px}
+.ai-report{display:flex;flex-direction:column;gap:10px}
+.ai-report-headline{font-size:15px}
+.ai-report p{margin:0;color:var(--c-text)}
+.ai-warning{margin:0;padding:8px 10px;border-radius:10px;background:rgba(224,30,90,.12);border:1px solid var(--c-danger,#E01E5A);color:var(--c-text);font-size:13px}
+.ai-report-block{display:flex;flex-direction:column;gap:4px}
+.ai-report-label{font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--c-text-muted)}
+.ai-report-block ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:3px;font-size:13px}

@@ -40,3 +40,36 @@ public record AiTaskSummaryRequest(IReadOnlyList<AiTaskSummaryItemDto> Tasks);
 public record AiLibrarySummaryItemDto(string Name, string FileType, long FileSize, DateTime UploadedAt);
 
 public record AiLibrarySummaryRequest(IReadOnlyList<AiLibrarySummaryItemDto> Items);
+
+public record AiSelfReportRequest(
+    int DailyTarget,
+    int DailyDone,
+    int WeeklyTarget,
+    int WeeklyDone,
+    int OpenTasks,
+    int Overdue,
+    int DoneToday,
+    int Streak,
+    int Last7,
+    int Prev7,
+    int? OnTimeRate,
+    int LibraryCount,
+    int HighOpen,
+    int MediumOpen,
+    int LowOpen,
+    int TeamCount,
+    int FriendCount);
+
+public record AiSelfReportDto(string Headline, string Status, IReadOnlyList<string> Wins, IReadOnlyList<string> NextSteps, string? Warning);
+
+public record AiTeamMessageDto(string SenderName, string Content, DateTime CreatedAt);
+
+public record AiTeamCoachRequest(int ChannelId, int AvailableMinutes, IReadOnlyList<AiTeamMessageDto> Messages, AiSelfReportRequest Self);
+
+public record AiTeamCoachDto(string Summary, IReadOnlyList<string> ActionItems, string FocusSuggestion);
+
+public record AiSpamMessageDto(string Content, DateTime CreatedAt);
+
+public record AiSpamReportRequest(IReadOnlyList<AiSpamMessageDto> Messages);
+
+public record AiSpamReportDto(bool IsSpamming, string Risk, string Summary, IReadOnlyList<string> Signals, IReadOnlyList<string> Advice);

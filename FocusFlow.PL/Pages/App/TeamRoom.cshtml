@@ -1,25 +1,25 @@
 @page "/team-room"
 @{
-    ViewData["Title"] = "Team room";
+    ViewData["Title"] = Localizer["Team room"].Value;
     ViewData["Page"] = "teams";
     ViewData["SignalR"] = true;
 }
 
 <main class="container page">
-    <div id="room-loading" class="loading-center"><span class="spinner" aria-hidden="true"></span><span>Opening the team room…</span></div>
+    <div id="room-loading" class="loading-center"><span class="spinner" aria-hidden="true"></span><span>@Localizer["Opening the team room…"]</span></div>
     <div id="room-error" hidden></div>
 
     <div id="room-content" hidden>
-      <a class="back-link" href="/teams">← All teams</a>
+      <a class="back-link" href="/teams">@Localizer["← All teams"]</a>
       <div class="team-header">
         <div class="team-header-main">
-          <h1 id="team-name">Team</h1>
+          <h1 id="team-name">@Localizer["Team"]</h1>
           <div class="team-header-meta" id="team-meta"></div>
         </div>
         <div class="team-header-actions">
-          <a class="btn btn-primary" id="enter-session" href="#" hidden>Enter Session</a>
-          <button class="btn btn-primary" id="start-session" type="button" hidden>Start Session</button>
-          <button class="btn btn-danger" id="leave-team" type="button">Leave Team</button>
+          <a class="btn btn-primary" id="enter-session" href="#" hidden>@Localizer["Enter Session"]</a>
+          <button class="btn btn-primary" id="start-session" type="button" hidden>@Localizer["Start Session"]</button>
+          <button class="btn btn-danger" id="leave-team" type="button">@Localizer["Leave Team"]</button>
         </div>
       </div>
 
@@ -27,15 +27,15 @@
       <div id="request-banner" class="team-notice" hidden></div>
 
       <div class="tabs team-room-tabs" role="tablist" aria-label="Team room sections">
-        <button class="tab active" type="button" data-room-tab="members">Members</button>
-        <button class="tab" type="button" data-room-tab="chat">Chat</button>
-        <button class="tab" type="button" data-room-tab="tasks">Shared tasks</button>
+        <button class="tab active" type="button" data-room-tab="members">@Localizer["Members"]</button>
+        <button class="tab" type="button" data-room-tab="chat">@Localizer["Chat"]</button>
+        <button class="tab" type="button" data-room-tab="tasks">@Localizer["Shared tasks"]</button>
       </div>
 
       <div class="team-layout">
         <section class="room-card" data-mobile="members">
           <div class="room-card-head">
-            <h2 class="room-card-title">Members &amp; leaderboard</h2>
+            <h2 class="room-card-title">@Localizer["Members & leaderboard"]</h2>
             <span class="badge" id="member-count">0</span>
           </div>
           <div class="room-card-body" id="members-list"></div>
@@ -45,29 +45,29 @@
 
         <section class="room-card" data-mobile="chat">
           <div class="room-card-head">
-            <h2 class="room-card-title">Community</h2>
-            <span class="badge badge-success">Live</span>
+            <h2 class="room-card-title">@Localizer["Community"]</h2>
+            <span class="badge badge-success">@Localizer["Live"]</span>
           </div>
           <div class="room-card-body" id="community-entry">
-            <p class="small muted">Text channels, threads, voice rooms, screen sharing, friends and private messages for this team.</p>
-            <a class="btn btn-primary" id="open-community" href="/teams">Open team chat</a>
+            <p class="small muted">@Localizer["Text channels, threads, voice rooms, screen sharing, friends and private messages for this team."]</p>
+            <a class="btn btn-primary" id="open-community" href="/teams">@Localizer["Open team chat"]</a>
           </div>
         </section>
 
         <section class="room-card" data-mobile="tasks">
           <div class="room-card-head">
-            <h2 class="room-card-title">Shared tasks</h2>
+            <h2 class="room-card-title">@Localizer["Shared tasks"]</h2>
             <span class="badge" id="shared-count">0</span>
           </div>
           <div class="room-card-body" id="shared-tasks"></div>
           <form class="shared-task-form" id="shared-task-form">
-            <input class="input" id="shared-title" type="text" maxlength="200" placeholder="Add a shared task" aria-label="Shared task title" required>
-            <select class="select" id="shared-priority" aria-label="Priority" style="max-width:110px">
-              <option value="High">High</option>
-              <option value="Medium" selected>Medium</option>
-              <option value="Low">Low</option>
+            <input class="input" id="shared-title" type="text" maxlength="200" placeholder="@Localizer["Add a shared task"]" aria-label="@Localizer["Shared task title"]" required>
+            <select class="select" id="shared-priority" aria-label="@Localizer["Priority"]" style="max-width:110px">
+              <option value="High">@Localizer["High"]</option>
+              <option value="Medium" selected>@Localizer["Medium"]</option>
+              <option value="Low">@Localizer["Low"]</option>
             </select>
-            <button class="btn btn-primary" type="submit">Add</button>
+            <button class="btn btn-primary" type="submit">@Localizer["Add"]</button>
           </form>
         </section>
       </div>

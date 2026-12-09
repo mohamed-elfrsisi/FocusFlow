@@ -1,6 +1,9 @@
+using System.Globalization;
 using System.Threading.RateLimiting;
 using FocusFlow.BLL.Services.Implementations.Ai;
+using FocusFlow.PL.Localization;
 using Microsoft.AspNetCore.Http.Features;
+using Microsoft.AspNetCore.Localization;
 using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -36,6 +39,16 @@ builder.Services.AddSignalR().AddJsonProtocol(options =>
 });
 
 builder.Services.AddRazorPages();
+builder.Services.AddLocalization();
+builder.Services.Configure<RequestLocalizationOptions>(options =>
+{
+    var english = new CultureInfo("en");
+    var arabic = new CultureInfo("ar");
+    options.DefaultRequestCulture = new RequestCulture(english);
+    options.SupportedCultures = new[] { english, arabic };
+    options.SupportedUICultures = new[] { english, arabic };
+    options.RequestCultureProviders.Insert(0, new FfCookieRequestCultureProvider());
+});
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
     {
@@ -143,6 +156,7 @@ if (!app.Environment.IsDevelopment())
 
 app.UseStaticFiles();
 app.UseRouting();
+app.UseRequestLocalization();
 app.UseCors("App");
 app.UseRateLimiter();
 app.UseAuthentication();

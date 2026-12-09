@@ -1,7 +1,7 @@
 @page "/verify"
 @model FocusFlow.PL.Pages.Auth.VerifyEmailModel
 @{
-    ViewData["Title"] = "Verify email";
+    ViewData["Title"] = Localizer["Verify email"].Value;
     ViewData["AuthAlt"] = "login";
 }
 
@@ -9,48 +9,48 @@
 {
   <section class="sl-state" aria-live="polite">
     <div class="sl-state-icon ok" aria-hidden="true">✓</div>
-    <h1 class="sl-h1">Email verified</h1>
-    <p class="sl-sub">Your account is ready. Sign in and start your first focus session.</p>
-    <a class="sl-btn" href="/login">Continue to Sign In</a>
+    <h1 class="sl-h1">@Localizer["Email verified"]</h1>
+    <p class="sl-sub">@Localizer["Your account is ready. Sign in and start your first focus session."]</p>
+    <a class="sl-btn" href="/login">@Localizer["Continue to Sign In"]</a>
   </section>
 }
 else if (Model.ReadyToVerify)
 {
   <section class="sl-state" aria-live="polite">
     <div class="sl-state-icon info" aria-hidden="true">&#64;</div>
-    <h1 class="sl-h1">Confirm your email</h1>
-    <p class="sl-sub">Click the button below to finish verifying this address. The link can only be used once.</p>
+    <h1 class="sl-h1">@Localizer["Confirm your email"]</h1>
+    <p class="sl-sub">@Localizer["Click the button below to finish verifying this address. The link can only be used once."]</p>
     <form method="post" asp-page-handler="verify" class="sl-form">
       <input type="hidden" asp-for="Token" />
       <div asp-validation-summary="ModelOnly" class="sl-error" role="alert"></div>
-      <button class="sl-btn" type="submit">Verify Email</button>
+      <button class="sl-btn" type="submit">@Localizer["Verify email"]</button>
     </form>
-    <p class="sl-note"><a href="/login">Back to sign in</a></p>
+    <p class="sl-note"><a href="/login">@Localizer["Back to sign in"]</a></p>
   </section>
 }
 else
 {
   <section class="sl-state" aria-live="polite">
     <div class="sl-state-icon bad" aria-hidden="true">!</div>
-    <h1 class="sl-h1">This link is invalid or expired</h1>
-    <p class="sl-sub">@(Model.ErrorMessage ?? "Verification links can only be used once and expire after 24 hours.")</p>
+    <h1 class="sl-h1">@Localizer["This link is invalid or expired"]</h1>
+    <p class="sl-sub">@(Model.ErrorMessage ?? Localizer["Verification links can only be used once and expire after 24 hours."])</p>
 
     @if (!string.IsNullOrEmpty(Model.ResendNotice))
     {
       <div class="sl-alert info" role="status">@Model.ResendNotice</div>
     }
 
-    <form method="post" asp-page-handler="resend" class="sl-form sl-left" data-loading-text="Sending…">
+    <form method="post" asp-page-handler="resend" class="sl-form sl-left" data-loading-text="@Localizer["Sending…"]">
       <div asp-validation-summary="ModelOnly" class="sl-error" role="alert"></div>
 
       <div class="sl-field">
-        <label asp-for="ResendEmail">Email address</label>
+        <label asp-for="ResendEmail">@Localizer["Email address"]</label>
         <input asp-for="ResendEmail" class="sl-input" type="email" autocomplete="email" placeholder="name@example.com" />
         <span asp-validation-for="ResendEmail" class="sl-error"></span>
       </div>
-      <button class="sl-btn" type="submit">Send a New Link</button>
+      <button class="sl-btn" type="submit">@Localizer["Send a New Link"]</button>
     </form>
 
-    <p class="sl-note"><a href="/login">Back to sign in</a></p>
+    <p class="sl-note"><a href="/login">@Localizer["Back to sign in"]</a></p>
   </section>
 }

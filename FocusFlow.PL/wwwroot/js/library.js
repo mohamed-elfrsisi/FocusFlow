@@ -298,8 +298,9 @@
 
   async function summarizeLibrary() {
     if (!aiButton || !aiOut) return;
-    UI.setLoading(aiButton, true, "Summarizing…");
-    aiOut.textContent = "Thinking…";
+    UI.setLoading(aiButton, true, "Reading…");
+    UI.clear(aiOut);
+    aiOut.appendChild(UI.loadingBlock("Reading your library…"));
     try {
       const result = await Api.post("/ai/library/summarize", {
         items: items.map((item) => ({
@@ -309,8 +310,13 @@
           uploadedAt: item.uploadedAt
         }))
       });
-      aiOut.textContent = result.text;
+      UI.clear(aiOut);
+      aiOut.appendChild(UI.el("div", { class: "ai-report" }, [
+        UI.el("span", { class: "ai-report-label", text: "Your library report" }),
+        UI.el("p", { text: result.text })
+      ]));
     } catch (error) {
+      UI.clear(aiOut);
       aiOut.textContent = error.message;
     } finally {
       UI.setLoading(aiButton, false);

@@ -121,3 +121,11 @@
 .cm-only-mobile{display:none}
 @media (max-width:1100px){.cm-shell{grid-template-columns:230px minmax(0,1fr)}.cm-right{position:fixed;right:0;top:var(--nav-height);bottom:0;width:min(320px,92vw);z-index:60;transform:translateX(100%);transition:transform .2s;box-shadow:var(--shadow-lg)}.cm-right.open{transform:none}.cm-only-mobile{display:inline-flex}}
 @media (max-width:760px){.cm-shell{grid-template-columns:minmax(0,1fr)}.cm-sidebar{position:fixed;left:0;top:var(--nav-height);bottom:0;width:min(290px,88vw);z-index:60;transform:translateX(-100%);transition:transform .2s;box-shadow:var(--shadow-lg)}.cm-shell.sidebar-open .cm-sidebar{transform:none}}
+
+/* AI recap and personal report rendered inside modals. */
+.ai-report{display:flex;flex-direction:column;gap:10px}
+.ai-report p{margin:0;line-height:1.55}
+.ai-report-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ai-report-block{display:flex;flex-direction:column;gap:4px}
+.ai-report-label{font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--c-text-muted)}
+.ai-report-block ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:3px;font-size:13px}

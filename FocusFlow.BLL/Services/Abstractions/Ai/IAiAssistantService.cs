@@ -7,4 +7,7 @@ public interface IAiAssistantService
     Task<AiTextDto?> ExplainDashboardAsync(string userId, AiDashboardFactsRequest request, CancellationToken cancellationToken = default);
     Task<AiTextDto?> SummarizeTasksAsync(string userId, AiTaskSummaryRequest request, CancellationToken cancellationToken = default);
     Task<AiTextDto?> SummarizeLibraryAsync(string userId, AiLibrarySummaryRequest request, CancellationToken cancellationToken = default);
+    Task<AiSelfReportDto?> SelfReportAsync(string userId, AiSelfReportRequest request, CancellationToken cancellationToken = default);
+    Task<AiTeamCoachDto?> TeamCoachAsync(string userId, AiTeamCoachRequest request, CancellationToken cancellationToken = default);
+    Task<AiSpamReportDto?> SpamReportAsync(string userId, AiSpamReportRequest request, CancellationToken cancellationToken = default);
 }

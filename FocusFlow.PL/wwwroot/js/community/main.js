@@ -73,6 +73,133 @@
     } catch (error) { UI.clear(body); body.appendChild(UI.errorBlock(error.message)); }
   }
 
+  /* ------------------------------------------------------------ AI helpers */
+  const ymd = (date) => date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0") + "-" + String(date.getDate()).padStart(2, "0");
+  const fulfilled = (result, fallback) => (result.status === "fulfilled" && result.value != null ? result.value : fallback);
+
+  async function loadSelfFacts() {
+    const today = ymd(new Date());
+    const [dashR, openR, doneR, teamsR, friendsR] = await Promise.allSettled([
+      Api.get("/dashboard"), Api.get("/tasks?status=open"), Api.get("/tasks?status=done"), Api.get("/teams"), Api.get("/friends")
+    ]);
+    const dashboard = fulfilled(dashR, null);
+    const open = fulfilled(openR, []);
+    const done = fulfilled(doneR, []);
+    const teams = fulfilled(teamsR, []);
+    const friends = fulfilled(friendsR, { friends: [] });
+    const completedDays = new Set(done.filter((task) => task.completedAt).map((task) => String(task.completedAt).slice(0, 10)));
+    let streak = 0;
+    const cursor = new Date();
+    if (!completedDays.has(today)) cursor.setDate(cursor.getDate() - 1);
+    while (completedDays.has(ymd(cursor))) { streak += 1; cursor.setDate(cursor.getDate() - 1); }
+    const weekStart = new Date();
+    weekStart.setDate(weekStart.getDate() - 6);
+    const last7 = done.filter((task) => task.completedAt).filter((task) => {
+      const value = String(task.completedAt).slice(0, 10);
+      return value >= ymd(weekStart) && value <= today;
+    }).length;
+
+    return {
+      dailyTarget: dashboard ? dashboard.goals.daily.target : 0,
+      dailyDone: dashboard ? dashboard.goals.daily.done : 0,
+      weeklyTarget: dashboard ? dashboard.goals.weekly.target : 0,
+      weeklyDone: dashboard ? dashboard.goals.weekly.done : 0,
+      openTasks: open.length,
+      overdue: open.filter((task) => task.dueDate < today).length,
+      doneToday: done.filter((task) => task.completedAt && String(task.completedAt).slice(0, 10) === today).length,
+      streak,
+      last7,
+      prev7: 0,
+      onTimeRate: null,
+      libraryCount: dashboard ? dashboard.libraryCount : 0,
+      highOpen: open.filter((task) => String(task.priority).toLowerCase() === "high").length,
+      mediumOpen: open.filter((task) => String(task.priority).toLowerCase() === "medium").length,
+      lowOpen: open.filter((task) => String(task.priority).toLowerCase() === "low").length,
+      teamCount: teams.length,
+      friendCount: (friends.friends || []).length
+    };
+  }
+
+  function activeTextChannelId() {
+    if (C.state.channelId) return C.state.channelId;
+    const channel = C.allChannels().find((item) => item.type === "Text");
+    return channel ? channel.channelId : null;
+  }
+
+  function reportList(label, values) {
+    if (!values || !values.length) return null;
+    return UI.el("div", { class: "ai-report-block" }, [
+      UI.el("span", { class: "ai-report-label", text: label }),
+      UI.el("ul", null, values.map((value) => UI.el("li", { text: value })))
+    ]);
+  }
+
+  async function openAiRecap() {
+    const channelId = activeTextChannelId();
+    if (!channelId) { UI.toast("Open a text channel first.", "info"); return; }
+    const channel = C.channel(channelId);
+    const body = UI.el("div", null, UI.loadingBlock("Reading this channel…"));
+    UI.modal({ title: "AI recap" + (channel ? " — #" + channel.name : ""), body, size: "lg", actions: [{ label: "Close", className: "btn-ghost" }] });
+    try {
+      const [messages, self] = await Promise.all([
+        Api.get(C.channelPath(channelId, "/messages?limit=50")),
+        loadSelfFacts()
+      ]);
+      const result = await Api.post("/ai/team/coach", {
+        channelId,
+        availableMinutes: 25,
+        messages: messages.map((message) => ({ senderName: message.senderName, content: message.content, createdAt: message.createdAt })),
+        self
+      });
+      UI.clear(body);
+      body.appendChild(UI.el("div", { class: "ai-report" }, [
+        UI.el("span", { class: "ai-report-label", text: "What the team is talking about" }),
+        UI.el("p", { text: result.summary }),
+        reportList("Do this next", result.actionItems),
+        result.focusSuggestion ? UI.el("div", { class: "ai-report-block" }, [
+          UI.el("span", { class: "ai-report-label", text: "Focus idea" }),
+          UI.el("p", { text: result.focusSuggestion })
+        ]) : null
+      ]));
+    } catch (error) {
+      UI.clear(body);
+      body.appendChild(UI.errorBlock(error.message));
+    }
+  }
+
+  async function openMySpamReport() {
+    const channelId = activeTextChannelId();
+    if (!channelId) { UI.toast("Open a text channel first.", "info"); return; }
+    const body = UI.el("div", null, UI.loadingBlock("Checking your messages…"));
+    UI.modal({ title: "My message report", body, size: "lg", actions: [{ label: "Close", className: "btn-ghost" }] });
+    try {
+      const messages = await Api.get(C.channelPath(channelId, "/messages?limit=100"));
+      const mine = messages.filter((message) => C.isMe(message.senderId));
+      if (!mine.length) {
+        UI.clear(body);
+        body.appendChild(UI.el("p", { class: "small muted", text: "You have not sent anything in this channel yet. Nothing to review." }));
+        return;
+      }
+      const result = await Api.post("/ai/team/spam-report", {
+        messages: mine.map((message) => ({ content: message.content, createdAt: message.createdAt }))
+      });
+      UI.clear(body);
+      const badgeClass = result.risk === "high" ? "badge-danger" : result.risk === "medium" ? "badge-warning" : "badge-success";
+      body.appendChild(UI.el("div", { class: "ai-report" }, [
+        UI.el("div", { class: "ai-report-head" }, [
+          UI.el("span", { class: "badge " + badgeClass, text: (result.risk || "low").toUpperCase() + " RISK" }),
+          UI.el("strong", { text: result.isSpamming ? "Spam pattern detected" : "Looks normal" })
+        ]),
+        UI.el("p", { text: result.summary }),
+        reportList("Signals", result.signals),
+        reportList("How to improve", result.advice)
+      ]));
+    } catch (error) {
+      UI.clear(body);
+      body.appendChild(UI.errorBlock(error.message));
+    }
+  }
+
   /* ------------------------------------------------------------ main views */
   /** Shows a view (channel, DM or team home) in the message pane and updates the header. */
   C.mountView = function (view, header) {
@@ -324,6 +451,8 @@
 
   document.querySelectorAll("[data-right-tab]").forEach((tab) => tab.addEventListener("click", () => showRight(tab.dataset.rightTab)));
   $("cm-threads-btn").addEventListener("click", listThreads);
+  $("cm-ai-recap").addEventListener("click", openAiRecap);
+  $("cm-my-report").addEventListener("click", openMySpamReport);
   $("cm-thread-close").addEventListener("click", closeThread);
   $("cm-spam-btn").addEventListener("click", () => C.openSpamLog());
   $("cm-sidebar-toggle").addEventListener("click", () => $("cm-shell").classList.toggle("sidebar-open"));

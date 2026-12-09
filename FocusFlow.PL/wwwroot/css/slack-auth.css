@@ -105,3 +105,19 @@ body.sl-auth{
 
 .sl-logo img{height:62px;width:auto}
 @media(max-width:560px){.sl-logo img{height:48px}.sl-logo{font-size:26px}}
+
+/* Animated sign-in backdrop and entrance accents (see /js/auth-login.js). */
+body.sl-auth{position:relative;overflow-x:hidden}
+.sl-top,.sl-main,.sl-foot{position:relative;z-index:1}
+.login-orbs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.login-orb{position:absolute;border-radius:50%;filter:blur(64px);opacity:.55}
+.login-orb.orb-1{width:440px;height:440px;top:-140px;left:-120px;background:radial-gradient(circle,#C98BD6 0%,rgba(74,21,75,0) 70%)}
+.login-orb.orb-2{width:380px;height:380px;bottom:-150px;right:-130px;background:radial-gradient(circle,#8FD3C2 0%,rgba(0,122,90,0) 70%)}
+.login-orb.orb-3{width:300px;height:300px;top:42%;right:8%;background:radial-gradient(circle,#F3C969 0%,rgba(236,178,46,0) 70%)}
+.login-anim{position:relative}
+.login-badge{display:inline-block;margin:4px 0 10px;padding:5px 12px;border-radius:999px;background:var(--sl-aubergine);color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.02em}
+.sl-card{position:relative;z-index:1}
+.login-cta{position:relative;overflow:hidden}
+.login-cta::after{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);transition:left .6s ease;pointer-events:none}
+.login-cta:hover::after{left:130%}
+@media (prefers-reduced-motion: reduce){.login-orb{display:none}.login-cta::after{display:none}}

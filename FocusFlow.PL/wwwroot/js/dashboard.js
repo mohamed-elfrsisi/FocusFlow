@@ -5,7 +5,6 @@
   const $ = (id) => document.getElementById(id);
   const DAY = 86400000;
   const PRIORITY_ORDER = { high: 0, medium: 1, low: 2 };
-  const START_HIDDEN_KEY = "ff_dx_start_hidden";
 
   const user = Api.getUser() || {};
   const firstName = String(user.fullName || user.name || "").split(" ")[0];
@@ -282,7 +281,45 @@
     });
   }
 
-  function renderAiCard(s, openTasks) {
+  function renderNextSteps(s, openTasks) {
+    const host = $("dx-next-steps");
+    if (!host) return;
+    UI.clear(host);
+    const steps = [];
+    if (s.overdue.length) {
+      steps.push({ tone: "danger", title: "Clear your oldest overdue task", detail: s.overdue[0].title });
+    }
+    if (s.dueToday.length) {
+      steps.push({ tone: "today", title: "Finish what is due today", detail: s.dueToday[0].title });
+    }
+    if (s.goals.daily.target && s.goals.daily.done < s.goals.daily.target) {
+      const left = s.goals.daily.target - s.goals.daily.done;
+      steps.push({ tone: "", title: "Finish " + plural(left, "task") + " to hit today's goal", detail: "Daily goal " + s.goals.daily.done + " of " + s.goals.daily.target });
+    }
+    if (!steps.length && openTasks.length) {
+      steps.push({ tone: "", title: "Pick one task and start a focus block", detail: openTasks[0].title });
+    }
+    if (!steps.length) {
+      steps.push({ tone: "good", title: "You are all caught up", detail: "Add a small task or enjoy a well-earned break." });
+    }
+
+    host.appendChild(UI.el("p", { class: "dx-next-title", text: "Do this next" }));
+    steps.slice(0, 3).forEach((step, index) => {
+      host.appendChild(UI.el("div", { class: "dx-step" + (step.tone ? " " + step.tone : "") }, [
+        UI.el("span", { class: "dx-step-num", "aria-hidden": "true", text: String(index + 1) }),
+        UI.el("div", { class: "dx-step-main" }, [
+          UI.el("strong", { text: step.title }),
+          UI.el("small", { text: step.detail })
+        ])
+      ]));
+    });
+    const primary = s.overdue.length || s.dueToday.length || openTasks.length
+      ? UI.el("a", { class: "btn btn-sm btn-primary", href: "/focus", text: "Start focus" })
+      : UI.el("a", { class: "btn btn-sm", href: "/tasks", text: "Plan a task" });
+    host.appendChild(primary);
+  }
+
+  function renderAiCard(s, openTasks, teamCount, friendCount) {
     aiState = {
       facts: {
         dailyTarget: s.goals.daily.target,
@@ -299,16 +336,46 @@
         libraryCount: data ? data.libraryCount : 0,
         highOpen: s.mix.High,
         mediumOpen: s.mix.Medium,
-        lowOpen: s.mix.Low
+        lowOpen: s.mix.Low,
+        teamCount: teamCount || 0,
+        friendCount: friendCount || 0
       },
       planTasks: openTasks.map((task) => ({ title: task.title, priority: task.priority, dueDate: task.dueDate }))
     };
     if (aiWired) return;
     aiWired = true;
 
+    const report = $("ai-report");
     const explain = $("ai-explain");
     const plan = $("ai-plan");
-    if (!explain || !plan) return;
+    if (!report || !explain || !plan) return;
+
+    report.addEventListener("click", async () => {
+      if (!aiState) return;
+      const out = $("ai-report-out");
+      UI.setLoading(report, true, "Building…");
+      try {
+        const result = await Api.post("/ai/me/report", aiState.facts);
+        UI.clear(out);
+        out.appendChild(UI.el("div", { class: "ai-report" }, [
+          UI.el("strong", { class: "ai-report-headline", text: result.headline }),
+          UI.el("p", { text: result.status }),
+          result.warning ? UI.el("p", { class: "ai-warning", text: result.warning }) : null,
+          (result.wins || []).length ? UI.el("div", { class: "ai-report-block" }, [
+            UI.el("span", { class: "ai-report-label", text: "Going well" }),
+            UI.el("ul", null, result.wins.map((win) => UI.el("li", { text: win })))
+          ]) : null,
+          (result.nextSteps || []).length ? UI.el("div", { class: "ai-report-block" }, [
+            UI.el("span", { class: "ai-report-label", text: "What to do next" }),
+            UI.el("ul", null, result.nextSteps.map((step) => UI.el("li", { text: step })))
+          ]) : null
+        ]));
+      } catch (error) {
+        out.textContent = error.message;
+      } finally {
+        UI.setLoading(report, false);
+      }
+    });
 
     explain.addEventListener("click", async () => {
       if (!aiState) return;
@@ -411,36 +478,6 @@
     ]));
   }
 
-  function renderStart(s, teams, friends, libraryCount) {
-    const card = $("dx-start-card");
-    const steps = [
-      { done: s.goals.daily.target > 0, label: "Set a daily goal", action: () => $("edit-goals").click(), cta: "Set goal" },
-      { done: s.hasAnyTask, label: "Add your first task", action: () => $("dx-quickadd-input").focus(), cta: "Add task" },
-      { done: s.total84 > 0, label: "Finish a task", href: "/tasks", cta: "Open tasks" },
-      { done: teams.length > 0, label: "Create or join a team", href: "/teams", cta: "Teams" },
-      { done: ((friends && friends.friends) || []).length > 0, label: "Add a friend by ID", action: () => window.App.openAddPeople(), cta: "Add" },
-      { done: libraryCount > 0, label: "Save something to the library", href: "/library", cta: "Library" }
-    ];
-    const finished = steps.filter((x) => x.done).length;
-    let hidden = false;
-    try { hidden = localStorage.getItem(START_HIDDEN_KEY) === "1"; } catch {}
-    card.hidden = hidden || finished === steps.length;
-    if (card.hidden) return;
-    $("dx-start-sub").textContent = finished + " of " + steps.length + " done";
-    $("dx-start-bar").style.width = pct(finished, steps.length) + "%";
-    const host = $("dx-start");
-    UI.clear(host);
-    steps.forEach((step) => {
-      const cta = step.href
-        ? UI.el("a", { class: "btn btn-sm", href: step.href, text: step.cta })
-        : UI.el("button", { class: "btn btn-sm", type: "button", text: step.cta, onclick: step.action });
-      host.appendChild(UI.el("div", { class: "dx-check" + (step.done ? " done" : "") }, [
-        UI.el("span", { class: "dx-check-mark", "aria-hidden": "true", text: step.done ? "✓" : "" }),
-        UI.el("span", { class: "dx-check-label", text: step.label }),
-        step.done ? null : cta
-      ]));
-    });
-  }
 
   /* ------------------------------------------------------------------- load */
   function skeletons() {
@@ -471,10 +508,10 @@
     renderHeatmap(s);
     renderInsights(s);
     renderMix(s, openTasks);
-    renderAiCard(s, openTasks);
+    renderNextSteps(s, openTasks);
+    renderAiCard(s, openTasks, teamList.length, (friendData.friends || []).length);
     renderPeople(friendData);
     $("library-count").textContent = dashboard ? dashboard.libraryCount : 0;
-    renderStart(s, teamList, friendData, dashboard ? dashboard.libraryCount : 0);
     renderTeams(teamList).catch(() => {});
   }
 
@@ -498,10 +535,6 @@
   });
   $("dx-add-task").addEventListener("click", () => window.App.openQuickTask());
   $("dx-add-friend").addEventListener("click", () => window.App.openAddPeople());
-  $("dx-start-dismiss").addEventListener("click", () => {
-    try { localStorage.setItem(START_HIDDEN_KEY, "1"); } catch {}
-    $("dx-start-card").hidden = true;
-  });
   window.addEventListener("ff:tasks-changed", load);
   window.addEventListener("ff:friends-changed", () => Api.get("/friends").then(renderPeople).catch(() => {}));
   window.addEventListener("ff:theme-change", () => { if (data) load(); });

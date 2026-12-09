@@ -1,6 +1,6 @@
 @page "/tasks"
 @{
-    ViewData["Title"] = "Tasks";
+    ViewData["Title"] = Localizer["Tasks"].Value;
     ViewData["Page"] = "tasks";
     ViewData["SignalR"] = true;
 }
@@ -8,12 +8,12 @@
 <main class="container page">
     <div class="page-header">
       <div class="page-header-main">
-        <h1 class="page-title">Tasks</h1>
-        <p class="page-subtitle">Plan the day, then give it your full attention.</p>
+        <h1 class="page-title">@Localizer["Tasks"]</h1>
+        <p class="page-subtitle">@Localizer["Plan the day, then give it your full attention."]</p>
       </div>
       <div class="ai-actions">
-        <button class="btn" type="button" id="ai-tasks-summary">Summarize &amp; suggest</button>
-        <button class="btn btn-primary btn-lg" type="button" id="start-focus">Start Focus</button>
+        <button class="btn" type="button" id="ai-tasks-summary">@Localizer["Summarize & suggest"]</button>
+        <button class="btn btn-primary btn-lg" type="button" id="start-focus">@Localizer["Start focus"]</button>
       </div>
     </div>
 
@@ -24,11 +24,11 @@
         <form id="add-task-form" novalidate>
           <div class="add-task-row">
             <div class="field grow">
-              <label for="task-title">New task</label>
-              <input class="input" id="task-title" type="text" maxlength="200" placeholder="What needs your focus?" autocomplete="off" required>
+              <label for="task-title">@Localizer["New task"]</label>
+              <input class="input" id="task-title" type="text" maxlength="200" placeholder="@Localizer["What needs your focus?"]" autocomplete="off" required>
             </div>
             <div class="field">
-              <label for="task-priority">Priority</label>
+              <label for="task-priority">@Localizer["Priority"]</label>
               <select class="select" id="task-priority">
                 <option value="High">High</option>
                 <option value="Medium" selected>Medium</option>
@@ -36,22 +36,27 @@
               </select>
             </div>
             <div class="field">
-              <label for="task-due">Due date</label>
+              <label for="task-due">@Localizer["Due date"]</label>
               <input class="input" id="task-due" type="date">
             </div>
-            <button class="btn btn-primary" type="submit" id="add-task-submit">Add task</button>
+            <button class="btn btn-primary" type="submit" id="add-task-submit">@Localizer["Add task"]</button>
           </div>
         </form>
       </section>
 
       <section>
-        <div class="filter-tabs" role="tablist" aria-label="Filter tasks">
-          <button class="filter-tab active" type="button" role="tab" data-filter="today" aria-selected="true">Today</button>
-          <button class="filter-tab" type="button" role="tab" data-filter="upcoming" aria-selected="false">Upcoming</button>
-          <button class="filter-tab" type="button" role="tab" data-filter="done" aria-selected="false">Done</button>
-          <button class="filter-tab" type="button" role="tab" data-filter="all" aria-selected="false">All</button>
+        <div class="view-toggle" role="tablist" aria-label="@Localizer["Eisenhower matrix"]">
+          <button class="view-tab active" type="button" role="tab" data-view="matrix" aria-selected="true">@Localizer["Eisenhower matrix"]</button>
+          <button class="view-tab" type="button" role="tab" data-view="list" aria-selected="false">@Localizer["List"]</button>
         </div>
-        <div id="task-groups" aria-live="polite"></div>
+        <div class="filter-tabs" id="task-filters" role="tablist" aria-label="@Localizer["Tasks"]" hidden>
+          <button class="filter-tab active" type="button" role="tab" data-filter="today" aria-selected="true">@Localizer["Today"]</button>
+          <button class="filter-tab" type="button" role="tab" data-filter="upcoming" aria-selected="false">@Localizer["Upcoming"]</button>
+          <button class="filter-tab" type="button" role="tab" data-filter="done" aria-selected="false">@Localizer["Done"]</button>
+          <button class="filter-tab" type="button" role="tab" data-filter="all" aria-selected="false">@Localizer["All"]</button>
+        </div>
+        <div id="task-matrix" aria-live="polite"></div>
+        <div id="task-groups" aria-live="polite" hidden></div>
       </section>
     </div>
   </main>

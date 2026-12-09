@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Dashboard" xml:space="preserve"><value>لوحة التحكم</value></data>
+  <data name="Hello there" xml:space="preserve"><value>مرحباً</value></data>
+  <data name="Start focus" xml:space="preserve"><value>ابدأ التركيز</value></data>
+  <data name="New task" xml:space="preserve"><value>مهمة جديدة</value></data>
+  <data name="Add friend by ID" xml:space="preserve"><value>إضافة صديق بالمعرّف</value></data>
+  <data name="Up next" xml:space="preserve"><value>التالي</value></data>
+  <data name="Overdue first, then by due date and priority" xml:space="preserve"><value>المتأخرة أولاً، ثم حسب تاريخ الاستحقاق والأولوية</value></data>
+  <data name="All tasks" xml:space="preserve"><value>كل المهام</value></data>
+  <data name="Add a task for today and press Enter" xml:space="preserve"><value>أضف مهمة لليوم واضغط Enter</value></data>
+  <data name="Add" xml:space="preserve"><value>إضافة</value></data>
+  <data name="Your coach" xml:space="preserve"><value>مدربك</value></data>
+  <data name="Your status, what to do next, and a short report about you." xml:space="preserve"><value>حالتك، وما تفعله بعد ذلك، وتقرير قصير عنك.</value></data>
+  <data name="Get my report" xml:space="preserve"><value>احصل على تقريري</value></data>
+  <data name="Explain my numbers" xml:space="preserve"><value>اشرح أرقامي</value></data>
+  <data name="Minutes available" xml:space="preserve"><value>الدقائق المتاحة</value></data>
+  <data name="Plan my day" xml:space="preserve"><value>خطط يومي</value></data>
+  <data name="More insights" xml:space="preserve"><value>مزيد من الإحصاءات</value></data>
+  <data name="This week, activity, teams, people, task mix" xml:space="preserve"><value>هذا الأسبوع، النشاط، الفرق، الأشخاص، مزيج المهام</value></data>
+  <data name="This week" xml:space="preserve"><value>هذا الأسبوع</value></data>
+  <data name="Tasks finished per day" xml:space="preserve"><value>المهام المنجزة يومياً</value></data>
+  <data name="Edit goals" xml:space="preserve"><value>تعديل الأهداف</value></data>
+  <data name="Last 12 weeks" xml:space="preserve"><value>آخر 12 أسبوعاً</value></data>
+  <data name="Every square is a day. Darker means more tasks finished." xml:space="preserve"><value>كل مربع يمثل يوماً. الأغمق يعني مهاماً أكثر تم إنجازها.</value></data>
+  <data name="Less" xml:space="preserve"><value>أقل</value></data>
+  <data name="More" xml:space="preserve"><value>أكثر</value></data>
+  <data name="My teams" xml:space="preserve"><value>فرقي</value></data>
+  <data name="Your rank and live sessions" xml:space="preserve"><value>ترتيبك والجلسات المباشرة</value></data>
+  <data name="Open" xml:space="preserve"><value>فتح</value></data>
+  <data name="People" xml:space="preserve"><value>الأشخاص</value></data>
+  <data name="Friends and requests" xml:space="preserve"><value>الأصدقاء والطلبات</value></data>
+  <data name="Friends" xml:space="preserve"><value>الأصدقاء</value></data>
+  <data name="Open tasks by priority" xml:space="preserve"><value>المهام المفتوحة حسب الأولوية</value></data>
+  <data name="Library" xml:space="preserve"><value>المكتبة</value></data>
+  <data name="Tasks" xml:space="preserve"><value>المهام</value></data>
+  <data name="Plan the day, then give it your full attention." xml:space="preserve"><value>خطط يومك، ثم امنحه تركيزك الكامل.</value></data>
+  <data name="Summarize &amp; suggest" xml:space="preserve"><value>لخّص واقترح</value></data>
+  <data name="What needs your focus?" xml:space="preserve"><value>ما الذي يحتاج تركيزك؟</value></data>
+  <data name="Priority" xml:space="preserve"><value>الأولوية</value></data>
+  <data name="Due date" xml:space="preserve"><value>تاريخ الاستحقاق</value></data>
+  <data name="Add task" xml:space="preserve"><value>إضافة مهمة</value></data>
+  <data name="Eisenhower matrix" xml:space="preserve"><value>مصفوفة أيزنهاور</value></data>
+  <data name="List" xml:space="preserve"><value>قائمة</value></data>
+  <data name="Today" xml:space="preserve"><value>اليوم</value></data>
+  <data name="Upcoming" xml:space="preserve"><value>قادمة</value></data>
+  <data name="Done" xml:space="preserve"><value>منجزة</value></data>
+  <data name="All" xml:space="preserve"><value>الكل</value></data>
+  <data name="Do first" xml:space="preserve"><value>افعلها أولاً</value></data>
+  <data name="Important · Urgent" xml:space="preserve"><value>مهم · عاجل</value></data>
+  <data name="Schedule" xml:space="preserve"><value>جدولها</value></data>
+  <data name="Important · Not urgent" xml:space="preserve"><value>مهم · غير عاجل</value></data>
+  <data name="Delegate" xml:space="preserve"><value>فوّضها</value></data>
+  <data name="Not important · Urgent" xml:space="preserve"><value>غير مهم · عاجل</value></data>
+  <data name="Eliminate" xml:space="preserve"><value>احذفها</value></data>
+  <data name="Not important · Not urgent" xml:space="preserve"><value>غير مهم · غير عاجل</value></data>
+  <data name="Focus session" xml:space="preserve"><value>جلسة تركيز</value></data>
+  <data name="Opening your session…" xml:space="preserve"><value>جارٍ فتح جلستك…</value></data>
+  <data name="Focus" xml:space="preserve"><value>تركيز</value></data>
+  <data name="Pause" xml:space="preserve"><value>إيقاف مؤقت</value></data>
+  <data name="Skip break" xml:space="preserve"><value>تخطي الاستراحة</value></data>
+  <data name="End session" xml:space="preserve"><value>إنهاء الجلسة</value></data>
+  <data name="Your focus box" xml:space="preserve"><value>صندوق تركيزك</value></data>
+  <data name="Solo" xml:space="preserve"><value>فردي</value></data>
+  <data name="Add a task to this session" xml:space="preserve"><value>أضف مهمة إلى هذه الجلسة</value></data>
+  <data name="Back to tasks" xml:space="preserve"><value>عودة إلى المهام</value></data>
+  <data name="Refresh" xml:space="preserve"><value>تحديث</value></data>
+  <data name="Sign in" xml:space="preserve"><value>تسجيل الدخول</value></data>
+  <data name="Study together · Stay focused" xml:space="preserve"><value>ادرسوا معاً · ابقوا مركزين</value></data>
+  <data name="Sign in to Focus Flow" xml:space="preserve"><value>تسجيل الدخول إلى Focus Flow</value></data>
+  <data name="Use the" xml:space="preserve"><value>استخدم</value></data>
+  <data name="email address you signed up with" xml:space="preserve"><value>عنوان البريد الذي سجلت به</value></data>
+  <data name=", or continue with your account below." xml:space="preserve"><value>، أو تابع بحسابك أدناه.</value></data>
+  <data name="Email address" xml:space="preserve"><value>البريد الإلكتروني</value></data>
+  <data name="Password" xml:space="preserve"><value>كلمة المرور</value></data>
+  <data name="Forgot password?" xml:space="preserve"><value>نسيت كلمة المرور؟</value></data>
+  <data name="Your password" xml:space="preserve"><value>كلمة المرور</value></data>
+  <data name="Show password" xml:space="preserve"><value>إظهار كلمة المرور</value></data>
+  <data name="Show" xml:space="preserve"><value>إظهار</value></data>
+  <data name="Sign In With Email" xml:space="preserve"><value>تسجيل الدخول بالبريد الإلكتروني</value></data>
+  <data name="Signing in…" xml:space="preserve"><value>جارٍ تسجيل الدخول…</value></data>
+  <data name="Resend verification email" xml:space="preserve"><value>إعادة إرسال بريد التحقق</value></data>
+  <data name="New to Focus Flow?" xml:space="preserve"><value>جديد على Focus Flow؟</value></data>
+  <data name="Create an account" xml:space="preserve"><value>إنشاء حساب</value></data>
+  <data name="Create account" xml:space="preserve"><value>إنشاء حساب</value></data>
+  <data name="Sign up with" xml:space="preserve"><value>التسجيل باستخدام</value></data>
+  <data name="Check your email" xml:space="preserve"><value>تحقق من بريدك الإلكتروني</value></data>
+  <data name="We sent a verification link to" xml:space="preserve"><value>أرسلنا رابط تحقق إلى</value></data>
+  <data name=". Open it to activate your account." xml:space="preserve"><value>. افتحه لتفعيل حسابك.</value></data>
+  <data name="Sending…" xml:space="preserve"><value>جارٍ الإرسال…</value></data>
+  <data name="Back to sign in" xml:space="preserve"><value>العودة لتسجيل الدخول</value></data>
+  <data name="Create your account" xml:space="preserve"><value>أنشئ حسابك</value></data>
+  <data name="A calmer way to plan, focus and" xml:space="preserve"><value>طريقة أهدأ للتخطيط والتركيز و</value></data>
+  <data name="study together" xml:space="preserve"><value>الدراسة معاً</value></data>
+  <data name="Creating account…" xml:space="preserve"><value>جارٍ إنشاء الحساب…</value></data>
+  <data name="Full name" xml:space="preserve"><value>الاسم الكامل</value></data>
+  <data name="Your name" xml:space="preserve"><value>اسمك</value></data>
+  <data name="At least 8 characters" xml:space="preserve"><value>8 أحرف على الأقل</value></data>
+  <data name="8+ characters with a letter and a number." xml:space="preserve"><value>8 أحرف أو أكثر مع حرف ورقم.</value></data>
+  <data name="Confirm password" xml:space="preserve"><value>تأكيد كلمة المرور</value></data>
+  <data name="Repeat your password" xml:space="preserve"><value>أعد كتابة كلمة المرور</value></data>
+  <data name="Already using Focus Flow?" xml:space="preserve"><value>تستخدم Focus Flow بالفعل؟</value></data>
+  <data name="Forgot password" xml:space="preserve"><value>نسيت كلمة المرور</value></data>
+  <data name="Check your inbox" xml:space="preserve"><value>تحقق من بريدك الوارد</value></data>
+  <data name="If" xml:space="preserve"><value>إذا كان</value></data>
+  <data name="is registered, a reset link is on its way. The link expires after one hour." xml:space="preserve"><value>مسجلاً، فرابط إعادة التعيين في طريقه. ينتهي الرابط بعد ساعة.</value></data>
+  <data name="Reset your password" xml:space="preserve"><value>أعد تعيين كلمة المرور</value></data>
+  <data name="Enter the email address you signed up with and we'll send you a reset link." xml:space="preserve"><value>أدخل البريد الذي سجلت به وسنرسل لك رابط إعادة تعيين.</value></data>
+  <data name="Send Reset Link" xml:space="preserve"><value>إرسال رابط إعادة التعيين</value></data>
+  <data name="Remembered it?" xml:space="preserve"><value>تذكرتها؟</value></data>
+  <data name="Reset password" xml:space="preserve"><value>إعادة تعيين كلمة المرور</value></data>
+  <data name="Password updated" xml:space="preserve"><value>تم تحديث كلمة المرور</value></data>
+  <data name="You can now sign in with your new password." xml:space="preserve"><value>يمكنك الآن تسجيل الدخول بكلمة المرور الجديدة.</value></data>
+  <data name="This reset link is incomplete" xml:space="preserve"><value>رابط إعادة التعيين غير مكتمل</value></data>
+  <data name="Request a fresh link and try again." xml:space="preserve"><value>اطلب رابطاً جديداً وحاول مرة أخرى.</value></data>
+  <data name="Request a New Link" xml:space="preserve"><value>طلب رابط جديد</value></data>
+  <data name="Choose a new password" xml:space="preserve"><value>اختر كلمة مرور جديدة</value></data>
+  <data name="Make it strong and different from your old one." xml:space="preserve"><value>اجعلها قوية ومختلفة عن القديمة.</value></data>
+  <data name="New password" xml:space="preserve"><value>كلمة المرور الجديدة</value></data>
+  <data name="Confirm new password" xml:space="preserve"><value>تأكيد كلمة المرور الجديدة</value></data>
+  <data name="Repeat the new password" xml:space="preserve"><value>أعد كتابة كلمة المرور الجديدة</value></data>
+  <data name="Save New Password" xml:space="preserve"><value>حفظ كلمة المرور الجديدة</value></data>
+  <data name="Saving…" xml:space="preserve"><value>جارٍ الحفظ…</value></data>
+  <data name="Verify email" xml:space="preserve"><value>تحقق من البريد</value></data>
+  <data name="Email verified" xml:space="preserve"><value>تم التحقق من البريد</value></data>
+  <data name="Your account is ready. Sign in and start your first focus session." xml:space="preserve"><value>حسابك جاهز. سجل الدخول وابدأ أول جلسة تركيز.</value></data>
+  <data name="Continue to Sign In" xml:space="preserve"><value>المتابعة لتسجيل الدخول</value></data>
+  <data name="Confirm your email" xml:space="preserve"><value>أكد بريدك الإلكتروني</value></data>
+  <data name="Click the button below to finish verifying this address. The link can only be used once." xml:space="preserve"><value>اضغط الزر أدناه لإكمال التحقق من هذا العنوان. يمكن استخدام الرابط مرة واحدة فقط.</value></data>
+  <data name="This link is invalid or expired" xml:space="preserve"><value>هذا الرابط غير صالح أو منتهٍ</value></data>
+  <data name="Verification links can only be used once and expire after 24 hours." xml:space="preserve"><value>روابط التحقق تُستخدم مرة واحدة وتنتهي بعد 24 ساعة.</value></data>
+  <data name="Send a New Link" xml:space="preserve"><value>إرسال رابط جديد</value></data>
+  <data name="Keep your notes, slides and references in one calm place." xml:space="preserve"><value>احفظ ملاحظاتك وشرائحك ومراجعك في مكان هادئ واحد.</value></data>
+  <data name="Add item" xml:space="preserve"><value>إضافة عنصر</value></data>
+  <data name="Loading your library…" xml:space="preserve"><value>جارٍ تحميل مكتبتك…</value></data>
+  <data name="Get study report" xml:space="preserve"><value>احصل على تقرير الدراسة</value></data>
+  <data name="Opening your library…" xml:space="preserve"><value>جارٍ فتح مكتبتك…</value></data>
+  <data name="Friends &amp; messages" xml:space="preserve"><value>الأصدقاء والرسائل</value></data>
+  <data name="Add people by nickname or user id and chat privately." xml:space="preserve"><value>أضف أشخاصاً بالاسم أو المعرّف وتحدث معهم بشكل خاص.</value></data>
+  <data name="Profile" xml:space="preserve"><value>الملف الشخصي</value></data>
+  <data name="Your account, your pace." xml:space="preserve"><value>حسابك، وتيرتك.</value></data>
+  <data name="Admin console" xml:space="preserve"><value>لوحة الإدارة</value></data>
+  <data name="Log out" xml:space="preserve"><value>تسجيل الخروج</value></data>
+  <data name="Loading your profile…" xml:space="preserve"><value>جارٍ تحميل ملفك…</value></data>
+  <data name="Change picture" xml:space="preserve"><value>تغيير الصورة</value></data>
+  <data name="PNG or JPG, up to 2 MB." xml:space="preserve"><value>PNG أو JPG، حتى 2 ميغابايت.</value></data>
+  <data name="Your ID" xml:space="preserve"><value>معرّفك</value></data>
+  <data name="Share your ID or friend link. Anyone who has it can send you a friend request in one tap." xml:space="preserve"><value>شارك معرّفك أو رابط الصداقة. من يملكه يمكنه إرسال طلب صداقة بنقرة واحدة.</value></data>
+  <data name="Copy ID" xml:space="preserve"><value>نسخ المعرّف</value></data>
+  <data name="Copy friend link" xml:space="preserve"><value>نسخ رابط الصداقة</value></data>
+  <data name="Add a friend by ID" xml:space="preserve"><value>إضافة صديق بالمعرّف</value></data>
+  <data name="Account details" xml:space="preserve"><value>تفاصيل الحساب</value></data>
+  <data name="Email" xml:space="preserve"><value>البريد الإلكتروني</value></data>
+  <data name="Email changes are not available yet." xml:space="preserve"><value>تغيير البريد غير متاح بعد.</value></data>
+  <data name="Email notifications" xml:space="preserve"><value>إشعارات البريد</value></data>
+  <data name="Save changes" xml:space="preserve"><value>حفظ التغييرات</value></data>
+  <data name="Preferences" xml:space="preserve"><value>التفضيلات</value></data>
+  <data name="Appearance and language, saved on this device." xml:space="preserve"><value>المظهر واللغة، محفوظان على هذا الجهاز.</value></data>
+  <data name="Personal" xml:space="preserve"><value>شخصي</value></data>
+  <data name="Appearance" xml:space="preserve"><value>المظهر</value></data>
+  <data name="Choose the workspace light or dark look." xml:space="preserve"><value>اختر مظهر مساحة العمل الفاتح أو الداكن.</value></data>
+  <data name="Light" xml:space="preserve"><value>فاتح</value></data>
+  <data name="Dark" xml:space="preserve"><value>داكن</value></data>
+  <data name="Language" xml:space="preserve"><value>اللغة</value></data>
+  <data name="Switch the whole workspace between English and Arabic." xml:space="preserve"><value>بدّل مساحة العمل بالكامل بين الإنجليزية والعربية.</value></data>
+  <data name="English" xml:space="preserve"><value>الإنجليزية</value></data>
+  <data name="Change password" xml:space="preserve"><value>تغيير كلمة المرور</value></data>
+  <data name="Current password" xml:space="preserve"><value>كلمة المرور الحالية</value></data>
+  <data name="At least 8 characters with a letter and a number." xml:space="preserve"><value>8 أحرف على الأقل مع حرف ورقم.</value></data>
+  <data name="Update password" xml:space="preserve"><value>تحديث كلمة المرور</value></data>
+  <data name="Danger zone" xml:space="preserve"><value>منطقة الخطر</value></data>
+  <data name="Deleting your account removes your tasks, library, teams and focus history. This cannot be undone." xml:space="preserve"><value>حذف حسابك يزيل مهامك ومكتبتك وفرقك وسجل التركيز. لا يمكن التراجع عن ذلك.</value></data>
+  <data name="Delete account" xml:space="preserve"><value>حذف الحساب</value></data>
+  <data name="Session room" xml:space="preserve"><value>غرفة الجلسة</value></data>
+  <data name="Reconnecting… your timer keeps running on the server." xml:space="preserve"><value>جارٍ إعادة الاتصال… مؤقتك يستمر على الخادم.</value></data>
+  <data name="Joining the session…" xml:space="preserve"><value>جارٍ الانضمام إلى الجلسة…</value></data>
+  <data name="← Back to team" xml:space="preserve"><value>← العودة إلى الفريق</value></data>
+  <data name="Hide chat" xml:space="preserve"><value>إخفاء الدردشة</value></data>
+  <data name="Pomodoro" xml:space="preserve"><value>بومودورو</value></data>
+  <data name="Focus boxes" xml:space="preserve"><value>صناديق التركيز</value></data>
+  <data name="Shared team box" xml:space="preserve"><value>صندوق الفريق المشترك</value></data>
+  <data name="Everyone can add, tick and edit these tasks." xml:space="preserve"><value>يمكن للجميع إضافة هذه المهام وتحديدها وتعديلها.</value></data>
+  <data name="Add a shared task" xml:space="preserve"><value>إضافة مهمة مشتركة</value></data>
+  <data name="Shared task title" xml:space="preserve"><value>عنوان المهمة المشتركة</value></data>
+  <data name="Leave session" xml:space="preserve"><value>مغادرة الجلسة</value></data>
+  <data name="Close session" xml:space="preserve"><value>إنهاء الجلسة</value></data>
+  <data name="Session chat" xml:space="preserve"><value>دردشة الجلسة</value></data>
+  <data name="Live" xml:space="preserve"><value>مباشر</value></data>
+  <data name="Write a message…" xml:space="preserve"><value>اكتب رسالة…</value></data>
+  <data name="Message" xml:space="preserve"><value>رسالة</value></data>
+  <data name="Send" xml:space="preserve"><value>إرسال</value></data>
+  <data name="Team room" xml:space="preserve"><value>غرفة الفريق</value></data>
+  <data name="Opening the team room…" xml:space="preserve"><value>جارٍ فتح غرفة الفريق…</value></data>
+  <data name="← All teams" xml:space="preserve"><value>← كل الفرق</value></data>
+  <data name="Team" xml:space="preserve"><value>الفريق</value></data>
+  <data name="Enter Session" xml:space="preserve"><value>دخول الجلسة</value></data>
+  <data name="Start Session" xml:space="preserve"><value>بدء الجلسة</value></data>
+  <data name="Leave Team" xml:space="preserve"><value>مغادرة الفريق</value></data>
+  <data name="Members" xml:space="preserve"><value>الأعضاء</value></data>
+  <data name="Chat" xml:space="preserve"><value>الدردشة</value></data>
+  <data name="Shared tasks" xml:space="preserve"><value>المهام المشتركة</value></data>
+  <data name="Members &amp; leaderboard" xml:space="preserve"><value>الأعضاء ولوحة الصدارة</value></data>
+  <data name="Community" xml:space="preserve"><value>المجتمع</value></data>
+  <data name="Text channels, threads, voice rooms, screen sharing, friends and private messages for this team." xml:space="preserve"><value>قنوات نصية ومحادثات فرعية وغرف صوتية ومشاركة شاشة وأصدقاء ورسائل خاصة لهذا الفريق.</value></data>
+  <data name="Open team chat" xml:space="preserve"><value>فتح دردشة الفريق</value></data>
+  <data name="Teams" xml:space="preserve"><value>الفرق</value></data>
+  <data name="Opening your workspace…" xml:space="preserve"><value>جارٍ فتح مساحة عملك…</value></data>
+  <data name="Your study workspace" xml:space="preserve"><value>مساحة عمل دراستك</value></data>
+  <data name="Teams work like Slack workspaces: channels for chat, voice huddles, threads, direct messages and shared focus sessions." xml:space="preserve"><value>تعمل الفرق مثل مساحات Slack: قنوات للدردشة ومكالمات صوتية ومحادثات فرعية ورسائل مباشرة وجلسات تركيز مشتركة.</value></data>
+  <data name="Create a team" xml:space="preserve"><value>إنشاء فريق</value></data>
+  <data name="Join a team" xml:space="preserve"><value>الانضمام إلى فريق</value></data>
+  <data name="Team menu" xml:space="preserve"><value>قائمة الفريق</value></data>
+  <data name="Create" xml:space="preserve"><value>إنشاء</value></data>
+  <data name="Search this team" xml:space="preserve"><value>ابحث في هذا الفريق</value></data>
+  <data name="Spam protection" xml:space="preserve"><value>الحماية من الرسائل المزعجة</value></data>
+  <data name="Direct messages" xml:space="preserve"><value>الرسائل المباشرة</value></data>
+  <data name="Messages" xml:space="preserve"><value>الرسائل</value></data>
+  <data name="Show channels" xml:space="preserve"><value>إظهار القنوات</value></data>
+  <data name="Show members" xml:space="preserve"><value>إظهار الأعضاء</value></data>
+  <data name="Threads" xml:space="preserve"><value>المحادثات الفرعية</value></data>
+  <data name="AI recap" xml:space="preserve"><value>ملخص AI</value></data>
+  <data name="My report" xml:space="preserve"><value>تقريري</value></data>
+  <data name="Huddle" xml:space="preserve"><value>مكالمة صوتية</value></data>
+  <data name="Thread" xml:space="preserve"><value>محادثة</value></data>
+  <data name="Archive" xml:space="preserve"><value>أرشفة</value></data>
+  <data name="Close thread" xml:space="preserve"><value>إغلاق المحادثة</value></data>
+  <data name="High" xml:space="preserve"><value>عالية</value></data>
+  <data name="Medium" xml:space="preserve"><value>متوسطة</value></data>
+  <data name="Low" xml:space="preserve"><value>منخفضة</value></data>
+  <data name="AI recap of this channel" xml:space="preserve"><value>ملخص AI لهذه القناة</value></data>
+  <data name="AI report on your own messages" xml:space="preserve"><value>تقرير AI عن رسائلك</value></data>
+  <data name="Sign in with" xml:space="preserve"><value>تسجيل الدخول باستخدام</value></data>
+  <data name="OR" xml:space="preserve"><value>أو</value></data>
+  <data name="Study together. Stay focused." xml:space="preserve"><value>ادرسوا معاً. ابقوا مركزين.</value></data>
+</root>
