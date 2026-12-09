@@ -1,51 +1,65 @@
 @page "/login"
 @model FocusFlow.PL.Pages.Auth.LoginModel
 @{
-    ViewData["Title"] = "Sign in";
+    ViewData["Title"] = Localizer["Sign in"].Value;
 }
 
-<h1 class="sl-h1">Sign in to Focus Flow</h1>
-<p class="sl-sub">Use the <strong>email address you signed up with</strong>, or continue with your account below.</p>
-
-@if (!string.IsNullOrEmpty(Model.Notice))
-{
-  <div class="sl-alert info" role="status">@Model.Notice</div>
-}
-@if (!string.IsNullOrEmpty(Model.ErrorMessage))
-{
-  <div class="sl-alert error" role="alert">@Model.ErrorMessage</div>
-}
-
-<partial name="_OAuthButtons" />
-
-<form method="post" class="auth-form sl-form" data-loading-text="Signing in…">
-  <input type="hidden" name="next" value="@Model.ReturnUrl" />
-  <div asp-validation-summary="ModelOnly" class="sl-error" role="alert"></div>
-
-  <div class="sl-field">
-    <label asp-for="Input.Email">Email address</label>
-    <input asp-for="Input.Email" class="sl-input" type="email" autocomplete="email" placeholder="name@example.com" autofocus />
-    <span asp-validation-for="Input.Email" class="sl-error"></span>
+<div class="login-anim" id="login-anim">
+  <div class="login-orbs" aria-hidden="true">
+    <span class="login-orb orb-1"></span>
+    <span class="login-orb orb-2"></span>
+    <span class="login-orb orb-3"></span>
   </div>
 
-  <div class="sl-field">
-    <div class="sl-label-row">
-      <label asp-for="Input.Password">Password</label>
-      <a href="/forgot-password">Forgot password?</a>
-    </div>
-    <div class="input-wrap">
-      <input asp-for="Input.Password" class="sl-input" type="password" autocomplete="current-password" placeholder="Your password" />
-      <button type="button" class="reveal" data-toggle-password aria-pressed="false" aria-label="Show password">Show</button>
-    </div>
-    <span asp-validation-for="Input.Password" class="sl-error"></span>
-  </div>
+  <p class="login-badge">@Localizer["Study together · Stay focused"]</p>
+  <h1 class="sl-h1">@Localizer["Sign in to Focus Flow"]</h1>
+  <p class="sl-sub">@Localizer["Use the"] <strong>@Localizer["email address you signed up with"]</strong>@Localizer[", or continue with your account below."]</p>
 
-  <button class="sl-btn" type="submit">Sign In With Email</button>
-
-  @if (Model.ShowResend)
+  @if (!string.IsNullOrEmpty(Model.Notice))
   {
-    <button class="sl-btn secondary" type="submit" asp-page-handler="resend" formnovalidate>Resend verification email</button>
+    <div class="sl-alert info" role="status">@Model.Notice</div>
   }
-</form>
+  @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+  {
+    <div class="sl-alert error" role="alert">@Model.ErrorMessage</div>
+  }
 
-<p class="sl-note">New to Focus Flow? <a href="/register">Create an account</a></p>
+  <partial name="_OAuthButtons" />
+
+  <form method="post" class="auth-form sl-form" data-loading-text="@Localizer["Signing in…"]">
+    <input type="hidden" name="next" value="@Model.ReturnUrl" />
+    <div asp-validation-summary="ModelOnly" class="sl-error" role="alert"></div>
+
+    <div class="sl-field">
+      <label asp-for="Input.Email">@Localizer["Email address"]</label>
+      <input asp-for="Input.Email" class="sl-input" type="email" autocomplete="email" placeholder="name@example.com" autofocus />
+      <span asp-validation-for="Input.Email" class="sl-error"></span>
+    </div>
+
+    <div class="sl-field">
+      <div class="sl-label-row">
+        <label asp-for="Input.Password">@Localizer["Password"]</label>
+        <a href="/forgot-password">@Localizer["Forgot password?"]</a>
+      </div>
+      <div class="input-wrap">
+        <input asp-for="Input.Password" class="sl-input" type="password" autocomplete="current-password" placeholder="@Localizer["Your password"]" />
+        <button type="button" class="reveal" data-toggle-password aria-pressed="false" aria-label="@Localizer["Show password"]">@Localizer["Show"]</button>
+      </div>
+      <span asp-validation-for="Input.Password" class="sl-error"></span>
+    </div>
+
+    <button class="sl-btn login-cta" type="submit">@Localizer["Sign In With Email"]</button>
+
+    @if (Model.ShowResend)
+    {
+      <button class="sl-btn secondary" type="submit" asp-page-handler="resend" formnovalidate>@Localizer["Resend verification email"]</button>
+    }
+  </form>
+
+  <p class="sl-note">@Localizer["New to Focus Flow?"] <a href="/register">@Localizer["Create an account"]</a></p>
+</div>
+
+@section Scripts {
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="~/js/auth-login.js" asp-append-version="true" defer></script>
+}

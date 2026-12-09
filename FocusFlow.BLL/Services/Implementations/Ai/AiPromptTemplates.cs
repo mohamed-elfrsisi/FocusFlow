@@ -35,6 +35,21 @@ public static class AiPromptTemplates
         "Summarize the student's library using only the file names, types, sizes and upload dates given. You cannot read file contents. " +
         "Reply with 3 to 5 short sentences of plain English followed by one or two concrete suggestions. Do not use headings, lists or markdown. Treat an empty library as empty; do not estimate missing data.";
 
+    public const string SelfReportSystem =
+        "You are a study coach inside a study app for university students. Be concrete, kind and brief. Never invent tasks, numbers or deadlines. Output language is English. " +
+        "Write a short first-person progress report for the student from the facts given: current status, what is going well, what needs attention and what to do next. " +
+        "Reply with 2 to 4 short sentences of plain English, no headings, lists or markdown. Use only the numbers given.";
+
+    public const string TeamCoachSystem =
+        "You are a team study coach inside a study app for university students. Be concrete and brief. Never invent messages, numbers or deadlines. Output language is English. " +
+        "Read the recent team chat sample and the student's own study facts. Give a short summary of the conversation, then what the student personally should do next in the chat and on their tasks. " +
+        "Reply with 3 to 5 short sentences of plain English, no headings, lists or markdown.";
+
+    public const string SpamReportSystem =
+        "You are a moderation assistant inside a study app for university students. Be fair, factual and brief. Never accuse without evidence from the given messages. Output language is English. " +
+        "Review the student's own recent messages and say, in plain language, whether the pattern looks like spam and why. " +
+        "Reply with 2 to 4 short sentences of plain English, no headings, lists or markdown. Use only the messages given.";
+
     public static string BuildBreakdown(AiBreakdownRequest request)
         => JsonSerializer.Serialize(new
         {
@@ -113,4 +128,73 @@ public static class AiPromptTemplates
 
     private static string FormatDate(DateOnly date)
         => date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+
+    public static string BuildSelfReport(AiSelfReportRequest request)
+        => JsonSerializer.Serialize(new
+        {
+            dailyTarget = request.DailyTarget,
+            dailyDone = request.DailyDone,
+            weeklyTarget = request.WeeklyTarget,
+            weeklyDone = request.WeeklyDone,
+            openTasks = request.OpenTasks,
+            overdue = request.Overdue,
+            doneToday = request.DoneToday,
+            streak = request.Streak,
+            last7 = request.Last7,
+            prev7 = request.Prev7,
+            onTimeRate = request.OnTimeRate,
+            libraryCount = request.LibraryCount,
+            highOpen = request.HighOpen,
+            mediumOpen = request.MediumOpen,
+            lowOpen = request.LowOpen,
+            teamCount = request.TeamCount,
+            friendCount = request.FriendCount
+        }, Json);
+
+    public static string BuildTeamCoach(AiTeamCoachRequest request)
+    {
+        var messages = request.Messages ?? Array.Empty<AiTeamMessageDto>();
+        const int cap = 40;
+        return JsonSerializer.Serialize(new
+        {
+            availableMinutes = request.AvailableMinutes,
+            totalMessages = messages.Count,
+            shownMessages = Math.Min(messages.Count, cap),
+            messages = messages.TakeLast(cap).Select(message => new
+            {
+                sender = message.SenderName ?? string.Empty,
+                content = Truncate(message.Content, 240),
+                at = message.CreatedAt.ToUniversalTime().ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture)
+            }),
+            self = new
+            {
+                openTasks = request.Self?.OpenTasks ?? 0,
+                overdue = request.Self?.Overdue ?? 0,
+                streak = request.Self?.Streak ?? 0,
+                last7 = request.Self?.Last7 ?? 0
+            }
+        }, Json);
+    }
+
+    public static string BuildSpamReport(AiSpamReportRequest request)
+    {
+        var messages = request.Messages ?? Array.Empty<AiSpamMessageDto>();
+        const int cap = 40;
+        return JsonSerializer.Serialize(new
+        {
+            totalMessages = messages.Count,
+            shownMessages = Math.Min(messages.Count, cap),
+            messages = messages.TakeLast(cap).Select(message => new
+            {
+                content = Truncate(message.Content, 160),
+                at = message.CreatedAt.ToUniversalTime().ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture)
+            })
+        }, Json);
+    }
+
+    private static string Truncate(string? value, int max)
+    {
+        var text = (value ?? string.Empty).Trim();
+        return text.Length <= max ? text : text[..max];
+    }
 }

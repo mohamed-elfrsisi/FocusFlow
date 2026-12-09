@@ -1002,6 +1002,7 @@
     },
     setLanguage(lang) {
       if (window.FocusFlowI18n) window.FocusFlowI18n.applyLang(lang === "ar" ? "ar" : "en");
+      location.reload();
     },
     get currentUser() { return currentUser; },
     get teamConnection() { return teamConnection; }

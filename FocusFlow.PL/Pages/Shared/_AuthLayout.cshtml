@@ -3,7 +3,7 @@
     var altLogin = ViewData["AuthAlt"] as string == "login";
 }
 <!doctype html>
-<html lang="en">
+<html lang="@CultureInfo.CurrentUICulture.TwoLetterISOLanguageName" dir="@(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar" ? "rtl" : "ltr")">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -20,11 +20,11 @@
     <p class="sl-top-alt">
       @if (altLogin)
       {
-        <span>Already using Focus Flow?</span> <a href="/login">Sign in</a>
+        <span>@Localizer["Already using Focus Flow?"]</span> <a href="/login">@Localizer["Sign in"]</a>
       }
       else
       {
-        <span>New to Focus Flow?</span> <a href="/register">Create an account</a>
+        <span>@Localizer["New to Focus Flow?"]</span> <a href="/register">@Localizer["Create an account"]</a>
       }
     </p>
   </header>
@@ -38,7 +38,7 @@
   <footer class="sl-foot">
     <span>&copy; Focus Flow</span>
     <span class="sl-foot-sep" aria-hidden="true">·</span>
-    <span>Study together. Stay focused.</span>
+    <span>@Localizer["Study together. Stay focused."]</span>
   </footer>
 
   <script src="/js/auth-pages.js" defer></script>

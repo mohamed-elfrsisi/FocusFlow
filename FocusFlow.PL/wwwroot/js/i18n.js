@@ -41,10 +41,18 @@
     "Good morning": "صباح الخير",
     "Good afternoon": "مساء الخير",
     "Good evening": "مساء الخير",
-    "Up next": "التالي",
+    "Do first": "افعلها أولاً",
+    "Schedule": "جدولها",
+    "Delegate": "فوّضها",
+    "Eliminate": "احذفها",
+    "Important · Urgent": "مهم · عاجل",
+    "Important · Not urgent": "مهم · غير عاجل",
+    "Not important · Urgent": "غير مهم · عاجل",
+    "Not important · Not urgent": "غير مهم · غير عاجل",
+    "Nothing left to plan": "لا شيء متبقٍ للتخطيط",
+    "Nothing here.": "لا شيء هنا.",
+    "Add a task above and it will land in the right quadrant.": "أضف مهمة أعلاه وستظهر في الربع المناسب.",
     "This week": "هذا الأسبوع",
-    "Last 12 weeks": "آخر 12 أسبوعًا",
-    "My teams": "فرقي",
     "People": "الأشخاص",
     "Get started": "ابدأ من هنا",
     "Open tasks": "المهام المفتوحة",
@@ -783,11 +791,9 @@
     "Daily": "يومي",
     "Weekly": "أسبوعي",
     "This week": "هذا الأسبوع",
-    "Tasks finished per day": "المهام المنجزة يومياً",
     "No finished tasks yet this week. A small start counts.": "لا توجد مهام منجزة هذا الأسبوع بعد. البداية الصغيرة تصنع فارقاً.",
     "Daily goal": "الهدف اليومي",
     "Weekly goal": "الهدف الأسبوعي",
-    "My teams": "فرقي",
     "Your completed tasks per team": "مهامك المكتملة لكل فريق",
     "You are not in any team yet.": "لست عضواً في أي فريق بعد.",
     "Today's tasks": "مهام اليوم",
@@ -804,7 +810,6 @@
     "Tasks you want to finish this week.": "المهام التي تريد إنجازها هذا الأسبوع.",
     "Goals updated.": "تم تحديث الأهداف.",
     "Tasks — Focus Flow": "المهام — Focus Flow",
-    "Plan the day, then give it your full attention.": "خطّط ليومك، ثم امنحه كامل تركيزك.",
     "High": "عالية",
     "Medium": "متوسطة",
     "Low": "منخفضة",
@@ -826,13 +831,10 @@
     "Normal clock": "ساعة عادية",
     "A simple count-up timer with no breaks.": "مؤقت تصاعدي بسيط بدون استراحات.",
     "Focus session — Focus Flow": "جلسة تركيز — Focus Flow",
-    "Opening your session…": "جارٍ فتح الجلسة…",
     "Pause": "إيقاف مؤقت",
     "Resume": "استئناف",
-    "Skip break": "تخطي الاستراحة",
     "Your box is empty": "صندوقك فارغ",
     "Add a task below to start ticking things off.": "أضف مهمة بالأسفل لتبدأ في إنجازها.",
-    "Your focus box": "صندوق التركيز",
     "Solo": "فردي",
     "Back to tasks": "العودة للمهام",
     "Refresh": "تحديث",
@@ -900,7 +902,18 @@
   var translating = false;
   var timer = null;
 
+  function readCookie(name) {
+    var match = document.cookie.match(new RegExp("(?:^|; )" + name + "=([^;]*)"));
+    return match ? decodeURIComponent(match[1]) : null;
+  }
+
+  function setLangCookie(lang) {
+    document.cookie = "ff_lang=" + lang + "; path=/; max-age=31536000; SameSite=Lax";
+  }
+
   function getLang() {
+    var cookie = readCookie("ff_lang");
+    if (cookie === "ar" || cookie === "en") return cookie;
     try { return localStorage.getItem("ff_lang") === "ar" ? "ar" : "en"; } catch (e) { return "en"; }
   }
 
@@ -1102,6 +1115,7 @@
   function applyLang(lang) {
     var safe = lang === "ar" ? "ar" : "en";
     try { localStorage.setItem("ff_lang", safe); } catch (e) {}
+    setLangCookie(safe);
     document.documentElement.lang = safe;
     document.documentElement.dir = safe === "ar" ? "rtl" : "ltr";
     translateTextNodes(document.body, safe);
@@ -1116,7 +1130,9 @@
   }
 
   function toggleLang() {
-    applyLang(getLang() === "ar" ? "en" : "ar");
+    var next = getLang() === "ar" ? "en" : "ar";
+    applyLang(next);
+    location.reload();
   }
 
   window.FocusFlowI18n = {
