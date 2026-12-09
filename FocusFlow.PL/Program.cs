@@ -2,18 +2,54 @@ using System.Globalization;
 using System.Threading.RateLimiting;
 using FocusFlow.BLL.Services.Implementations.Ai;
 using FocusFlow.PL.Localization;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Http.Features;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Localization;
 using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// ---------------------------------------------------------------------------
+// Logging
+// ---------------------------------------------------------------------------
 builder.Host.UseSerilog((context, services, configuration) => configuration
     .ReadFrom.Configuration(context.Configuration)
     .Enrich.FromLogContext()
     .WriteTo.Console()
-    .WriteTo.File("logs/focusflow-.log", rollingInterval: RollingInterval.Day));
+    .WriteTo.File(
+        Path.Combine(context.HostingEnvironment.ContentRootPath, "logs", "focusflow-.log"),
+        rollingInterval: RollingInterval.Day,
+        retainedFileCountLimit: 7));
 
+// ---------------------------------------------------------------------------
+// Data Protection
+// Keys are persisted to disk so that OAuth state/correlation cookies and auth
+// cookies survive app pool recycles and restarts on IIS. Without this you get
+// "Correlation failed" / "The oauth state was missing or invalid" in production.
+// IMPORTANT: do NOT delete App_Data when re-deploying.
+// ---------------------------------------------------------------------------
+var keysPath = Path.Combine(builder.Environment.ContentRootPath, "App_Data", "keys");
+Directory.CreateDirectory(keysPath);
+builder.Services.AddDataProtection()
+    .SetApplicationName("FocusFlow")
+    .PersistKeysToFileSystem(new DirectoryInfo(keysPath));
+
+// ---------------------------------------------------------------------------
+// Forwarded headers (IIS / reverse proxy)
+// Makes Request.Scheme = https and the correct client IP, so the OAuth
+// redirect_uri is generated as https://your-site.runasp.net/... and not http://
+// ---------------------------------------------------------------------------
+builder.Services.Configure<ForwardedHeadersOptions>(options =>
+{
+    options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+    options.KnownIPNetworks.Clear();
+    options.KnownProxies.Clear();
+});
+
+// ---------------------------------------------------------------------------
+// Application services
+// ---------------------------------------------------------------------------
 builder.Services.AddBusinessLayer(builder.Configuration, builder.Environment, builder.Environment.ContentRootPath);
 builder.Services.AddSingleton<IRealtimeNotifier, SignalRRealtimeNotifier>();
 builder.Services.AddSingleton<ICommunityNotifier, SignalRCommunityNotifier>();
@@ -49,6 +85,7 @@ builder.Services.Configure<RequestLocalizationOptions>(options =>
     options.SupportedUICultures = new[] { english, arabic };
     options.RequestCultureProviders.Insert(0, new FfCookieRequestCultureProvider());
 });
+
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
     {
@@ -76,6 +113,9 @@ builder.Services.AddControllers()
         };
     });
 
+// ---------------------------------------------------------------------------
+// CORS - App:BaseUrl MUST be your real https site URL in production
+// ---------------------------------------------------------------------------
 var appOrigin = builder.Configuration["App:BaseUrl"] ?? "http://localhost:5080";
 if (Uri.TryCreate(appOrigin, UriKind.Absolute, out var appUri))
 {
@@ -91,6 +131,9 @@ builder.Services.AddCors(options =>
         .AllowCredentials());
 });
 
+// ---------------------------------------------------------------------------
+// Rate limiting
+// ---------------------------------------------------------------------------
 builder.Services.AddRateLimiter(options =>
 {
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
@@ -129,6 +172,13 @@ builder.Services.Configure<FormOptions>(options =>
 });
 
 var app = builder.Build();
+
+// ---------------------------------------------------------------------------
+// Pipeline
+// ---------------------------------------------------------------------------
+
+// Must be FIRST so everything after it sees the real scheme (https) and client IP.
+app.UseForwardedHeaders();
 
 app.UseSerilogRequestLogging();
 app.UseResponseCompression();
@@ -211,11 +261,21 @@ app.MapGet("/health", async (IUnitOfWork uow, CancellationToken cancellationToke
         }, statusCode: StatusCodes.Status503ServiceUnavailable);
     }
 });
+
 app.MapHub<TeamHub>("/hubs/team");
 app.MapHub<SessionHub>("/hubs/session");
 app.MapHub<CommunityHub>("/hubs/community");
 
-await AdminSeeder.SeedAsync(app.Services);
+// A seeding failure (e.g. database unreachable) must not crash the whole site
+// with HTTP 500.30; log it and keep the app running so /health and logs work.
+try
+{
+    await AdminSeeder.SeedAsync(app.Services);
+}
+catch (System.Exception ex)
+{
+    app.Logger.LogError(ex, "Admin seeding failed. The app will continue to start.");
+}
 
 app.Run();
 
