@@ -1,0 +1,87 @@
+@{
+    var title = ViewData["Title"] as string ?? "Admin";
+}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>@title · Focus Flow</title>
+  <partial name="_Favicons" />
+  <link rel="stylesheet" href="/css/site.css" asp-append-version="true">
+  <link rel="stylesheet" href="/css/aubergine.css" asp-append-version="true">
+</head>
+<body class="admin-body" data-admin-shell="simple">
+  <partial name="_AdminIconSprite" />
+  <div class="admin-app">
+    <aside class="admin-sidebar" id="admin-sidebar" aria-label="Admin navigation">
+      <div class="admin-brand">
+        <div><strong>Focus Flow</strong><small>Admin Console</small></div>
+        <button class="admin-sidebar-close" type="button" id="admin-sidebar-close" aria-label="Close navigation"><svg class="icon"><use href="#i-close"></use></svg></button>
+      </div>
+
+      <nav class="admin-nav">
+        <p class="admin-nav-label">Workspace</p>
+        <a class="admin-nav-link" href="/admin#overview"><svg class="icon"><use href="#i-dashboard"></use></svg><span>Overview</span></a>
+        <a class="admin-nav-link" href="/admin#users"><svg class="icon"><use href="#i-users"></use></svg><span>Users</span></a>
+        <a class="admin-nav-link" href="/admin#teams"><svg class="icon"><use href="#i-teams"></use></svg><span>Teams</span></a>
+
+        <p class="admin-nav-label">Trust &amp; safety</p>
+        <a class="admin-nav-link" href="/admin#reports"><svg class="icon"><use href="#i-flag"></use></svg><span>Reports</span></a>
+        <a class="admin-nav-link" href="/admin#warnings"><svg class="icon"><use href="#i-warning"></use></svg><span>Warnings</span></a>
+        <a class="admin-nav-link" href="/admin#restrictions"><svg class="icon"><use href="#i-lock"></use></svg><span>Restrictions</span></a>
+        <a class="admin-nav-link" href="/admin#appeals"><svg class="icon"><use href="#i-gavel"></use></svg><span>Appeals</span></a>
+
+        <p class="admin-nav-label">Intelligence</p>
+        <a class="admin-nav-link" href="/admin#analytics"><svg class="icon"><use href="#i-chart"></use></svg><span>Analytics</span></a>
+        <a class="admin-nav-link active" href="/admin/audience" aria-current="page"><svg class="icon"><use href="#i-chart"></use></svg><span>Audience</span></a>
+        <a class="admin-nav-link" href="/admin#performance"><svg class="icon"><use href="#i-pulse"></use></svg><span>Performance</span></a>
+        <a class="admin-nav-link" href="/admin#audit"><svg class="icon"><use href="#i-list"></use></svg><span>Activity log</span></a>
+
+        <p class="admin-nav-label">System</p>
+        <a class="admin-nav-link" href="/admin#health"><svg class="icon"><use href="#i-health"></use></svg><span>System health</span></a>
+        <a class="admin-nav-link" href="/admin#settings"><svg class="icon"><use href="#i-settings"></use></svg><span>Settings</span></a>
+      </nav>
+
+      <div class="admin-sidebar-foot">
+        <div class="admin-identity">
+          <span class="admin-avatar">A</span>
+          <div><strong>Administrator</strong><small>Audience intelligence</small></div>
+        </div>
+        <a class="admin-exit" href="/admin">Back to console</a>
+        <a class="admin-exit" href="/dashboard">Back to workspace</a>
+      </div>
+    </aside>
+
+    <div class="admin-workspace">
+      <header class="admin-topbar">
+        <button class="admin-menu-btn" type="button" id="admin-menu-btn" aria-label="Open navigation"><svg class="icon"><use href="#i-menu"></use></svg></button>
+        <div class="admin-heading">
+          <p class="admin-eyebrow">Admin console</p>
+          <h1>@title</h1>
+        </div>
+        <div class="admin-topbar-actions">
+          <button class="admin-icon-pill" type="button" id="admin-lang-toggle" data-admin-lang-toggle data-ff-lang-toggle title="Switch language">
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span data-lang-label>AR</span>
+          </button>
+          <button class="admin-icon-pill" type="button" id="admin-theme-toggle" data-admin-theme-toggle title="Toggle Light / Dark theme">
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            <span id="admin-theme-label">Light</span>
+          </button>
+          <a class="admin-icon-btn" href="/admin" aria-label="Back to console" title="Back to console"><svg class="icon"><use href="#i-dashboard"></use></svg></a>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        @RenderBody()
+      </main>
+    </div>
+  </div>
+  <div class="admin-backdrop" id="admin-backdrop" hidden></div>
+
+  <script src="/js/i18n.js" asp-append-version="true" defer></script>
+  <script src="/js/theme-sync.js" asp-append-version="true" defer></script>
+  <script src="/js/admin-shell.js" asp-append-version="true" defer></script>
+</body>
+</html>

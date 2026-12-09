@@ -1,0 +1,62 @@
+@page "/focus"
+@{
+    ViewData["Title"] = "Focus session";
+    ViewData["Page"] = "focus";
+    ViewData["SignalR"] = true;
+}
+
+<main class="container page">
+    <div class="focus-wrap">
+      <div id="session-loading" class="loading-center"><span class="spinner" aria-hidden="true"></span><span>Opening your session…</span></div>
+
+      <div id="session-content" hidden>
+        <section class="timer-card" aria-labelledby="timer-heading">
+          <div class="timer-phase" id="timer-phase">Focus</div>
+          <h1 class="timer-value" id="timer-value" aria-live="polite">25:00</h1>
+          <p class="timer-sub" id="timer-sub">Pomodoro · focus cycle 1 of 4</p>
+          <div class="timer-actions">
+            <button class="btn" type="button" id="timer-toggle">Pause</button>
+            <button class="btn" type="button" id="skip-break" hidden>Skip break</button>
+            <button class="btn btn-danger" type="button" id="end-session">End session</button>
+          </div>
+          <div class="timer-dots" id="timer-dots" aria-hidden="true"></div>
+        </section>
+
+        <section class="box-card mt-4">
+          <div class="box-head">
+            <div>
+              <div class="box-title">Your focus box</div>
+              <div class="small muted" id="box-summary">0 of 0 done</div>
+            </div>
+            <span class="badge badge-primary">Solo</span>
+          </div>
+          <div class="box-body" id="focus-box" aria-live="polite"></div>
+          <form class="shared-task-form" id="add-session-task" novalidate>
+            <input class="input" id="new-task-title" type="text" maxlength="200" placeholder="Add a task to this session" aria-label="New session task" required>
+            <select class="select" id="new-task-priority" aria-label="Priority" style="max-width:120px">
+              <option value="High">High</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="Low">Low</option>
+            </select>
+            <button class="btn btn-primary" type="submit" id="add-session-task-submit">Add</button>
+          </form>
+        </section>
+
+        <div class="session-actions mt-4">
+          <div class="left">
+            <a class="btn" href="/tasks">Back to tasks</a>
+          </div>
+          <div class="right">
+            <button class="btn" type="button" id="refresh-session">Refresh</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="session-error" hidden></div>
+    </div>
+  </main>
+
+
+@section Scripts {
+  <script src="~/js/focus.js" asp-append-version="true" defer></script>
+}

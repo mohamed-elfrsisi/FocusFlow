@@ -1,0 +1,33 @@
+@page "/library"
+@{
+    ViewData["Title"] = "Library";
+    ViewData["Page"] = "library";
+}
+
+<main class="container page">
+    <div class="page-header">
+      <div class="page-header-main">
+        <h1 class="page-title">Library</h1>
+        <p class="muted">Keep your notes, slides and references in one calm place.</p>
+      </div>
+      <button class="btn btn-primary" type="button" id="add-item">+ Add item</button>
+    </div>
+
+    <div class="library-toolbar">
+      <div class="small muted" id="library-summary">Loading your library…</div>
+      <button class="btn btn-sm" type="button" id="ai-library-summary">Summarize &amp; suggest</button>
+    </div>
+    <div class="ai-result" id="ai-library-summary-out"></div>
+
+    <div id="library-loading" class="loading-center">
+      <span class="spinner" aria-hidden="true"></span>
+      <span>Opening your library…</span>
+    </div>
+    <div id="library-error" hidden></div>
+    <div class="library-grid" id="library-grid" hidden></div>
+  </main>
+
+
+@section Scripts {
+  <script src="~/js/library.js" asp-append-version="true" defer></script>
+}

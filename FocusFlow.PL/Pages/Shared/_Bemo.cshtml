@@ -1,0 +1,30 @@
+@{
+    var bemoMood = ViewData["BemoMood"] as string ?? "idle";
+    var bemoMessage = ViewData["BemoMessage"] as string ?? "Hi, I’m Bemo — your AI study assistant.";
+}
+
+<div class="bemo-stage" id="bemo-stage" data-bemo-start="@bemoMood">
+  <div class="bemo-speech" id="bemo-speech" role="status" aria-live="polite">@bemoMessage</div>
+  <div class="bemo-character" id="bemo" data-mood="@bemoMood" aria-hidden="true">
+    <span class="bemo-shadow"></span>
+    <span class="bemo-spark s1">✦</span>
+    <span class="bemo-spark s2">✧</span>
+    <span class="bemo-spark s3">✧</span>
+    <span class="bemo-spark s4">✦</span>
+    <span class="bemo-antenna"><i></i></span>
+    <span class="bemo-ear left"></span>
+    <span class="bemo-ear right"></span>
+    <div class="bemo-head">
+      <span class="bemo-brow left"></span>
+      <span class="bemo-brow right"></span>
+      <span class="bemo-eye left"><span class="bemo-lid"></span><i></i></span>
+      <span class="bemo-eye right"><span class="bemo-lid"></span><i></i></span>
+      <span class="bemo-blush left"></span>
+      <span class="bemo-blush right"></span>
+      <span class="bemo-mouth"><i></i></span>
+      <span class="bemo-hand left"></span>
+      <span class="bemo-hand right"></span>
+    </div>
+    <span class="bemo-body"><i></i></span>
+  </div>
+</div>

@@ -1,0 +1,43 @@
+# .NET build output
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Test output
+TestResults/
+coverage/
+*.trx
+
+# Runtime logs and uploads
+logs/
+**/logs/
+uploads/
+**/uploads/
+*.log
+
+# Local secrets and environment overrides
+.env
+.env.*
+appsettings.Development.local.json
+secrets.json
+*.pfx
+*.snk
+
+# Local databases
+*.db
+*.db-shm
+*.db-wal
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Tailwind / npm
+node_modules/
+npm-debug.log*

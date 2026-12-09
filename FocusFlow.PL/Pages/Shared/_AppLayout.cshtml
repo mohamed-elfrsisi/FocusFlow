@@ -1,0 +1,43 @@
+@{
+    var title = ViewData["Title"] as string ?? "Focus Flow";
+    var page = ViewData["Page"] as string ?? string.Empty;
+    var auth = ViewData["Auth"] as string;
+    var showNav = ViewData["NoNav"] is not true;
+    var useSignalR = ViewData["SignalR"] is true;
+    var shell = ViewData["Shell"] as string ?? string.Empty;
+}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>@title — Focus Flow</title>
+  <meta name="description" content="Focus Flow helps students plan tasks, run focus sessions and study together in teams.">
+  <partial name="_Favicons" />
+  <link rel="stylesheet" href="~/css/tokens.css" asp-append-version="true">
+  <link rel="stylesheet" href="~/css/base.css" asp-append-version="true">
+  <link rel="stylesheet" href="~/css/components.css" asp-append-version="true">
+  <link rel="stylesheet" href="~/css/layout.css" asp-append-version="true">
+  <link rel="stylesheet" href="~/css/pages.css" asp-append-version="true">
+  <link rel="stylesheet" href="~/css/aubergine.css" asp-append-version="true">
+  <link rel="stylesheet" href="~/css/slack.css" asp-append-version="true">
+  @await RenderSectionAsync("Head", required: false)
+</head>
+<body class="user-dark" data-page="@(page)" data-auth="@auth" data-shell="@(shell)">
+  @if (showNav)
+  {
+    <header id="app-nav"></header>
+  }
+  @RenderBody()
+
+  @if (useSignalR)
+  {
+    <script src="https://cdn.jsdelivr.net/npm/@@microsoft/signalr@8.0.7/dist/browser/signalr.min.js" defer></script>
+  }
+  <script src="~/js/api.js" asp-append-version="true" defer></script>
+  <script src="~/js/ui.js" asp-append-version="true" defer></script>
+  <script src="~/js/i18n.js" asp-append-version="true" defer></script>
+  <script src="~/js/app.js" asp-append-version="true" defer></script>
+  @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

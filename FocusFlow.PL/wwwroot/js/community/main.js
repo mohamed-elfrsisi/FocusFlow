@@ -1,0 +1,359 @@
+/* Bootstrap for the Teams workspace (Slack structure: team sidebar, message pane, details pane). */
+(function () {
+  "use strict";
+  const C = window.Community;
+  const $ = (id) => document.getElementById(id);
+  const LAST_TEAM_KEY = "ff_last_team";
+
+  let currentView = null;
+  let threadPane = null;
+  let friendsPanel = null;
+
+  /* ------------------------------------------------------------ right pane */
+  function showRight(tab) {
+    ["members", "thread", "friends"].forEach((name) => {
+      $("cm-right-" + name).hidden = name !== tab;
+      document.querySelector('[data-right-tab="' + name + '"]').classList.toggle("active", name === tab);
+    });
+    $("cm-right").classList.add("open");
+    $("cm-shell").classList.add("right-open");
+  }
+
+  function closeThread() {
+    if (threadPane) { threadPane.destroy(); threadPane = null; }
+    UI.clear($("cm-thread-body"));
+    document.querySelector('[data-right-tab="thread"]').hidden = true;
+    showRight("members");
+  }
+
+  async function openThread(message) {
+    try {
+      const thread = message.startedThreadId
+        ? { threadId: message.startedThreadId, title: message.content.slice(0, 100), isArchived: false, channelId: message.channelId }
+        : await Api.post(C.channelPath(message.channelId, "/messages/" + message.messageId + "/thread"), { title: null });
+      if (threadPane) threadPane.destroy();
+      $("cm-thread-title").textContent = thread.title;
+      UI.clear($("cm-thread-body"));
+      $("cm-thread-body").appendChild(UI.el("div", { class: "cm-thread-root" }, [
+        UI.el("div", { class: "cm-author", text: message.senderName }), UI.el("div", { class: "cm-body" }, C.richText(message.content))]));
+      threadPane = C.createPane({ channelId: message.channelId, threadId: thread.threadId, placeholder: "Reply in thread…" });
+      $("cm-thread-body").appendChild(threadPane.root);
+      document.querySelector('[data-right-tab="thread"]').hidden = false;
+      $("cm-thread-archive").onclick = async () => {
+        try { await Api.post(C.channelPath(message.channelId, "/threads/" + thread.threadId + "/archive")); UI.toast("Thread archived.", "success"); closeThread(); }
+        catch (error) { C.fail(error); }
+      };
+      showRight("thread");
+      threadPane.focus();
+    } catch (error) { C.fail(error); }
+  }
+
+  async function listThreads() {
+    const channelId = C.state.channelId || ((C.allChannels().find((c) => c.type === "Text") || {}).channelId);
+    if (!channelId) { UI.toast("Create a channel first.", "info"); return; }
+    const body = UI.el("div", null, UI.loadingBlock("Loading threads…"));
+    const dialog = UI.modal({ title: "Threads", body, actions: [{ label: "Close", className: "btn-ghost" }] });
+    try {
+      const threads = await Api.get(C.channelPath(channelId, "/threads"));
+      UI.clear(body);
+      if (!threads.length) body.appendChild(UI.el("p", { class: "small muted", text: "No threads in this channel yet. Use 💬 on a message to start one." }));
+      threads.forEach((thread) => {
+        const row = UI.el("button", { type: "button", class: "cm-thread-row" }, [
+          UI.el("strong", { text: thread.title }),
+          UI.el("span", { class: "small muted", text: thread.replyCount + " replies · " + thread.createdByName + (thread.isArchived ? " · archived" : "") })]);
+        row.addEventListener("click", async () => {
+          dialog.close();
+          if (C.state.channelId !== channelId || (C.state.view && C.state.view.type !== "channel")) C.selectChannel(channelId);
+          const page = await Api.get(C.channelPath(channelId, "/messages?limit=100")).catch(() => []);
+          const root = page.find((m) => m.messageId === thread.rootMessageId);
+          openThread(root || { channelId, messageId: thread.rootMessageId, startedThreadId: thread.threadId, content: thread.title, senderName: thread.createdByName });
+        });
+        body.appendChild(row);
+      });
+    } catch (error) { UI.clear(body); body.appendChild(UI.errorBlock(error.message)); }
+  }
+
+  /* ------------------------------------------------------------ main views */
+  /** Shows a view (channel, DM or team home) in the message pane and updates the header. */
+  C.mountView = function (view, header) {
+    if (currentView && currentView !== view) currentView.destroy();
+    currentView = view;
+    UI.clear($("cm-main-body"));
+    $("cm-main-body").appendChild(view.root);
+    $("cm-channel-title").textContent = header.title;
+    $("cm-channel-topic").textContent = header.topic || "";
+    $("cm-threads-btn").hidden = header.threads === false;
+    C.state.view = { type: header.type };
+    history.replaceState(null, "", "#" + header.hash);
+    try { localStorage.setItem("ff_ws_view_" + C.state.teamId, header.hash); } catch {}
+    $("cm-shell").classList.remove("sidebar-open");
+    renderQuick();
+    C.renderSidebar();
+    C.emit("ViewChanged", C.state.view);
+  };
+
+  C.selectChannel = function (channelId) {
+    const channel = C.channel(channelId);
+    if (!channel || channel.type !== "Text") return;
+    C.state.channelId = channel.channelId;
+    C.state.unread[channel.channelId] = 0;
+    const pane = C.createPane({ channelId: channel.channelId, onOpenThread: openThread, placeholder: "Message #" + channel.name });
+    const view = { root: pane.root, destroy: () => pane.destroy(), focus: () => pane.focus() };
+    C.mountView(view, { type: "channel", title: "# " + channel.name, topic: channel.topic || "Add a topic so people know what this channel is for.", threads: true, hash: "channel=" + channel.channelId });
+    if (threadPane) closeThread();
+    view.focus();
+  };
+
+  C.openDirectMessage = (userId, name) => C.openDm(userId, name);
+
+  /* --------------------------------------------------------- team sidebar */
+  function quickItem(opts) {
+    const tag = opts.href ? "a" : "button";
+    const node = UI.el(tag, { class: "ff-side-item" + (opts.active ? " active" : ""), href: opts.href || null, type: opts.href ? null : "button" }, [
+      UI.el("span", { class: "ff-side-ico", text: opts.glyph }),
+      UI.el("span", { class: "ff-side-label", text: opts.label }),
+      opts.live ? UI.el("span", { class: "ff-live-pip", title: "Session running" }) : null
+    ]);
+    if (opts.onClick) node.addEventListener("click", (event) => { event.preventDefault(); opts.onClick(); });
+    return node;
+  }
+
+  async function startSession() {
+    try {
+      const room = C.state.room || await Api.get("/teams/" + C.state.teamId);
+      const session = await Api.post("/sessions", { timerMode: room.studyMode, teamId: C.state.teamId });
+      location.href = "/session-room?sessionId=" + session.sessionId;
+    } catch (error) { C.fail(error); }
+  }
+
+  function renderQuick() {
+    const host = $("ws-quick");
+    if (!host) return;
+    UI.clear(host);
+    const view = C.state.view || {};
+    const live = C.state.room && C.state.room.activeSession;
+    host.appendChild(quickItem({ glyph: "🏠", label: "Team home", active: view.type === "home", onClick: () => C.openHome() }));
+    host.appendChild(quickItem({ glyph: "🧵", label: "Threads", onClick: listThreads }));
+    host.appendChild(live
+      ? quickItem({ glyph: "⏱", label: "Join live session", href: "/session-room?sessionId=" + live.sessionId, live: true })
+      : quickItem({ glyph: "⏱", label: "Start focus session", onClick: startSession }));
+    host.appendChild(quickItem({ glyph: "✅", label: "Shared tasks & settings", href: "/team-room?teamId=" + C.state.teamId }));
+    host.appendChild(quickItem({ glyph: "📚", label: "Library", href: "/library" }));
+  }
+
+  function switcherExtras() {
+    const channels = C.allChannels().map((channel) => ({
+      label: (channel.type === "Voice" ? "🔊 " : "# ") + channel.name,
+      hint: channel.type === "Voice" ? "Huddle" : "Channel",
+      icon: "hash",
+      run: () => (channel.type === "Voice" ? C.voice.toggle(channel) : C.selectChannel(channel.channelId))
+    }));
+    const people = (C.state.members || []).filter((m) => !C.isMe(m.userId)).map((member) => ({
+      label: member.name, hint: "Message teammate", icon: "teams", run: () => C.openDm(member.userId, member.name)
+    }));
+    return [{ label: "Team home", hint: "Team", icon: "home", run: () => C.openHome() }].concat(channels, people);
+  }
+
+  function teamMenu() {
+    const room = C.state.room || {};
+    const extras = [{ label: "Team home", icon: "home", onClick: () => C.openHome() }];
+    if (room.inviteLink) extras.push({ label: "Copy invite link", icon: "link", onClick: () => window.App.copyText(room.inviteLink, "Invite link copied.") });
+    extras.push({ label: "Add friend by ID", icon: "userPlus", onClick: () => window.App.openAddPeople() });
+    extras.push({ label: room.isOwner ? "Team settings & requests" : "Team room & members", icon: "teams", href: "/team-room?teamId=" + C.state.teamId });
+    window.TeamsUi.openSwitcher($("ws-team-btn"), C.state.teamId, extras);
+  }
+
+  function composeMenu() {
+    const items = [];
+    if (C.state.isOwner) items.push({ label: "New channel", icon: "hash", onClick: () => C.createChannelDialog({ type: "Text" }) });
+    items.push({ label: "New task", icon: "tasks", onClick: () => window.App.openQuickTask() });
+    items.push({ label: "Start focus session", icon: "focus", onClick: startSession });
+    items.push("-");
+    items.push({ label: "Add friend by ID", icon: "userPlus", onClick: () => window.App.openAddPeople() });
+    items.push({ label: "Create a team", icon: "plus", onClick: () => window.TeamsUi.openCreateDialog() });
+    items.push({ label: "Join a team", icon: "search", onClick: () => window.TeamsUi.openJoinDialog() });
+    window.App.popover($("ws-compose"), items, { title: "Create", align: "right" });
+  }
+
+  function renderHeadMembers() {
+    const members = C.state.members || [];
+    const host = $("ws-head-avatars");
+    if (!host) return;
+    UI.clear(host);
+    members.slice().sort((a, b) => Number(b.isOnline) - Number(a.isOnline)).slice(0, 3).forEach((member) => {
+      host.appendChild(UI.avatarElement({ userId: member.userId, name: member.name, avatarUrl: member.avatarUrl }, "avatar-sm"));
+    });
+    $("ws-head-count").textContent = String(members.length);
+    const voice = C.allChannels().find((c) => c.type === "Voice");
+    const huddle = $("ws-huddle-btn");
+    huddle.hidden = !voice;
+    if (voice) huddle.textContent = C.voice && C.voice.channelId === voice.channelId ? "🎧 Leave huddle" : "🎧 Huddle";
+  }
+
+  /* ------------------------------------------------------------------ boot */
+  async function loadLayout() {
+    C.state.layout = await Api.get(C.teamPath("/channels"));
+    C.state.isOwner = C.state.layout.isOwner;
+    $("cm-owner-tools").hidden = !C.state.isOwner;
+    C.renderSidebar();
+    renderHeadMembers();
+  }
+
+  function pickInitialView() {
+    const hash = location.hash.replace(/^#/, "");
+    let wanted = hash || "";
+    if (!wanted) { try { wanted = localStorage.getItem("ff_ws_view_" + C.state.teamId) || ""; } catch {} }
+    const dmParam = UI.getParam("dm");
+    if (dmParam) { C.openDm(dmParam, UI.getParam("name") || ""); return; }
+    if (wanted === "home") { C.openHome(); return; }
+    const dm = wanted.match(/^dm=(.+)$/);
+    if (dm) {
+      const userId = decodeURIComponent(dm[1]);
+      const member = (C.state.members || []).find((m) => m.userId === userId);
+      if (member) { C.openDm(userId, member.name); return; }
+    }
+    const channelId = Number((wanted.match(/^channel=(\d+)/) || [])[1]);
+    const channel = C.channel(channelId) || C.allChannels().find((c) => c.type === "Text");
+    if (channel && channel.type === "Text") C.selectChannel(channel.channelId); else C.openHome();
+  }
+
+  function wireEmpty(teamsUi) {
+    $("ws-empty-create").addEventListener("click", teamsUi.openCreateDialog);
+    $("ws-empty-join").addEventListener("click", teamsUi.openJoinDialog);
+    const host = $("ws-empty-pending");
+    const render = () => {
+      const entries = Object.entries(teamsUi.pending);
+      host.hidden = !entries.length;
+      UI.clear(host);
+      entries.forEach(([id, name]) => {
+        const dismiss = UI.el("button", { class: "btn btn-ghost btn-sm", type: "button", text: "Dismiss" });
+        dismiss.addEventListener("click", () => teamsUi.clearPending(id));
+        host.appendChild(UI.el("div", { class: "ws-pending" }, [UI.el("span", { text: (name || "Team " + id) + " — request sent, waiting for the owner" }), dismiss]));
+      });
+    };
+    window.addEventListener("ff:pending-teams", render);
+    render();
+  }
+
+  async function boot() {
+    const status = $("ws-status");
+    status.hidden = false;
+    let teams;
+    try { teams = await window.TeamsUi.load(); }
+    catch (error) { status.replaceChildren(UI.errorBlock(error.message, boot)); return; }
+
+    const action = UI.getParam("action");
+    const joinToken = UI.getParam("join");
+    const afterBoot = () => {
+      if (joinToken) window.TeamsUi.handleInvite(joinToken);
+      else if (action === "create") window.TeamsUi.openCreateDialog();
+      else if (action === "join") window.TeamsUi.openJoinDialog();
+      if (action || joinToken) {
+        const url = new URL(location.href);
+        url.searchParams.delete("action"); url.searchParams.delete("join");
+        history.replaceState(null, "", url);
+      }
+    };
+
+    if (!teams.length) {
+      status.hidden = true;
+      $("ws-empty").hidden = false;
+      wireEmpty(window.TeamsUi);
+      afterBoot();
+      return;
+    }
+
+    let teamId = Number(UI.getParam("teamId"));
+    if (!teams.some((t) => t.teamId === teamId)) {
+      try { teamId = Number(localStorage.getItem(LAST_TEAM_KEY)); } catch { teamId = 0; }
+      if (!teams.some((t) => t.teamId === teamId)) teamId = teams[0].teamId;
+    }
+    C.state.teamId = teamId;
+    try { localStorage.setItem(LAST_TEAM_KEY, String(teamId)); } catch {}
+    const url = new URL(location.href);
+    url.searchParams.set("teamId", String(teamId));
+    history.replaceState(null, "", url);
+
+    try {
+      const [room, config, voiceState] = await Promise.all([
+        Api.get("/teams/" + teamId), Api.get("/community/config"), Api.get(C.teamPath("/voice"))]);
+      C.state.config = config;
+      C.state.room = room;
+      voiceState.forEach((s) => { C.state.voice[s.channelId] = s.participants; });
+      $("cm-team-name").textContent = room.teamName;
+      document.title = room.teamName + " — Focus Flow";
+      await loadLayout();
+      await C.loadMembers();
+      status.hidden = true;
+      $("cm-shell").hidden = false;
+      C.mountVoiceUi();
+      friendsPanel = C.mountFriends($("cm-right-friends"));
+      showRight("members");
+      $("cm-right").classList.remove("open");
+      $("cm-shell").classList.remove("right-open");
+      renderQuick();
+      renderHeadMembers();
+      C.renderDms();
+      if (C.loadConversations) C.loadConversations();
+      pickInitialView();
+      afterBoot();
+      const connected = await C.hub.start();
+      if (!connected) UI.toast("Live updates are unavailable. Reload the page to retry.", "error");
+    } catch (error) {
+      status.hidden = false;
+      status.replaceChildren(UI.errorBlock(error.message, boot));
+    }
+  }
+
+  /* ---------------------------------------------------------------- events */
+  C.on("LayoutChanged", ({ teamId }) => { if (teamId === C.state.teamId) loadLayout().catch(C.fail); });
+  C.on("ConnectionState", (state) => {
+    const badge = $("cm-conn");
+    badge.textContent = state === "connected" ? "Live" : state === "reconnecting" ? "Reconnecting…" : "Offline";
+    badge.className = "badge ws-conn " + (state === "connected" ? "badge-success" : "");
+  });
+  C.on("Reconnected", () => {
+    loadLayout().catch(() => {});
+    C.loadMembers();
+    if (C.state.view && C.state.view.type === "channel" && C.state.channelId) { const id = C.state.channelId; C.selectChannel(id); }
+  });
+  C.on("DmUnread", (count) => { const badge = $("cm-dm-badge"); if (badge) { badge.hidden = !count; badge.textContent = String(count); } });
+  C.on("MembersRendered", renderHeadMembers);
+  C.on("Voice", renderHeadMembers);
+  C.on("VoiceSelf", renderHeadMembers);
+
+  document.querySelectorAll("[data-right-tab]").forEach((tab) => tab.addEventListener("click", () => showRight(tab.dataset.rightTab)));
+  $("cm-threads-btn").addEventListener("click", listThreads);
+  $("cm-thread-close").addEventListener("click", closeThread);
+  $("cm-spam-btn").addEventListener("click", () => C.openSpamLog());
+  $("cm-sidebar-toggle").addEventListener("click", () => $("cm-shell").classList.toggle("sidebar-open"));
+  $("cm-right-toggle").addEventListener("click", () => { $("cm-right").classList.toggle("open"); $("cm-shell").classList.toggle("right-open"); });
+  $("ws-scrim").addEventListener("click", () => {
+    $("cm-shell").classList.remove("sidebar-open", "right-open");
+    $("cm-right").classList.remove("open");
+  });
+  $("ws-members-btn").addEventListener("click", () => { showRight("members"); });
+  $("ws-huddle-btn").addEventListener("click", () => {
+    const voice = C.allChannels().find((c) => c.type === "Voice");
+    if (voice) C.voice.toggle(voice);
+  });
+  $("ws-team-btn").addEventListener("click", (event) => { event.stopPropagation(); teamMenu(); });
+  $("ws-compose").addEventListener("click", (event) => { event.stopPropagation(); composeMenu(); });
+  $("ws-search").addEventListener("click", () => window.App.openQuickSwitcher(switcherExtras()));
+  document.addEventListener("keydown", (event) => {
+    // Ctrl/Cmd+K is handled by the shell; here we just add this team's channels and people to it.
+    if ((event.ctrlKey || event.metaKey) && String(event.key).toLowerCase() === "k" && !document.querySelector(".ff-qs")) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      window.App.openQuickSwitcher(switcherExtras());
+    }
+  }, true);
+  $("ws-dms-head").addEventListener("click", () => {
+    const body = $("ws-dms");
+    body.hidden = !body.hidden;
+    $("ws-dms-head").setAttribute("aria-expanded", String(!body.hidden));
+    $("ws-dms-head").querySelector(".ff-caret").classList.toggle("closed", body.hidden);
+  });
+
+  boot();
+})();

@@ -1,0 +1,10 @@
+@page "/community"
+@* The community now lives inside the Teams workspace. Old links and notifications keep working. *@
+@functions {
+    public IActionResult OnGet()
+    {
+        var team = Request.Query["teamId"].ToString();
+        var target = string.IsNullOrWhiteSpace(team) ? "/teams" : "/teams?teamId=" + Uri.EscapeDataString(team);
+        return Redirect(target);
+    }
+}

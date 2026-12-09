@@ -1,0 +1,501 @@
+@page "/admin"
+@model FocusFlow.PL.Pages.Admin.IndexModel
+@{
+    Layout = "_AdminLayout";
+    ViewData["Title"] = "Admin console";
+}
+
+<div class="admin-app">
+    <aside class="admin-sidebar" id="admin-sidebar" aria-label="Admin navigation">
+      <div class="admin-brand">
+        <div><strong>Focus Flow</strong><small>Admin Console</small></div>
+        <button class="admin-sidebar-close" type="button" id="admin-sidebar-close" aria-label="Close navigation"><svg class="icon"><use href="#i-close"></use></svg></button>
+      </div>
+
+      <nav class="admin-nav">
+        <p class="admin-nav-label">Workspace</p>
+        <button class="admin-nav-link active" type="button" data-section="overview"><svg class="icon"><use href="#i-dashboard"></use></svg><span>Overview</span></button>
+        <button class="admin-nav-link" type="button" data-section="users"><svg class="icon"><use href="#i-users"></use></svg><span>Users</span><em class="admin-nav-badge" id="nav-user-count"></em></button>
+        <button class="admin-nav-link" type="button" data-section="teams"><svg class="icon"><use href="#i-teams"></use></svg><span>Teams</span></button>
+
+        <p class="admin-nav-label">Trust &amp; safety</p>
+        <button class="admin-nav-link" type="button" data-section="reports"><svg class="icon"><use href="#i-flag"></use></svg><span>Reports</span><em class="admin-nav-badge warn" id="nav-report-count"></em></button>
+        <button class="admin-nav-link" type="button" data-section="warnings"><svg class="icon"><use href="#i-warning"></use></svg><span>Warnings</span></button>
+        <button class="admin-nav-link" type="button" data-section="restrictions"><svg class="icon"><use href="#i-lock"></use></svg><span>Restrictions</span></button>
+        <button class="admin-nav-link" type="button" data-section="appeals"><svg class="icon"><use href="#i-gavel"></use></svg><span>Appeals</span><em class="admin-nav-badge warn" id="nav-appeal-count"></em></button>
+
+        <p class="admin-nav-label">Intelligence</p>
+        <button class="admin-nav-link" type="button" data-section="analytics"><svg class="icon"><use href="#i-chart"></use></svg><span>Analytics</span></button>
+        <a class="admin-nav-link" href="/admin/audience"><svg class="icon"><use href="#i-chart"></use></svg><span>Audience</span></a>
+        <button class="admin-nav-link" type="button" data-section="performance"><svg class="icon"><use href="#i-pulse"></use></svg><span>Performance</span></button>
+        <button class="admin-nav-link" type="button" data-section="audit"><svg class="icon"><use href="#i-list"></use></svg><span>Activity log</span></button>
+
+        <p class="admin-nav-label">System</p>
+        <button class="admin-nav-link" type="button" data-section="health"><svg class="icon"><use href="#i-health"></use></svg><span>System health</span></button>
+        <button class="admin-nav-link" type="button" data-section="settings"><svg class="icon"><use href="#i-settings"></use></svg><span>Settings</span></button>
+      </nav>
+
+      <div class="admin-sidebar-foot">
+        <div class="admin-identity" id="admin-identity">
+          <span class="admin-avatar" id="admin-avatar">A</span>
+          <div><strong id="admin-name">Administrator</strong><small id="admin-email">—</small></div>
+        </div>
+        <a class="admin-exit" href="/dashboard">Back to workspace</a>
+      </div>
+    </aside>
+
+    <div class="admin-workspace">
+      <header class="admin-topbar">
+        <button class="admin-menu-btn" type="button" id="admin-menu-btn" aria-label="Open navigation"><svg class="icon"><use href="#i-menu"></use></svg></button>
+        <div class="admin-heading">
+          <p class="admin-eyebrow" id="admin-eyebrow">Admin console</p>
+          <h1 id="admin-title">Overview</h1>
+        </div>
+        <div class="admin-topbar-actions">
+          <button class="admin-icon-pill" type="button" id="admin-lang-toggle" data-ff-lang-toggle title="Switch language">
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span data-lang-label>AR</span>
+          </button>
+          <button class="admin-icon-pill" type="button" id="admin-theme-toggle" title="Toggle Light / Dark theme">
+            <svg class="icon" id="admin-theme-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            <span id="admin-theme-label">Light</span>
+          </button>
+          <span class="admin-health-pill" id="admin-health-pill"><i></i> Checking</span>
+          <button class="admin-icon-btn" type="button" id="admin-refresh" aria-label="Refresh data" title="Refresh data"><svg class="icon"><use href="#i-refresh"></use></svg></button>
+        </div>
+      </header>
+
+      <main class="admin-content" id="admin-content">
+        <div id="admin-error" class="admin-alert danger" hidden></div>
+
+        <!-- Overview -->
+        <section class="admin-section-panel active" data-panel="overview">
+          <div class="admin-stat-grid" id="overview-stats">
+            <article class="admin-stat"><span>Total users</span><strong data-stat="totalUsers">@Model.Overview.TotalUsers</strong><small data-sub="users">—</small></article>
+            <article class="admin-stat"><span>Active sessions</span><strong data-stat="activeSessions">@Model.Overview.ActiveSessions</strong><small>Live focus sessions</small></article>
+            <article class="admin-stat accent"><span>Pending reports</span><strong data-stat="pendingReports">@Model.Overview.PendingReports</strong><small data-sub="reports">—</small></article>
+            <article class="admin-stat"><span>Study hours</span><strong data-stat="totalStudyHours">@Model.Overview.TotalStudyHours</strong><small data-sub="tasks">—</small></article>
+            <article class="admin-stat"><span>Teams</span><strong data-stat="totalTeams">@Model.Overview.TotalTeams</strong><small data-sub="teams">—</small></article>
+            <article class="admin-stat danger"><span>Active warnings</span><strong data-stat="activeWarnings">@Model.Overview.ActiveWarnings</strong><small data-sub="appeals">—</small></article>
+          </div>
+
+          <div class="admin-split even">
+            <section class="admin-card">
+              <div class="admin-card-head">
+                <div><h2>Account &amp; community health</h2><p>User status distribution and 30-day growth.</p></div>
+                <span class="admin-badge-pill ok" id="ov-users-badge">—</span>
+              </div>
+              <div class="admin-donut-layout">
+                <div class="admin-donut-wrap">
+                  <canvas id="chart-overview-users"></canvas>
+                  <div class="admin-donut-center">
+                    <span>Total users</span>
+                    <strong id="ov-users-center">@Model.Overview.TotalUsers</strong>
+                    <small id="ov-users-center-sub">—</small>
+                  </div>
+                </div>
+                <div class="admin-breakdown-list" id="ov-users-breakdown"></div>
+              </div>
+              <div class="admin-kpi-tiles" id="ov-users-tiles"></div>
+              <div class="admin-progress-box">
+                <div class="admin-progress-head"><span>Active account ratio</span><strong id="ov-users-bar-label">—</strong></div>
+                <div class="admin-progress-track"><div class="admin-progress-fill" id="ov-users-bar" style="width:0%"></div></div>
+              </div>
+            </section>
+
+            <section class="admin-card">
+              <div class="admin-card-head">
+                <div><h2>Teams &amp; safety health</h2><p>Community spaces, live sessions and moderation load.</p></div>
+                <span class="admin-badge-pill info" id="ov-safety-badge">—</span>
+              </div>
+              <div class="admin-donut-layout">
+                <div class="admin-donut-wrap">
+                  <canvas id="chart-overview-safety"></canvas>
+                  <div class="admin-donut-center">
+                    <span>Teams</span>
+                    <strong id="ov-safety-center">@Model.Overview.TotalTeams</strong>
+                    <small id="ov-safety-center-sub">—</small>
+                  </div>
+                </div>
+                <div class="admin-breakdown-list" id="ov-safety-breakdown"></div>
+              </div>
+              <div class="admin-kpi-tiles" id="ov-safety-tiles"></div>
+              <div class="admin-progress-box">
+                <div class="admin-progress-head"><span>Healthy teams ratio</span><strong id="ov-safety-bar-label">—</strong></div>
+                <div class="admin-progress-track"><div class="admin-progress-fill" id="ov-safety-bar" style="width:0%"></div></div>
+              </div>
+            </section>
+          </div>
+
+          <section class="admin-card">
+            <div class="admin-card-head">
+              <div><h2>Quick insights</h2><p>Live operational signals computed from current platform metrics.</p></div>
+              <button class="admin-btn ghost sm" type="button" data-goto="analytics">Deep analytics</button>
+            </div>
+            <div class="admin-insights-grid" id="overview-insights">
+              <div class="admin-empty">Computing insights…</div>
+            </div>
+          </section>
+
+          <div class="admin-split">
+            <section class="admin-card">
+              <div class="admin-card-head">
+                <div><h2>Growth &amp; activity pulse</h2><p>Registrations vs platform activity over the last 30 days.</p></div>
+                <span class="admin-badge-pill info" id="ov-trend-badge">30d trend</span>
+              </div>
+              <div class="admin-apex-box" id="apex-overview-trend"></div>
+            </section>
+
+            <section class="admin-card">
+              <div class="admin-card-head">
+                <div><h2>Top 10 countries</h2><p>Registered &amp; visiting audience by country.</p></div>
+                <a class="admin-btn ghost sm" href="/admin/audience">Audience map</a>
+              </div>
+              <div class="admin-apex-box" id="apex-overview-countries"></div>
+            </section>
+          </div>
+
+          <div class="admin-split even">
+            <section class="admin-card">
+              <div class="admin-card-head">
+                <div><h2>Feature adoption &amp; devices</h2><p>Platform feature usage and visitor device mix.</p></div>
+                <span class="admin-badge-pill ok" id="ov-features-badge">Live</span>
+              </div>
+              <div class="admin-apex-box" id="apex-overview-features"></div>
+            </section>
+
+            <section class="admin-card">
+              <div class="admin-card-head">
+                <div><h2>Platform &amp; safety flow</h2><p>Live user journey from onboarding to focus &amp; moderation.</p></div>
+                <span class="admin-badge-pill warn">Flowchart</span>
+              </div>
+              <div class="admin-mermaid-wrap" id="overview-flowchart"></div>
+            </section>
+          </div>
+
+          <section class="admin-card">
+            <div class="admin-card-head">
+              <div><h2>Peak load &amp; traffic hours (24h UTC)</h2><p>Hourly distribution of real visits, sessions, tasks, messages and logins.</p></div>
+              <span class="admin-badge-pill warn" id="ov-peak-badge">Analyzing…</span>
+            </div>
+            <div class="admin-apex-box" id="apex-overview-peakhours"></div>
+          </section>
+
+          <div class="admin-hostinger-strip" id="overview-runtime-strip">
+            <div class="admin-strip-item"><span>Runtime</span><strong>.NET 11.0</strong><small>ASP.NET Core + SignalR</small></div>
+            <div class="admin-strip-item"><span>Database</span><strong id="ov-db-latency">—</strong><small>SQL Server 2022</small></div>
+            <div class="admin-strip-item"><span>Requests / min</span><strong id="ov-rpm">—</strong><small id="ov-p95-sub">—</small></div>
+            <div class="admin-strip-item"><span>Process memory</span><strong id="ov-mem">—</strong><small id="ov-uptime-sub">—</small></div>
+          </div>
+
+          <div class="admin-split">
+            <section class="admin-card">
+              <div class="admin-card-head"><div><h2>Moderation queue</h2><p>Reports that need a decision.</p></div><button class="admin-btn ghost sm" type="button" data-goto="reports">Open queue</button></div>
+              <div class="admin-list" id="overview-reports"><div class="admin-empty">Loading reports…</div></div>
+            </section>
+            <section class="admin-card">
+              <div class="admin-card-head"><div><h2>Platform pulse</h2><p>Live account and community totals.</p></div></div>
+              <div class="admin-mini-grid" id="overview-pulse">
+                <div><span>Active users</span><strong data-stat="activeUsers">—</strong></div>
+                <div><span>Suspended</span><strong data-stat="suspendedUsers">—</strong></div>
+                <div><span>Banned</span><strong data-stat="bannedUsers">—</strong></div>
+                <div><span>Admins</span><strong data-stat="adminUsers">—</strong></div>
+                <div><span>New · 30d</span><strong data-stat="newUsersLast30Days">—</strong></div>
+                <div><span>Messages</span><strong data-stat="totalMessages">—</strong></div>
+                <div><span>Tasks open</span><strong data-stat="pendingTasks">—</strong></div>
+                <div><span>Tasks done</span><strong data-stat="totalTasksCompleted">—</strong></div>
+                <div><span>Total tasks</span><strong data-stat="totalTasks">—</strong></div>
+                <div><span>Locked teams</span><strong data-stat="lockedTeams">—</strong></div>
+              </div>
+            </section>
+          </div>
+
+          <section class="admin-card">
+            <div class="admin-card-head"><div><h2>Recent admin activity</h2><p>Immutable audit trail of privileged actions.</p></div><button class="admin-btn ghost sm" type="button" data-goto="audit">View all</button></div>
+            <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>When</th><th>Administrator</th><th>Action</th><th>Target</th><th>Details</th></tr></thead><tbody id="overview-audit"><tr><td colspan="5" class="admin-empty-cell">Loading activity…</td></tr></tbody></table></div>
+          </section>
+        </section>
+
+        <!-- Users -->
+        <section class="admin-section-panel" data-panel="users">
+          <div class="admin-toolbar">
+            <label class="admin-search"><svg class="icon"><use href="#i-search"></use></svg><input type="search" id="user-search" placeholder="Search name or email" aria-label="Search users"></label>
+            <select id="user-role" aria-label="Filter by role"><option value="">All roles</option><option value="User">User</option><option value="Admin">Admin</option></select>
+            <select id="user-status" aria-label="Filter by status"><option value="">All statuses</option><option value="Active">Active</option><option value="Suspended">Suspended</option><option value="Banned">Banned</option></select>
+            <select id="user-sort" aria-label="Sort users"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="name">Name A–Z</option><option value="lastlogin">Recently active</option></select>
+            <button class="admin-btn primary" type="button" id="user-create">New account</button>
+          </div>
+          <section class="admin-card flush">
+            <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>User</th><th>Role</th><th>Status</th><th>Teams</th><th>Reports</th><th>Warnings</th><th>Joined</th><th></th></tr></thead><tbody id="users-body"><tr><td colspan="8" class="admin-empty-cell">Loading users…</td></tr></tbody></table></div>
+            <div class="admin-pager" id="users-pager"></div>
+          </section>
+        </section>
+
+        <!-- Teams -->
+        <section class="admin-section-panel" data-panel="teams">
+          <div class="admin-toolbar">
+            <label class="admin-search"><svg class="icon"><use href="#i-search"></use></svg><input type="search" id="team-search" placeholder="Search team or owner" aria-label="Search teams"></label>
+            <select id="team-status" aria-label="Filter teams"><option value="">All teams</option><option value="Active">Active</option><option value="Locked">Locked</option><option value="Ownerless">Ownerless</option></select>
+            <button class="admin-btn primary" type="button" id="team-create">New team</button>
+          </div>
+          <section class="admin-card flush">
+            <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Team</th><th>Owner</th><th>Members</th><th>Study hours</th><th>Messages</th><th>Reports</th><th>Status</th><th>Created</th></tr></thead><tbody id="teams-body"><tr><td colspan="8" class="admin-empty-cell">Loading teams…</td></tr></tbody></table></div>
+            <div class="admin-pager" id="teams-pager"></div>
+          </section>
+        </section>
+
+        <!-- Reports -->
+        <section class="admin-section-panel" data-panel="reports">
+          <div class="admin-toolbar">
+            <label class="admin-search"><svg class="icon"><use href="#i-search"></use></svg><input type="search" id="report-search" placeholder="Search reporter, target, team" aria-label="Search reports"></label>
+            <select id="report-status" aria-label="Filter report status"><option value="">All statuses</option><option value="Pending">Pending</option><option value="UnderReview">Under review</option><option value="Escalated">Escalated</option><option value="Resolved">Resolved</option><option value="Dismissed">Dismissed</option></select>
+            <select id="report-reason" aria-label="Filter report reason"><option value="">All reasons</option><option>Harassment</option><option>Spam</option><option>HateSpeech</option><option>InappropriateContent</option><option>Impersonation</option><option>Cheating</option><option>Other</option></select>
+            <select id="report-target" aria-label="Filter report target"><option value="">All targets</option><option value="Message">Message</option><option value="User">User</option><option value="Team">Team</option></select>
+          </div>
+          <section class="admin-card flush">
+            <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Report</th><th>Target</th><th>Reason</th><th>Reporter</th><th>Reported</th><th>Team</th><th>Status</th><th>Created</th></tr></thead><tbody id="reports-body"><tr><td colspan="8" class="admin-empty-cell">Loading reports…</td></tr></tbody></table></div>
+            <div class="admin-pager" id="reports-pager"></div>
+          </section>
+        </section>
+
+        <!-- Warnings -->
+        <section class="admin-section-panel" data-panel="warnings">
+          <div class="admin-toolbar">
+            <label class="admin-search"><svg class="icon"><use href="#i-search"></use></svg><input type="search" id="warning-search" placeholder="Search user, email, reason" aria-label="Search warnings"></label>
+          </div>
+          <section class="admin-card flush">
+            <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>#</th><th>User</th><th>Violation</th><th>Type</th><th>Reason</th><th>Issued by</th><th>When</th><th>Status</th><th></th></tr></thead><tbody id="warnings-body"><tr><td colspan="9" class="admin-empty-cell">Loading warnings…</td></tr></tbody></table></div>
+          </section>
+        </section>
+
+        <!-- Restrictions -->
+        <section class="admin-section-panel" data-panel="restrictions">
+          <div class="admin-toolbar">
+            <label class="admin-search"><svg class="icon"><use href="#i-search"></use></svg><input type="search" id="restriction-search" placeholder="Search user, email, reason" aria-label="Search restrictions"></label>
+          </div>
+          <section class="admin-card flush">
+            <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>User</th><th>Type</th><th>Reason</th><th>Reference</th><th>Issued by</th><th>Issued</th><th>Expires</th><th>State</th></tr></thead><tbody id="restrictions-body"><tr><td colspan="8" class="admin-empty-cell">Loading restrictions…</td></tr></tbody></table></div>
+          </section>
+        </section>
+
+        <!-- Appeals -->
+        <section class="admin-section-panel" data-panel="appeals">
+          <div class="admin-toolbar">
+            <select id="appeal-status" aria-label="Filter appeals"><option value="">All appeals</option><option value="Pending">Pending</option><option value="Approved">Approved</option><option value="Rejected">Rejected</option></select>
+          </div>
+          <section class="admin-card flush">
+            <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>User</th><th>Target</th><th>Reason</th><th>Status</th><th>Created</th><th>Reviewed by</th><th></th></tr></thead><tbody id="appeals-body"><tr><td colspan="7" class="admin-empty-cell">Loading appeals…</td></tr></tbody></table></div>
+          </section>
+        </section>
+
+        <!-- Analytics -->
+        <section class="admin-section-panel" data-panel="analytics">
+          <div class="admin-toolbar">
+            <div class="admin-range"><label>From <input type="date" id="analytics-from"></label><label>To <input type="date" id="analytics-to"></label></div>
+            <button class="admin-btn primary sm" type="button" id="analytics-apply">Apply range</button>
+            <div class="admin-inline-lookup"><input type="text" id="analytics-user-id" placeholder="User ID for deep dive" aria-label="User ID"><button class="admin-btn ghost sm" type="button" id="analytics-user-load">User analytics</button></div>
+            <div class="admin-inline-lookup"><input type="number" id="analytics-team-id" placeholder="Team ID" aria-label="Team ID"><button class="admin-btn ghost sm" type="button" id="analytics-team-load">Team analytics</button></div>
+          </div>
+          <div class="admin-stat-grid compact">
+            <article class="admin-stat"><span>Active users · 7d</span><strong id="an-active">—</strong><small>Last active or login</small></article>
+            <article class="admin-stat"><span>New registrations · 30d</span><strong id="an-new">—</strong><small>Account creation</small></article>
+            <article class="admin-stat"><span>Study sessions</span><strong id="an-sessions">—</strong><small>All time</small></article>
+            <article class="admin-stat"><span>Messages</span><strong id="an-messages">—</strong><small>All time</small></article>
+          </div>
+          <div class="admin-split">
+            <section class="admin-card"><div class="admin-card-head"><div><h2>Registrations</h2><p>New accounts over the selected range.</p></div></div><div class="admin-chart"><canvas id="chart-registrations"></canvas></div></section>
+            <section class="admin-card"><div class="admin-card-head"><div><h2>Activity</h2><p>Tasks, messages, sessions and logins.</p></div></div><div class="admin-chart"><canvas id="chart-activity"></canvas></div></section>
+          </div>
+          <div class="admin-split">
+            <section class="admin-card"><div class="admin-card-head"><div><h2>Feature usage</h2><p>Adoption across the platform.</p></div></div><div class="admin-chart"><canvas id="chart-features"></canvas></div></section>
+            <section class="admin-card">
+              <div class="admin-card-head"><div><h2>Audience insights</h2><p>Device, browser and geography.</p></div><a class="admin-btn ghost sm" href="/admin/audience">Open locations</a></div>
+              <div class="admin-note" id="analytics-note">Loading…</div>
+              <div class="admin-lookup-grid">
+                <div class="admin-lookup" id="user-analytics-panel" hidden></div>
+                <div class="admin-lookup" id="team-analytics-panel" hidden></div>
+              </div>
+            </section>
+          </div>
+          <div class="admin-split even">
+            <section class="admin-card"><div class="admin-card-head"><div><h2>Visitors by country</h2><p>Distinct hashed visitors in the selected range.</p></div></div><div class="admin-chart"><canvas id="chart-countries"></canvas></div></section>
+            <section class="admin-card"><div class="admin-card-head"><div><h2>Devices</h2><p>Page visits by device class.</p></div></div><div class="admin-chart"><canvas id="chart-devices"></canvas></div></section>
+          </div>
+          <div class="admin-split even">
+            <section class="admin-card"><div class="admin-card-head"><div><h2>Browsers</h2><p>Page visits by browser family.</p></div></div><div class="admin-chart"><canvas id="chart-browsers"></canvas></div></section>
+            <section class="admin-card"><div class="admin-card-head"><div><h2>Recent visitor locations</h2><p>Latest resolved page openings.</p></div><a class="admin-btn ghost sm" href="/admin/audience">Full table</a></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Country</th><th>City</th><th>Page</th><th>When</th></tr></thead><tbody id="analytics-recent-visits"><tr><td colspan="4" class="admin-empty-cell">Loading visits…</td></tr></tbody></table></div></section>
+          </div>
+        </section>
+
+        <!-- Performance -->
+        <section class="admin-section-panel" data-panel="performance">
+          <div class="admin-split">
+            <section class="admin-card">
+              <div class="admin-card-head">
+                <div><h2>Live speed &amp; health check</h2><p>Run a real-time probe measuring DB latency, API P95, and error rate.</p></div>
+                <span class="admin-badge-pill ok" id="perf-score-badge">Ready</span>
+              </div>
+              <div class="admin-speed-controls">
+                <div class="admin-radio-group" role="radiogroup" aria-label="Check mode">
+                  <label class="admin-radio"><input type="radio" name="perf-mode" value="desktop" checked><span>Desktop</span></label>
+                  <label class="admin-radio"><input type="radio" name="perf-mode" value="mobile"><span>Mobile</span></label>
+                  <label class="admin-radio"><input type="radio" name="perf-mode" value="api"><span>API Probe</span></label>
+                </div>
+                <button class="admin-btn primary" type="button" id="perf-run-check">Analyze now</button>
+              </div>
+              <div class="admin-apex-box" id="apex-perf-gauges" style="min-height:210px"></div>
+            </section>
+            <section class="admin-card">
+              <div class="admin-card-head"><div><h2>Previous check results</h2><p>Real measured probes retained in memory for this runtime.</p></div></div>
+              <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Score</th><th>Mode</th><th>DB</th><th>API P95</th><th>Errors</th><th>When</th></tr></thead><tbody id="perf-checks-body"><tr><td colspan="6" class="admin-empty-cell">Click “Analyze now” to run your first probe.</td></tr></tbody></table></div>
+            </section>
+          </div>
+
+          <div class="admin-stat-grid compact">
+            <article class="admin-stat"><span>Uptime</span><strong id="perf-uptime">—</strong><small id="perf-started">—</small></article>
+            <article class="admin-stat"><span>Requests / min</span><strong id="perf-rpm">—</strong><small id="perf-total">—</small></article>
+            <article class="admin-stat"><span>P50 latency</span><strong id="perf-p50">—</strong><small>Median response</small></article>
+            <article class="admin-stat"><span>P95 latency</span><strong id="perf-p95">—</strong><small>95th percentile</small></article>
+            <article class="admin-stat"><span>P99 latency</span><strong id="perf-p99">—</strong><small>99th percentile</small></article>
+            <article class="admin-stat danger"><span>Error rate</span><strong id="perf-errors">—</strong><small>Responses ≥ 400</small></article>
+          </div>
+          <div class="admin-split">
+            <section class="admin-card">
+              <div class="admin-card-head"><div><h2>Request volume</h2><p>Last 30 minutes, per minute.</p></div><span class="admin-status-dot" id="perf-health"><i></i> Checking</span></div>
+              <div class="admin-chart"><canvas id="chart-requests"></canvas></div>
+              <p class="admin-hint" id="perf-health-text">—</p>
+            </section>
+            <section class="admin-card">
+              <div class="admin-card-head"><div><h2>Runtime</h2><p>Application process metrics.</p></div></div>
+              <div class="admin-mini-grid">
+                <div><span>Process memory</span><strong id="perf-memory">—</strong></div>
+                <div><span>Threads</span><strong id="perf-threads">—</strong></div>
+                <div><span>Total requests</span><strong id="perf-total-2">—</strong></div>
+                <div><span>Samples retained</span><strong id="perf-samples">—</strong></div>
+              </div>
+            </section>
+          </div>
+          <div class="admin-split even">
+            <section class="admin-card">
+              <div class="admin-card-head"><div><h2>Database</h2><p>Availability and instrumentation.</p></div></div>
+              <div class="admin-metric-list" id="perf-db"></div>
+            </section>
+            <section class="admin-card">
+              <div class="admin-card-head"><div><h2>Infrastructure</h2><p>Host and exporter status.</p></div></div>
+              <div class="admin-metric-list" id="perf-infra"></div>
+            </section>
+          </div>
+          <div class="admin-split even">
+            <section class="admin-card"><div class="admin-card-head"><div><h2>Slowest endpoints</h2><p>Average response time.</p></div></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Endpoint</th><th>Method</th><th>Requests</th><th>Avg</th><th>P95</th><th>Errors</th></tr></thead><tbody id="perf-slow"><tr><td colspan="6" class="admin-empty-cell">No samples yet.</td></tr></tbody></table></div></section>
+            <section class="admin-card"><div class="admin-card-head"><div><h2>Most called</h2><p>Traffic by endpoint.</p></div></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Endpoint</th><th>Method</th><th>Requests</th><th>Avg</th><th>P95</th><th>Errors</th></tr></thead><tbody id="perf-hot"><tr><td colspan="6" class="admin-empty-cell">No samples yet.</td></tr></tbody></table></div></section>
+          </div>
+        </section>
+
+        <!-- Audit -->
+        <section class="admin-section-panel" data-panel="audit">
+          <div class="admin-toolbar">
+            <label class="admin-search"><svg class="icon"><use href="#i-search"></use></svg><input type="search" id="audit-search" placeholder="Search action, target, admin" aria-label="Search audit logs"></label>
+            <input type="text" id="audit-action" placeholder="Filter action prefix" aria-label="Filter action">
+            <button class="admin-btn ghost sm" type="button" id="audit-apply">Filter</button>
+          </div>
+          <section class="admin-card flush">
+            <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>When</th><th>Administrator</th><th>Action</th><th>Target</th><th>Details</th></tr></thead><tbody id="audit-body"><tr><td colspan="5" class="admin-empty-cell">Loading activity…</td></tr></tbody></table></div>
+            <div class="admin-pager" id="audit-pager"></div>
+          </section>
+        </section>
+
+        <!-- Health -->
+        <section class="admin-section-panel" data-panel="health">
+          <div class="admin-split even">
+            <section class="admin-card">
+              <div class="admin-card-head"><div><h2>Application health</h2><p>Live check against the database.</p></div><button class="admin-btn primary sm" type="button" id="health-check">Run check</button></div>
+              <div class="admin-health-hero" id="health-hero"><span class="admin-health-orb"></span><div><strong>Checking…</strong><p>Running diagnostics.</p></div></div>
+              <div class="admin-kv" id="health-details"></div>
+            </section>
+            <section class="admin-card">
+              <div class="admin-card-head"><div><h2>Service map</h2><p>Components used by the admin console.</p></div></div>
+              <div class="admin-service-list" id="health-services"></div>
+            </section>
+          </div>
+          <section class="admin-card">
+            <div class="admin-card-head"><div><h2>Performance health</h2><p>Runtime status and instrumentation coverage.</p></div></div>
+            <div class="admin-metric-list" id="health-performance"></div>
+          </section>
+        </section>
+
+        <!-- Settings -->
+        <section class="admin-section-panel" data-panel="settings">
+          <div class="admin-split even">
+            <section class="admin-card">
+              <div class="admin-card-head"><div><h2>Console appearance</h2><p>Switch between Obsidian Dark and FocusFlow Light mode (persisted in SQL Server).</p></div><span class="admin-badge-pill info" id="set-theme-badge">Dark</span></div>
+              <div class="admin-swatch-row" id="admin-swatch-row">
+                <button type="button" class="admin-swatch purple active" data-accent="purple" title="Aubergine Purple (#611F69)" aria-label="Purple accent"></button>
+                <button type="button" class="admin-swatch amber" data-accent="amber" title="Amber Gold (#ECB22E)" aria-label="Amber accent"></button>
+                <button type="button" class="admin-swatch slate" data-accent="slate" title="Cool Slate (#2F6F8F)" aria-label="Slate accent"></button>
+                <button type="button" class="admin-swatch mint" data-accent="mint" title="Mint Emerald (#2EB67D)" aria-label="Mint accent"></button>
+              </div>
+              <div class="admin-pref-block">
+                <div class="admin-pref-line">
+                  <span>Console theme</span>
+                  <div class="admin-seg" id="admin-theme-seg" role="group" aria-label="Console theme">
+                    <button type="button" data-theme="light">Light</button>
+                    <button type="button" data-theme="dark">Dark</button>
+                  </div>
+                </div>
+                <div class="admin-pref-line">
+                  <span>Console language</span>
+                  <div class="admin-seg" id="admin-lang-seg" role="group" aria-label="Console language">
+                    <button type="button" data-lang="en">English</button>
+                    <button type="button" data-lang="ar">العربية</button>
+                  </div>
+                </div>
+              </div>
+              <div class="admin-kv">
+                <div><span>Active theme</span><strong id="set-theme-label">Obsidian (dark)</strong></div>
+                <div><span>Primary</span><strong>#611F69</strong></div>
+                <div><span>Accent</span><strong>#ECB22E</strong></div>
+                <div><span>Updated</span><strong id="set-updated-at">—</strong></div>
+              </div>
+            </section>
+            <section class="admin-card">
+              <div class="admin-card-head"><div><h2>Platform configuration</h2><p>Live settings persisted in SQL Server and enforced across the platform.</p></div></div>
+              <form class="admin-form" id="settings-form">
+                <div class="admin-detail-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:4px">
+                  <label>Admin theme
+                    <select id="set-admin-theme" name="adminTheme">
+                      <option value="dark">Obsidian (dark)</option>
+                      <option value="light">FocusFlow (light)</option>
+                    </select>
+                  </label>
+                  <label>Week starts on
+                    <select id="set-week-starts" name="weekStartsOn">
+                      <option value="Saturday">Saturday</option>
+                      <option value="Sunday">Sunday</option>
+                      <option value="Monday">Monday</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="admin-detail-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:4px">
+                  <label>Max upload (MB)<input type="number" id="set-max-upload" min="1" max="100" value="20"></label>
+                  <label>Focus (min)<input type="number" id="set-focus-min" min="5" max="180" value="25"></label>
+                  <label>Break (min)<input type="number" id="set-break-min" min="1" max="60" value="5"></label>
+                </div>
+                <div class="admin-detail-grid" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:4px">
+                  <label>Long break (min)<input type="number" id="set-long-min" min="5" max="90" value="15"></label>
+                  <label>Ban threshold (warnings)<input type="number" id="set-ban-threshold" min="2" max="10" value="3"></label>
+                </div>
+                <label class="check"><input type="checkbox" id="set-allow-reg" checked> Allow public user registration (/register)</label>
+                <label class="check"><input type="checkbox" id="set-maint-mode"> Maintenance mode</label>
+                <label>Audit reason (optional)<input type="text" id="set-reason" placeholder="Why are you changing these settings?"></label>
+                <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:4px">
+                  <button class="admin-btn primary" type="submit" id="settings-save">Save settings</button>
+                </div>
+              </form>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="admin-backdrop" id="admin-backdrop" hidden></div>

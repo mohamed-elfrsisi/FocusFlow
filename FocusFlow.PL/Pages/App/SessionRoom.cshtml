@@ -1,0 +1,94 @@
+@page "/session-room"
+@{
+    ViewData["Title"] = "Session room";
+    ViewData["Page"] = "session-room";
+    ViewData["SignalR"] = true;
+}
+
+<main class="container page">
+    <div id="reconnect-bar" class="reconnect-bar" role="status">Reconnecting… your timer keeps running on the server.</div>
+    <div id="session-loading" class="loading-center"><span class="spinner" aria-hidden="true"></span><span>Joining the session…</span></div>
+    <div id="session-error" hidden></div>
+
+    <div id="session-content" hidden>
+      <div class="session-room-header">
+        <div>
+          <a class="back-link" id="back-link" href="/teams">← Back to team</a>
+          <h1 id="session-title">Focus session</h1>
+          <div class="meta" id="session-meta"></div>
+        </div>
+        <div class="row row-wrap">
+          <button class="btn btn-sm" type="button" id="chat-toggle" aria-expanded="true">Hide chat</button>
+        </div>
+      </div>
+
+      <div class="session-room-grid">
+        <div class="session-main">
+          <section class="timer-card" aria-labelledby="timer-value">
+            <div class="timer-phase" id="timer-phase">Focus</div>
+            <h2 class="timer-value" id="timer-value" aria-live="polite">25:00</h2>
+            <p class="timer-sub" id="timer-sub">Pomodoro</p>
+            <div class="phase-banner" id="phase-banner" hidden></div>
+            <div class="timer-actions" id="host-controls">
+              <button class="btn" type="button" id="timer-toggle" hidden>Pause</button>
+              <button class="btn" type="button" id="skip-break" hidden>Skip break</button>
+            </div>
+          </section>
+
+          <section>
+            <div class="row between mb-2">
+              <h2 class="card-title">Focus boxes</h2>
+              <span class="small muted" id="participant-summary"></span>
+            </div>
+            <div class="participant-grid" id="participant-grid" aria-live="polite"></div>
+          </section>
+
+          <section class="box-card shared-box" id="shared-box-card">
+            <div class="box-head">
+              <div>
+                <div class="box-title">Shared team box</div>
+                <div class="small muted">Everyone can add, tick and edit these tasks.</div>
+              </div>
+              <span class="badge badge-primary" id="shared-count">0</span>
+            </div>
+            <div class="box-body" id="shared-list"></div>
+            <form class="shared-task-form" id="shared-form">
+              <input class="input" id="shared-title" type="text" maxlength="200" placeholder="Add a shared task" aria-label="Shared task title" required>
+              <select class="select" id="shared-priority" aria-label="Priority" style="max-width:110px">
+                <option value="High">High</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Low">Low</option>
+              </select>
+              <button class="btn btn-primary" type="submit" id="shared-submit">Add</button>
+            </form>
+          </section>
+
+          <div class="session-actions mt-4">
+            <div class="left">
+              <button class="btn" type="button" id="leave-session">Leave session</button>
+            </div>
+            <div class="right">
+              <button class="btn btn-danger" type="button" id="close-session" hidden>Close session</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="room-card chat-card session-chat" id="chat-card">
+          <div class="room-card-head">
+            <h2 class="room-card-title">Session chat</h2>
+            <span class="badge badge-success" id="chat-live">Live</span>
+          </div>
+          <div class="chat-list" id="session-chat-list" aria-live="polite"></div>
+          <form class="chat-form" id="session-chat-form">
+            <input class="input" id="session-chat-input" type="text" maxlength="1000" placeholder="Write a message…" aria-label="Message" autocomplete="off" required>
+            <button class="btn btn-primary" type="submit" id="session-chat-send">Send</button>
+          </form>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+
+@section Scripts {
+  <script src="~/js/session-room.js" asp-append-version="true" defer></script>
+}

@@ -1,0 +1,107 @@
+/* Sign-in / sign-up pages — modelled on Slack's sign-in screen:
+   white page, logo top-left, one centered column, aubergine primary button. */
+
+:root{
+  --sl-aubergine:#4A154B; --sl-aubergine-hover:#611F69;
+  --sl-ink:#1D1C1D; --sl-ink-2:#454245; --sl-ink-3:#616061;
+  --sl-line:#DDDDDD; --sl-field:#868686; --sl-blue:#1264A3;
+  --sl-red:#E01E5A; --sl-green:#007A5A;
+  --c-danger:#E01E5A; --c-medium:#ECB22E; --c-success:#2EB67D;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body.sl-auth{
+  margin:0;min-height:100vh;display:flex;flex-direction:column;
+  background:#fff;color:var(--sl-ink);
+  font-family:Lato,"Slack-Lato",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;
+}
+.sl-auth a{color:var(--sl-blue);text-decoration:none}
+.sl-auth a:hover{text-decoration:underline}
+.sl-auth [hidden]{display:none!important}
+.sl-auth :focus-visible{outline:0;box-shadow:0 0 0 1px var(--sl-blue),0 0 0 5px rgba(18,100,163,.3)}
+
+/* top bar */
+.sl-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 32px}
+.sl-logo{display:inline-flex;align-items:center;gap:12px;color:var(--sl-aubergine)!important;font-size:30px;font-weight:900;letter-spacing:-.04em;text-decoration:none!important}
+.sl-logo img{display:block}
+.sl-top-alt{margin:0;font-size:14px;color:var(--sl-ink-3)}
+.sl-top-alt a{font-weight:700}
+
+/* column */
+.sl-main{flex:1;display:flex;justify-content:center;padding:28px 20px 56px}
+.sl-card{width:min(440px,100%);text-align:center}
+.sl-h1{margin:8px 0 12px;font-size:clamp(30px,5vw,40px);text-wrap:balance;line-height:1.1;font-weight:900;letter-spacing:-.035em;color:var(--sl-ink)}
+.sl-sub{margin:0 0 30px;font-size:17px;line-height:1.5;color:var(--sl-ink-2)}
+.sl-sub strong{color:var(--sl-ink)}
+
+/* social buttons */
+.sl-oauth{display:grid;gap:12px}
+.sl-oauth-btn{display:flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 16px;border:1px solid var(--sl-field);border-radius:4px;background:#fff;color:var(--sl-ink)!important;font-size:16px;font-weight:700;text-decoration:none!important;transition:background .1s,box-shadow .1s}
+.sl-oauth-btn:hover{background:#F8F8F8;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.sl-oauth-btn svg{flex:none}
+.sl-or{display:flex;align-items:center;gap:14px;margin:22px 0;color:var(--sl-ink-3);font-size:13px;font-weight:700;letter-spacing:.06em}
+.sl-or::before,.sl-or::after{content:"";flex:1;height:1px;background:var(--sl-line)}
+
+/* form */
+.sl-form{display:flex;flex-direction:column;gap:16px;text-align:left}
+.sl-field{display:flex;flex-direction:column;gap:6px}
+.sl-field label{font-size:14px;font-weight:700;color:var(--sl-ink)}
+.sl-label-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.sl-label-row a{font-size:13px;font-weight:700}
+.sl-input{display:block;width:100%;height:44px;padding:0 12px;border:1px solid var(--sl-field);border-radius:4px;background:#fff;color:var(--sl-ink);font:inherit;font-size:16px;transition:border-color .1s,box-shadow .1s}
+.sl-input::placeholder{color:#8C8B8D}
+.sl-input:hover{border-color:#5E5D60}
+.sl-input:focus{outline:0;border-color:var(--sl-blue);box-shadow:0 0 0 1px var(--sl-blue),0 0 0 5px rgba(18,100,163,.3)}
+.sl-input.input-validation-error{border-color:var(--sl-red)}
+.input-wrap{position:relative}
+.input-wrap .sl-input{padding-right:64px}
+.reveal{position:absolute;right:6px;top:50%;transform:translateY(-50%);height:32px;padding:0 10px;border:0;border-radius:4px;background:transparent;color:var(--sl-ink-3);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.reveal:hover{background:#F2F2F2;color:var(--sl-ink)}
+.sl-error{font-size:13px;color:var(--sl-red)}
+.sl-error:empty{display:none}
+.sl-hint{font-size:12.5px;color:var(--sl-ink-3)}
+.sl-meter-row{display:flex;align-items:center;gap:12px;margin-top:4px}
+.sl-meter{flex:1;height:6px;border-radius:99px;background:#EAEAEA;overflow:hidden}
+.sl-meter span{display:block;width:0;height:100%;border-radius:99px;transition:width .15s,background .15s}
+
+/* primary button */
+.sl-btn{display:flex;align-items:center;justify-content:center;width:100%;height:46px;margin-top:6px;padding:0 16px;border:1px solid var(--sl-aubergine);border-radius:4px;background:var(--sl-aubergine);color:#fff!important;font:inherit;font-size:16px;font-weight:700;text-decoration:none!important;cursor:pointer;transition:background .1s,box-shadow .1s}
+.sl-btn:hover{background:var(--sl-aubergine-hover);border-color:var(--sl-aubergine-hover)}
+.sl-btn:active{transform:translateY(1px)}
+.sl-btn:disabled{opacity:.7;cursor:progress}
+.sl-btn.secondary{background:#fff;color:var(--sl-ink)!important;border-color:var(--sl-field)}
+.sl-btn.secondary:hover{background:#F8F8F8}
+.sl-state .sl-btn{margin-top:0}
+
+.sl-note{margin:26px 0 0;font-size:14px;color:var(--sl-ink-3)}
+.sl-note a{font-weight:700}
+
+/* alerts */
+.sl-alert{margin:0 0 20px;padding:12px 14px;border:1px solid;border-radius:6px;font-size:14px;line-height:1.45;text-align:left}
+.sl-alert.error{background:#FFF0F5;border-color:#F3A6BF;color:#8F0F3A}
+.sl-alert.info{background:#E8F5FA;border-color:#9ED3EA;color:#0B4F6C}
+
+/* state screens (sent / verified / invalid) */
+.sl-state{text-align:center}
+.sl-state-icon{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 14px;border-radius:50%;font-size:26px;font-weight:900}
+.sl-state-icon.ok{background:#E6F6EF;color:var(--sl-green)}
+.sl-state-icon.bad{background:#FFF0F5;color:var(--sl-red)}
+.sl-state-icon.info{background:#E8F5FA;color:var(--sl-blue)}
+.sl-state .sl-form{margin-top:0}
+.sl-spinner{width:44px;height:44px;margin:0 auto 18px;border:3px solid #E8E8E8;border-top-color:var(--sl-aubergine);border-radius:50%;animation:slSpin .8s linear infinite}
+@keyframes slSpin{to{transform:rotate(360deg)}}
+
+/* footer */
+.sl-foot{display:flex;justify-content:center;gap:8px;padding:18px 20px 26px;font-size:12.5px;color:var(--sl-ink-3)}
+
+@media(max-width:560px){
+  .sl-top{padding:16px 18px}
+  .sl-top-alt span{display:none}
+  .sl-main{padding-top:12px}
+  .sl-sub{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+
+.sl-logo img{height:62px;width:auto}
+@media(max-width:560px){.sl-logo img{height:48px}.sl-logo{font-size:26px}}

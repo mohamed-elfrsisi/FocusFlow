@@ -1,0 +1,82 @@
+@page "/register"
+@model FocusFlow.PL.Pages.Auth.RegisterModel
+@{
+    ViewData["Title"] = "Create account";
+    ViewData["AuthAlt"] = "login";
+    ViewData["OAuthVerb"] = "Sign up with";
+}
+
+@if (Model.Registered)
+{
+  <section class="sl-state" aria-live="polite">
+    <div class="sl-state-icon ok" aria-hidden="true">✓</div>
+    <h1 class="sl-h1">Check your email</h1>
+    <p class="sl-sub">We sent a verification link to <strong>@Model.RegisteredEmail</strong>. Open it to activate your account.</p>
+
+    @if (!string.IsNullOrEmpty(Model.Notice))
+    {
+      <div class="sl-alert info" role="status">@Model.Notice</div>
+    }
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+      <div class="sl-alert error" role="alert">@Model.ErrorMessage</div>
+    }
+
+    <form method="post" asp-page-handler="resend" data-loading-text="Sending…" class="sl-form">
+      <input type="hidden" name="email" value="@Model.RegisteredEmail" />
+      <button class="sl-btn secondary" type="submit">Resend verification email</button>
+    </form>
+    <p class="sl-note"><a href="/login">Back to sign in</a></p>
+  </section>
+}
+else
+{
+  <h1 class="sl-h1">Create your account</h1>
+  <p class="sl-sub">A calmer way to plan, focus and <strong>study together</strong>.</p>
+
+  @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+  {
+    <div class="sl-alert error" role="alert">@Model.ErrorMessage</div>
+  }
+
+  <partial name="_OAuthButtons" />
+
+  <form method="post" class="sl-form" data-loading-text="Creating account…">
+    <div asp-validation-summary="ModelOnly" class="sl-error" role="alert"></div>
+
+    <div class="sl-field">
+      <label asp-for="Input.FullName">Full name</label>
+      <input asp-for="Input.FullName" class="sl-input" autocomplete="name" placeholder="Your name" maxlength="100" autofocus />
+      <span asp-validation-for="Input.FullName" class="sl-error"></span>
+    </div>
+
+    <div class="sl-field">
+      <label asp-for="Input.Email">Email address</label>
+      <input asp-for="Input.Email" class="sl-input" type="email" autocomplete="email" placeholder="name@example.com" />
+      <span asp-validation-for="Input.Email" class="sl-error"></span>
+    </div>
+
+    <div class="sl-field">
+      <label asp-for="Input.Password">Password</label>
+      <div class="input-wrap">
+        <input asp-for="Input.Password" class="sl-input" type="password" autocomplete="new-password" placeholder="At least 8 characters" data-password-input />
+        <button type="button" class="reveal" data-toggle-password aria-pressed="false" aria-label="Show password">Show</button>
+      </div>
+      <div class="sl-meter-row">
+        <div class="sl-meter" data-password-meter><span></span></div>
+        <span class="sl-hint" data-password-label>8+ characters with a letter and a number.</span>
+      </div>
+      <span asp-validation-for="Input.Password" class="sl-error"></span>
+    </div>
+
+    <div class="sl-field">
+      <label asp-for="Input.ConfirmPassword">Confirm password</label>
+      <input asp-for="Input.ConfirmPassword" class="sl-input" type="password" autocomplete="new-password" placeholder="Repeat your password" />
+      <span asp-validation-for="Input.ConfirmPassword" class="sl-error"></span>
+    </div>
+
+    <button class="sl-btn" type="submit">Create Account</button>
+  </form>
+
+  <p class="sl-note">Already using Focus Flow? <a href="/login">Sign in</a></p>
+}

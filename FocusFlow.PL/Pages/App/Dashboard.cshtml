@@ -1,0 +1,153 @@
+@page "/dashboard"
+@{
+    ViewData["Title"] = "Dashboard";
+    ViewData["Page"] = "dashboard";
+    ViewData["SignalR"] = true;
+}
+
+<main class="container page dx">
+    <header class="dx-hero">
+      <div class="dx-hero-copy">
+        <p class="dx-date" id="today-label"></p>
+        <h1 class="dx-greeting" id="greeting">Hello there</h1>
+        <p class="dx-sub" id="dx-summary">Loading your day…</p>
+      </div>
+      <div class="dx-hero-actions">
+        <a class="btn btn-primary" href="/focus">▶ Start focus</a>
+        <button class="btn" type="button" id="dx-add-task">＋ New task</button>
+        <button class="btn" type="button" id="dx-add-friend">Add friend by ID</button>
+      </div>
+    </header>
+
+    <section class="dx-kpis" id="dx-kpis" aria-label="Your numbers"></section>
+
+    <div class="dx-grid">
+      <div class="dx-col">
+        <section class="dx-card" aria-labelledby="dx-upnext-title">
+          <div class="dx-card-head">
+            <div>
+              <h2 id="dx-upnext-title">Up next</h2>
+              <p class="dx-card-sub">Overdue first, then by due date and priority</p>
+            </div>
+            <a class="btn btn-sm" href="/tasks">All tasks</a>
+          </div>
+          <form class="dx-quickadd" id="dx-quickadd">
+            <input class="input" id="dx-quickadd-input" type="text" maxlength="200" placeholder="Add a task for today and press Enter" aria-label="New task title">
+            <button class="btn btn-primary btn-sm" type="submit">Add</button>
+          </form>
+          <div id="dx-upnext" class="dx-list"></div>
+        </section>
+
+        <section class="dx-card" aria-labelledby="dx-ai-title">
+          <div class="dx-card-head">
+            <div>
+              <h2 id="dx-ai-title">Assistant</h2>
+              <p class="dx-card-sub">Plain-English read on your numbers, or a plan for the day.</p>
+            </div>
+          </div>
+          <div class="ai-actions">
+            <button class="btn btn-sm btn-primary" type="button" id="ai-explain">Explain my numbers</button>
+            <label class="ai-minutes" for="ai-minutes">
+              <span>Minutes available</span>
+              <select class="select" id="ai-minutes">
+                <option value="60">60</option>
+                <option value="120" selected>120</option>
+                <option value="180">180</option>
+                <option value="240">240</option>
+              </select>
+            </label>
+            <button class="btn btn-sm" type="button" id="ai-plan">Plan my day</button>
+          </div>
+          <div class="ai-result" id="ai-explain-out"></div>
+          <div class="ai-result" id="ai-plan-out"></div>
+        </section>
+
+        <section class="dx-card" aria-labelledby="dx-week-title">
+          <div class="dx-card-head">
+            <div>
+              <h2 id="dx-week-title">This week</h2>
+              <p class="dx-card-sub">Tasks finished per day</p>
+            </div>
+            <button class="btn btn-sm" type="button" id="edit-goals">Edit goals</button>
+          </div>
+          <div class="dx-week">
+            <div class="chart-box dx-chart">
+              <canvas id="week-chart" role="img" aria-label="Bar chart of tasks finished each day this week"></canvas>
+              <div class="chart-empty" id="week-chart-empty" hidden>No finished tasks yet this week. A small start counts.</div>
+            </div>
+            <div class="dx-rings" id="dx-rings"></div>
+          </div>
+        </section>
+
+        <section class="dx-card" aria-labelledby="dx-activity-title">
+          <div class="dx-card-head">
+            <div>
+              <h2 id="dx-activity-title">Last 12 weeks</h2>
+              <p class="dx-card-sub">Every square is a day. Darker means more tasks finished.</p>
+            </div>
+          </div>
+          <div class="dx-heat-wrap">
+            <div class="dx-heat" id="dx-heatmap" role="img" aria-label="Activity heatmap for the last twelve weeks"></div>
+            <div class="dx-legend"><span>Less</span><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>More</span></div>
+          </div>
+          <div class="dx-insights" id="dx-insights"></div>
+        </section>
+      </div>
+
+      <div class="dx-col">
+        <section class="dx-card" id="dx-start-card" hidden>
+          <div class="dx-card-head">
+            <div>
+              <h2>Get started</h2>
+              <p class="dx-card-sub" id="dx-start-sub"></p>
+            </div>
+            <button class="btn btn-ghost btn-sm" type="button" id="dx-start-dismiss">Hide</button>
+          </div>
+          <div class="dx-progress"><span id="dx-start-bar"></span></div>
+          <div id="dx-start" class="dx-checklist"></div>
+        </section>
+
+        <section class="dx-card" aria-labelledby="dx-teams-title">
+          <div class="dx-card-head">
+            <div>
+              <h2 id="dx-teams-title">My teams</h2>
+              <p class="dx-card-sub">Your rank and live sessions</p>
+            </div>
+            <a class="btn btn-sm" href="/teams">Open</a>
+          </div>
+          <div id="dx-teams" class="dx-list"></div>
+        </section>
+
+        <section class="dx-card" aria-labelledby="dx-people-title">
+          <div class="dx-card-head">
+            <div>
+              <h2 id="dx-people-title">People</h2>
+              <p class="dx-card-sub" id="dx-people-sub">Friends and requests</p>
+            </div>
+            <a class="btn btn-sm" href="/friends">Friends</a>
+          </div>
+          <div id="dx-people"></div>
+        </section>
+
+        <section class="dx-card" aria-labelledby="dx-mix-title">
+          <div class="dx-card-head">
+            <div>
+              <h2 id="dx-mix-title">Open tasks by priority</h2>
+              <p class="dx-card-sub" id="dx-mix-sub"></p>
+            </div>
+          </div>
+          <div id="dx-mix" class="dx-mix"></div>
+          <div class="dx-library">
+            <span>Library</span>
+            <strong id="library-count">0</strong>
+            <a class="btn btn-sm" href="/library">Open</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+@section Scripts {
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@@4.4.6/dist/chart.umd.min.js" defer></script>
+  <script src="~/js/dashboard.js" asp-append-version="true" defer></script>
+}

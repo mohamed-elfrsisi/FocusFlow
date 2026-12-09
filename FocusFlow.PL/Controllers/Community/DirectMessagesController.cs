@@ -1,0 +1,33 @@
+namespace FocusFlow.PL.Controllers.Community;
+
+[ApiController]
+[Authorize]
+[Route("api/dm")]
+public class DirectMessagesController : ControllerBase
+{
+    private readonly IDirectMessageService _messages;
+
+    public DirectMessagesController(IDirectMessageService messages)
+    {
+        _messages = messages;
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> GetConversations(CancellationToken cancellationToken)
+        => Ok(await _messages.GetConversationsAsync(User.GetUserId(), cancellationToken));
+
+    [HttpGet("{peerId}/messages")]
+    public async Task<IActionResult> GetMessages(string peerId, [FromQuery] int? before, [FromQuery] int limit, CancellationToken cancellationToken)
+        => Ok(await _messages.GetMessagesAsync(User.GetUserId(), peerId, before, limit <= 0 ? 50 : limit, cancellationToken));
+
+    [HttpPost("{peerId}/messages")]
+    public async Task<IActionResult> Send(string peerId, [FromBody] SendDirectMessageRequest request, CancellationToken cancellationToken)
+        => StatusCode(StatusCodes.Status201Created, await _messages.SendAsync(User.GetUserId(), peerId, request, cancellationToken));
+
+    [HttpPost("{peerId}/read")]
+    public async Task<IActionResult> MarkRead(string peerId, CancellationToken cancellationToken)
+    {
+        await _messages.MarkReadAsync(User.GetUserId(), peerId, cancellationToken);
+        return NoContent();
+    }
+}

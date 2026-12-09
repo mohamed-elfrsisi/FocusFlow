@@ -1,0 +1,143 @@
+@page "/profile"
+@{
+    ViewData["Title"] = "Profile";
+    ViewData["Page"] = "profile";
+}
+
+<main class="container page">
+    <div class="page-header">
+      <div class="page-header-main">
+        <h1 class="page-title">Profile</h1>
+        <p class="muted">Your account, your pace.</p>
+      </div>
+      <div class="row">
+        @if (User.IsInRole("Admin"))
+        {
+          <a class="btn btn-primary" href="/admin" id="open-admin-console">Admin console</a>
+        }
+        <button class="btn" type="button" id="logout">Log out</button>
+      </div>
+    </div>
+
+    <div id="profile-loading" class="loading-center">
+      <span class="spinner" aria-hidden="true"></span>
+      <span>Loading your profile…</span>
+    </div>
+    <div id="profile-error" hidden></div>
+
+    <div class="profile-grid" id="profile-content" hidden>
+      <div class="stack">
+        <section class="card card-pad">
+          <div class="profile-avatar-card">
+            <div id="profile-avatar"></div>
+            <div class="profile-details">
+              <div class="strong" id="profile-display-name"></div>
+              <div class="profile-email" id="profile-display-email"></div>
+            </div>
+            <div class="profile-avatar-actions">
+              <button class="btn btn-sm" type="button" id="change-picture">Change picture</button>
+              <input id="picture-input" type="file" accept="image/png,image/jpeg" hidden>
+              <span class="small muted">PNG or JPG, up to 2 MB.</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card card-pad" aria-labelledby="profile-id-title">
+          <h2 class="card-title mb-4" id="profile-id-title">Your ID</h2>
+          <div class="pf-id">
+            <p class="small muted">Share your ID or friend link. Anyone who has it can send you a friend request in one tap.</p>
+            <code id="profile-user-id"></code>
+            <div class="pf-id-actions">
+              <button class="btn btn-sm" type="button" id="copy-user-id">Copy ID</button>
+              <button class="btn btn-sm btn-primary" type="button" id="copy-friend-link">Copy friend link</button>
+              <button class="btn btn-sm" type="button" id="add-friend-open">Add a friend by ID</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card card-pad">
+          <h2 class="card-title mb-4">Account details</h2>
+          <form id="profile-form" novalidate>
+            <div class="field">
+              <label for="full-name">Full name</label>
+              <input class="input" id="full-name" type="text" maxlength="100" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input class="input" id="email" type="email" readonly>
+              <div class="hint">Email changes are not available yet.</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="email-notifications"> Email notifications</label>
+            <div class="row mt-4">
+              <button class="btn btn-primary" type="submit" id="save-profile">Save changes</button>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <div class="stack">
+        <section class="card card-pad settings-card">
+          <div class="settings-card-head">
+            <div>
+              <h2 class="card-title">Preferences</h2>
+              <p class="small muted">Appearance and language, saved on this device.</p>
+            </div>
+            <span class="badge badge-gold">Personal</span>
+          </div>
+          <div class="pref-row">
+            <div class="pref-copy">
+              <strong>Appearance</strong>
+              <small>Choose the workspace light or dark look.</small>
+            </div>
+            <div class="segmented" id="pref-theme" role="group" aria-label="Appearance">
+              <button type="button" data-theme="light">Light</button>
+              <button type="button" data-theme="dark">Dark</button>
+            </div>
+          </div>
+          <div class="pref-row">
+            <div class="pref-copy">
+              <strong>Language</strong>
+              <small>Switch the whole workspace between English and Arabic.</small>
+            </div>
+            <div class="segmented" id="pref-lang" role="group" aria-label="Language">
+              <button type="button" data-lang="en">English</button>
+              <button type="button" data-lang="ar">العربية</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card card-pad">
+          <h2 class="card-title mb-4">Change password</h2>
+          <form id="password-form" novalidate>
+            <div class="field">
+              <label for="current-password">Current password</label>
+              <input class="input" id="current-password" type="password" autocomplete="current-password" required>
+            </div>
+            <div class="field">
+              <label for="new-password">New password</label>
+              <input class="input" id="new-password" type="password" autocomplete="new-password" required>
+              <div class="hint">At least 8 characters with a letter and a number.</div>
+            </div>
+            <div class="field">
+              <label for="confirm-password">Confirm new password</label>
+              <input class="input" id="confirm-password" type="password" autocomplete="new-password" required>
+            </div>
+            <div class="row mt-4">
+              <button class="btn btn-primary" type="submit" id="change-password">Update password</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="danger-zone">
+          <h3>Danger zone</h3>
+          <p>Deleting your account removes your tasks, library, teams and focus history. This cannot be undone.</p>
+          <button class="btn btn-danger" type="button" id="delete-account">Delete account</button>
+        </section>
+      </div>
+    </div>
+  </main>
+
+
+@section Scripts {
+  <script src="~/js/profile.js" asp-append-version="true" defer></script>
+}

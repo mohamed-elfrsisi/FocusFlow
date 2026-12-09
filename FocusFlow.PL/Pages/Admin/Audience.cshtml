@@ -1,0 +1,180 @@
+@page "/admin/audience"
+@model FocusFlow.PL.Pages.Admin.AudienceModel
+@{
+    Layout = "_AdminSimpleLayout";
+    ViewData["Title"] = "Audience";
+    var maxCountry = Model.Audience.Countries.Count == 0 ? 1 : Model.Audience.Countries.Max(c => c.Visitors);
+    var maxDevice = Model.Audience.DeviceDistribution.Count == 0 ? 1 : Model.Audience.DeviceDistribution.Max(d => d.Value);
+    var maxBrowser = Model.Audience.BrowserDistribution.Count == 0 ? 1 : Model.Audience.BrowserDistribution.Max(d => d.Value);
+}
+
+<section class="admin-card admin-audience-intro">
+  <div class="admin-card-head">
+    <div>
+      <p class="admin-eyebrow">Audience intelligence</p>
+      <h2>Where the web is opened</h2>
+      <p>Real page openings resolved from public IP addresses. Private and local addresses are grouped as Local network; unresolved addresses stay Unknown. No country data is fabricated.</p>
+    </div>
+  </div>
+  <form method="get" class="admin-toolbar admin-audience-filter">
+    <label>From
+      <input type="date" name="From" value="@(Model.From?.ToString("yyyy-MM-dd"))">
+    </label>
+    <label>To
+      <input type="date" name="To" value="@(Model.To?.ToString("yyyy-MM-dd"))">
+    </label>
+    <button type="submit" class="admin-btn primary">Apply range</button>
+  </form>
+</section>
+
+<section class="admin-stat-grid compact admin-audience-stats">
+  <article class="admin-stat">
+    <span>Page visits</span>
+    <strong>@Model.Audience.TotalVisits.ToString("N0")</strong>
+    <small>Recorded in the selected range</small>
+  </article>
+  <article class="admin-stat accent">
+    <span>Unique visitors</span>
+    <strong>@Model.Audience.UniqueVisitors.ToString("N0")</strong>
+    <small>Distinct hashed IPs</small>
+  </article>
+  <article class="admin-stat">
+    <span>Countries reached</span>
+    <strong>@Model.Audience.Countries.Count.ToString("N0")</strong>
+    <small>Resolved country names</small>
+  </article>
+  <article class="admin-stat">
+    <span>Latest visit</span>
+    <strong class="admin-audience-latest">@(Model.Audience.RecentVisits.FirstOrDefault()?.VisitedAt.ToLocalTime().ToString("MMM d, HH:mm") ?? "No visits yet")</strong>
+    <small>Browser page opening</small>
+  </article>
+</section>
+
+@if (!string.IsNullOrWhiteSpace(Model.Audience.Note))
+{
+  <div class="admin-card admin-audience-note">@Model.Audience.Note</div>
+}
+
+<div class="admin-split admin-audience-grid">
+  <section class="admin-card">
+    <div class="admin-card-head">
+      <div>
+        <h2>Countries</h2>
+        <p>Visitors and registered users by resolved country.</p>
+      </div>
+      <span class="admin-badge-pill info">@Model.Audience.Countries.Count countries</span>
+    </div>
+    @if (Model.Audience.Countries.Count == 0)
+    {
+      <div class="admin-empty">No countries resolved yet. Open a page in another browser or network and refresh after the background geolocation finishes.</div>
+    }
+    else
+    {
+      <div class="admin-country-list">
+        @foreach (var country in Model.Audience.Countries)
+        {
+          <div class="admin-country-row">
+            <span class="admin-country-code">@country.CountryCode</span>
+            <div class="admin-country-main">
+              <div class="admin-country-top">
+                <strong>@country.Country</strong>
+                <span>@country.Visitors visitors</span>
+              </div>
+              <div class="admin-progress-track"><div class="admin-progress-fill" style="width:@((country.Visitors * 100.0 / maxCountry).ToString("0.#"))%"></div></div>
+              <small>@country.ActiveUsers signed-in visitors · @country.NewRegistrations new registrations</small>
+            </div>
+            <span class="admin-country-count">@country.Visitors</span>
+          </div>
+        }
+      </div>
+    }
+  </section>
+
+  <div class="admin-audience-side">
+    <section class="admin-card">
+      <div class="admin-card-head">
+        <div><h2>Devices</h2><p>Page visits by device class.</p></div>
+      </div>
+      @if (Model.Audience.DeviceDistribution.Count == 0)
+      {
+        <div class="admin-empty">No device data yet.</div>
+      }
+      else
+      {
+        foreach (var device in Model.Audience.DeviceDistribution)
+        {
+          <div class="admin-progress-box">
+            <div class="admin-progress-head"><span>@device.Label</span><strong>@device.Value</strong></div>
+            <div class="admin-progress-track"><div class="admin-progress-fill accent" style="width:@((device.Value * 100 / maxDevice).ToString("0.#"))%"></div></div>
+          </div>
+        }
+      }
+    </section>
+
+    <section class="admin-card">
+      <div class="admin-card-head">
+        <div><h2>Browsers</h2><p>Page visits by browser family.</p></div>
+      </div>
+      @if (Model.Audience.BrowserDistribution.Count == 0)
+      {
+        <div class="admin-empty">No browser data yet.</div>
+      }
+      else
+      {
+        foreach (var browser in Model.Audience.BrowserDistribution)
+        {
+          <div class="admin-progress-box">
+            <div class="admin-progress-head"><span>@browser.Label</span><strong>@browser.Value</strong></div>
+            <div class="admin-progress-track"><div class="admin-progress-fill" style="width:@((browser.Value * 100 / maxBrowser).ToString("0.#"))%"></div></div>
+          </div>
+        }
+      }
+    </section>
+  </div>
+</div>
+
+<section class="admin-card flush admin-audience-recent">
+  <div class="admin-card-head admin-audience-recent-head">
+    <div>
+      <h2>Recent page openings</h2>
+      <p>Latest tracked visits with resolved city and device.</p>
+    </div>
+    <span class="admin-badge-pill">Newest first</span>
+  </div>
+  <div class="admin-table-wrap">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Country</th>
+          <th>City</th>
+          <th>Page</th>
+          <th>Device</th>
+          <th>Browser</th>
+          <th>User</th>
+          <th>When</th>
+        </tr>
+      </thead>
+      <tbody>
+        @if (Model.Audience.RecentVisits.Count == 0)
+        {
+          <tr><td colspan="7" class="admin-empty-cell">No recent visits recorded yet.</td></tr>
+        }
+        else
+        {
+          foreach (var visit in Model.Audience.RecentVisits)
+          {
+            <tr>
+              <td><strong>@visit.Country</strong> <small>@visit.CountryCode</small></td>
+              <td>@(visit.City ?? "—")</td>
+              <td><span class="admin-path">@visit.Path</span></td>
+              <td>@visit.DeviceType</td>
+              <td>@visit.Browser</td>
+              <td>@(visit.Authenticated ? "Signed in" : "Guest")</td>
+              <td class="admin-nowrap">@visit.VisitedAt.ToLocalTime().ToString("MMM d, HH:mm")</td>
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

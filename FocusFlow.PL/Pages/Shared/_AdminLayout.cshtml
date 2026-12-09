@@ -1,0 +1,26 @@
+@{
+    var title = ViewData["Title"] as string ?? "Admin console";
+}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>@title · Focus Flow</title>
+  <partial name="_Favicons" />
+  <link rel="stylesheet" href="/css/site.css" asp-append-version="true">
+  <link rel="stylesheet" href="/css/aubergine.css" asp-append-version="true">
+</head>
+<body class="admin-body">
+  <partial name="_AdminIconSprite" />
+  @RenderBody()
+
+  <script src="/js/api.js" asp-append-version="true" defer></script>
+  <script src="/js/ui.js" asp-append-version="true" defer></script>
+  <script src="/js/i18n.js" asp-append-version="true" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts@3.49.1/dist/apexcharts.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js" defer></script>
+  <script src="/js/admin.js" asp-append-version="true" defer></script>
+</body>
+</html>

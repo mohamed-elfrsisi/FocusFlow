@@ -1,0 +1,23 @@
+@page "/"
+@{
+    ViewData["Title"] = "Study together. Stay focused.";
+    ViewData["Page"] = "splash";
+    ViewData["Auth"] = "guest";
+    ViewData["NoNav"] = true;
+}
+
+<main class="splash">
+    <div class="splash-inner">
+      <div class="splash-logo" aria-hidden="true">
+        <img src="/favicon-192x192.png" alt="" width="120" height="120">
+      </div>
+      <h1>Focus Flow</h1>
+      <p class="splash-tagline">Study together. Stay focused.</p>
+      <a class="btn btn-primary btn-lg" href="/login">Get Started</a>
+      <div class="splash-points">
+        <span><b>Plan</b> your day</span>
+        <span><b>Focus</b> with Pomodoro</span>
+        <span><b>Grow</b> with your team</span>
+      </div>
+    </div>
+  </main>

@@ -1,0 +1,27 @@
+namespace FocusFlow.BLL.DTOs.Administration.Users;
+
+public record AdminUserDetailDto(
+    string UserId,
+    string FullName,
+    string Email,
+    string? ProfileImageUrl,
+    string Role,
+    string AccountStatus,
+    bool IsActive,
+    bool EmailVerified,
+    DateTime CreatedAt,
+    DateTime? LastLoginAt,
+    DateTime? LastActiveAt,
+    int TeamCount,
+    int MessageCount,
+    int ReportCount,
+    int WarningCount,
+    int StrikeCount,
+    int CompletedTasks,
+    int PendingTasks,
+    double TotalStudyHours,
+    int ActiveDays,
+    IReadOnlyList<AdminUserTeamDto> Teams,
+    IReadOnlyList<AdminUserWarningDto> Warnings,
+    IReadOnlyList<AdminReportListItemDto> Reports,
+    IReadOnlyList<AdminAuditLogDto> AuditHistory);

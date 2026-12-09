@@ -1,0 +1,47 @@
+@{
+    var title = ViewData["Title"] as string ?? "Focus Flow";
+    var altLogin = ViewData["AuthAlt"] as string == "login";
+}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>@title — Focus Flow</title>
+  <partial name="_Favicons" />
+  <link rel="stylesheet" href="/css/slack-auth.css" asp-append-version="true">
+</head>
+<body class="sl-auth">
+  <header class="sl-top">
+    <a class="sl-logo" href="/login" aria-label="Focus Flow">
+      <img src="/favicon.svg" alt="" width="96" height="62">
+      <span>Focus Flow</span>
+    </a>
+    <p class="sl-top-alt">
+      @if (altLogin)
+      {
+        <span>Already using Focus Flow?</span> <a href="/login">Sign in</a>
+      }
+      else
+      {
+        <span>New to Focus Flow?</span> <a href="/register">Create an account</a>
+      }
+    </p>
+  </header>
+
+  <main class="sl-main">
+    <div class="sl-card">
+      @RenderBody()
+    </div>
+  </main>
+
+  <footer class="sl-foot">
+    <span>&copy; Focus Flow</span>
+    <span class="sl-foot-sep" aria-hidden="true">·</span>
+    <span>Study together. Stay focused.</span>
+  </footer>
+
+  <script src="/js/auth-pages.js" defer></script>
+  @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

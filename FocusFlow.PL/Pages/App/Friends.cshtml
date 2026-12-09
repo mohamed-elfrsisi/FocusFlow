@@ -1,0 +1,27 @@
+@page "/friends"
+@{
+    ViewData["Title"] = "Friends";
+    ViewData["Page"] = "friends";
+    ViewData["SignalR"] = true;
+}
+
+@section Head {
+  <link rel="stylesheet" href="~/css/community.css" asp-append-version="true">
+}
+
+<main class="container page">
+  <div class="page-header">
+    <div class="page-header-main">
+      <h1 class="page-title">Friends &amp; messages</h1>
+      <p class="page-subtitle">Add people by nickname or user id and chat privately. <span id="friends-conn" class="badge">…</span></p>
+    </div>
+  </div>
+  <div class="card card-pad cm-friends-page" id="friends-root"></div>
+</main>
+
+@section Scripts {
+  <script src="~/js/community/core.js" asp-append-version="true" defer></script>
+  <script src="~/js/community/hub.js" asp-append-version="true" defer></script>
+  <script src="~/js/community/friends.js" asp-append-version="true" defer></script>
+  <script src="~/js/community/friends-page.js" asp-append-version="true" defer></script>
+}
