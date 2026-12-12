@@ -4,6 +4,7 @@
   const C = window.Community;
   const $ = (id) => document.getElementById(id);
   const LAST_TEAM_KEY = "ff_last_team";
+  const isPhone = () => Boolean(window.MobileNav && MobileNav.isMobile());
 
   let currentView = null;
   let threadPane = null;
@@ -24,6 +25,23 @@
     UI.clear($("cm-thread-body"));
     document.querySelector('[data-right-tab="thread"]').hidden = true;
     showRight("members");
+  }
+
+  function openMembersSheet() {
+    if (!isPhone()) { showRight("members"); return; }
+    const node = $("cm-members");
+    if (!node || node.dataset.sheetOpen === "1") return;
+    const original = node.parentElement;
+    node.dataset.sheetOpen = "1";
+    MobileNav.openSheet({
+      title: "Members",
+      full: true,
+      content: node,
+      onClose: () => {
+        delete node.dataset.sheetOpen;
+        if (original) original.appendChild(node);
+      }
+    });
   }
 
   async function openThread(message) {
@@ -211,11 +229,15 @@
     $("cm-channel-topic").textContent = header.topic || "";
     $("cm-threads-btn").hidden = header.threads === false;
     C.state.view = { type: header.type };
-    history.replaceState(null, "", "#" + header.hash);
+    history.replaceState(Object.assign({}, history.state || {}), "", "#" + header.hash);
     try { localStorage.setItem("ff_ws_view_" + C.state.teamId, header.hash); } catch {}
     $("cm-shell").classList.remove("sidebar-open");
     renderQuick();
     C.renderSidebar();
+    if (isPhone() && !C.state.mobileSuppressScreen) {
+      if (document.body.dataset.screen === "chat") document.body.dataset.level = "detail";
+      else MobileNav.Screens.push("chat", { viewType: header.type });
+    }
     C.emit("ViewChanged", C.state.view);
   };
 
@@ -365,9 +387,21 @@
   async function boot() {
     const status = $("ws-status");
     status.hidden = false;
+    const mobileBoot = isPhone();
+    const hadTeamParam = new URL(location.href).searchParams.has("teamId");
+    const dmParam = UI.getParam("dm");
+    const deepView = Boolean(dmParam) || /^#(channel=|dm=|home)/.test(location.hash);
+    if (mobileBoot) {
+      document.body.dataset.screen = "list";
+      document.body.dataset.level = document.body.dataset.rootLevel || "root";
+    }
     let teams;
     try { teams = await window.TeamsUi.load(); }
-    catch (error) { status.replaceChildren(UI.errorBlock(error.message, boot)); return; }
+    catch (error) {
+      if (mobileBoot) { delete document.body.dataset.screen; document.body.dataset.level = document.body.dataset.rootLevel || "root"; }
+      status.replaceChildren(UI.errorBlock(error.message, boot));
+      return;
+    }
 
     const action = UI.getParam("action");
     const joinToken = UI.getParam("join");
@@ -378,7 +412,7 @@
       if (action || joinToken) {
         const url = new URL(location.href);
         url.searchParams.delete("action"); url.searchParams.delete("join");
-        history.replaceState(null, "", url);
+        history.replaceState(Object.assign({}, history.state || {}), "", url);
       }
     };
 
@@ -386,6 +420,11 @@
       status.hidden = true;
       $("ws-empty").hidden = false;
       wireEmpty(window.TeamsUi);
+      if (mobileBoot) {
+        document.body.dataset.screen = "list";
+        document.body.dataset.level = document.body.dataset.rootLevel || "root";
+        history.replaceState(Object.assign({}, history.state || {}, { screen: "list" }), "", location.href);
+      }
       afterBoot();
       return;
     }
@@ -422,11 +461,20 @@
       renderHeadMembers();
       C.renderDms();
       if (C.loadConversations) C.loadConversations();
+      if (mobileBoot) C.state.mobileSuppressScreen = true;
       pickInitialView();
+      if (mobileBoot) C.state.mobileSuppressScreen = false;
       afterBoot();
+      if (mobileBoot) {
+        const screenName = deepView ? "chat" : hadTeamParam ? "channels" : "list";
+        document.body.dataset.screen = screenName;
+        document.body.dataset.level = screenName === "list" ? (document.body.dataset.rootLevel || "root") : "detail";
+        history.replaceState(Object.assign({}, history.state || {}, { screen: screenName }), "", location.href);
+      }
       const connected = await C.hub.start();
       if (!connected) UI.toast("Live updates are unavailable. Reload the page to retry.", "error");
     } catch (error) {
+      if (mobileBoot) { delete document.body.dataset.screen; document.body.dataset.level = document.body.dataset.rootLevel || "root"; }
       status.hidden = false;
       status.replaceChildren(UI.errorBlock(error.message, boot));
     }
@@ -455,13 +503,34 @@
   $("cm-my-report").addEventListener("click", openMySpamReport);
   $("cm-thread-close").addEventListener("click", closeThread);
   $("cm-spam-btn").addEventListener("click", () => C.openSpamLog());
-  $("cm-sidebar-toggle").addEventListener("click", () => $("cm-shell").classList.toggle("sidebar-open"));
-  $("cm-right-toggle").addEventListener("click", () => { $("cm-right").classList.toggle("open"); $("cm-shell").classList.toggle("right-open"); });
+  $("cm-sidebar-toggle").addEventListener("click", () => {
+    if (isPhone()) MobileNav.Screens.back();
+    else $("cm-shell").classList.toggle("sidebar-open");
+  });
+  $("cm-right-toggle").addEventListener("click", openMembersSheet);
   $("ws-scrim").addEventListener("click", () => {
     $("cm-shell").classList.remove("sidebar-open", "right-open");
     $("cm-right").classList.remove("open");
   });
-  $("ws-members-btn").addEventListener("click", () => { showRight("members"); });
+  $("ws-members-btn").addEventListener("click", openMembersSheet);
+  function showTeamsList() {
+    history.replaceState(Object.assign({}, history.state || {}, { screen: "list" }), "", "/teams");
+    MobileNav.Screens.reset();
+  }
+  const backList = $("ws-back-list");
+  if (backList) backList.addEventListener("click", showTeamsList);
+  if (isPhone()) {
+    const toggle = $("cm-sidebar-toggle");
+    if (toggle) { toggle.textContent = "←"; toggle.setAttribute("aria-label", "Back to channels"); }
+    MobileNav.onSwipe(document.querySelector(".cm-main"), {
+      edge: 24,
+      right: () => { if (document.body.dataset.screen === "chat") MobileNav.Screens.back(); }
+    });
+    MobileNav.onSwipe($("ws-sidebar"), {
+      edge: 24,
+      right: () => { if (document.body.dataset.screen === "channels") showTeamsList(); }
+    });
+  }
   $("ws-huddle-btn").addEventListener("click", () => {
     const voice = C.allChannels().find((c) => c.type === "Voice");
     if (voice) C.voice.toggle(voice);

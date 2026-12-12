@@ -50,6 +50,7 @@
   <data name="Summarize &amp; suggest" xml:space="preserve"><value>لخّص واقترح</value></data>
   <data name="What needs your focus?" xml:space="preserve"><value>ما الذي يحتاج تركيزك؟</value></data>
   <data name="Priority" xml:space="preserve"><value>الأولوية</value></data>
+  <data name="Category" xml:space="preserve"><value>الفئة</value></data>
   <data name="Due date" xml:space="preserve"><value>تاريخ الاستحقاق</value></data>
   <data name="Add task" xml:space="preserve"><value>إضافة مهمة</value></data>
   <data name="Eisenhower matrix" xml:space="preserve"><value>مصفوفة أيزنهاور</value></data>
@@ -80,6 +81,7 @@
   <data name="Sign in" xml:space="preserve"><value>تسجيل الدخول</value></data>
   <data name="Study together · Stay focused" xml:space="preserve"><value>ادرسوا معاً · ابقوا مركزين</value></data>
   <data name="Sign in to Focus Flow" xml:space="preserve"><value>تسجيل الدخول إلى Focus Flow</value></data>
+  <data name="Sign in to continue" xml:space="preserve"><value>سجّل الدخول للمتابعة</value></data>
   <data name="Use the" xml:space="preserve"><value>استخدم</value></data>
   <data name="email address you signed up with" xml:space="preserve"><value>عنوان البريد الذي سجلت به</value></data>
   <data name=", or continue with your account below." xml:space="preserve"><value>، أو تابع بحسابك أدناه.</value></data>

@@ -24,9 +24,17 @@
   const plural = (n, one, many) => n + " " + (n === 1 ? one : many || one + "s");
   const settled = (result, fallback) => (result && result.status === "fulfilled" && result.value != null ? result.value : fallback);
 
+  const t = (text) => (window.FocusFlowI18n ? window.FocusFlowI18n.t(text) : text);
+
   function greetingWord() {
     const hour = new Date().getHours();
-    return hour < 5 ? "Working late" : hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+    return hour < 5 ? t("Working late") : hour < 12 ? t("Good morning") : hour < 18 ? t("Good afternoon") : t("Good evening");
+  }
+
+  function greetingText() {
+    if (!firstName) return greetingWord();
+    const sep = window.FocusFlowI18n && window.FocusFlowI18n.getLang() === "ar" ? "، " : ", ";
+    return greetingWord() + sep + firstName;
   }
 
   function pct(done, target) {
@@ -107,7 +115,7 @@
 
   /* ------------------------------------------------------------------ cards */
   function renderHeader(s, open) {
-    $("greeting").textContent = greetingWord() + (firstName ? ", " + firstName : "");
+    $("greeting").textContent = greetingText();
     $("today-label").textContent = new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
     let line;
     if (!s.hasAnyTask) line = "Add your first task to get your day moving.";
@@ -118,8 +126,9 @@
     $("dx-summary").textContent = line;
   }
 
-  function kpi(label, value, sub, tone, bar) {
-    return UI.el("article", { class: "dx-kpi" + (tone ? " " + tone : "") }, [
+  function kpi(label, value, sub, tone, bar, importance) {
+    const size = importance ? " pri-" + importance : "";
+    return UI.el("article", { class: "dx-kpi" + size + (tone ? " " + tone : "") }, [
       UI.el("span", { class: "dx-kpi-label", text: label }),
       UI.el("strong", { class: "dx-kpi-value", text: value }),
       UI.el("small", { class: "dx-kpi-sub", text: sub }),
@@ -134,13 +143,13 @@
     const weekly = s.goals.weekly;
     const trend = s.last7 - s.prev7;
     host.appendChild(kpi("Today", daily.target ? daily.done + " / " + daily.target : String(s.doneToday),
-      daily.target ? "Daily goal · " + pct(daily.done, daily.target) + "%" : "Set a daily goal", "", daily.target ? pct(daily.done, daily.target) : undefined));
-    host.appendChild(kpi("Open tasks", String(open.length), s.dueToday.length ? plural(s.dueToday.length, "task") + " due today" : "Nothing due today"));
-    host.appendChild(kpi("Overdue", String(s.overdue.length), s.overdue.length ? "Needs your attention" : "All caught up", s.overdue.length ? "danger" : "good"));
-    host.appendChild(kpi("Day streak", String(s.streak), s.best > s.streak ? "Best: " + plural(s.best, "day") : s.streak ? "Personal best" : "Finish a task today", s.streak ? "good" : ""));
+      daily.target ? "Daily goal · " + pct(daily.done, daily.target) + "%" : "Set a daily goal", "", daily.target ? pct(daily.done, daily.target) : undefined, 1));
+    host.appendChild(kpi("Open tasks", String(open.length), s.dueToday.length ? plural(s.dueToday.length, "task") + " due today" : "Nothing due today", "", undefined, 2));
+    host.appendChild(kpi("Overdue", String(s.overdue.length), s.overdue.length ? "Needs your attention" : "All caught up", s.overdue.length ? "danger" : "good", undefined, s.overdue.length ? 1 : 3));
+    host.appendChild(kpi("Day streak", String(s.streak), s.best > s.streak ? "Best: " + plural(s.best, "day") : s.streak ? "Personal best" : "Finish a task today", s.streak ? "good" : "", undefined, s.streak ? 2 : 3));
     host.appendChild(kpi("This week", weekly.target ? weekly.done + " / " + weekly.target : String(s.last7),
-      trend === 0 ? "Same as the 7 days before" : (trend > 0 ? "+" : "") + trend + " vs the 7 days before", "", weekly.target ? pct(weekly.done, weekly.target) : undefined));
-    host.appendChild(kpi("On-time rate", s.hitRate === null ? "—" : s.hitRate + "%", s.hitRate === null ? "No tasks were due in 14 days" : "of tasks due in 14 days", s.hitRate !== null && s.hitRate < 50 ? "danger" : ""));
+      trend === 0 ? "Same as the 7 days before" : (trend > 0 ? "+" : "") + trend + " vs the 7 days before", "", weekly.target ? pct(weekly.done, weekly.target) : undefined, 2));
+    host.appendChild(kpi("On-time rate", s.hitRate === null ? "—" : s.hitRate + "%", s.hitRate === null ? "No tasks were due in 14 days" : "of tasks due in 14 days", s.hitRate !== null && s.hitRate < 50 ? "danger" : "", undefined, 3));
   }
 
   function taskRow(task, s) {
@@ -579,7 +588,7 @@
   });
 
   skeletons();
-  $("greeting").textContent = greetingWord() + (firstName ? ", " + firstName : "");
+  $("greeting").textContent = greetingText();
   $("today-label").textContent = new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
   load();
 })();

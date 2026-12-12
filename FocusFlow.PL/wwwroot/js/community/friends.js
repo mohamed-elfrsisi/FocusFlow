@@ -116,21 +116,37 @@
       const send = UI.el("button", { type: "button", class: "btn btn-primary cm-send", text: "Send" });
       const back = UI.el("button", { type: "button", class: "btn btn-ghost btn-sm", text: "← Back" });
       back.addEventListener("click", () => { state.dm = null; state.tab = "messages"; loadAll(); });
+      const composer = UI.el("div", { class: "cm-composer" }, [input, send]);
+      const attach = window.ChatAttachments ? ChatAttachments.mount(composer, input) : null;
       dm.list = list;
       const draw = (m) => {
         if (list.querySelector('[data-id="' + m.directMessageId + '"]')) return;
         const mine = C.isMe(m.senderId);
+        const attachment = window.ChatAttachments ? ChatAttachments.render(m) : null;
         list.appendChild(UI.el("div", { class: "cm-dm-msg" + (mine ? " mine" : ""), dataset: { id: String(m.directMessageId) } }, [
-          UI.el("div", { class: "cm-bubble" }, C.richText(m.content)),
+          UI.el("div", { class: "cm-bubble" }, [m.content ? C.richText(m.content) : null, attachment]),
           UI.el("div", { class: "cm-time", text: UI.formatTime(m.sentAt) + (mine && m.readAt ? " · Seen" : "") })]));
         list.scrollTop = list.scrollHeight;
       };
       dm.draw = draw;
       async function submit() {
         const content = input.value.trim();
-        if (!content) return;
+        const file = attach ? attach.file() : null;
+        if (!content && !file) return;
         send.disabled = true;
-        try { const message = await Api.post("/dm/" + encodeURIComponent(dm.peerId) + "/messages", { content }); input.value = ""; draw(message); }
+        try {
+          const uploaded = file ? await ChatAttachments.upload(file) : null;
+          const body = { content };
+          if (uploaded) {
+            body.attachmentUrl = uploaded.url;
+            body.attachmentName = uploaded.name;
+            body.attachmentKind = uploaded.kind;
+          }
+          const message = await Api.post("/dm/" + encodeURIComponent(dm.peerId) + "/messages", body);
+          input.value = "";
+          if (attach) attach.clear();
+          draw(message);
+        }
         catch (error) { C.fail(error); } finally { send.disabled = false; input.focus(); }
       }
       send.addEventListener("click", submit);
@@ -142,7 +158,7 @@
       }).catch(C.fail);
       return UI.el("div", { class: "cm-dm" }, [
         UI.el("div", { class: "cm-dm-head" }, [back, UI.el("strong", { text: dm.name })]), list,
-        UI.el("div", { class: "cm-composer" }, [input, send])]);
+        composer]);
     }
 
     async function loadSilently() {

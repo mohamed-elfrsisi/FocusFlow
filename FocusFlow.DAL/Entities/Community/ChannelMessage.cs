@@ -7,6 +7,9 @@ public class ChannelMessage
     public int? ThreadId { get; set; }
     public string SenderId { get; set; } = string.Empty;
     public string Content { get; set; } = string.Empty;
+    public string? AttachmentUrl { get; set; }
+    public string? AttachmentName { get; set; }
+    public string? AttachmentKind { get; set; }
     public DateTime CreatedAt { get; set; }
     public DateTime? EditedAt { get; set; }
     public bool IsDeleted { get; set; }

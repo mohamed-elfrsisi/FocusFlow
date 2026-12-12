@@ -1,4 +1,5 @@
 using FocusFlow.BLL.Services.Implementations.Ai;
+using FocusFlow.PL.Localization;
 
 namespace FocusFlow.PL.Controllers.Ai;
 
@@ -55,7 +56,7 @@ public class AiController : ControllerBase
                 ? StatusCode(StatusCodes.Status503ServiceUnavailable, new
                 {
                     error = "ai_unavailable",
-                    message = "The AI assistant is not available right now. Everything else still works."
+                    message = ServerMessages.Localize("The AI assistant is not available right now. Everything else still works.")
                 })
                 : Ok(result);
         }
@@ -64,7 +65,7 @@ public class AiController : ControllerBase
             return StatusCode(StatusCodes.Status429TooManyRequests, new
             {
                 error = "ai_quota_exceeded",
-                message = "You have used today's AI requests. Try again tomorrow."
+                message = ServerMessages.Localize("You have used today's AI requests. Try again tomorrow.")
             });
         }
     }

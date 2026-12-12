@@ -7,6 +7,9 @@ public class ChannelMessageConfiguration : IEntityTypeConfiguration<ChannelMessa
         builder.ToTable("ChannelMessages");
         builder.HasKey(m => m.MessageId);
         builder.Property(m => m.Content).HasMaxLength(2000).IsRequired();
+        builder.Property(m => m.AttachmentUrl).HasMaxLength(400);
+        builder.Property(m => m.AttachmentName).HasMaxLength(255);
+        builder.Property(m => m.AttachmentKind).HasMaxLength(16);
         builder.Property(m => m.SenderId).HasMaxLength(450).IsRequired();
         builder.Property(m => m.CreatedAt).HasColumnType("datetime2").HasDefaultValueSql("SYSUTCDATETIME()");
         builder.Property(m => m.EditedAt).HasColumnType("datetime2");

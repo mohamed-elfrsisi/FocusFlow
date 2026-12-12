@@ -8,6 +8,7 @@ public class TaskItemConfiguration : IEntityTypeConfiguration<TaskItem>
         builder.HasKey(t => t.TaskId);
         builder.Property(t => t.Title).HasMaxLength(200).IsRequired();
         builder.Property(t => t.Priority).HasConversion<string>().HasMaxLength(6).IsRequired();
+        builder.Property(t => t.Quadrant).HasMaxLength(16);
         builder.Property(t => t.DueDate).HasColumnType("date");
         builder.Property(t => t.IsDone).HasDefaultValue(false);
         builder.Property(t => t.CompletedAt).HasColumnType("datetime2");

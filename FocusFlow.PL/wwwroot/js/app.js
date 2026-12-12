@@ -434,6 +434,14 @@
     { page: "focus", href: "/focus", label: "Focus", icon: "focus" }
   ];
 
+  const MOBILE_TABS = [
+    { page: "dashboard", href: "/dashboard", label: "Home", icon: "home" },
+    { page: "teams", href: "/teams", label: "Teams", icon: "teams" },
+    { page: "friends", href: "/friends", label: "DMs", icon: "dm" },
+    { page: "activity", href: "#activity", label: "Activity", icon: "bell" },
+    { page: "profile", href: "/profile", label: "You", icon: "profile" }
+  ];
+
   let notifications = [];
   let unreadCount = 0;
   let notifOpen = false;
@@ -661,6 +669,31 @@
     return rail;
   }
 
+  function buildTabbar() {
+    const bar = UI.el("nav", { class: "m-tabbar", "aria-label": "Main" });
+    MOBILE_TABS.forEach((tab) => {
+      const active = page === tab.page || (tab.page === "teams" && page === "session-room");
+      const link = UI.el("a", {
+        class: "m-tab" + (active ? " active" : ""),
+        href: tab.href,
+        "aria-current": active ? "page" : null
+      });
+      link.appendChild(UI.el("span", { class: "m-tab-ico" }, icon(tab.icon)));
+      link.appendChild(UI.el("span", { class: "m-tab-label", text: tab.label }));
+      if (tab.page === "activity") {
+        link.appendChild(UI.el("span", { class: "nav-badge", id: "m-notif-badge", hidden: true }));
+        link.addEventListener("click", (event) => {
+          event.preventDefault();
+          event.stopPropagation(); // or the outside-click handler closes it at once
+          if (window.MobileNav) window.MobileNav.openActivity();
+          else toggleNotifications(true);
+        });
+      }
+      bar.appendChild(link);
+    });
+    document.body.appendChild(bar);
+  }
+
   function buildNav() {
     const placeholder = document.getElementById("app-nav");
     if (!placeholder) return;
@@ -671,10 +704,27 @@
     document.body.classList.add("has-app-nav");
     if (!railOnly) document.body.classList.add("has-ff-sidebar");
 
-    // Mobile: slim top bar with a menu button; the sidebar becomes a drawer.
+    buildTabbar();
+
+    // Mobile: branded slim top bar with a menu button; the sidebar becomes a drawer.
     if (!railOnly) {
+      const pageTitles = {
+        dashboard: "Home",
+        tasks: "My tasks",
+        teams: "Teams",
+        friends: "Messages",
+        library: "Library",
+        focus: "Focus",
+        profile: "Profile",
+        "session-room": "Session",
+        "team-room": "Team room"
+      };
       const bar = UI.el("div", { class: "ff-mobilebar" }, [
         UI.el("button", { class: "ff-mobile-menu", type: "button", id: "nav-toggle", "aria-label": "Open menu", "aria-expanded": "false" }, icon("menu")),
+        UI.el("a", { class: "ff-mobile-brand", href: "/dashboard", "aria-label": "Focus Flow — " + (pageTitles[page] || "Home") }, [
+          UI.el("img", { src: "/favicon-512x512.png", width: "26", height: "26", alt: "" }),
+          UI.el("span", { text: pageTitles[page] || "Focus Flow" })
+        ]),
         UI.el("button", { class: "ff-mobile-search", type: "button", "aria-label": "Search" }, icon("search"))
       ]);
       bar.querySelector(".ff-mobile-search").addEventListener("click", () => openQuickSwitcher());
@@ -688,6 +738,9 @@
       };
       bar.querySelector(".ff-mobile-menu").addEventListener("click", () => toggleDrawer());
       backdrop.addEventListener("click", () => toggleDrawer(false));
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && document.body.classList.contains("ff-drawer-open")) toggleDrawer(false);
+      });
     }
 
     renderMeChip();
@@ -760,7 +813,13 @@
   function ensureNotifPanel() {
     if (notifPanel) return notifPanel;
     notifPanel = UI.el("div", { class: "notif-panel", role: "dialog", "aria-label": "Notifications" });
+    const back = UI.el("button", { class: "m-notif-back", type: "button", "aria-label": "Close activity" }, icon("caret"));
+    back.addEventListener("click", () => {
+      if (window.MobileNav && window.MobileNav.closeActivity) window.MobileNav.closeActivity();
+      else closeNotifications();
+    });
     const head = UI.el("div", { class: "notif-head" }, [
+      back,
       UI.el("h3", { text: "Activity" }),
       (() => {
         const mark = UI.el("button", { class: "btn btn-ghost btn-sm", type: "button", text: "Mark all as read" });
@@ -785,14 +844,16 @@
   }
 
   function updateBadge() {
-    const badge = document.getElementById("notif-badge");
-    if (!badge) return;
-    if (unreadCount > 0) {
-      badge.textContent = unreadCount > 9 ? "9+" : String(unreadCount);
-      badge.hidden = false;
-    } else {
-      badge.hidden = true;
-    }
+    ["notif-badge", "m-notif-badge"].forEach((id) => {
+      const badge = document.getElementById(id);
+      if (!badge) return;
+      if (unreadCount > 0) {
+        badge.textContent = unreadCount > 9 ? "9+" : String(unreadCount);
+        badge.hidden = false;
+      } else {
+        badge.hidden = true;
+      }
+    });
   }
 
   function notificationLink(notification) {
@@ -854,10 +915,11 @@
     }
   }
 
-  async function toggleNotifications() {
+  async function toggleNotifications(force) {
     const panel = ensureNotifPanel();
     const bell = document.getElementById("notif-toggle");
-    if (notifOpen) {
+    const shouldOpen = typeof force === "boolean" ? force : !notifOpen;
+    if (!shouldOpen) {
       closeNotifications();
       return;
     }
@@ -869,6 +931,7 @@
 
   function closeNotifications() {
     notifOpen = false;
+    document.body.classList.remove("m-activity-open");
     if (notifPanel) notifPanel.style.display = "none";
     const bell = document.getElementById("notif-toggle");
     if (bell) bell.setAttribute("aria-expanded", "false");
@@ -981,6 +1044,8 @@
   checkActiveSessions();
   connectTeamHub();
   if (currentUser) handleFriendLink();
+
+  window.toggleNotifications = toggleNotifications;
 
   window.App = {
     refreshUser,

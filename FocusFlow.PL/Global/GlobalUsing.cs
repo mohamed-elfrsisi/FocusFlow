@@ -78,6 +78,7 @@ global using FocusFlow.PL.Extensions;
 global using FocusFlow.PL.Hubs;
 global using FocusFlow.PL.Hubs.Groups;
 global using FocusFlow.PL.Json;
+global using FocusFlow.PL.Localization;
 global using FocusFlow.PL.Middleware;
 global using FocusFlow.PL.Realtime;
 global using FocusFlow.PL.Services.Abstractions;

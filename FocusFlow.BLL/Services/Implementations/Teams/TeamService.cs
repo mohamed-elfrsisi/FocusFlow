@@ -1,3 +1,5 @@
+using FocusFlow.BLL.Localization;
+
 namespace FocusFlow.BLL.Services.Implementations.Teams;
 
 public class TeamService : ITeamService
@@ -192,7 +194,7 @@ public class TeamService : ITeamService
             await _notifier.NotifyJoinRequestAsync(team.OwnerId, new TeamInvitationDto(
                 invitation.InvitationId, teamId, userId, user.FullName, user.Email, invitation.Source.ToString(), invitation.RequestedAt), cancellationToken);
 
-            return new MessageResponse("Join request sent. The team owner will review it.");
+            return new MessageResponse(CultureText.T("Join request sent. The team owner will review it.", "تم إرسال طلب الانضمام. سيراجعه مالك الفريق."));
         }
         catch (AppException)
         {
@@ -622,7 +624,7 @@ public class TeamService : ITeamService
 
             if (teamDeleted)
             {
-                return new MessageResponse("You left and the team was deleted because it had no other members.");
+                return new MessageResponse(CultureText.T("You left and the team was deleted because it had no other members.", "لقد غادرت، وتم حذف الفريق لأنه لم يتبق به أعضاء آخرون."));
             }
 
             await _notifier.NotifyMemberLeftAsync(teamId, userId, cancellationToken);
@@ -632,7 +634,7 @@ public class TeamService : ITeamService
             }
 
             await _notifier.NotifyLeaderboardAsync(teamId, await GetLeaderboardCoreAsync(teamId, cancellationToken), cancellationToken);
-            return new MessageResponse("You left the team.");
+            return new MessageResponse(CultureText.T("You left the team.", "لقد غادرت الفريق."));
         }
         catch (AppException)
         {
@@ -683,7 +685,8 @@ public class TeamService : ITeamService
         try
         {
             await RequireMemberAsync(userId, teamId, cancellationToken);
-            var content = InputValidator.RequiredText(request.Content, "Message", 1, 1000);
+            var (content, attachmentUrl, attachmentName, attachmentKind) = InputValidator.Message(
+                request.Content, request.AttachmentUrl, request.AttachmentName, request.AttachmentKind, 1000);
             var user = await _uow.Users.GetByIdAsync(userId, cancellationToken)
                 ?? throw new NotFoundException("User not found.");
 
@@ -692,13 +695,16 @@ public class TeamService : ITeamService
                 TeamId = teamId,
                 SenderId = userId,
                 Content = content,
+                AttachmentUrl = attachmentUrl,
+                AttachmentName = attachmentName,
+                AttachmentKind = attachmentKind,
                 SentAt = _clock.UtcNow,
                 Sender = user
             };
             await _uow.TeamMessages.AddAsync(message, cancellationToken);
             await _uow.SaveChangesAsync(cancellationToken);
 
-            var dto = new MessageDto(message.MessageId, teamId, userId, user.FullName, content, message.SentAt);
+            var dto = new MessageDto(message.MessageId, teamId, userId, user.FullName, content, message.SentAt, attachmentUrl, attachmentName, attachmentKind);
             var active = await _uow.Sessions.GetActiveForTeamAsync(teamId, cancellationToken);
             await _notifier.NotifyTeamMessageAsync(teamId, active?.SessionId, dto, cancellationToken);
             return dto;

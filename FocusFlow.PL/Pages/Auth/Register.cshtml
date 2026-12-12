@@ -46,7 +46,7 @@ else
 
     <div class="sl-field">
       <label asp-for="Input.FullName">@Localizer["Full name"]</label>
-      <input asp-for="Input.FullName" class="sl-input" autocomplete="name" placeholder="@Localizer["Your name"]" maxlength="100" autofocus />
+      <input asp-for="Input.FullName" class="sl-input" autocomplete="name" placeholder="@Localizer["Your name"]" maxlength="100" data-autofocus />
       <span asp-validation-for="Input.FullName" class="sl-error"></span>
     </div>
 

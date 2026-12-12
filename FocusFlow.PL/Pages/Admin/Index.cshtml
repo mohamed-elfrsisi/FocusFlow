@@ -60,7 +60,6 @@
             <svg class="icon" id="admin-theme-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
             <span id="admin-theme-label">Light</span>
           </button>
-          <span class="admin-health-pill" id="admin-health-pill"><i></i> Checking</span>
           <button class="admin-icon-btn" type="button" id="admin-refresh" aria-label="Refresh data" title="Refresh data"><svg class="icon"><use href="#i-refresh"></use></svg></button>
         </div>
       </header>
@@ -69,18 +68,18 @@
         <div id="admin-error" class="admin-alert danger" hidden></div>
 
         <!-- Overview -->
-        <section class="admin-section-panel active" data-panel="overview">
+        <section class="admin-section-panel active admin-bento" data-panel="overview">
           <div class="admin-stat-grid" id="overview-stats">
-            <article class="admin-stat"><span>Total users</span><strong data-stat="totalUsers">@Model.Overview.TotalUsers</strong><small data-sub="users">—</small></article>
-            <article class="admin-stat"><span>Active sessions</span><strong data-stat="activeSessions">@Model.Overview.ActiveSessions</strong><small>Live focus sessions</small></article>
-            <article class="admin-stat accent"><span>Pending reports</span><strong data-stat="pendingReports">@Model.Overview.PendingReports</strong><small data-sub="reports">—</small></article>
-            <article class="admin-stat"><span>Study hours</span><strong data-stat="totalStudyHours">@Model.Overview.TotalStudyHours</strong><small data-sub="tasks">—</small></article>
-            <article class="admin-stat"><span>Teams</span><strong data-stat="totalTeams">@Model.Overview.TotalTeams</strong><small data-sub="teams">—</small></article>
-            <article class="admin-stat danger"><span>Active warnings</span><strong data-stat="activeWarnings">@Model.Overview.ActiveWarnings</strong><small data-sub="appeals">—</small></article>
+            <article class="admin-stat pri-1 bento-stat bento-stat-hero"><span>Total users</span><strong data-stat="totalUsers">@Model.Overview.TotalUsers</strong><small data-sub="users">—</small></article>
+            <article class="admin-stat pri-3 bento-stat bento-stat-wide"><span>Study hours</span><strong data-stat="totalStudyHours">@Model.Overview.TotalStudyHours</strong><small data-sub="tasks">—</small></article>
+            <article class="admin-stat pri-3 bento-stat bento-stat-small"><span>Active sessions</span><strong data-stat="activeSessions">@Model.Overview.ActiveSessions</strong><small>Live focus sessions</small></article>
+            <article class="admin-stat accent pri-1 bento-stat bento-stat-small"><span>Pending reports</span><strong data-stat="pendingReports">@Model.Overview.PendingReports</strong><small data-sub="reports">—</small></article>
+            <article class="admin-stat pri-3 bento-stat bento-stat-small"><span>Teams</span><strong data-stat="totalTeams">@Model.Overview.TotalTeams</strong><small data-sub="teams">—</small></article>
+            <article class="admin-stat danger pri-1 bento-stat bento-stat-small"><span>Active warnings</span><strong data-stat="activeWarnings">@Model.Overview.ActiveWarnings</strong><small data-sub="appeals">—</small></article>
           </div>
 
           <div class="admin-split even">
-            <section class="admin-card">
+            <section class="admin-card bento-span-6">
               <div class="admin-card-head">
                 <div><h2>Account &amp; community health</h2><p>User status distribution and 30-day growth.</p></div>
                 <span class="admin-badge-pill ok" id="ov-users-badge">—</span>
@@ -103,7 +102,7 @@
               </div>
             </section>
 
-            <section class="admin-card">
+            <section class="admin-card bento-span-6">
               <div class="admin-card-head">
                 <div><h2>Teams &amp; safety health</h2><p>Community spaces, live sessions and moderation load.</p></div>
                 <span class="admin-badge-pill info" id="ov-safety-badge">—</span>
@@ -127,7 +126,7 @@
             </section>
           </div>
 
-          <section class="admin-card">
+          <section class="admin-card bento-span-12">
             <div class="admin-card-head">
               <div><h2>Quick insights</h2><p>Live operational signals computed from current platform metrics.</p></div>
               <button class="admin-btn ghost sm" type="button" data-goto="analytics">Deep analytics</button>
@@ -138,7 +137,7 @@
           </section>
 
           <div class="admin-split">
-            <section class="admin-card">
+            <section class="admin-card bento-span-7">
               <div class="admin-card-head">
                 <div><h2>Growth &amp; activity pulse</h2><p>Registrations vs platform activity over the last 30 days.</p></div>
                 <span class="admin-badge-pill info" id="ov-trend-badge">30d trend</span>
@@ -146,7 +145,7 @@
               <div class="admin-apex-box" id="apex-overview-trend"></div>
             </section>
 
-            <section class="admin-card">
+            <section class="admin-card bento-span-5">
               <div class="admin-card-head">
                 <div><h2>Top 10 countries</h2><p>Registered &amp; visiting audience by country.</p></div>
                 <a class="admin-btn ghost sm" href="/admin/audience">Audience map</a>
@@ -156,7 +155,7 @@
           </div>
 
           <div class="admin-split even">
-            <section class="admin-card">
+            <section class="admin-card bento-span-6">
               <div class="admin-card-head">
                 <div><h2>Feature adoption &amp; devices</h2><p>Platform feature usage and visitor device mix.</p></div>
                 <span class="admin-badge-pill ok" id="ov-features-badge">Live</span>
@@ -164,7 +163,7 @@
               <div class="admin-apex-box" id="apex-overview-features"></div>
             </section>
 
-            <section class="admin-card">
+            <section class="admin-card bento-span-6">
               <div class="admin-card-head">
                 <div><h2>Platform &amp; safety flow</h2><p>Live user journey from onboarding to focus &amp; moderation.</p></div>
                 <span class="admin-badge-pill warn">Flowchart</span>
@@ -173,7 +172,7 @@
             </section>
           </div>
 
-          <section class="admin-card">
+          <section class="admin-card bento-span-12">
             <div class="admin-card-head">
               <div><h2>Peak load &amp; traffic hours (24h UTC)</h2><p>Hourly distribution of real visits, sessions, tasks, messages and logins.</p></div>
               <span class="admin-badge-pill warn" id="ov-peak-badge">Analyzing…</span>
@@ -181,7 +180,7 @@
             <div class="admin-apex-box" id="apex-overview-peakhours"></div>
           </section>
 
-          <div class="admin-hostinger-strip" id="overview-runtime-strip">
+          <div class="admin-hostinger-strip bento-span-12" id="overview-runtime-strip">
             <div class="admin-strip-item"><span>Runtime</span><strong>.NET 11.0</strong><small>ASP.NET Core + SignalR</small></div>
             <div class="admin-strip-item"><span>Database</span><strong id="ov-db-latency">—</strong><small>SQL Server 2022</small></div>
             <div class="admin-strip-item"><span>Requests / min</span><strong id="ov-rpm">—</strong><small id="ov-p95-sub">—</small></div>
@@ -189,11 +188,11 @@
           </div>
 
           <div class="admin-split">
-            <section class="admin-card">
+            <section class="admin-card bento-span-7">
               <div class="admin-card-head"><div><h2>Moderation queue</h2><p>Reports that need a decision.</p></div><button class="admin-btn ghost sm" type="button" data-goto="reports">Open queue</button></div>
               <div class="admin-list" id="overview-reports"><div class="admin-empty">Loading reports…</div></div>
             </section>
-            <section class="admin-card">
+            <section class="admin-card bento-span-5">
               <div class="admin-card-head"><div><h2>Platform pulse</h2><p>Live account and community totals.</p></div></div>
               <div class="admin-mini-grid" id="overview-pulse">
                 <div><span>Active users</span><strong data-stat="activeUsers">—</strong></div>
@@ -210,7 +209,7 @@
             </section>
           </div>
 
-          <section class="admin-card">
+          <section class="admin-card bento-span-12">
             <div class="admin-card-head"><div><h2>Recent admin activity</h2><p>Immutable audit trail of privileged actions.</p></div><button class="admin-btn ghost sm" type="button" data-goto="audit">View all</button></div>
             <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>When</th><th>Administrator</th><th>Action</th><th>Target</th><th>Details</th></tr></thead><tbody id="overview-audit"><tr><td colspan="5" class="admin-empty-cell">Loading activity…</td></tr></tbody></table></div>
           </section>
@@ -497,5 +496,12 @@
       </main>
     </div>
   </div>
+
+  <nav class="admin-mobile-nav" aria-label="Admin quick navigation">
+    <button class="admin-nav-link admin-mobile-link active" type="button" data-section="overview"><svg class="icon"><use href="#i-dashboard"></use></svg><span>Overview</span></button>
+    <button class="admin-nav-link admin-mobile-link" type="button" data-section="users"><svg class="icon"><use href="#i-users"></use></svg><span>Users</span></button>
+    <button class="admin-nav-link admin-mobile-link" type="button" data-section="teams"><svg class="icon"><use href="#i-teams"></use></svg><span>Teams</span></button>
+    <button class="admin-nav-link admin-mobile-link" type="button" data-section="reports"><svg class="icon"><use href="#i-flag"></use></svg><span>Reports</span></button>
+  </nav>
 
   <div class="admin-backdrop" id="admin-backdrop" hidden></div>

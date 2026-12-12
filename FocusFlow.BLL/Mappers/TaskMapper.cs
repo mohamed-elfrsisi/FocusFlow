@@ -9,5 +9,6 @@ public static class TaskMapper
         task.DueDate,
         task.IsDone,
         task.CompletedAt,
-        task.CreatedAt);
+        task.CreatedAt,
+        task.Quadrant);
 }

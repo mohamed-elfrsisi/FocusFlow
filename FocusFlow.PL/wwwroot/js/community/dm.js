@@ -89,6 +89,7 @@
   function messageRow(message) {
     const mine = C.isMe(message.senderId);
     const name = mine ? (C.me().fullName || C.me().name || "You") : message.senderName;
+    const attachment = window.ChatAttachments ? ChatAttachments.render(message) : null;
     return UI.el("div", { class: "cm-msg ws-dm-msg", dataset: { id: String(message.directMessageId) } }, [
       UI.avatarElement({ userId: message.senderId, name }, "avatar-sm"),
       UI.el("div", { class: "cm-msg-main" }, [
@@ -96,7 +97,8 @@
           UI.el("span", { class: "cm-author" + (mine ? " me" : ""), text: mine ? "You" : name }),
           UI.el("span", { class: "cm-time", text: C.formatWhen(message.sentAt) + (mine && message.readAt ? " · Seen" : "") })
         ]),
-        UI.el("div", { class: "cm-body" }, C.richText(message.content))
+        UI.el("div", { class: "cm-body" }, C.richText(message.content)),
+        attachment
       ])
     ]);
   }
@@ -131,7 +133,9 @@
     const input = UI.el("textarea", { class: "cm-input", rows: "1", maxlength: String(C.state.config.maxMessageLength || 2000), placeholder: "Message " + name, "aria-label": "Direct message" });
     const emoji = UI.el("button", { type: "button", class: "btn btn-ghost cm-composer-btn", "aria-label": "Insert emoji", text: "😊" });
     const send = UI.el("button", { type: "button", class: "btn btn-primary cm-send", text: "Send" });
-    const root = UI.el("div", { class: "cm-pane ws-dm-pane" }, [list, UI.el("div", { class: "cm-composer" }, [emoji, input, send])]);
+    const composer = UI.el("div", { class: "cm-composer" }, [emoji, input, send]);
+    const attach = window.ChatAttachments ? ChatAttachments.mount(composer, input) : null;
+    const root = UI.el("div", { class: "cm-pane ws-dm-pane" }, [list, composer]);
     const view = { root, peerId, name };
 
     view.draw = (message) => {
@@ -145,11 +149,20 @@
 
     async function submit() {
       const content = input.value.trim();
-      if (!content) return;
+      const file = attach ? attach.file() : null;
+      if (!content && !file) return;
       send.disabled = true;
       try {
-        const message = await Api.post("/dm/" + encodeURIComponent(peerId) + "/messages", { content });
+        const uploaded = file ? await ChatAttachments.upload(file) : null;
+        const body = { content };
+        if (uploaded) {
+          body.attachmentUrl = uploaded.url;
+          body.attachmentName = uploaded.name;
+          body.attachmentKind = uploaded.kind;
+        }
+        const message = await Api.post("/dm/" + encodeURIComponent(peerId) + "/messages", body);
         input.value = "";
+        if (attach) attach.clear();
         view.draw(message);
         list.scrollTop = list.scrollHeight;
         loadConversations();

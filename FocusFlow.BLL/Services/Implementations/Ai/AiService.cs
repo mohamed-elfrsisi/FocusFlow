@@ -1,5 +1,6 @@
 using System.Text;
 using System.Text.Json;
+using FocusFlow.BLL.Localization;
 
 namespace FocusFlow.BLL.Services.Implementations.Ai;
 
@@ -93,7 +94,7 @@ public sealed class AiService : IAiService
                 ["model"] = model,
                 ["messages"] = new[]
                 {
-                    new Dictionary<string, string> { ["role"] = "system", ["content"] = systemPrompt },
+                    new Dictionary<string, string> { ["role"] = "system", ["content"] = WithLanguage(systemPrompt) },
                     new Dictionary<string, string> { ["role"] = "user", ["content"] = userPrompt }
                 },
                 ["temperature"] = 0.4,
@@ -127,6 +128,11 @@ public sealed class AiService : IAiService
             return null;
         }
     }
+
+    private static string WithLanguage(string systemPrompt)
+        => CultureText.IsArabic
+            ? systemPrompt + "\n\nAlways write every user-facing string in Arabic (العربية). Translate task titles, file names, names and other data when needed. Never reply in English."
+            : systemPrompt + "\n\nAlways write every user-facing string in English.";
 
     private static string? ReadContent(JsonElement root)
     {

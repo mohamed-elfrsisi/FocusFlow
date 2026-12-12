@@ -6,32 +6,24 @@
 <html lang="@CultureInfo.CurrentUICulture.TwoLetterISOLanguageName" dir="@(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar" ? "rtl" : "ltr")">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <title>@title — Focus Flow</title>
   <partial name="_Favicons" />
   <link rel="stylesheet" href="/css/slack-auth.css" asp-append-version="true">
 </head>
 <body class="sl-auth" data-page="@(altLogin ? "register" : "login")">
 
-  @* Background: the favicon shape drawn as a snake (animated by /js/auth-fx.js) *@
+  @* Background: the snake slithers into the exact favicon, behind the form (animated by /js/auth-fx.js) *@
   <div class="ff-snake" aria-hidden="true">
-    <svg id="ffSnakeSvg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="ffPurple" gradientUnits="userSpaceOnUse" x1="560" y1="200" x2="1040" y2="720">
-          <stop offset="0" stop-color="#A47BFF" />
-          <stop offset="1" stop-color="#6D28D9" />
-        </linearGradient>
-      </defs>
-      <g id="ffSnakeGroup">
-        <path id="ffSnakeShadow" stroke="#FBBF24" stroke-width="54" transform="translate(16 14)" />
-        <path id="ffSnakeBody" stroke="url(#ffPurple)" stroke-width="54" />
-      </g>
-    </svg>
+    <div class="ff-snake-box">
+      <img class="ff-snake-ghost" src="/favicon-512x512.png" alt="" width="512" height="512">
+      <canvas id="ffSnakeCanvas"></canvas>
+    </div>
   </div>
 
   <header class="sl-top">
     <a class="sl-logo" href="/login" aria-label="Focus Flow">
-      <img src="/favicon-96x96.png" alt="" width="48" height="48">
+      <img src="/favicon-512x512.png" alt="" width="48" height="48">
       <span>Focus Flow</span>
     </a>
     <p class="sl-top-alt">
@@ -65,7 +57,7 @@
                 <rect x="97" y="22" width="6" height="22" rx="3" fill="#B79CF0" />
                 <circle id="bemoBulb" cx="100" cy="18" r="11" fill="#C7AEF5" />
               </g>
-              <path d="M38 122 C38 62 68 40 100 40 C132 40 162 62 162 122 L162 180 C162 192 152 198 142 198 L130 198 C120 198 116 188 112 182 C107 177 93 177 88 182 C84 188 80 198 70 198 L58 198 C48 198 38 192 38 180 Z" fill="url(#bemoBody)" />
+              <path d="M38 122 C38 62 68 40 100 40 C132 40 162 62 162 122 L162 180 C162 192 152 198 142 198 L130 198 C120 198 116 188 112 182 C107 177 93 177 88 182 C84 188 80 198 70 198 L58 198 C48 198 38 192 38 180 Z" fill="#B79CF0" />
               <ellipse cx="100" cy="112" rx="54" ry="40" fill="#FFF5E4" />
               <g id="bemoEyes">
                 <g id="bemoEyesOpen">
@@ -102,6 +94,7 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="/js/i18n.js" asp-append-version="true" defer></script>
   <script src="/js/auth-pages.js" asp-append-version="true" defer></script>
   <script src="/js/auth-fx.js" asp-append-version="true" defer></script>
   @await RenderSectionAsync("Scripts", required: false)

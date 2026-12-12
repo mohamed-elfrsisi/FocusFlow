@@ -68,7 +68,7 @@
 .cm-reaction-count{font-size:12px;font-weight:600}
 .cm-thread-link{background:none;border:0;color:var(--c-primary);cursor:pointer;font:inherit;font-size:13px;padding:2px 0;font-weight:600}
 .cm-typing{height:18px;padding:0 16px;font-size:12px;color:var(--c-text-muted)}
-.cm-composer{display:flex;align-items:flex-end;gap:8px;padding:10px 16px 14px}
+.cm-composer{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;padding:10px 16px 14px}
 .cm-input{flex:1;resize:none;border:1px solid var(--c-border);border-radius:var(--radius);padding:9px 12px;font:inherit;background:var(--c-surface);color:var(--c-text);max-height:140px}
 .cm-input:focus{outline:2px solid var(--c-primary);outline-offset:-1px}
 .cm-composer-btn{font-size:18px}
@@ -129,3 +129,17 @@
 .ai-report-block{display:flex;flex-direction:column;gap:4px}
 .ai-report-label{font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--c-text-muted)}
 .ai-report-block ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:3px;font-size:13px}
+
+/* ---------- Mobile message layout ---------- */
+@media (max-width:760px){
+  .cm-page{height:calc(100dvh - var(--nav-height));min-height:0}
+  .cm-main-head{padding:8px 10px}
+  .cm-stage{padding:8px 10px;max-height:40%}
+  .cm-messages{padding:10px}
+  .cm-composer{padding:8px 10px 10px}
+  .cm-bubble{max-width:92%}
+  .cm-member-actions{padding-left:42px}
+  .cm-add-friend{flex-direction:column}
+  .cm-add-friend .btn{width:100%}
+  .cm-friends{padding:10px}
+}

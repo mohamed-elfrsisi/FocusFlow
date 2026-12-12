@@ -17,7 +17,10 @@ public static class TeamMapper
         message.SenderId,
         message.Sender?.FullName ?? string.Empty,
         message.Content,
-        message.SentAt);
+        message.SentAt,
+        message.AttachmentUrl,
+        message.AttachmentName,
+        message.AttachmentKind);
 
     public static TeamInvitationDto ToDto(TeamInvitation invitation) => new(
         invitation.InvitationId,

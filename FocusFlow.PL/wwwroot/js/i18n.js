@@ -39,6 +39,7 @@
     "Log out": "تسجيل الخروج",
     "Profile & preferences": "الملف الشخصي والتفضيلات",
     "Good morning": "صباح الخير",
+    "Working late": "سهرة عمل",
     "Good afternoon": "مساء الخير",
     "Good evening": "مساء الخير",
     "Do first": "افعلها أولاً",
@@ -279,7 +280,6 @@
     "Available": "متاح",
     "Unavailable": "غير متاح",
     "Healthy": "سليم",
-    "All systems healthy": "جميع الأنظمة سليمة",
 
     // User App
     "Personal Tasks": "المهام الشخصية",
@@ -293,6 +293,7 @@
     "Add task": "إضافة مهمة",
     "New task": "مهمة جديدة",
     "Priority": "الأولوية",
+    "Category": "الفئة",
     "Due date": "تاريخ الاستحقاق",
     "Today": "اليوم",
     "Upcoming": "القادمة",
@@ -889,6 +890,31 @@
     "Silver": "فضي",
     "Bronze": "برونزي",
     "Saving…": "جارٍ الحفظ…",
+    "Choose a new password.": "اختر كلمة مرور جديدة.",
+    "Choose a password.": "اختر كلمة مرور.",
+    "Enter a valid email address.": "أدخل بريدًا إلكترونيًا صالحًا.",
+    "Enter your email address.": "أدخل بريدك الإلكتروني.",
+    "Enter your full name.": "أدخل اسمك الكامل.",
+    "Enter your password.": "أدخل كلمة المرور.",
+    "Include at least one letter and one number.": "يتضمن حرفًا واحدًا ورقمًا واحدًا على الأقل.",
+    "Name must be between 2 and 100 characters.": "يجب أن يكون الاسم بين 2 و100 حرف.",
+    "Passwords do not match.": "كلمتا المرور غير متطابقتين.",
+    "Repeat your new password.": "أعد إدخال كلمة المرور الجديدة.",
+    "Repeat your password.": "أعد إدخال كلمة المرور.",
+    "Use at least 8 characters.": "استخدم 8 أحرف على الأقل.",
+    "Reported content is only available for message reports.": "المحتوى المُبلّغ عنه متاح فقط لبلاغات الرسائل.",
+    "Only the reported message and a small surrounding context window were accessed. This inspection is audited.": "تم الوصول فقط إلى الرسالة المُبلّغ عنها وسياق صغير حولها. هذه المراجعة مسجلة.",
+    "Measured from process CPU time.": "مقيس من وقت معالجة العملية.",
+    "Process CPU counter unavailable.": "عداد معالجة العملية غير متاح.",
+    "Drive info unavailable.": "معلومات القرص غير متاحة.",
+    "Please log in again.": "يرجى تسجيل الدخول مرة أخرى.",
+    "Something went wrong. Please try again.": "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
+    "Cannot reach the server. Check your connection and try again.": "تعذر الوصول إلى الخادم. تحقق من اتصالك وحاول مرة أخرى.",
+    "Upload failed.": "فشل الرفع.",
+    "Cannot reach the server.": "تعذر الوصول إلى الخادم.",
+    "LOW RISK": "خطورة منخفضة",
+    "MEDIUM RISK": "خطورة متوسطة",
+    "HIGH RISK": "خطورة عالية",
     "Adding…": "جارٍ الإضافة…"
   };
 
@@ -1009,6 +1035,48 @@
       /^بومودورو · دورة التركيز (\d+) من (\d+)$/,
       function (m) { return "بومودورو · دورة التركيز " + m[1] + " من " + m[2]; },
       function (m) { return "Pomodoro · focus cycle " + m[1] + " of " + m[2]; }
+    ],
+    [
+      /^(.+?) started a session in (.+?)\.?$/i,
+      /^(.+?) بدأ جلسة في (.+?)\.?$/,
+      function (m) { return m[1] + " بدأ جلسة في " + m[2] + "."; },
+      function (m) { return m[1] + " started a session in " + m[2] + "."; }
+    ],
+    [
+      /^(.+?) requested to join (.+?)\.?$/i,
+      /^(.+?) طلب الانضمام إلى (.+?)\.?$/,
+      function (m) { return m[1] + " طلب الانضمام إلى " + m[2] + "."; },
+      function (m) { return m[1] + " requested to join " + m[2] + "."; }
+    ],
+    [
+      /^Your request to join (.+?) was accepted\.?$/i,
+      /^تم قبول طلبك للانضمام إلى (.+?)\.?$/,
+      function (m) { return "تم قبول طلبك للانضمام إلى " + m[1] + "."; },
+      function (m) { return "Your request to join " + m[1] + " was accepted."; }
+    ],
+    [
+      /^Your request to join (.+?) was rejected\.?$/i,
+      /^تم رفض طلبك للانضمام إلى (.+?)\.?$/,
+      function (m) { return "تم رفض طلبك للانضمام إلى " + m[1] + "."; },
+      function (m) { return "Your request to join " + m[1] + " was rejected."; }
+    ],
+    [
+      /^New (user|team|message) report from (.+): (.+)\.?$/i,
+      /^بلاغ (مستخدم|فريق|رسالة) جديد من (.+): (.+)\.?$/,
+      function (m) { var t = m[1].toLowerCase() === "user" ? "مستخدم" : m[1].toLowerCase() === "team" ? "فريق" : "رسالة"; return "بلاغ " + t + " جديد من " + m[2] + ": " + m[3] + "."; },
+      function (m) { return "New " + m[1].toLowerCase() + " report from " + m[2] + ": " + m[3] + "."; }
+    ],
+    [
+      /^You received a strike\. Reason: (.+)$/i,
+      /^تلقيت إنذارًا\. السبب: (.+)$/,
+      function (m) { return "تلقيت إنذارًا. السبب: " + m[1]; },
+      function (m) { return "You received a strike. Reason: " + m[1]; }
+    ],
+    [
+      /^You received warning (\d+)\. Reason: (.+)$/i,
+      /^تلقيت تحذيرًا رقم (\d+)\. السبب: (.+)$/,
+      function (m) { return "تلقيت تحذيرًا رقم " + m[1] + ". السبب: " + m[2]; },
+      function (m) { return "You received warning " + m[1] + ". Reason: " + m[2]; }
     ]
   ];
 
@@ -1056,9 +1124,15 @@
       while ((node = walker.nextNode())) {
         var raw = node.nodeValue;
         var trimmed = raw ? raw.trim() : "";
-        var translated = translateString(trimmed, lang, map);
+        var body = trimmed;
+        var serverPrefix = "";
+        if (body.indexOf(":(") === 0) {
+          serverPrefix = ":(";
+          body = body.slice(2).trim();
+        }
+        var translated = translateString(body, lang, map);
         if (translated) {
-          node.nodeValue = raw.replace(trimmed, translated);
+          node.nodeValue = raw.replace(trimmed, (serverPrefix ? serverPrefix + " " : "") + translated);
         }
       }
       if (root.querySelectorAll) {

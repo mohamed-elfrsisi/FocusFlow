@@ -223,7 +223,7 @@ body.admin-body:not(.admin-light) .admin-table td{border-color:var(--a-border-so
 body.admin-body:not(.admin-light) .admin-table tbody tr:hover{background:rgba(124,48,133,.1)}
 body.admin-body:not(.admin-light) .admin-btn.primary{background:var(--a-primary);border-color:var(--a-primary);box-shadow:0 10px 24px rgba(97,31,105,.28)}
 body.admin-body:not(.admin-light) .admin-btn.primary:hover{background:var(--a-primary-2);border-color:var(--a-primary-2)}
-body.admin-body:not(.admin-light) .admin-btn.accent{background:var(--a-accent);border-color:var(--a-accent);color:#1A1206}
+body.admin-body:not(.admin-light) .admin-btn.accent{background:var(--a-accent);border-color:rgba(140,140,150,.22);color:#1A1206}
 body.admin-body:not(.admin-light) .admin-toolbar select,
 body.admin-body:not(.admin-light) .admin-toolbar input,
 body.admin-body:not(.admin-light) .admin-form input,
@@ -631,17 +631,17 @@ body.admin-body .admin-health-hero:before{
   background:none!important;
   filter:none!important;
 }
-body.admin-body .admin-stat{border-left:3px solid var(--a-primary-2,var(--a-primary))}
-body.admin-body .admin-stat.accent{border-left-color:var(--a-accent)}
-body.admin-body .admin-stat.danger{border-left-color:var(--a-danger)}
+body.admin-body .admin-stat{border-left:1px solid var(--a-border)}
+
+
 body.admin-body .admin-health-hero.ok .admin-health-orb,
 body.admin-body .admin-health-hero.bad .admin-health-orb,
 body.admin-body .admin-health-orb{box-shadow:none!important}
-body.admin-body .admin-health-hero.ok{border-left:3px solid var(--a-success)}
-body.admin-body .admin-health-hero.bad{border-left:3px solid var(--a-danger)}
-body.admin-body .admin-kpi-tile.ok{background:var(--a-surface-2)!important;border-color:var(--a-success)}
-body.admin-body .admin-kpi-tile.warn{background:var(--a-surface-2)!important;border-color:var(--a-accent)}
-body.admin-body .admin-kpi-tile.danger{background:var(--a-surface-2)!important;border-color:var(--a-danger)}
+body.admin-body .admin-health-hero.ok{border-left:1px solid rgba(140,140,150,.22)}
+body.admin-body .admin-health-hero.bad{border-left:1px solid rgba(140,140,150,.22)}
+body.admin-body .admin-kpi-tile.ok{background:var(--a-surface-2)!important;border-color:rgba(140,140,150,.22)}
+body.admin-body .admin-kpi-tile.warn{background:var(--a-surface-2)!important;border-color:rgba(140,140,150,.22)}
+body.admin-body .admin-kpi-tile.danger{background:var(--a-surface-2)!important;border-color:rgba(140,140,150,.22)}
 body.admin-body.admin-light .admin-card,
 body.admin-body.admin-light .admin-stat,
 body.admin-body.admin-light .admin-strip-item{box-shadow:none!important}

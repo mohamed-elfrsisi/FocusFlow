@@ -6,6 +6,7 @@ public class TaskItem
     public string UserId { get; set; } = string.Empty;
     public string Title { get; set; } = string.Empty;
     public TaskPriority Priority { get; set; }
+    public string? Quadrant { get; set; }
     public DateOnly DueDate { get; set; }
     public bool IsDone { get; set; }
     public DateTime? CompletedAt { get; set; }

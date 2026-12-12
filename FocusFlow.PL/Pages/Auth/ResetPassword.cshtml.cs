@@ -55,7 +55,7 @@ public class ResetPasswordModel : PageModel
         }
         catch (AppException ex)
         {
-            ErrorMessage = ex.Message;
+            ErrorMessage = ServerMessages.Localize(ex.Message);
             return Page();
         }
     }

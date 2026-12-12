@@ -48,6 +48,7 @@ public class TaskService : ITaskService
                 UserId = userId,
                 Title = InputValidator.RequiredText(request.Title, "Title", 1, 200),
                 Priority = InputValidator.Priority(request.Priority),
+                Quadrant = InputValidator.Quadrant(request.Quadrant),
                 DueDate = request.DueDate == default ? DateOnly.FromDateTime(_clock.UtcNow) : request.DueDate,
                 IsDone = false,
                 CreatedAt = _clock.UtcNow
@@ -81,6 +82,7 @@ public class TaskService : ITaskService
 
             task.Title = InputValidator.RequiredText(request.Title, "Title", 1, 200);
             task.Priority = InputValidator.Priority(request.Priority);
+            task.Quadrant = InputValidator.Quadrant(request.Quadrant);
             task.DueDate = request.DueDate == default ? task.DueDate : request.DueDate;
             await _uow.SaveChangesAsync(cancellationToken);
             return TaskMapper.ToDto(task);

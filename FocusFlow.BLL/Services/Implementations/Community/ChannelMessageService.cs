@@ -75,13 +75,13 @@ public class ChannelMessageService : IChannelMessageService
             }
         }
 
-        var content = (request.Content ?? string.Empty).Trim();
-        if (content.Length == 0 || content.Length > _options.MaxMessageLength)
-        {
-            throw new ValidationException($"Messages must be between 1 and {_options.MaxMessageLength} characters.", new { field = "content" });
-        }
+        var (content, attachmentUrl, attachmentName, attachmentKind) = InputValidator.Message(
+            request.Content, request.AttachmentUrl, request.AttachmentName, request.AttachmentKind, _options.MaxMessageLength);
 
-        await _spam.InspectAsync(member, channelId, content, cancellationToken);
+        if (content.Length > 0)
+        {
+            await _spam.InspectAsync(member, channelId, content, cancellationToken);
+        }
 
         var now = _clock.UtcNow;
         var message = new ChannelMessage
@@ -90,6 +90,9 @@ public class ChannelMessageService : IChannelMessageService
             ThreadId = threadId,
             SenderId = userId,
             Content = content,
+            AttachmentUrl = attachmentUrl,
+            AttachmentName = attachmentName,
+            AttachmentKind = attachmentKind,
             CreatedAt = now
         };
         await _uow.ChannelMessages.AddAsync(message, cancellationToken);

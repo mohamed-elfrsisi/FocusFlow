@@ -378,17 +378,11 @@
   }
 
   async function checkHealth() {
-    const pill = $("#admin-health-pill");
     try {
       const response = await fetch("/health", { headers: { Accept: "application/json" }, credentials: "same-origin" });
       const data = await response.json();
-      const healthy = response.ok && data.status === "Healthy";
-      pill.className = "admin-health-pill " + (healthy ? "ok" : "bad");
-      pill.innerHTML = "<i></i>" + (healthy ? "All systems healthy" : "Degraded");
-      return { healthy: healthy, data: data, status: response.status };
+      return { healthy: response.ok && data.status === "Healthy", data: data, status: response.status };
     } catch (error) {
-      pill.className = "admin-health-pill bad";
-      pill.innerHTML = "<i></i>Unreachable";
       return { healthy: false, data: { status: "Unreachable", application: "unknown", database: "unknown", detail: error.message }, status: 0 };
     }
   }
@@ -2414,7 +2408,6 @@
     }
 
     const requested = location.hash.replace("#", "");
-    checkHealth();
     loadSettings().catch(() => {});
     setSection(titles[requested] ? requested : "overview", false);
   }

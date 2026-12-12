@@ -64,6 +64,8 @@
     const elapsed = estimatedElapsed();
     const isNormal = timer.mode === "Normal";
     const remaining = Math.max(0, (timer.phaseDurationSec || 0) - elapsed);
+    const total = timer.phaseDurationSec || 0;
+    timerValue.closest(".timer-card").style.setProperty("--p", !isNormal && total ? Math.min(100, elapsed / total * 100) : 0);
     timerValue.textContent = UI.formatDuration(isNormal ? elapsed : remaining);
     timerPhase.textContent = isNormal ? "Normal clock" : phaseLabel(timer.phase);
     timerSub.textContent = isNormal

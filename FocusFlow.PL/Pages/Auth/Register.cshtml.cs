@@ -45,12 +45,12 @@ public class RegisterModel : PageModel
         }
         catch (ConflictException ex) when (ex.Code == "email_taken")
         {
-            ModelState.AddModelError($"{nameof(Input)}.{nameof(RegisterInput.Email)}", "An account with this email already exists.");
+            ModelState.AddModelError($"{nameof(Input)}.{nameof(RegisterInput.Email)}", ServerMessages.Localize("An account with this email already exists."));
             return Page();
         }
         catch (AppException ex)
         {
-            ErrorMessage = ex.Message;
+            ErrorMessage = ServerMessages.Localize(ex.Message);
             return Page();
         }
     }
@@ -67,11 +67,11 @@ public class RegisterModel : PageModel
         try
         {
             await _auth.ResendVerificationAsync(new ResendVerificationRequest(RegisteredEmail), cancellationToken);
-            Notice = "Verification email sent.";
+            Notice = ServerMessages.Localize("Verification email sent.");
         }
         catch (AppException ex)
         {
-            ErrorMessage = ex.Message;
+            ErrorMessage = ServerMessages.Localize(ex.Message);
         }
 
         return Page();

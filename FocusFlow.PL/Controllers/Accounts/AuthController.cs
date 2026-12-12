@@ -33,7 +33,7 @@ public class AuthController : ControllerBase
     public async Task<IActionResult> VerifyEmail([FromBody] VerifyEmailRequest request, CancellationToken cancellationToken)
     {
         await _auth.VerifyEmailAsync(request, cancellationToken);
-        return Ok(new MessageResponse("Email verified."));
+        return Ok(new MessageResponse(ServerMessages.Localize("Email verified.")));
     }
 
     [HttpPost("resend-verification")]
@@ -99,7 +99,7 @@ public class AuthController : ControllerBase
     public async Task<IActionResult> Logout()
     {
         await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
-        return Ok(new MessageResponse("Signed out."));
+        return Ok(new MessageResponse(ServerMessages.Localize("Signed out.")));
     }
 
     [HttpPost("forgot-password")]

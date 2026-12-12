@@ -103,11 +103,11 @@ builder.Services.AddControllers()
                 .ToDictionary(
                     entry => entry.Key,
                     entry => entry.Value!.Errors.Select(error =>
-                        string.IsNullOrWhiteSpace(error.ErrorMessage) ? "Invalid value." : error.ErrorMessage).ToArray());
+                        ServerMessages.Localize(string.IsNullOrWhiteSpace(error.ErrorMessage) ? "Invalid value." : error.ErrorMessage)).ToArray());
             return new BadRequestObjectResult(new
             {
                 error = "validation_error",
-                message = "Please check the submitted values.",
+                message = ServerMessages.Localize("Please check the submitted values."),
                 details
             });
         };

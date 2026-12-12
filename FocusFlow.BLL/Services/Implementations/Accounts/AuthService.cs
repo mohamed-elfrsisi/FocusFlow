@@ -1,3 +1,5 @@
+using FocusFlow.BLL.Localization;
+
 namespace FocusFlow.BLL.Services.Implementations.Accounts;
 
 public class AuthService : IAuthService
@@ -79,7 +81,7 @@ public class AuthService : IAuthService
                 SendVerificationEmail(user, rawToken);
             }, cancellationToken);
 
-            return new MessageResponse("Account created. Check your email to verify your account.");
+            return new MessageResponse(CultureText.T("Account created. Check your email to verify your account.", "تم إنشاء الحساب. تحقق من بريدك الإلكتروني لتوثيق حسابك."));
         }
         catch (AppException)
         {
@@ -158,7 +160,7 @@ public class AuthService : IAuthService
                 SendVerificationEmail(user, rawToken);
             }
 
-            return new MessageResponse("If the account exists and is not verified, a new verification email has been sent.");
+            return new MessageResponse(CultureText.T("If the account exists and is not verified, a new verification email has been sent.", "إذا كان الحساب موجودًا وغير موثق، فقد تم إرسال رسالة تحقق جديدة."));
         }
         catch (AppException)
         {
@@ -255,7 +257,7 @@ public class AuthService : IAuthService
                     EmailTemplates.ResetPassword(user.FullName, link)));
             }
 
-            return new MessageResponse("If an account exists for that email, a password reset link has been sent.");
+            return new MessageResponse(CultureText.T("If an account exists for that email, a password reset link has been sent.", "إذا كان هناك حساب بهذا البريد، فقد تم إرسال رابط إعادة تعيين كلمة المرور."));
         }
         catch (AppException)
         {
@@ -303,7 +305,7 @@ public class AuthService : IAuthService
             }
 
             await _uow.SaveChangesAsync(cancellationToken);
-            return new MessageResponse("Your password has been reset. You can now log in.");
+            return new MessageResponse(CultureText.T("Your password has been reset. You can now log in.", "تمت إعادة تعيين كلمة المرور. يمكنك تسجيل الدخول الآن."));
         }
         catch (AppException)
         {
@@ -339,7 +341,7 @@ public class AuthService : IAuthService
             InputValidator.Password(request.NewPassword);
             user.PasswordHash = _hasher.HashPassword(user, request.NewPassword);
             await _uow.SaveChangesAsync(cancellationToken);
-            return new MessageResponse("Password changed.");
+            return new MessageResponse(CultureText.T("Password changed.", "تم تغيير كلمة المرور."));
         }
         catch (AppException)
         {

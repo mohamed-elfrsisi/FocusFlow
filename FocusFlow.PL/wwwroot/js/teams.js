@@ -19,6 +19,61 @@
   }
   function memberWord(count) { return count + " " + (count === 1 ? "member" : "members"); }
 
+  function renderMobileTeams() {
+    const host = document.getElementById("m-teams-list");
+    if (!host) return;
+    UI.clear(host);
+    if (!teams.length) {
+      const create = UI.el("button", { class: "btn btn-primary", type: "button", text: "Create a team" });
+      create.addEventListener("click", openCreateDialog);
+      const join = UI.el("button", { class: "btn", type: "button", text: "Join a team" });
+      join.addEventListener("click", openJoinDialog);
+      host.appendChild(UI.el("div", { class: "m-teams-empty" }, [
+        UI.el("strong", { text: "No teams yet" }),
+        UI.el("p", { text: "Create your first study space, or join one with an invite." }),
+        UI.el("div", { class: "m-teams-empty-actions" }, [create, join])
+      ]));
+      return;
+    }
+    teams.forEach((team) => {
+      const sub = [memberWord(team.memberCount)];
+      if (team.role) sub.push(team.role);
+      if (team.hasActiveSession) sub.push("Focus live");
+      host.appendChild(UI.el("a", { class: "m-row", href: "/teams?teamId=" + team.teamId }, [
+        UI.el("span", { class: "m-row-ico", "aria-hidden": "true", text: "#" }),
+        UI.el("div", { class: "m-row-main" }, [
+          UI.el("div", { class: "m-row-title", text: team.name }),
+          UI.el("div", { class: "m-row-sub", text: sub.join(" · ") })
+        ]),
+        team.hasActiveSession ? UI.el("span", { class: "ff-live-pip", title: "Focus session live" }) : null,
+        UI.el("span", { class: "m-row-meta", "aria-hidden": "true", text: "›" })
+      ]));
+    });
+    Object.entries(pending)
+      .filter(([id]) => !teams.some((team) => String(team.teamId) === String(id)))
+      .forEach(([id, name]) => {
+        const dismiss = UI.el("button", { class: "btn btn-ghost btn-sm", type: "button", text: "Dismiss" });
+        dismiss.addEventListener("click", () => clearPending(Number(id)));
+        host.appendChild(UI.el("div", { class: "m-row" }, [
+          UI.el("span", { class: "m-row-ico", "aria-hidden": "true", text: "⏳" }),
+          UI.el("div", { class: "m-row-main" }, [
+            UI.el("div", { class: "m-row-title", text: name || "Team " + id }),
+            UI.el("div", { class: "m-row-sub", text: "Request sent · waiting for the owner" })
+          ]),
+          dismiss
+        ]));
+      });
+  }
+
+  function bindMobileActions() {
+    const create = document.getElementById("m-teams-create");
+    const join = document.getElementById("m-teams-join");
+    if (create) create.addEventListener("click", openCreateDialog);
+    if (join) join.addEventListener("click", openJoinDialog);
+    window.addEventListener("ff:pending-teams", renderMobileTeams);
+  }
+  bindMobileActions();
+
   function openCreateDialog() {
     const name = UI.el("input", { class: "input", type: "text", maxlength: "80", placeholder: "e.g. Calculus Crew" });
     let mode = "Pomodoro";
@@ -250,6 +305,7 @@
   async function load() {
     teams = await Api.get("/teams");
     teams.forEach((team) => clearPending(team.teamId));
+    renderMobileTeams();
     return teams;
   }
 

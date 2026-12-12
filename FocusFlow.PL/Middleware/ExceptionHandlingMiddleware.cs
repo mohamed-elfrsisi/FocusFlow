@@ -1,3 +1,5 @@
+using FocusFlow.PL.Localization;
+
 namespace FocusFlow.PL.Middleware;
 
 public class ExceptionHandlingMiddleware
@@ -38,7 +40,7 @@ public class ExceptionHandlingMiddleware
             await context.Response.WriteAsJsonAsync(new
             {
                 error = ex.Code,
-                message = ex.Message,
+                message = ServerMessages.Localize(ex.Message, context),
                 details = ex.Details
             });
         }
@@ -55,7 +57,9 @@ public class ExceptionHandlingMiddleware
             await context.Response.WriteAsJsonAsync(new
             {
                 error = "bad_request",
-                message = $":( {ex.Message}"
+                message = ServerMessages.IsArabicFor(context)
+                    ? ":( حدث خطأ في الطلب. تحقق من البيانات وحاول مرة أخرى."
+                    : $":( {ex.Message}"
             });
         }
         catch (Exception ex)
@@ -72,7 +76,7 @@ public class ExceptionHandlingMiddleware
             await context.Response.WriteAsJsonAsync(new
             {
                 error = "server_error",
-                message = ":( Something went wrong. Please try again."
+                message = ":( " + ServerMessages.Localize("Something went wrong. Please try again.", context)
             });
         }
     }

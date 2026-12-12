@@ -176,6 +176,40 @@
     const dock = document.getElementById("cm-voice-dock");
     const stage = document.getElementById("cm-stage");
     const videos = new Map();
+    let mobileBar = null;
+
+    function renderMobileBar() {
+      if (!mobileBar) {
+        mobileBar = UI.el("div", { id: "m-voicebar", class: "m-voicebar", "aria-live": "polite" });
+        document.body.appendChild(mobileBar);
+      }
+      UI.clear(mobileBar);
+      if (!(window.MobileNav && MobileNav.isMobile()) || !voice.channelId) {
+        mobileBar.classList.remove("show");
+        return;
+      }
+      const channel = C.channel(voice.channelId);
+      const mute = UI.el("button", {
+        type: "button",
+        class: "m-voicebar-btn" + (voice.muted ? " danger" : ""),
+        text: voice.muted ? "🔇" : "🎙",
+        title: voice.muted ? "Unmute" : "Mute",
+        "aria-label": voice.muted ? "Unmute" : "Mute"
+      });
+      mute.addEventListener("click", voice.toggleMute);
+      const leave = UI.el("button", { type: "button", class: "m-voicebar-btn danger", text: "☎", title: "Leave voice", "aria-label": "Leave voice" });
+      leave.addEventListener("click", () => voice.leave());
+      const count = (C.state.voice[voice.channelId] || []).length;
+      mobileBar.append(
+        UI.el("div", { class: "m-voicebar-main" }, [
+          UI.el("div", { class: "m-voicebar-title", text: "Voice · " + (channel ? channel.name : "") }),
+          UI.el("div", { class: "m-voicebar-sub", text: count + (count === 1 ? " person connected" : " people connected") + (voice.muted ? " · muted" : "") })
+        ]),
+        mute,
+        leave
+      );
+      mobileBar.classList.add("show");
+    }
 
     function renderDock() {
       UI.clear(dock);
@@ -191,6 +225,7 @@
       leave.addEventListener("click", () => voice.leave());
       dock.append(UI.el("div", { class: "cm-dock-title" }, [UI.el("span", { class: "cm-live-dot" }), UI.el("span", { text: "Voice connected · " + (channel ? channel.name : "") })]), UI.el("div", { class: "cm-dock-actions" }, [mute, share, leave]));
       renderStage();
+      renderMobileBar();
     }
 
     function renderStage() {
@@ -205,12 +240,14 @@
     }
 
     C.on("VoiceSelf", renderDock);
+    window.addEventListener("resize", renderMobileBar);
     C.on("Voice", () => {
       if (!voice.channelId) return;
       (C.state.voice[voice.channelId] || []).forEach((p) => {
         if (!p.isSharingScreen && videos.has(p.connectionId)) { videos.get(p.connectionId).remove(); videos.delete(p.connectionId); }
       });
       renderStage();
+      renderMobileBar();
     });
     C.on("RemoteVideo", ({ connectionId, userId, stream, local }) => {
       if (videos.has(connectionId)) videos.get(connectionId).remove();

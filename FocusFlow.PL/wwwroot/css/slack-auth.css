@@ -79,8 +79,8 @@ body.sl-auth{
 
 /* alerts */
 .sl-alert{margin:0 0 20px;padding:12px 14px;border:1px solid;border-radius:6px;font-size:14px;line-height:1.45;text-align:left}
-.sl-alert.error{background:#FFF0F5;border-color:#F3A6BF;color:#8F0F3A}
-.sl-alert.info{background:#E8F5FA;border-color:#9ED3EA;color:#0B4F6C}
+.sl-alert.error{background:#FFF0F5;border-color:rgba(140,140,150,.22);color:#8F0F3A}
+.sl-alert.info{background:#E8F5FA;border-color:rgba(140,140,150,.22);color:#0B4F6C}
 
 /* state screens (sent / verified / invalid) */
 .sl-state{text-align:center}
@@ -106,23 +106,83 @@ body.sl-auth{
 .sl-logo img{height:62px;width:auto}
 @media(max-width:560px){.sl-logo img{height:48px}.sl-logo{font-size:26px}}
 
-/* ---------- Simple card + background snake + Bemo (see /js/auth-fx.js) ---------- */
-body.sl-auth{position:relative;overflow-x:hidden;background:#FBF9FF}
+/* ---------- Card + background snake + Bemo (see /js/auth-fx.js) ---------- */
+body.sl-auth{position:relative;overflow-x:hidden;background:#FBF9FF;min-height:100vh;min-height:100dvh;-webkit-tap-highlight-color:transparent}
 .sl-top,.sl-main,.sl-foot{position:relative;z-index:1}
-.sl-card{position:relative;z-index:1;padding:26px 30px 30px;border-radius:20px;background:rgba(255,255,255,.74);box-shadow:0 10px 40px rgba(74,21,75,.12)}
-@media(max-width:560px){.sl-card{padding:20px 18px 24px}}
+.sl-card{position:relative;z-index:1;align-self:flex-start;padding:26px 30px 30px;border-radius:20px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.8);box-shadow:0 10px 40px rgba(74,21,75,.12)}
+/* blur only where the GPU can comfortably afford it */
+@media (min-width:900px) and (pointer:fine){.sl-card{-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);background:rgba(255,255,255,.66)}}
 
-/* the favicon "snake" lives behind everything */
-.ff-snake{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.ff-snake svg{width:100%;height:100%;display:block}
-.ff-snake path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+/* the favicon "snake" lives behind the form, centred on the screen */
+.ff-snake{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;contain:strict}
+.ff-snake-box{position:absolute;left:50%;top:50%;width:min(112vw,135vh,1300px);aspect-ratio:1;transform:translate(-50%,-50%)}
+/* "large" viewport units ignore the phone keyboard and toolbars, so the logo never jumps */
+@supports (height:100lvh){
+  .ff-snake{bottom:auto;height:100lvh}
+  .ff-snake-box{width:min(112vw,135lvh,1300px)}
+}
+.ff-snake-box img,.ff-snake-box canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ff-snake-ghost{opacity:.1}
 
 /* Bemo */
 .bemo-wrap{display:flex;align-items:center;justify-content:center;gap:10px;margin:-4px 0 6px;min-height:118px}
-.bemo{width:104px;height:114px;flex:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bemo{width:104px;height:114px;flex:none;cursor:pointer;touch-action:manipulation}
 .bemo svg{width:100%;height:100%;overflow:visible;display:block}
 .bemo-bubble{position:relative;max-width:190px;padding:9px 13px;border-radius:14px;background:#fff;border:1px solid #E4D9F7;color:var(--sl-ink);font-size:14px;font-weight:700;line-height:1.35;text-align:start;box-shadow:0 4px 14px rgba(109,40,217,.12);opacity:0;visibility:hidden}
 .bemo-bubble::before{content:"";position:absolute;top:50%;left:-6px;width:10px;height:10px;margin-top:-5px;background:#fff;border-left:1px solid #E4D9F7;border-bottom:1px solid #E4D9F7;transform:rotate(45deg)}
 [dir="rtl"] .bemo-bubble::before{left:auto;right:-6px;transform:rotate(-135deg)}
 
-@media(prefers-reduced-motion:reduce){.ff-snake{opacity:.9}}
+/* touch, notches, right-to-left */
+.sl-auth a,.sl-auth button{touch-action:manipulation}
+.sl-form,.sl-alert{text-align:start}
+.input-wrap .sl-input{padding-right:12px;padding-inline-end:68px}
+.reveal{right:auto;inset-inline-end:4px}
+.sl-top,.sl-main,.sl-foot{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+@media (pointer:coarse){
+  .reveal{height:42px;min-width:56px}
+  .sl-label-row a,.sl-note a,.sl-top-alt a{display:inline-block;padding:8px 0;margin:-8px 0}
+}
+
+/* ---------- Phones ---------- */
+@media (max-width:640px){
+  .ff-snake-box{width:165vw}
+  .sl-top{padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:10px;gap:12px}
+  .sl-logo{font-size:22px;gap:9px}
+  .sl-logo img{height:40px}
+  .sl-top-alt{font-size:13px;text-align:end;line-height:1.3}
+  .sl-main{padding-top:8px;padding-bottom:calc(28px + env(safe-area-inset-bottom));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+  .sl-card{padding:18px 16px 22px;border-radius:18px}
+  .sl-h1{font-size:clamp(26px,8vw,32px);margin:6px 0 8px}
+  .sl-sub{font-size:15px;margin-bottom:22px}
+  .bemo-wrap{min-height:96px;gap:8px;margin:-2px 0 4px}
+  .bemo{width:84px;height:92px}
+  .bemo-bubble{max-width:170px;padding:8px 11px;font-size:13px}
+  .sl-oauth-btn,.sl-btn{height:50px}
+  .sl-input{height:48px}
+  .sl-note{margin-top:22px}
+  .sl-foot{padding-top:14px;padding-bottom:calc(20px + env(safe-area-inset-bottom));flex-wrap:wrap;text-align:center}
+}
+@media (max-width:400px){
+  .sl-top-alt span{display:none}
+  .sl-top-alt{max-width:46%}
+}
+/* phones held sideways */
+@media (max-height:500px) and (orientation:landscape){
+  .bemo-wrap{min-height:0}
+  .bemo{width:60px;height:66px}
+  .sl-sub{margin-bottom:16px}
+}
+
+/* logo gets its own space: beside the form on desktop, above it on smaller screens */
+@media (min-width:900px){
+  .ff-snake-box{left:27%;width:min(80vw,120vh,1000px)}
+  [dir="rtl"] .ff-snake-box{left:73%}
+  .sl-main{justify-content:flex-end;padding-inline-end:max(24px,8vw)}
+}
+@media (max-width:899px){
+  .ff-snake{position:relative;inset:auto;height:clamp(130px,28vh,260px);contain:layout paint}
+  .ff-snake-box{top:50%;left:50%;width:clamp(220px,48vh,450px)}
+}
+@media (max-height:500px) and (max-width:899px){.ff-snake{display:none}}
+.sl-card{background:#fff;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+@media (max-width:899px){.sl-top{order:-1}}

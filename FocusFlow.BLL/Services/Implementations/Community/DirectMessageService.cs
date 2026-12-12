@@ -82,11 +82,8 @@ public class DirectMessageService : IDirectMessageService
         var sender = await _uow.Users.GetByIdAsync(userId, cancellationToken)
                      ?? throw new NotFoundException("User not found.");
 
-        var content = (request.Content ?? string.Empty).Trim();
-        if (content.Length == 0 || content.Length > _options.MaxMessageLength)
-        {
-            throw new ValidationException($"Messages must be between 1 and {_options.MaxMessageLength} characters.", new { field = "content" });
-        }
+        var (content, attachmentUrl, attachmentName, attachmentKind) = InputValidator.Message(
+            request.Content, request.AttachmentUrl, request.AttachmentName, request.AttachmentKind, _options.MaxMessageLength);
 
         var allowed = await _uow.Friendships.AreFriendsAsync(userId, peerId, cancellationToken)
                       || await _uow.DirectMessages.ShareTeamAsync(userId, peerId, cancellationToken);
@@ -122,6 +119,9 @@ public class DirectMessageService : IDirectMessageService
             ConversationId = conversation.ConversationId,
             SenderId = userId,
             Content = content,
+            AttachmentUrl = attachmentUrl,
+            AttachmentName = attachmentName,
+            AttachmentKind = attachmentKind,
             SentAt = now,
             Sender = sender
         };

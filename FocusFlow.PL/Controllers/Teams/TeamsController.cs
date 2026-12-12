@@ -48,7 +48,7 @@ public class TeamsController : ControllerBase
     public async Task<IActionResult> SetAccess(int id, [FromBody] AccessModeRequest request, CancellationToken cancellationToken)
     {
         await _teams.SetAccessAsync(User.GetUserId(), id, request, cancellationToken);
-        return Ok(new MessageResponse("Access updated."));
+        return Ok(new MessageResponse(ServerMessages.Localize("Access updated.")));
     }
 
     [HttpGet("{id:int}/requests")]

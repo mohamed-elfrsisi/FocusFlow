@@ -5,14 +5,19 @@
     var showNav = ViewData["NoNav"] is not true;
     var useSignalR = ViewData["SignalR"] is true;
     var shell = ViewData["Shell"] as string ?? string.Empty;
+    var level = ViewData["Level"] as string ?? "root";
 }
 <!doctype html>
 <html lang="@CultureInfo.CurrentUICulture.TwoLetterISOLanguageName" dir="@(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar" ? "rtl" : "ltr")">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <title>@title — Focus Flow</title>
   <meta name="description" content="Focus Flow helps students plan tasks, run focus sessions and study together in teams.">
+  <meta name="theme-color" content="#350D36">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <partial name="_Favicons" />
   <link rel="stylesheet" href="~/css/tokens.css" asp-append-version="true">
   <link rel="stylesheet" href="~/css/base.css" asp-append-version="true">
@@ -21,9 +26,11 @@
   <link rel="stylesheet" href="~/css/pages.css" asp-append-version="true">
   <link rel="stylesheet" href="~/css/aubergine.css" asp-append-version="true">
   <link rel="stylesheet" href="~/css/slack.css" asp-append-version="true">
+  <link rel="stylesheet" href="~/css/mobile.css" asp-append-version="true">
+  <link rel="stylesheet" href="~/css/polish.css" asp-append-version="true">
   @await RenderSectionAsync("Head", required: false)
 </head>
-<body class="user-dark" data-page="@(page)" data-auth="@auth" data-shell="@(shell)">
+<body class="user-dark" data-page="@(page)" data-auth="@auth" data-shell="@(shell)" data-level="@level">
   @if (showNav)
   {
     <header id="app-nav"></header>
@@ -38,6 +45,7 @@
   <script src="~/js/ui.js" asp-append-version="true" defer></script>
   <script src="~/js/i18n.js" asp-append-version="true" defer></script>
   <script src="~/js/app.js" asp-append-version="true" defer></script>
+  <script src="~/js/mobile.js" asp-append-version="true" defer></script>
   @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

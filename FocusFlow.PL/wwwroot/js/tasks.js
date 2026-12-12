@@ -13,7 +13,21 @@
   const summaryButton = document.getElementById("ai-tasks-summary");
   const summaryOut = document.getElementById("ai-tasks-summary-out");
   const dueInput = document.getElementById("task-due");
+  const prioritySelect = document.getElementById("task-priority");
+  const quadrantSelect = document.getElementById("task-quadrant");
+  const priorityLabel = document.getElementById("task-priority-label");
   dueInput.value = UI.todayDate();
+
+  const QUADRANT_PRIORITY = { do: "High", schedule: "Medium", delegate: "Medium", eliminate: "Low" };
+  const QUADRANT_KEYS = ["do", "schedule", "delegate", "eliminate"];
+
+  function applyPriorityControl() {
+    const matrix = view === "matrix";
+    prioritySelect.hidden = matrix;
+    quadrantSelect.hidden = !matrix;
+    priorityLabel.textContent = matrix ? tr("Category") : tr("Priority");
+    priorityLabel.setAttribute("for", matrix ? "task-quadrant" : "task-priority");
+  }
 
   function isTodayOrOverdue(task) {
     return task.dueDate <= UI.todayDate();
@@ -185,6 +199,9 @@
   }
 
   function quadrantOf(task) {
+    if (task.quadrant && QUADRANT_KEYS.indexOf(task.quadrant) !== -1) {
+      return task.quadrant;
+    }
     const urgent = task.dueDate <= UI.todayDate();
     const important = task.priority !== "Low";
     if (important) return urgent ? "do" : "schedule";
@@ -225,6 +242,7 @@
   }
 
   function render() {
+    applyPriorityControl();
     if (view === "matrix") {
       if (filtersEl) filtersEl.hidden = true;
       groupsEl.hidden = true;
@@ -290,14 +308,15 @@
   }
 
   function editTask(task) {
+    const isMatrix = view === "matrix";
     const title = UI.el("input", { class: "input", type: "text", value: task.title, maxlength: "200" });
-    const priority = UI.el("select", { class: "select" }, ["High", "Medium", "Low"].map((value) =>
-      UI.el("option", { value, text: value, selected: value === task.priority })
-    ));
+    const category = UI.el("select", { class: "select" }, isMatrix
+      ? QUADRANTS.map((quadrant) => UI.el("option", { value: quadrant.key, text: tr(quadrant.title), selected: quadrant.key === quadrantOf(task) }))
+      : ["High", "Medium", "Low"].map((value) => UI.el("option", { value, text: value, selected: value === task.priority })));
     const due = UI.el("input", { class: "input", type: "date", value: task.dueDate });
     const body = UI.el("form", null, [
       UI.field("Title", title),
-      UI.field("Priority", priority),
+      UI.field(isMatrix ? tr("Category") : tr("Priority"), category),
       UI.field("Due date", due)
     ]);
     UI.modal({
@@ -319,11 +338,13 @@
             }
             UI.setLoading(button, true, "Saving…");
             try {
-              const updated = await Api.put("/tasks/" + task.taskId, {
+              const payload = {
                 title: title.value.trim(),
-                priority: priority.value,
-                dueDate: due.value
-              });
+                dueDate: due.value,
+                priority: isMatrix ? QUADRANT_PRIORITY[category.value] : category.value,
+                quadrant: isMatrix ? category.value : null
+              };
+              const updated = await Api.put("/tasks/" + task.taskId, payload);
               Object.assign(task, updated);
               render();
               UI.toast("Task updated.", "success");
@@ -378,7 +399,6 @@
   document.getElementById("add-task-form").addEventListener("submit", async (event) => {
     event.preventDefault();
     const title = document.getElementById("task-title");
-    const priority = document.getElementById("task-priority");
     const button = document.getElementById("add-task-submit");
     if (!title.value.trim()) {
       UI.showFieldError(title, "Enter a task title.");
@@ -391,10 +411,12 @@
     }
     UI.setLoading(button, true, "Adding…");
     try {
+      const isMatrix = view === "matrix";
       const created = await Api.post("/tasks", {
         title: title.value.trim(),
-        priority: priority.value,
-        dueDate: dueInput.value
+        dueDate: dueInput.value,
+        priority: isMatrix ? QUADRANT_PRIORITY[quadrantSelect.value] : prioritySelect.value,
+        quadrant: isMatrix ? quadrantSelect.value : null
       });
       tasks.push(created);
       openCount++;

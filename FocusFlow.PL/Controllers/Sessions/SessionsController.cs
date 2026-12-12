@@ -32,7 +32,7 @@ public class SessionsController : ControllerBase
     public async Task<IActionResult> Leave(int id, CancellationToken cancellationToken)
     {
         await _sessions.LeaveSessionAsync(User.GetUserId(), id, cancellationToken);
-        return Ok(new MessageResponse("You left the session."));
+        return Ok(new MessageResponse(ServerMessages.Localize("You left the session.")));
     }
 
     [HttpPost("{id:int}/close")]

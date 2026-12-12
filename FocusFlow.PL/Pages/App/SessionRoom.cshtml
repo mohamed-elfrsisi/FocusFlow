@@ -3,6 +3,7 @@
     ViewData["Title"] = Localizer["Session room"].Value;
     ViewData["Page"] = "session-room";
     ViewData["SignalR"] = true;
+    ViewData["Level"] = "detail";
 }
 
 <main class="container page">
@@ -26,7 +27,7 @@
         <div class="session-main">
           <section class="timer-card" aria-labelledby="timer-value">
             <div class="timer-phase" id="timer-phase">@Localizer["Focus"]</div>
-            <h2 class="timer-value" id="timer-value" aria-live="polite">25:00</h2>
+            <div class="timer-ring"><h2 class="timer-value" id="timer-value" aria-live="polite">25:00</h2></div>
             <p class="timer-sub" id="timer-sub">@Localizer["Pomodoro"]</p>
             <div class="phase-banner" id="phase-banner" hidden></div>
             <div class="timer-actions" id="host-controls">
@@ -80,7 +81,7 @@
           </div>
           <div class="chat-list" id="session-chat-list" aria-live="polite"></div>
           <form class="chat-form" id="session-chat-form">
-            <input class="input" id="session-chat-input" type="text" maxlength="1000" placeholder="@Localizer["Write a message…"]" aria-label="@Localizer["Message"]" autocomplete="off" required>
+            <input class="input" id="session-chat-input" type="text" maxlength="1000" placeholder="@Localizer["Write a message…"]" aria-label="@Localizer["Message"]" autocomplete="off">
             <button class="btn btn-primary" type="submit" id="session-chat-send">@Localizer["Send"]</button>
           </form>
         </aside>
@@ -90,5 +91,6 @@
 
 
 @section Scripts {
+  <script src="~/js/chat-attachments.js" asp-append-version="true" defer></script>
   <script src="~/js/session-room.js" asp-append-version="true" defer></script>
 }

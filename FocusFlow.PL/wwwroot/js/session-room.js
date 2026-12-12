@@ -29,6 +29,7 @@
   const chatForm = document.getElementById("session-chat-form");
   const chatInput = document.getElementById("session-chat-input");
   const chatSend = document.getElementById("session-chat-send");
+  const chatAttach = window.ChatAttachments ? ChatAttachments.mount(chatForm, chatInput) : null;
   const leaveButton = document.getElementById("leave-session");
   const closeButton = document.getElementById("close-session");
   const backLink = document.getElementById("back-link");
@@ -96,6 +97,8 @@
     const elapsed = estimatedElapsed();
     const isNormal = timer.mode === "Normal";
     const remaining = Math.max(0, (timer.phaseDurationSec || 0) - elapsed);
+    const total = timer.phaseDurationSec || 0;
+    timerValue.closest(".timer-card").style.setProperty("--p", !isNormal && total ? Math.min(100, elapsed / total * 100) : 0);
     timerValue.textContent = UI.formatDuration(isNormal ? elapsed : remaining);
     timerPhase.textContent = isNormal ? "Normal clock" : phaseLabel(timer.phase);
     timerSub.textContent = (isNormal ? "Normal clock" : "Pomodoro") + (timer.isPaused ? " · paused" : " · server synced");
@@ -372,7 +375,10 @@
           UI.el("span", { class: "strong", text: mine ? "You" : message.senderName }),
           UI.el("span", { text: UI.formatTime(message.sentAt) })
         ]),
-        UI.el("div", { class: "chat-bubble", text: message.content })
+        UI.el("div", { class: "chat-bubble" }, [
+          message.content ? UI.el("div", { text: message.content }) : null,
+          window.ChatAttachments ? ChatAttachments.render(message) : null
+        ])
       ]));
     });
   }
@@ -460,10 +466,19 @@
   async function sendChat(event) {
     event.preventDefault();
     const content = chatInput.value.trim();
-    if (!content) return;
+    const file = chatAttach ? chatAttach.file() : null;
+    if (!content && !file) return;
     UI.setLoading(chatSend, true, "…");
     try {
-      const message = await Api.post("/sessions/" + sessionId + "/messages", { content });
+      const attachment = file ? await ChatAttachments.upload(file) : null;
+      const body = { content };
+      if (attachment) {
+        body.attachmentUrl = attachment.url;
+        body.attachmentName = attachment.name;
+        body.attachmentKind = attachment.kind;
+      }
+      const message = await Api.post("/sessions/" + sessionId + "/messages", body);
+      if (chatAttach) chatAttach.clear();
       addMessage(message);
       chatInput.value = "";
       chatInput.focus();

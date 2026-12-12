@@ -17,6 +17,7 @@
     const emojiButton = UI.el("button", { type: "button", class: "btn btn-ghost cm-composer-btn", "aria-label": "Insert emoji", text: "😊" });
     const sendButton = UI.el("button", { type: "button", class: "btn btn-primary cm-send", text: "Send" });
     const composer = UI.el("div", { class: "cm-composer" }, [emojiButton, input, sendButton]);
+    const attach = window.ChatAttachments ? ChatAttachments.mount(composer, input) : null;
     pane.root = UI.el("div", { class: "cm-pane" }, [list, typingEl, composer]);
     list.prepend(older);
 
@@ -108,7 +109,9 @@
       const body = message.isDeleted
         ? UI.el("div", { class: "cm-body cm-deleted", text: "This message was deleted." })
         : UI.el("div", { class: "cm-body" }, C.richText(message.content));
+      const attachment = !message.isDeleted && window.ChatAttachments ? ChatAttachments.render(message) : null;
       const children = [header, body];
+      if (attachment) children.push(attachment);
       if (!message.isDeleted && message.reactions.length) children.push(reactionRow(message));
       if (!message.isDeleted && !pane.threadId && message.startedThreadId) {
         const count = message.threadReplyCount;
@@ -167,12 +170,21 @@
 
     async function send() {
       const content = input.value.trim();
-      if (!content) return;
+      const file = attach ? attach.file() : null;
+      if (!content && !file) return;
       sendButton.disabled = true;
       try {
-        const message = await Api.post(C.channelPath(pane.channelId, "/messages" + (pane.threadId ? "?threadId=" + pane.threadId : "")), { content });
+        const uploaded = file ? await ChatAttachments.upload(file) : null;
+        const body = { content };
+        if (uploaded) {
+          body.attachmentUrl = uploaded.url;
+          body.attachmentName = uploaded.name;
+          body.attachmentKind = uploaded.kind;
+        }
+        const message = await Api.post(C.channelPath(pane.channelId, "/messages" + (pane.threadId ? "?threadId=" + pane.threadId : "")), body);
         input.value = "";
         input.style.height = "";
+        if (attach) attach.clear();
         list.querySelectorAll(".cm-empty").forEach((node) => node.remove());
         pane.upsert(message);
         scrollDown();

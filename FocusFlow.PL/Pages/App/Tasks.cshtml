@@ -28,11 +28,17 @@
               <input class="input" id="task-title" type="text" maxlength="200" placeholder="@Localizer["What needs your focus?"]" autocomplete="off" required>
             </div>
             <div class="field">
-              <label for="task-priority">@Localizer["Priority"]</label>
+              <label for="task-priority" id="task-priority-label">@Localizer["Priority"]</label>
               <select class="select" id="task-priority">
                 <option value="High">High</option>
                 <option value="Medium" selected>Medium</option>
                 <option value="Low">Low</option>
+              </select>
+              <select class="select" id="task-quadrant" hidden>
+                <option value="do" selected>@Localizer["Do first"]</option>
+                <option value="schedule">@Localizer["Schedule"]</option>
+                <option value="delegate">@Localizer["Delegate"]</option>
+                <option value="eliminate">@Localizer["Eliminate"]</option>
               </select>
             </div>
             <div class="field">

@@ -30,7 +30,7 @@ public class VerifyEmailModel : PageModel
         Checked = true;
         if (string.IsNullOrWhiteSpace(Token))
         {
-            ErrorMessage = "Verification links can only be used once and expire after 24 hours.";
+            ErrorMessage = ServerMessages.Localize("Verification links can only be used once and expire after 24 hours.");
         }
     }
 
@@ -39,7 +39,7 @@ public class VerifyEmailModel : PageModel
         Checked = true;
         if (string.IsNullOrWhiteSpace(Token))
         {
-            ErrorMessage = "Verification links can only be used once and expire after 24 hours.";
+            ErrorMessage = ServerMessages.Localize("Verification links can only be used once and expire after 24 hours.");
             return Page();
         }
 
@@ -50,7 +50,7 @@ public class VerifyEmailModel : PageModel
         }
         catch (AppException ex)
         {
-            ErrorMessage = ex.Message;
+            ErrorMessage = ServerMessages.Localize(ex.Message);
         }
 
         return Page();
@@ -59,23 +59,23 @@ public class VerifyEmailModel : PageModel
     public async Task<IActionResult> OnPostResendAsync(CancellationToken cancellationToken)
     {
         Checked = true;
-        ErrorMessage = "Verification links can only be used once and expire after 24 hours.";
+        ErrorMessage = ServerMessages.Localize("Verification links can only be used once and expire after 24 hours.");
 
         if (string.IsNullOrWhiteSpace(ResendEmail) || !ResendEmail.Contains('@'))
         {
-            ModelState.AddModelError(nameof(ResendEmail), "Enter a valid email address.");
+            ModelState.AddModelError(nameof(ResendEmail), ServerMessages.Localize("Enter a valid email address."));
             return Page();
         }
 
         try
         {
             await _auth.ResendVerificationAsync(new ResendVerificationRequest(ResendEmail.Trim()), cancellationToken);
-            ResendNotice = "If the account exists and is not verified, a new link is on its way.";
+            ResendNotice = ServerMessages.Localize("If the account exists and is not verified, a new link is on its way.");
             ErrorMessage = null;
         }
         catch (AppException ex)
         {
-            ErrorMessage = ex.Message;
+            ErrorMessage = ServerMessages.Localize(ex.Message);
         }
 
         return Page();

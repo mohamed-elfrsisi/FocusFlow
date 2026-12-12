@@ -34,8 +34,8 @@ public class LoginModel : PageModel
             return LocalRedirect(Target());
         }
 
-        Notice = expired ? "Your session expired. Please log in again."
-            : deleted ? "Your account has been deleted. You can sign up again at any time."
+        Notice = expired ? ServerMessages.Localize("Your session expired. Please log in again.")
+            : deleted ? ServerMessages.Localize("Your account has been deleted. You can sign up again at any time.")
             : null;
         return Page();
     }
@@ -60,8 +60,8 @@ public class LoginModel : PageModel
             await _authEvents.LogAsync(HttpContext, AuthEventType.LoginFailed,
                 null, Input.Email, "password", cancellationToken);
             ErrorMessage = ex.Code == "email_not_verified"
-                ? "Please verify your email before logging in. Check your inbox or resend the verification link."
-                : ex.Message;
+                ? ServerMessages.Localize("Please verify your email before logging in. Check your inbox or resend the verification link.")
+                : ServerMessages.Localize(ex.Message);
             ShowResend = ex.Code == "email_not_verified";
             return Page();
         }
@@ -79,11 +79,11 @@ public class LoginModel : PageModel
         try
         {
             await _auth.ResendVerificationAsync(new ResendVerificationRequest(Input.Email.Trim()), cancellationToken);
-            Notice = "If that address is registered, a new verification link is on its way.";
+            Notice = ServerMessages.Localize("If that address is registered, a new verification link is on its way.");
         }
         catch (AppException ex)
         {
-            ErrorMessage = ex.Message;
+            ErrorMessage = ServerMessages.Localize(ex.Message);
         }
 
         return Page();

@@ -2,6 +2,10 @@
 (function () {
   "use strict";
 
+  // Focus the first field only with a mouse, so phones don't open the keyboard on page load.
+  const first = document.querySelector("[data-autofocus]");
+  if (first && window.matchMedia("(pointer: fine)").matches) first.focus({ preventScroll: true });
+
   function passwordScore(value) {
     let score = 0;
     if (value.length >= 8) score++;

@@ -1,76 +1,103 @@
 /* Login / Register effects (GSAP):
-   1) a snake slithers across the screen width and settles into the favicon shape behind the form
+   1) a snake slithers into the exact favicon shape behind the form
    2) Bemo: eyes follow the pointer / the text being typed, and he reacts + talks while the user fills the inputs.
    Progressive enhancement: if GSAP fails to load the forms still work. */
 (function () {
   "use strict";
 
   var gsap = window.gsap;
-  var bemoEl = document.getElementById("bemo");
-  if (!gsap || !bemoEl) return;
-
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var page = document.body.dataset.page || "login";
   var $ = function (id) { return document.getElementById(id); };
 
   /* ------------------------------------------------------------------ */
-  /* 1) Snake: slithers across the whole width, ends as the favicon shape */
+  /* 1) Snake: slithers along the favicon ribbon, painted with the real  */
+  /*    favicon pixels, so the finished shape is exactly the logo.       */
   /* ------------------------------------------------------------------ */
   (function snake() {
-    var body = $("ffSnakeBody");
-    var shadow = $("ffSnakeShadow");
-    var group = $("ffSnakeGroup");
-    if (!body || !shadow) return;
+    var canvas = $("ffSnakeCanvas");
+    var ctx = canvas && canvas.getContext("2d");
+    if (!ctx) return;
 
-    // Path that crosses the screen from the left edge to the right edge and comes back to the centre.
-    var travel =
-      "M -150 720 C 100 520, 250 920, 500 720 S 900 520, 1150 720 S 1500 900, 1750 650 " +
-      "C 1900 480, 1500 120, 1250 140 C 1100 150, 1000 150, 1239 150";
-    // The favicon curl (centred in the 1600x900 box, behind the card).
-    var favicon =
-      "C 1047 133, 831 234, 819 366 C 812 479, 975 479, 1083 426 C 951 486, 807 570, 843 654 C 879 726, 975 714, 975 685 C 903 810, 687 810, 579 666 C 471 522, 483 330, 615 234 C 711 162, 831 162, 903 198";
+    // Centre line of the ribbon on the 512x512 favicon: x, y, half-width (tail to head).
+    var PATH = [
+      [172,268,17],[178,292,19],[192,309,18],[194,290,19],[186,265,20],[171,240,17],[172,222,16],[188,203,19],
+      [214,187,22],[245,180,22],[258,165,18],[232,149,21],[200,144,23],[166,157,27],[141,187,29],[133,228,29],
+      [139,276,29],[158,320,28],[188,354,27],[225,374,25],[255,375,24],[272,360,21],[263,343,19],[240,344,20],
+      [216,335,21],[207,321,19],[226,304,19],[262,289,22],[300,276,25],[336,262,24],[346,240,22],[327,229,19],
+      [296,240,19],[268,260,19],[243,269,19],[222,257,20],[224,232,24],[246,208,28],[285,185,31],[328,163,32],
+      [370,146,31],[387,141,29]
+    ];
 
-    var d = travel + " " + favicon;
-    body.setAttribute("d", d);
-    shadow.setAttribute("d", d);
+    // Smooth the points (Catmull-Rom) into a dense run of circles.
+    var dots = [];
+    for (var i = 0; i < PATH.length - 1; i++) {
+      var a = PATH[Math.max(i - 1, 0)], b = PATH[i], c = PATH[i + 1], d = PATH[Math.min(i + 2, PATH.length - 1)];
+      for (var k = 0; k < 10; k++) {
+        var t = k / 10;
+        dots.push([0, 1, 2].map(function (j) {
+          return 0.5 * (2 * b[j] + (c[j] - a[j]) * t +
+            (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t * t +
+            (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t * t * t);
+        }));
+      }
+    }
+    dots.push(PATH[PATH.length - 1]);
 
-    var ns = "http://www.w3.org/2000/svg";
-    var probe = document.createElementNS(ns, "path");
-    probe.setAttribute("d", "M 1239 150 " + favicon);
-    var faviconLen = probe.getTotalLength();
-    var total = body.getTotalLength();
+    var img = new Image();
+    var mask = document.createElement("canvas");
+    var mctx = mask.getContext("2d");
+    var state = { head: gsap && !reduce ? 0 : 1, tail: 0 };
 
-    // A dash window as long as the favicon shape that travels along the path.
-    var dash = faviconLen + " " + (total + faviconLen);
-    [body, shadow].forEach(function (p) { p.style.strokeDasharray = dash; });
+    function render() {
+      var size = canvas.width;
+      if (!size || !img.complete || !img.naturalWidth) return;
+      ctx.globalCompositeOperation = "source-over";
+      ctx.clearRect(0, 0, size, size);
+      if (state.head >= 1 && state.tail <= 0) { ctx.drawImage(img, 0, 0, size, size); return; }
 
-    var startOffset = faviconLen;            // window completely before the path start
-    var endOffset = -(total - faviconLen);   // window sits on the last "faviconLen" units = the favicon shape
-
-    if (reduce) {
-      [body, shadow].forEach(function (p) { p.style.strokeDashoffset = endOffset; });
-      return;
+      var last = dots.length - 1;
+      var from = Math.round(state.tail * last), to = Math.round(state.head * last);
+      if (to <= from) return;
+      var s = size / 512;
+      mctx.clearRect(0, 0, size, size);
+      mctx.beginPath();
+      for (var n = from; n <= to; n++) {
+        var x = dots[n][0] * s, y = dots[n][1] * s, r = dots[n][2] * 1.12 * s;
+        mctx.moveTo(x + r, y);
+        mctx.arc(x, y, r, 0, Math.PI * 2);
+      }
+      mctx.fill();
+      ctx.drawImage(mask, 0, 0);
+      ctx.globalCompositeOperation = "source-in";
+      ctx.drawImage(img, 0, 0, size, size);
     }
 
-    var duration = Math.min(9, Math.max(5.5, window.innerWidth / 260)); // wider screen => longer trip
-    gsap.set([body, shadow], { strokeDashoffset: startOffset });
-    gsap.to([body, shadow], {
-      strokeDashoffset: endOffset,
-      duration: duration,
-      ease: "power1.inOut",
-      delay: 0.2,
-      onComplete: function () {
-        // gentle floating + a little parallax with the pointer once it settled
-        gsap.to(group, { y: -10, duration: 3.2, yoyo: true, repeat: -1, ease: "sine.inOut" });
-        if (window.matchMedia("(pointer: fine)").matches) {
-          var qx = gsap.quickTo(body.parentNode, "x", { duration: 1.2, ease: "power2.out" });
-          window.addEventListener("pointermove", function (e) {
-            qx((e.clientX / window.innerWidth - 0.5) * 18);
-          });
-        }
+    function resize() {
+      var size = Math.round(Math.min(1024, canvas.clientWidth * Math.min(2, window.devicePixelRatio || 1)));
+      if (size && size !== canvas.width) {
+        canvas.width = canvas.height = mask.width = mask.height = size;
+        render();
       }
-    });
+    }
+
+    img.onload = function () {
+      resize();
+      render();
+      if (!gsap || reduce) return;
+      // slither in, rest as the finished logo, slither out, repeat
+      gsap.timeline({ repeat: -1, repeatDelay: 0.4, delay: 0.2 })
+        .fromTo(state, { head: 0, tail: 0 }, { head: 1, duration: 3.6, ease: "sine.inOut", onUpdate: render })
+        .to(state, { tail: 1, duration: 2.6, ease: "sine.inOut", onUpdate: render }, "+=5");
+    };
+    img.src = "/favicon-512x512.png";
+
+    if (window.ResizeObserver) new ResizeObserver(resize).observe(canvas);
+    else window.addEventListener("resize", resize, { passive: true });
   })();
+
+  var bemoEl = $("bemo");
+  if (!gsap || !bemoEl) return;
 
   /* ------------------------------------------------------------------ */
   /* 2) Bemo                                                             */
@@ -392,7 +419,7 @@
 
   /* ----- entrance ----- */
   var card = document.querySelector(".sl-card");
-  if (card && !reduce) gsap.from(card, { autoAlpha: 0, y: 24, duration: 0.6, ease: "power3.out" });
+  if (card && !reduce) gsap.from(card, { autoAlpha: 0, y: 24, duration: 0.6, ease: "power3.out", clearProps: "transform,opacity,visibility" });
   if (!reduce) {
     gsap.from(bemoEl, { y: -40, autoAlpha: 0, duration: 0.7, ease: "bounce.out", delay: 0.25 });
     gsap.to(els.antenna, { rotation: 6, duration: 1.4, yoyo: true, repeat: -1, ease: "sine.inOut" });

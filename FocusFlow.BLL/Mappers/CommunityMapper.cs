@@ -30,7 +30,10 @@ public static class CommunityMapper
             message.IsDeleted,
             reactions,
             startedThread?.ThreadId,
-            replyCount);
+            replyCount,
+            message.IsDeleted ? null : message.AttachmentUrl,
+            message.IsDeleted ? null : message.AttachmentName,
+            message.IsDeleted ? null : message.AttachmentKind);
     }
 
     public static ThreadDto ToDto(ChannelThread thread, int replyCount) => new(
@@ -39,5 +42,6 @@ public static class CommunityMapper
 
     public static DirectMessageDto ToDto(DirectMessage message, string recipientId) => new(
         message.DirectMessageId, message.ConversationId, message.SenderId, message.Sender?.FullName ?? string.Empty,
-        recipientId, message.Content, message.SentAt, message.ReadAt);
+        recipientId, message.Content, message.SentAt, message.ReadAt,
+        message.AttachmentUrl, message.AttachmentName, message.AttachmentKind);
 }

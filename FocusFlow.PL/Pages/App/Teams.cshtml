@@ -11,6 +11,24 @@
 }
 
 <main class="ws-page">
+  <section id="m-teams-screen" class="m-teams-screen" aria-label="@Localizer["Teams"]">
+    <div class="m-head">
+      <div class="m-head-title">
+        <b>@Localizer["Teams"]</b>
+        <small>@Localizer["Your study spaces"]</small>
+      </div>
+      <button id="m-teams-join" class="m-head-btn" type="button" aria-label="@Localizer["Join a team"]" title="@Localizer["Join a team"]">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>
+      </button>
+      <button id="m-teams-create" class="m-head-btn" type="button" aria-label="@Localizer["Create a team"]" title="@Localizer["Create a team"]">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+    <div id="m-teams-list" class="m-body m-teams-list">
+      <div class="m-row"><span class="spinner" aria-hidden="true"></span><div class="m-row-main"><div class="m-row-title">@Localizer["Loading teams…"]</div></div></div>
+    </div>
+  </section>
+
   <div id="ws-status" class="loading-center"><span class="spinner" aria-hidden="true"></span><span>@Localizer["Opening your workspace…"]</span></div>
 
   <div id="ws-empty" class="ws-empty" hidden>
@@ -28,6 +46,9 @@
   <div id="cm-shell" class="cm-shell ws-shell" hidden>
     <aside class="ws-sidebar" id="ws-sidebar" aria-label="Team sidebar">
       <div class="ff-side-head">
+        <button id="ws-back-list" class="ws-mobile-back" type="button" aria-label="@Localizer["Back to teams"]" title="@Localizer["Back to teams"]">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
         <button id="ws-team-btn" class="ff-ws-btn" type="button" aria-haspopup="menu" title="@Localizer["Team menu"]">
           <span class="ff-ws-name" id="cm-team-name">@Localizer["Team"]</span>
           <span class="ff-ws-caret"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
@@ -113,6 +134,7 @@
 
 @section Scripts {
   <script src="~/js/teams.js" asp-append-version="true" defer></script>
+  <script src="~/js/chat-attachments.js" asp-append-version="true" defer></script>
   <script src="~/js/community/core.js" asp-append-version="true" defer></script>
   <script src="~/js/community/hub.js" asp-append-version="true" defer></script>
   <script src="~/js/community/chat.js" asp-append-version="true" defer></script>
