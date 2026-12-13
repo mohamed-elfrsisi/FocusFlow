@@ -21,7 +21,7 @@
   };
   function apply() {
     try {
-      var mode = (localStorage.getItem("ff_admin_theme") || "dark") === "light" ? "light" : "dark";
+      var mode = (localStorage.getItem("ff_admin_theme") || "light") === "light" ? "light" : "dark";
       var accent = localStorage.getItem("ff_admin_accent") || "purple";
       var t = (THEMES[accent] || THEMES.purple)[mode];
       var s = document.body.style;

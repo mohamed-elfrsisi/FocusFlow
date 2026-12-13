@@ -13,12 +13,12 @@
     root.style.setProperty("--app-h", height + "px");
     const keyboard = vv ? Math.max(0, window.innerHeight - vv.height - vv.offsetTop) : 0;
     root.style.setProperty("--kb", keyboard + "px");
-    document.body.classList.toggle("kb-open", keyboard > 120);
-    if (keyboard > 0) window.scrollTo(0, 0);
+    const kb = keyboard > 120;
+    document.body.classList.toggle("kb-open", kb);
+    if (kb) window.scrollTo(0, 0);
   }
   if (window.visualViewport) {
     visualViewport.addEventListener("resize", syncViewport);
-    visualViewport.addEventListener("scroll", syncViewport);
   }
   window.addEventListener("orientationchange", () => setTimeout(syncViewport, 250));
   syncViewport();

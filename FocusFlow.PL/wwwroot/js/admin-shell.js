@@ -3,7 +3,7 @@
   "use strict";
 
   function currentTheme() {
-    try { return localStorage.getItem("ff_admin_theme") === "light" ? "light" : "dark"; } catch { return "dark"; }
+    try { return localStorage.getItem("ff_admin_theme") === "dark" ? "dark" : "light"; } catch { return "light"; }
   }
   function currentLang() {
     try { return localStorage.getItem("ff_lang") === "ar" ? "ar" : "en"; } catch { return "en"; }

@@ -18,7 +18,7 @@
     };
     try {
       const name = localStorage.getItem("ff_admin_accent") || "purple";
-      const isDark = (localStorage.getItem("ff_admin_theme") || "dark") === "dark";
+      const isDark = (localStorage.getItem("ff_admin_theme") || "light") === "dark";
       const p = accents[name] || accents.purple;
       const root = document.documentElement;
       document.body.classList.toggle("user-dark", isDark);
@@ -438,7 +438,7 @@
     { page: "dashboard", href: "/dashboard", label: "Home", icon: "home" },
     { page: "teams", href: "/teams", label: "Teams", icon: "teams" },
     { page: "friends", href: "/friends", label: "DMs", icon: "dm" },
-    { page: "activity", href: "#activity", label: "Activity", icon: "bell" },
+    { page: "focus", href: "/focus", label: "Focus", icon: "focus" },
     { page: "profile", href: "/profile", label: "You", icon: "profile" }
   ];
 
@@ -692,6 +692,15 @@
       bar.appendChild(link);
     });
     document.body.appendChild(bar);
+    const top = UI.el("button", { class: "ff-topbell", type: "button", id: "top-bell", "aria-label": "Notifications" });
+    top.appendChild(icon("bell"));
+    top.appendChild(UI.el("span", { class: "nav-badge", id: "top-notif-badge", hidden: true }));
+    top.addEventListener("click", (event) => {
+      event.stopPropagation();
+      if (window.matchMedia("(max-width:900px)").matches && window.MobileNav) window.MobileNav.openActivity();
+      else toggleNotifications();
+    });
+    document.body.appendChild(top);
   }
 
   function buildNav() {
@@ -844,7 +853,7 @@
   }
 
   function updateBadge() {
-    ["notif-badge", "m-notif-badge"].forEach((id) => {
+    ["notif-badge", "m-notif-badge", "top-notif-badge"].forEach((id) => {
       const badge = document.getElementById(id);
       if (!badge) return;
       if (unreadCount > 0) {
@@ -1062,7 +1071,7 @@
     sendFriendRequest,
     loadNavData,
     setTheme(theme) {
-      try { localStorage.setItem("ff_admin_theme", theme === "light" ? "light" : "dark"); } catch {}
+      try { localStorage.setItem("ff_admin_theme", theme === "dark" ? "dark" : "light"); } catch {}
       window.dispatchEvent(new Event("ff:theme-change"));
     },
     setLanguage(lang) {

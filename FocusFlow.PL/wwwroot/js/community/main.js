@@ -399,7 +399,7 @@
     try { teams = await window.TeamsUi.load(); }
     catch (error) {
       if (mobileBoot) { delete document.body.dataset.screen; document.body.dataset.level = document.body.dataset.rootLevel || "root"; }
-      status.replaceChildren(UI.errorBlock(error.message, boot));
+      status.replaceChildren(UI.errorBlock(error.message, safeBoot));
       return;
     }
 
@@ -476,7 +476,7 @@
     } catch (error) {
       if (mobileBoot) { delete document.body.dataset.screen; document.body.dataset.level = document.body.dataset.rootLevel || "root"; }
       status.hidden = false;
-      status.replaceChildren(UI.errorBlock(error.message, boot));
+      status.replaceChildren(UI.errorBlock(error.message, safeBoot));
     }
   }
 
@@ -553,5 +553,15 @@
     $("ws-dms-head").querySelector(".ff-caret").classList.toggle("closed", body.hidden);
   });
 
-  boot();
+  // Any failure replaces the loader with an error and a retry button.
+  async function safeBoot() {
+    try { await boot(); }
+    catch (error) {
+      delete document.body.dataset.screen;
+      const status = $("ws-status");
+      status.hidden = false;
+      status.replaceChildren(UI.errorBlock(error.message, safeBoot));
+    }
+  }
+  safeBoot();
 })();

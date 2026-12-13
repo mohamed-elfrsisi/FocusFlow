@@ -121,13 +121,18 @@
         }
       };
       xhr.onerror = () => reject(new ApiError("Cannot reach the server.", 0, "network_error"));
+      missing.clear();
       xhr.send(formData);
     });
   }
 
+  const missing = new Set(); // files already known to be absent (e.g. no profile picture)
+
   async function fetchBlob(path) {
+    if (missing.has(path)) throw new ApiError("Not found.", 404);
     const headers = {};
     const response = await fetch("/api" + path, { headers, credentials: "same-origin", cache: "no-store" });
+    if (response.status === 404) missing.add(path);
     if (!response.ok) throw await parseError(response);
     return response.blob();
   }

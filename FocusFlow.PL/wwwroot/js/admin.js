@@ -2276,7 +2276,7 @@
     let theme = "dark";
     let lang = "en";
     try {
-      theme = localStorage.getItem("ff_admin_theme") === "light" ? "light" : "dark";
+      theme = localStorage.getItem("ff_admin_theme") === "dark" ? "dark" : "light";
       lang = localStorage.getItem("ff_lang") === "ar" ? "ar" : "en";
     } catch {}
     $$("#admin-theme-seg [data-theme]").forEach((btn) => {
@@ -2388,7 +2388,7 @@
 
   async function init() {
     try {
-      applyAdminTheme(localStorage.getItem("ff_admin_theme") || "dark");
+      applyAdminTheme(localStorage.getItem("ff_admin_theme") || "light");
       applyAdminAccent(localStorage.getItem("ff_admin_accent") || "purple");
       syncAdminPreferences();
     } catch {}

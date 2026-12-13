@@ -108,3 +108,16 @@ body.admin-body .admin-sidebar{overflow-y:auto;overscroll-behavior:contain;scrol
   .page .btn-row>:first-child,.page .dx-actions>:first-child,.page .page-actions>:first-child{grid-column:1/-1}
   .page table{display:block;overflow-x:auto}
 }
+
+/* toast and last card clear the tab bar */
+@media (max-width:900px){
+  body.has-app-nav:not([data-level="detail"]) .toast-stack{bottom:calc(var(--tab-h) + var(--sab) + 10px)}
+  body.has-app-nav:not([data-level="detail"]):not([data-shell="workspace"]){padding-bottom:calc(var(--tab-h) + var(--sab) + 20px)}
+  /* teams: the list scrolls inside .m-body; loader and error states are never clipped */
+  body[data-screen="list"] .m-teams-screen .m-body{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
+  body[data-shell="workspace"]:not([data-screen]) .ws-page{height:auto;min-height:var(--app-h);overflow:visible}
+}
+@media (max-width:479.98px){
+  .dx-kpis{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}
+  .dx-kpis .dx-kpi[class*="pri-"]{grid-column:span 1}
+}

@@ -1,0 +1,46 @@
+/* Focus Flow "fresh": light-first, solid colours, soft cards */
+body:not(.user-dark){--c-bg:#F6F4FB;--c-surface:#fff;--c-border:#E9E4F4;--c-text:#1D1430;--c-text-muted:#6B6480;--c-primary:#5B21B6;--c-primary-dark:#4C1D95;--c-primary-soft:#EFE8FD;background:var(--c-bg);color:var(--c-text)}
+body:not(.user-dark) .dx-card,body:not(.user-dark) .card,body:not(.user-dark) .box-card,body:not(.user-dark) .dx-kpi{background:#fff;border-radius:22px;box-shadow:0 8px 24px rgba(59,15,74,.07)}
+body .page .btn{border-radius:999px;font-weight:700}
+body:not(.user-dark) .page .btn-primary{background:#5B21B6;border-color:#5B21B6;color:#fff}
+.page .input,.page select,.page textarea{border-radius:14px}
+/* dashboard hero */
+.dx .dx-hero{background:#3B0F4A;color:#fff;border-radius:28px;padding:24px;margin-bottom:16px}
+.dx .dx-hero .dx-greeting{color:#fff;font-size:clamp(28px,7vw,40px);font-weight:900;letter-spacing:-.02em}
+.dx .dx-hero .dx-date,.dx .dx-hero .dx-sub{color:#E7D7EE}
+.dx .dx-hero-actions .btn{background:rgba(255,255,255,.14);border-color:transparent;color:#fff}
+.dx .dx-hero-actions .btn:first-child{background:#FFB703;color:#2A0A35}
+body .dx .dx-kpis .dx-kpi:first-child{background:#5B21B6;color:#fff}
+body .dx .dx-kpis .dx-kpi:first-child *{color:#fff}
+/* notification bell, top corner */
+.ff-topbell{position:fixed;z-index:75;top:calc(10px + env(safe-area-inset-top,0px));inset-inline-end:14px;width:46px;height:46px;border-radius:16px;border:0;background:#fff;color:#3B0F4A;display:grid;place-items:center;box-shadow:0 6px 18px rgba(59,15,74,.18);cursor:pointer}
+.ff-topbell svg{width:22px;height:22px}
+.ff-topbell .nav-badge{position:absolute;top:-4px;inset-inline-end:-4px}
+body.m-activity-open .ff-topbell,body[data-shell="workspace"][data-level="detail"] .ff-topbell{display:none}
+@media (min-width:901px){
+  body[data-shell="workspace"] .ff-topbell{display:none}
+  body .notif-panel{top:66px;bottom:auto;left:auto;right:16px}
+  [dir="rtl"] body .notif-panel{right:auto;left:16px}
+}
+@media (max-width:900px){
+  body:not([data-shell="workspace"]) .page{padding-top:66px}
+  body[data-shell="workspace"] .m-teams-screen .m-head{padding-inline-end:68px}
+  body .m-tabbar{left:12px;right:12px;width:auto;bottom:calc(8px + env(safe-area-inset-bottom,0px));border-radius:26px;background:#fff;box-shadow:0 10px 30px rgba(59,15,74,.2)}
+  body .m-tab{color:#6B6480}
+  body .m-tab.active{color:#5B21B6}
+  body .m-tab.active .m-tab-ico{background:#EFE8FD;color:#5B21B6}
+  body .m-tab[href="/focus"] .m-tab-ico{background:#FFB703;color:#2A0A35;width:52px;height:52px;border-radius:50%;margin-top:-22px;box-shadow:0 8px 18px rgba(255,183,3,.45)}
+  body.has-app-nav:not([data-level="detail"]):not([data-shell="workspace"]){padding-bottom:calc(var(--tab-h) + var(--sab) + 34px)}
+  body:not(.user-dark) .m-head,body:not(.user-dark) .notif-head{background:#3B0F4A;color:#fff}
+}
+@media (min-width:901px){body:not([data-shell="workspace"]) .page{padding-top:66px}}
+@media (max-width:600px){
+  body .dx .dx-hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+  body .dx .dx-hero-actions .btn:first-child{grid-column:1/-1}
+}
+/* Focus tab sits level with the others; session banners leave room for the bell */
+@media (max-width:900px){
+  body .m-tabbar .m-tab[href="/focus"] .m-tab-ico{width:auto;height:auto;min-width:44px;min-height:28px;border-radius:14px;margin-top:0;box-shadow:none;background:transparent;color:inherit}
+  body .m-tabbar .m-tab[href="/focus"].active .m-tab-ico{background:#EFE8FD;color:#5B21B6}
+  body .session-banner{padding-inline-end:70px}
+}

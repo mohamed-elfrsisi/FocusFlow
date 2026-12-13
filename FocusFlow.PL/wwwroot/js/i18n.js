@@ -3,6 +3,16 @@
   "use strict";
 
   var DICT = {
+    "Add your first task to get your day moving.": "أضف أول مهمة لتبدأ يومك.",
+    "You are all caught up. Enjoy it, or plan something small.": "أنجزت كل شيء. استمتع، أو خطط لشيء صغير.",
+    "Set a daily goal": "حدد هدفاً يومياً",
+    "Needs your attention": "تحتاج إلى انتباهك",
+    "All caught up": "كل شيء منجز",
+    "Personal best": "أفضل رقم لك",
+    "Finish a task today": "أنجز مهمة اليوم",
+    "Same as the 7 days before": "مثل الأيام السبعة السابقة",
+    "No tasks were due in 14 days": "لا مهام مستحقة خلال 14 يوماً",
+    "of tasks due in 14 days": "من المهام المستحقة خلال 14 يوماً",
     // Slack-style shell, workspace and dashboard
     "Search Focus Flow": "ابحث في Focus Flow",
     "Search this team": "ابحث في هذا الفريق",
@@ -958,6 +968,54 @@
   ];
 
   var SENTENCE_PATTERNS = [
+    [
+      /^(\d+) tasks? overdue and (\d+) due today\. Start with the oldest one\.$/i,
+      /^المهام المتأخرة: (\d+)، والمستحقة اليوم: (\d+)\. ابدأ بالأقدم\.$/,
+      function (m) { return "المهام المتأخرة: $1، والمستحقة اليوم: $2. ابدأ بالأقدم.".replace(/\$(\d)/g, function (_, n) { return m[n]; }); },
+      function (m) { return "$1 tasks overdue and $2 due today. Start with the oldest one.".replace(/\$(\d)/g, function (_, n) { return m[n]; }); }
+    ],
+    [
+      /^(\d+) tasks? left today · (\d+) already done\.$/i,
+      /^المتبقي اليوم: (\d+) · المنجز: (\d+)\.$/,
+      function (m) { return "المتبقي اليوم: $1 · المنجز: $2.".replace(/\$(\d)/g, function (_, n) { return m[n]; }); },
+      function (m) { return "$1 tasks left today · $2 already done.".replace(/\$(\d)/g, function (_, n) { return m[n]; }); }
+    ],
+    [
+      /^(\d+) tasks? left today\.$/i,
+      /^المتبقي اليوم: (\d+)\.$/,
+      function (m) { return "المتبقي اليوم: $1.".replace(/\$(\d)/g, function (_, n) { return m[n]; }); },
+      function (m) { return "$1 tasks left today.".replace(/\$(\d)/g, function (_, n) { return m[n]; }); }
+    ],
+    [
+      /^Nothing due today\. (\d+) tasks? planned ahead\.$/i,
+      /^لا شيء مستحق اليوم\. المهام القادمة: (\d+)\.$/,
+      function (m) { return "لا شيء مستحق اليوم. المهام القادمة: $1.".replace(/\$(\d)/g, function (_, n) { return m[n]; }); },
+      function (m) { return "Nothing due today. $1 tasks planned ahead.".replace(/\$(\d)/g, function (_, n) { return m[n]; }); }
+    ],
+    [
+      /^Daily goal · (\d+)%$/i,
+      /^الهدف اليومي · (\d+)%$/,
+      function (m) { return "الهدف اليومي · $1%".replace(/\$(\d)/g, function (_, n) { return m[n]; }); },
+      function (m) { return "Daily goal · $1%".replace(/\$(\d)/g, function (_, n) { return m[n]; }); }
+    ],
+    [
+      /^(\d+) tasks? due today$/i,
+      /^المستحق اليوم: (\d+)$/,
+      function (m) { return "المستحق اليوم: $1".replace(/\$(\d)/g, function (_, n) { return m[n]; }); },
+      function (m) { return "$1 tasks due today".replace(/\$(\d)/g, function (_, n) { return m[n]; }); }
+    ],
+    [
+      /^Best: (\d+) days?$/i,
+      /^الأفضل: (\d+) يوم$/,
+      function (m) { return "الأفضل: $1 يوم".replace(/\$(\d)/g, function (_, n) { return m[n]; }); },
+      function (m) { return "Best: $1 days".replace(/\$(\d)/g, function (_, n) { return m[n]; }); }
+    ],
+    [
+      /^([+-]?\d+) vs the 7 days before$/i,
+      /^([+-]?\d+) مقارنة بالأيام السبعة السابقة$/,
+      function (m) { return "$1 مقارنة بالأيام السبعة السابقة".replace(/\$(\d)/g, function (_, n) { return m[n]; }); },
+      function (m) { return "$1 vs the 7 days before".replace(/\$(\d)/g, function (_, n) { return m[n]; }); }
+    ],
     [
       /^(\d+)\s+active accounts with\s+(\d+)\s+new signups in the last 30 days\.?$/i,
       /^(\d+)\s+حسابات نشطة مع\s+(\d+)\s+تسجيلات جديدة في آخر 30 يوماً\.?$/,
