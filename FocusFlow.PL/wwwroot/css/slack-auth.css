@@ -186,3 +186,19 @@ body.sl-auth{position:relative;overflow-x:hidden;background:#FBF9FF;min-height:1
 @media (max-height:500px) and (max-width:899px){.ff-snake{display:none}}
 .sl-card{background:#fff;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 @media (max-width:899px){.sl-top{order:-1}}
+
+/* ---------- phones: full-screen sign in / sign up ---------- */
+@media (max-width:640px){
+  html{height:auto;overflow-y:auto}
+  body.sl-auth{background:#fff;overflow:visible;overflow-x:clip}
+  .ff-snake{height:116px;background:#FBF9FF}
+  .ff-snake-box{width:200px}
+  .sl-top{padding-top:calc(10px + env(safe-area-inset-top));background:#FBF9FF}
+  .sl-main{padding:0 20px calc(24px + env(safe-area-inset-bottom));display:block}
+  .sl-card{width:100%;max-width:440px;margin:0 auto;padding:16px 0;border:0;box-shadow:none;border-radius:0}
+  .bemo-wrap{display:none}
+  .sl-h1{font-size:28px;margin:0 0 6px}
+  .sl-sub{margin-bottom:18px}
+  .sl-input,.sl-btn,.sl-oauth-btn{height:52px;border-radius:12px;width:100%}
+  .sl-input{font-size:16px}
+}

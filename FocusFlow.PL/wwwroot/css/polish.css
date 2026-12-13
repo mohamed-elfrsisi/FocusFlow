@@ -90,3 +90,21 @@ body.admin-body .admin-sidebar{overflow-y:auto;overscroll-behavior:contain;scrol
   body.admin-body .admin-sidebar{position:fixed;top:0;bottom:0;inset-inline-start:0;inset-inline-end:auto;width:274px;height:100vh;height:100dvh;transform:none}
   body.admin-body .admin-workspace{grid-column:2}
 }
+
+/* ---------- phones: scrolling and layout ---------- */
+@media (max-width:900px){
+  /* only the document scrolls; body must not become a second scroll box that swallows swipes */
+  html{height:auto!important;overflow-x:hidden;overflow-y:auto!important;overscroll-behavior-y:auto!important}
+  body:not(.m-sheet-open):not(.ff-drawer-open):not(.m-activity-open){height:auto!important;min-height:100dvh;overflow:visible!important;overscroll-behavior:auto!important;touch-action:auto}
+  body:not([data-shell="workspace"]) .page{width:100%;max-width:100%;padding:16px 14px 28px;overflow-x:clip}
+  .page *{min-width:0}
+  .page input,.page select,.page textarea{max-width:100%;font-size:16px}
+  .page h1{font-size:26px;line-height:1.2}
+  .page h2{font-size:18px}
+  .page .grid,.page .grid-2,.page .grid-3,.page .profile-grid,.page .dx-grid{grid-template-columns:minmax(0,1fr)!important}
+  .page .card,.page .dx-card,.page .box-card{padding:16px;border-radius:18px;margin-bottom:12px}
+  .page .btn{min-height:46px}
+  .page .btn-row,.page .dx-actions,.page .page-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+  .page .btn-row>:first-child,.page .dx-actions>:first-child,.page .page-actions>:first-child{grid-column:1/-1}
+  .page table{display:block;overflow-x:auto}
+}
