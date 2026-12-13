@@ -27,6 +27,12 @@ jobs:
       - name: Publish FocusFlow.PL
         run: dotnet publish FocusFlow.PL/FocusFlow.PL.csproj -c Release -o ./publish
 
+      - name: Put site offline before FTP upload
+        run: |
+          echo "<html><body>Updating site...</body></html>" > app_offline.htm
+          curl -T app_offline.htm ftp://${{ secrets.FTP_SERVER }}/wwwroot/app_offline.htm --user "${{ secrets.FTP_USERNAME }}:${{ secrets.FTP_PASSWORD }}" --ftp-create-dirs
+          sleep 5
+
       - name: Upload to MonsterASP.NET via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
@@ -35,3 +41,9 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           local-dir: ./publish/
           server-dir: /wwwroot/
+          dangerous-clean-slate: false
+
+      - name: Bring site back online
+        if: always()
+        run: |
+          curl -Q "DELE /wwwroot/app_offline.htm" ftp://${{ secrets.FTP_SERVER }}/ --user "${{ secrets.FTP_USERNAME }}:${{ secrets.FTP_PASSWORD }}" || true
