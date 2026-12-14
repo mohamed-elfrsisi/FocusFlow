@@ -21,7 +21,7 @@
       const isDark = (localStorage.getItem("ff_admin_theme") || "light") === "dark";
       const p = accents[name] || accents.purple;
       const root = document.documentElement;
-      document.body.classList.toggle("user-dark", isDark);
+      document.body.classList.toggle("user-dark", isDark); document.querySelector('meta[name="theme-color"]')?.setAttribute("content", isDark ? "#1A1D21" : "#F6F4FB");
       root.style.setProperty("--c-primary", p.primary);
       root.style.setProperty("--c-primary-dark", p.dark);
       root.style.setProperty("--c-primary-soft", isDark ? p.primary + "2E" : p.soft);

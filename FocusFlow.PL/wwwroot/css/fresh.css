@@ -44,3 +44,13 @@ body.m-activity-open .ff-topbell,body[data-shell="workspace"][data-level="detail
   body .m-tabbar .m-tab[href="/focus"].active .m-tab-ico{background:#EFE8FD;color:#5B21B6}
   body .session-banner{padding-inline-end:70px}
 }
+/* hero card: flat purple */
+body .dx .dx-hero{background:#5B21B6;background-image:none}
+/* tab bar and bell follow light / dark */
+body.user-dark .ff-topbell{background:#2A2533;color:#fff}
+@media (max-width:900px){
+  body.user-dark .m-tabbar{background:#221E2B;border:1px solid #3A3446;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  body.user-dark .m-tabbar .m-tab,body.user-dark .m-tabbar .m-tab[href="/focus"] .m-tab-ico{color:#B9B3C9}
+  body.user-dark .m-tabbar .m-tab.active,body.user-dark .m-tabbar .m-tab[href="/focus"].active{color:#fff}
+  body.user-dark .m-tabbar .m-tab.active .m-tab-ico,body.user-dark .m-tabbar .m-tab[href="/focus"].active .m-tab-ico{background:#5B21B6;color:#fff}
+}
