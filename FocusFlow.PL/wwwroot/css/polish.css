@@ -84,7 +84,7 @@ body.admin-body{color-scheme:dark;scrollbar-color:#5b5f66 transparent}
 body.admin-body.admin-light{color-scheme:light}
 body.admin-body .admin-nav{flex:none}
 body.admin-body .admin-nav-link:not(.active){color:var(--a-muted)}
-body.admin-body.admin-light .admin-sidebar .admin-nav-link:not(.active){color:inherit}
+body.admin-body.admin-light .admin-sidebar .admin-nav-link:not(.active){color:rgba(255,255,255,.74)}
 body.admin-body .admin-sidebar{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
 @media (min-width:1101px){
   body.admin-body .admin-sidebar{position:fixed;top:0;bottom:0;inset-inline-start:0;inset-inline-end:auto;width:274px;height:100vh;height:100dvh;transform:none}

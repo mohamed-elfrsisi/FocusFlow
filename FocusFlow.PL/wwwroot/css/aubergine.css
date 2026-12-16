@@ -321,7 +321,8 @@ html[dir="rtl"] body.has-app-nav .nav-right{justify-content:flex-end}
 .admin-seg button:focus-visible{outline:2px solid var(--a-accent);outline-offset:1px}
 
 /* Keep the admin sidebar aubergine in both themes */
-body.admin-body.admin-light .admin-sidebar{background:#350D36;border-right-color:rgba(255,255,255,.09)}
+
+body.admin-body.admin-light .admin-sidebar{background:#350D36;border-right-color:rgba(255,255,255,.09);color:#fff}
 body.admin-body.admin-light .admin-brand{border-bottom-color:rgba(255,255,255,.12)}
 body.admin-body.admin-light .admin-brand strong,
 body.admin-body.admin-light .admin-identity strong{color:#fff}
