@@ -20,7 +20,8 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
         builder.Property(u => u.EmailNotificationsEnabled).HasDefaultValue(true);
         builder.Property(u => u.Nickname).HasMaxLength(32);
         builder.Property(u => u.CreatedAt).HasColumnType("datetime2").HasDefaultValueSql("SYSUTCDATETIME()");
-        builder.HasAlternateKey(u => u.Email).HasName("UQ_Users_Email");
+        builder.HasIndex(u => u.Email).IsUnique().HasDatabaseName("UX_Users_Email");
+        // builder.HasAlternateKey(u => u.Email).HasName("UQ_Users_Email");
         builder.HasIndex(u => u.Role).HasDatabaseName("IX_Users_Role");
         builder.HasIndex(u => u.IsActive).HasDatabaseName("IX_Users_IsActive");
         builder.HasIndex(u => u.Nickname).IsUnique().HasFilter("[Nickname] IS NOT NULL").HasDatabaseName("UX_Users_Nickname");
