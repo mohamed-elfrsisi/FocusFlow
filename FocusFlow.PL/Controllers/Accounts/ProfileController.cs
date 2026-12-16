@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
 namespace FocusFlow.PL.Controllers.Accounts;
 
 [ApiController]
@@ -46,6 +48,7 @@ public class ProfileController : ControllerBase
     public async Task<IActionResult> Delete([FromBody] DeleteAccountRequest request, CancellationToken cancellationToken)
     {
         await _profile.DeleteAccountAsync(User.GetUserId(), request, cancellationToken);
+        await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
         return NoContent();
     }
 }
