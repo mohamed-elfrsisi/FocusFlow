@@ -1330,4 +1330,425 @@
   <data name="Friends.SearchYourFriends" xml:space="preserve"><value>Your friends</value></data>
   <data name="Friends.SearchClear" xml:space="preserve"><value>Clear search</value></data>
   <data name="Friends.SearchResults" xml:space="preserve"><value>Search results</value></data>
+
+  <!-- i18n admin console keys - English -->
+  <data name="Admin.Analytics.ActiveUsers7d" xml:space="preserve"><value>Active users (7d)</value></data>
+  <data name="Admin.Analytics.ActiveUsersHint" xml:space="preserve"><value>Signed in during the last 7 days.</value></data>
+  <data name="Admin.Analytics.Activity" xml:space="preserve"><value>Activity</value></data>
+  <data name="Admin.Analytics.ActivityHint" xml:space="preserve"><value>Daily activity across the platform.</value></data>
+  <data name="Admin.Analytics.AudienceHint" xml:space="preserve"><value>Where visitors open the app, grouped by country.</value></data>
+  <data name="Admin.Analytics.AudienceInsights" xml:space="preserve"><value>Audience insights</value></data>
+  <data name="Admin.Analytics.Completed" xml:space="preserve"><value>Completed</value></data>
+  <data name="Admin.Analytics.Completion" xml:space="preserve"><value>Completion</value></data>
+  <data name="Admin.Analytics.Daily" xml:space="preserve"><value>Daily</value></data>
+  <data name="Admin.Analytics.FeatureUsage" xml:space="preserve"><value>Feature usage</value></data>
+  <data name="Admin.Analytics.FeatureUsageHint" xml:space="preserve"><value>How often each feature is used across the platform.</value></data>
+  <data name="Admin.Analytics.FullTable" xml:space="preserve"><value>Full table</value></data>
+  <data name="Admin.Analytics.Growth7d" xml:space="preserve"><value>Growth (7d)</value></data>
+  <data name="Admin.Analytics.LoadingVisits" xml:space="preserve"><value>Loading visits…</value></data>
+  <data name="Admin.Analytics.Monthly" xml:space="preserve"><value>Monthly</value></data>
+  <data name="Admin.Analytics.NewRegistrations" xml:space="preserve"><value>New registrations</value></data>
+  <data name="Admin.Analytics.NewRegistrationsHint" xml:space="preserve"><value>Accounts created in the last 30 days.</value></data>
+  <data name="Admin.Analytics.OpenLocations" xml:space="preserve"><value>View audience</value></data>
+  <data name="Admin.Analytics.RecentLocations" xml:space="preserve"><value>Recent locations</value></data>
+  <data name="Admin.Analytics.RecentLocationsHint" xml:space="preserve"><value>Latest page openings resolved to a city and country.</value></data>
+  <data name="Admin.Analytics.RegistrationsHint" xml:space="preserve"><value>New accounts per day in the selected range.</value></data>
+  <data name="Admin.Analytics.Study" xml:space="preserve"><value>Study</value></data>
+  <data name="Admin.Analytics.StudyMinutes" xml:space="preserve"><value>Study minutes</value></data>
+  <data name="Admin.Analytics.StudySessions" xml:space="preserve"><value>Study sessions</value></data>
+  <data name="Admin.Analytics.Tasks" xml:space="preserve"><value>Tasks</value></data>
+  <data name="Admin.Analytics.TeamAnalytics" xml:space="preserve"><value>Team analytics</value></data>
+  <data name="Admin.Analytics.TeamIdLabel" xml:space="preserve"><value>Team ID</value></data>
+  <data name="Admin.Analytics.TeamIdPlaceholder" xml:space="preserve"><value>Enter team ID</value></data>
+  <data name="Admin.Analytics.TeamPanel" xml:space="preserve"><value>Team · {0}</value></data>
+  <data name="Admin.Analytics.Usage" xml:space="preserve"><value>Usage</value></data>
+  <data name="Admin.Analytics.UserAnalytics" xml:space="preserve"><value>User analytics</value></data>
+  <data name="Admin.Analytics.UserIdLabel" xml:space="preserve"><value>User ID</value></data>
+  <data name="Admin.Analytics.UserIdPlaceholder" xml:space="preserve"><value>Enter user ID</value></data>
+  <data name="Admin.Analytics.UserPanel" xml:space="preserve"><value>User · {0}</value></data>
+  <data name="Admin.Analytics.VisitorsByCountry" xml:space="preserve"><value>Visitors by country</value></data>
+  <data name="Admin.Analytics.VisitorsByCountryHint" xml:space="preserve"><value>Distinct visitors per country in the selected range.</value></data>
+  <data name="Admin.Analytics.Visits" xml:space="preserve"><value>Visits</value></data>
+  <data name="Admin.Analytics.Weekly" xml:space="preserve"><value>Weekly</value></data>
+  <data name="Admin.Appeals.AllAppeals" xml:space="preserve"><value>All appeals</value></data>
+  <data name="Admin.Appeals.Approve" xml:space="preserve"><value>Approve</value></data>
+  <data name="Admin.Appeals.Decision" xml:space="preserve"><value>Decision</value></data>
+  <data name="Admin.Appeals.FilterLabel" xml:space="preserve"><value>Filter appeals by status</value></data>
+  <data name="Admin.Appeals.ReasonPlaceholder" xml:space="preserve"><value>Explain the decision</value></data>
+  <data name="Admin.Appeals.Reject" xml:space="preserve"><value>Reject</value></data>
+  <data name="Admin.Appeals.ReviewedBy" xml:space="preserve"><value>Reviewed by</value></data>
+  <data name="Admin.Appeals.Submit" xml:space="preserve"><value>Submit decision</value></data>
+  <data name="Admin.Audience.Browser" xml:space="preserve"><value>Browser</value></data>
+  <data name="Admin.Audience.CountriesCount" xml:space="preserve"><value>{0} countries</value></data>
+  <data name="Admin.Audience.CountriesHint" xml:space="preserve"><value>Countries resolved from public IP addresses.</value></data>
+  <data name="Admin.Audience.CountryRow" xml:space="preserve"><value>{0} active · {1} new</value></data>
+  <data name="Admin.Audience.Device" xml:space="preserve"><value>Device</value></data>
+  <data name="Admin.Audience.EmptyCountries" xml:space="preserve"><value>No country data in this range.</value></data>
+  <data name="Admin.Audience.Guest" xml:space="preserve"><value>Guest</value></data>
+  <data name="Admin.Audience.NewestFirst" xml:space="preserve"><value>Newest first</value></data>
+  <data name="Admin.Audience.NoBrowsers" xml:space="preserve"><value>No browser data in this range.</value></data>
+  <data name="Admin.Audience.NoDevices" xml:space="preserve"><value>No device data in this range.</value></data>
+  <data name="Admin.Audience.NoRecentVisits" xml:space="preserve"><value>No page openings recorded in this range.</value></data>
+  <data name="Admin.Audience.NoVisitsYet" xml:space="preserve"><value>No visits yet</value></data>
+  <data name="Admin.Audience.RecentOpenings" xml:space="preserve"><value>Recent page openings</value></data>
+  <data name="Admin.Audience.RecentOpeningsHint" xml:space="preserve"><value>Each row is one page opening with its resolved location and device.</value></data>
+  <data name="Admin.Audience.SignedIn" xml:space="preserve"><value>Signed in</value></data>
+  <data name="Admin.Audience.Title" xml:space="preserve"><value>Audience</value></data>
+  <data name="Admin.Audience.User" xml:space="preserve"><value>User</value></data>
+  <data name="Admin.Audience.VisitorsCount" xml:space="preserve"><value>{0} visitors</value></data>
+  <data name="Admin.Audit.Filter" xml:space="preserve"><value>Filter</value></data>
+  <data name="Admin.Audit.FilterLabel" xml:space="preserve"><value>Filter by action</value></data>
+  <data name="Admin.Audit.FilterPlaceholder" xml:space="preserve"><value>e.g. UserSuspended</value></data>
+  <data name="Admin.Audit.SearchLabel" xml:space="preserve"><value>Search the activity log</value></data>
+  <data name="Admin.Audit.SearchPlaceholder" xml:space="preserve"><value>Search activity</value></data>
+  <data name="Admin.Chart.Browsers" xml:space="preserve"><value>Browsers</value></data>
+  <data name="Admin.Chart.BrowsersHint" xml:space="preserve"><value>Page openings by browser.</value></data>
+  <data name="Admin.Chart.Devices" xml:space="preserve"><value>Devices</value></data>
+  <data name="Admin.Chart.DevicesHint" xml:space="preserve"><value>Page openings by device type.</value></data>
+  <data name="Admin.Chart.NoHourlyTraffic" xml:space="preserve"><value>No hourly traffic recorded yet.</value></data>
+  <data name="Admin.Chart.NodeChat" xml:space="preserve"><value>Chat {0}</value></data>
+  <data name="Admin.Chart.NodeFocus" xml:space="preserve"><value>Focus {0}</value></data>
+  <data name="Admin.Chart.NodeReports" xml:space="preserve"><value>Reports {0}</value></data>
+  <data name="Admin.Chart.NodeTasks" xml:space="preserve"><value>Tasks {0} ({1} done)</value></data>
+  <data name="Admin.Chart.NodeTeams" xml:space="preserve"><value>Teams {0}</value></data>
+  <data name="Admin.Chart.NodeUsers" xml:space="preserve"><value>Users {0}</value></data>
+  <data name="Admin.Chart.NodeWarnings" xml:space="preserve"><value>Warnings {0}</value></data>
+  <data name="Admin.Chart.PeakLoad" xml:space="preserve"><value>Peak load {0} · {1} requests</value></data>
+  <data name="Admin.Common.Action" xml:space="preserve"><value>Action</value></data>
+  <data name="Admin.Common.Active" xml:space="preserve"><value>Active</value></data>
+  <data name="Admin.Common.AllRoles" xml:space="preserve"><value>All roles</value></data>
+  <data name="Admin.Common.AllStatuses" xml:space="preserve"><value>All statuses</value></data>
+  <data name="Admin.Common.AllTime" xml:space="preserve"><value>All time</value></data>
+  <data name="Admin.Common.Approved" xml:space="preserve"><value>Approved</value></data>
+  <data name="Admin.Common.Banned" xml:space="preserve"><value>Banned</value></data>
+  <data name="Admin.Common.City" xml:space="preserve"><value>City</value></data>
+  <data name="Admin.Common.Country" xml:space="preserve"><value>Country</value></data>
+  <data name="Admin.Common.Created" xml:space="preserve"><value>Created</value></data>
+  <data name="Admin.Common.Dark" xml:space="preserve"><value>Dark</value></data>
+  <data name="Admin.Common.DaysAgo" xml:space="preserve"><value>{0}d ago</value></data>
+  <data name="Admin.Common.Details" xml:space="preserve"><value>Details</value></data>
+  <data name="Admin.Common.Dismissed" xml:space="preserve"><value>Dismissed</value></data>
+  <data name="Admin.Common.Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Admin.Common.Errors" xml:space="preserve"><value>Errors</value></data>
+  <data name="Admin.Common.Escalated" xml:space="preserve"><value>Escalated</value></data>
+  <data name="Admin.Common.Expired" xml:space="preserve"><value>Expired</value></data>
+  <data name="Admin.Common.Expires" xml:space="preserve"><value>Expires</value></data>
+  <data name="Admin.Common.HoursAgo" xml:space="preserve"><value>{0}h ago</value></data>
+  <data name="Admin.Common.HoursShort" xml:space="preserve"><value>h</value></data>
+  <data name="Admin.Common.Issued" xml:space="preserve"><value>Issued</value></data>
+  <data name="Admin.Common.IssuedBy" xml:space="preserve"><value>Issued by</value></data>
+  <data name="Admin.Common.Joined" xml:space="preserve"><value>Joined</value></data>
+  <data name="Admin.Common.JustNow" xml:space="preserve"><value>Just now</value></data>
+  <data name="Admin.Common.Light" xml:space="preserve"><value>Light</value></data>
+  <data name="Admin.Common.Live" xml:space="preserve"><value>Live</value></data>
+  <data name="Admin.Common.LoadingActivity" xml:space="preserve"><value>Loading activity…</value></data>
+  <data name="Admin.Common.LoadingAppeals" xml:space="preserve"><value>Loading appeals…</value></data>
+  <data name="Admin.Common.LoadingReports" xml:space="preserve"><value>Loading reports…</value></data>
+  <data name="Admin.Common.LoadingRestrictions" xml:space="preserve"><value>Loading restrictions…</value></data>
+  <data name="Admin.Common.LoadingTeams" xml:space="preserve"><value>Loading teams…</value></data>
+  <data name="Admin.Common.LoadingUsers" xml:space="preserve"><value>Loading users…</value></data>
+  <data name="Admin.Common.LoadingWarnings" xml:space="preserve"><value>Loading warnings…</value></data>
+  <data name="Admin.Common.Locked" xml:space="preserve"><value>Locked</value></data>
+  <data name="Admin.Common.Members" xml:space="preserve"><value>Members</value></data>
+  <data name="Admin.Common.Message" xml:space="preserve"><value>Message</value></data>
+  <data name="Admin.Common.Messages" xml:space="preserve"><value>Messages</value></data>
+  <data name="Admin.Common.Method" xml:space="preserve"><value>Method</value></data>
+  <data name="Admin.Common.MinutesAgo" xml:space="preserve"><value>{0}m ago</value></data>
+  <data name="Admin.Common.Mode" xml:space="preserve"><value>Mode</value></data>
+  <data name="Admin.Common.Owner" xml:space="preserve"><value>Owner</value></data>
+  <data name="Admin.Common.Ownerless" xml:space="preserve"><value>Ownerless</value></data>
+  <data name="Admin.Common.Page" xml:space="preserve"><value>Page</value></data>
+  <data name="Admin.Common.Reason" xml:space="preserve"><value>Reason</value></data>
+  <data name="Admin.Common.Rejected" xml:space="preserve"><value>Rejected</value></data>
+  <data name="Admin.Common.Reports" xml:space="preserve"><value>Reports</value></data>
+  <data name="Admin.Common.Resolved" xml:space="preserve"><value>Resolved</value></data>
+  <data name="Admin.Common.Role" xml:space="preserve"><value>Role</value></data>
+  <data name="Admin.Common.SaveChanges" xml:space="preserve"><value>Save changes</value></data>
+  <data name="Admin.Common.State" xml:space="preserve"><value>State</value></data>
+  <data name="Admin.Common.Status" xml:space="preserve"><value>Status</value></data>
+  <data name="Admin.Common.Strike" xml:space="preserve"><value>Strikes</value></data>
+  <data name="Admin.Common.StrikeSuffix" xml:space="preserve"><value>(strike)</value></data>
+  <data name="Admin.Common.Suspended" xml:space="preserve"><value>Suspended</value></data>
+  <data name="Admin.Common.Target" xml:space="preserve"><value>Target</value></data>
+  <data name="Admin.Common.Team" xml:space="preserve"><value>Team</value></data>
+  <data name="Admin.Common.Teams" xml:space="preserve"><value>Teams</value></data>
+  <data name="Admin.Common.To" xml:space="preserve"><value>To</value></data>
+  <data name="Admin.Common.Type" xml:space="preserve"><value>Type</value></data>
+  <data name="Admin.Common.Unknown" xml:space="preserve"><value>Unknown</value></data>
+  <data name="Admin.Common.ViewAll" xml:space="preserve"><value>View all</value></data>
+  <data name="Admin.Common.Warning" xml:space="preserve"><value>Warning</value></data>
+  <data name="Admin.Common.When" xml:space="preserve"><value>When</value></data>
+  <data name="Admin.Health.AdminApi" xml:space="preserve"><value>Admin API</value></data>
+  <data name="Admin.Health.AppHint" xml:space="preserve"><value>Live dependency checks for the running application.</value></data>
+  <data name="Admin.Health.AppTitle" xml:space="preserve"><value>Application health</value></data>
+  <data name="Admin.Health.Application" xml:space="preserve"><value>Application</value></data>
+  <data name="Admin.Health.AuditTrail" xml:space="preserve"><value>Audit trail</value></data>
+  <data name="Admin.Health.Authenticated" xml:space="preserve"><value>Authenticated</value></data>
+  <data name="Admin.Health.AutomatedEscalation" xml:space="preserve"><value>Automated escalation</value></data>
+  <data name="Admin.Health.CdnCharts" xml:space="preserve"><value>Charts CDN</value></data>
+  <data name="Admin.Health.Checked" xml:space="preserve"><value>Checked</value></data>
+  <data name="Admin.Health.Checking" xml:space="preserve"><value>Checking…</value></data>
+  <data name="Admin.Health.Database" xml:space="preserve"><value>Database</value></data>
+  <data name="Admin.Health.DependenciesDown" xml:space="preserve"><value>A dependency is unreachable. Check the database and the network.</value></data>
+  <data name="Admin.Health.Detail" xml:space="preserve"><value>Detail</value></data>
+  <data name="Admin.Health.Geolocation" xml:space="preserve"><value>Geolocation</value></data>
+  <data name="Admin.Health.InProcess" xml:space="preserve"><value>In process</value></data>
+  <data name="Admin.Health.ModerationEngine" xml:space="preserve"><value>Moderation engine</value></data>
+  <data name="Admin.Health.NoIssues" xml:space="preserve"><value>No issues reported</value></data>
+  <data name="Admin.Health.Operational" xml:space="preserve"><value>Operational</value></data>
+  <data name="Admin.Health.Optional" xml:space="preserve"><value>Optional</value></data>
+  <data name="Admin.Health.PerfHint" xml:space="preserve"><value>Runtime, request and database latency for the current process.</value></data>
+  <data name="Admin.Health.PerfTitle" xml:space="preserve"><value>Performance</value></data>
+  <data name="Admin.Health.Persistent" xml:space="preserve"><value>Persistent</value></data>
+  <data name="Admin.Health.RequestMetrics" xml:space="preserve"><value>Request metrics</value></data>
+  <data name="Admin.Health.Responding" xml:space="preserve"><value>Database responding</value></data>
+  <data name="Admin.Health.RunCheck" xml:space="preserve"><value>Run check</value></data>
+  <data name="Admin.Health.RunningDiagnostics" xml:space="preserve"><value>Running diagnostics…</value></data>
+  <data name="Admin.Health.ServiceMap" xml:space="preserve"><value>Service map</value></data>
+  <data name="Admin.Health.ServiceMapHint" xml:space="preserve"><value>How the console reaches each dependency.</value></data>
+  <data name="Admin.Health.Status" xml:space="preserve"><value>Status</value></data>
+  <data name="Admin.Health.Unavailable" xml:space="preserve"><value>Unavailable</value></data>
+  <data name="Admin.Insight.HoursLogged" xml:space="preserve"><value>{0} of study logged</value></data>
+  <data name="Admin.Insight.TasksSummary" xml:space="preserve"><value>{0} tasks · {1} open · {2} done · {3} per user · {4} messages</value></data>
+  <data name="Admin.Kpi.ActiveUsers" xml:space="preserve"><value>Active users</value></data>
+  <data name="Admin.Kpi.LiveCount" xml:space="preserve"><value>{0} live now</value></data>
+  <data name="Admin.Kpi.New30dLabel" xml:space="preserve"><value>New (30d)</value></data>
+  <data name="Admin.Kpi.NoTeamsYet" xml:space="preserve"><value>No teams yet</value></data>
+  <data name="Admin.Kpi.RatioOf" xml:space="preserve"><value>{0} of {1} · {2}</value></data>
+  <data name="Admin.Kpi.TasksDone" xml:space="preserve"><value>Tasks done</value></data>
+  <data name="Admin.Kpi.TasksOpen" xml:space="preserve"><value>Open tasks</value></data>
+  <data name="Admin.Kpi.TotalTasks" xml:space="preserve"><value>Total tasks</value></data>
+  <data name="Admin.Overview.AccountHealth" xml:space="preserve"><value>Account health</value></data>
+  <data name="Admin.Overview.Analyzing" xml:space="preserve"><value>Analyzing…</value></data>
+  <data name="Admin.Overview.AudienceMap" xml:space="preserve"><value>Audience map</value></data>
+  <data name="Admin.Overview.ComputingInsights" xml:space="preserve"><value>Computing insights…</value></data>
+  <data name="Admin.Overview.Features" xml:space="preserve"><value>Features</value></data>
+  <data name="Admin.Overview.FeaturesHint" xml:space="preserve"><value>Which parts of the product members actually use.</value></data>
+  <data name="Admin.Overview.Flow" xml:space="preserve"><value>Platform flow</value></data>
+  <data name="Admin.Overview.FlowHint" xml:space="preserve"><value>How users, teams, tasks and reports connect.</value></data>
+  <data name="Admin.Overview.Flowchart" xml:space="preserve"><value>Flowchart</value></data>
+  <data name="Admin.Overview.GrowthPulse" xml:space="preserve"><value>Growth pulse</value></data>
+  <data name="Admin.Overview.GrowthPulseHint" xml:space="preserve"><value>New accounts and activity over the last 30 days.</value></data>
+  <data name="Admin.Overview.ModQueue" xml:space="preserve"><value>Moderation queue</value></data>
+  <data name="Admin.Overview.ModQueueHint" xml:space="preserve"><value>Open reports waiting for a decision.</value></data>
+  <data name="Admin.Overview.OpenQueue" xml:space="preserve"><value>Open queue</value></data>
+  <data name="Admin.Overview.PeakHours" xml:space="preserve"><value>Peak hours</value></data>
+  <data name="Admin.Overview.PeakHoursHint" xml:space="preserve"><value>Hourly request traffic for the current day.</value></data>
+  <data name="Admin.Overview.Pulse" xml:space="preserve"><value>Platform pulse</value></data>
+  <data name="Admin.Overview.PulseHint" xml:space="preserve"><value>Live counters refreshed every few seconds.</value></data>
+  <data name="Admin.Overview.RecentActivity" xml:space="preserve"><value>Recent activity</value></data>
+  <data name="Admin.Overview.RecentActivityHint" xml:space="preserve"><value>The latest administrative actions with their audit trail.</value></data>
+  <data name="Admin.Overview.SafetyHealthTitle" xml:space="preserve"><value>Trust &amp; safety health</value></data>
+  <data name="Admin.Overview.TopCountries" xml:space="preserve"><value>Top countries</value></data>
+  <data name="Admin.Overview.TopCountriesHint" xml:space="preserve"><value>Where page openings come from in the selected range.</value></data>
+  <data name="Admin.Overview.Trend30d" xml:space="preserve"><value>30-day trend</value></data>
+  <data name="Admin.Perf.AnalyzeNow" xml:space="preserve"><value>Analyze now</value></data>
+  <data name="Admin.Perf.ApiP95" xml:space="preserve"><value>API P95</value></data>
+  <data name="Admin.Perf.Avg" xml:space="preserve"><value>Avg</value></data>
+  <data name="Admin.Perf.CheckHint" xml:space="preserve"><value>Run a synthetic probe from a chosen device profile.</value></data>
+  <data name="Admin.Perf.CheckMode" xml:space="preserve"><value>Check mode</value></data>
+  <data name="Admin.Perf.CheckTitle" xml:space="preserve"><value>Run a check</value></data>
+  <data name="Admin.Perf.Checking" xml:space="preserve"><value>Checking…</value></data>
+  <data name="Admin.Perf.Database" xml:space="preserve"><value>Database</value></data>
+  <data name="Admin.Perf.DatabaseHint" xml:space="preserve"><value>Query latency for the current database connection.</value></data>
+  <data name="Admin.Perf.Db" xml:space="preserve"><value>DB</value></data>
+  <data name="Admin.Perf.DbSpeed" xml:space="preserve"><value>DB speed</value></data>
+  <data name="Admin.Perf.Degraded" xml:space="preserve"><value>Degraded</value></data>
+  <data name="Admin.Perf.Endpoint" xml:space="preserve"><value>Endpoint</value></data>
+  <data name="Admin.Perf.ErrorRate" xml:space="preserve"><value>Error rate</value></data>
+  <data name="Admin.Perf.ErrorRateHint" xml:space="preserve"><value>Share of requests that returned 5xx.</value></data>
+  <data name="Admin.Perf.Health" xml:space="preserve"><value>Health</value></data>
+  <data name="Admin.Perf.Healthy" xml:space="preserve"><value>Healthy</value></data>
+  <data name="Admin.Perf.Infrastructure" xml:space="preserve"><value>Infrastructure</value></data>
+  <data name="Admin.Perf.InfrastructureHint" xml:space="preserve"><value>Host, runtime and process resource usage.</value></data>
+  <data name="Admin.Perf.ModeApi" xml:space="preserve"><value>API</value></data>
+  <data name="Admin.Perf.ModeDesktop" xml:space="preserve"><value>Desktop</value></data>
+  <data name="Admin.Perf.ModeMobile" xml:space="preserve"><value>Mobile</value></data>
+  <data name="Admin.Perf.MostCalled" xml:space="preserve"><value>Most called</value></data>
+  <data name="Admin.Perf.MostCalledHint" xml:space="preserve"><value>Endpoints with the highest request count in this window.</value></data>
+  <data name="Admin.Perf.NoChecks" xml:space="preserve"><value>No checks recorded yet.</value></data>
+  <data name="Admin.Perf.NoSamples" xml:space="preserve"><value>No samples recorded yet.</value></data>
+  <data name="Admin.Perf.NoTraffic" xml:space="preserve"><value>No traffic recorded yet.</value></data>
+  <data name="Admin.Perf.Overall" xml:space="preserve"><value>Overall</value></data>
+  <data name="Admin.Perf.P50" xml:space="preserve"><value>P50</value></data>
+  <data name="Admin.Perf.P50Hint" xml:space="preserve"><value>Median latency</value></data>
+  <data name="Admin.Perf.P95" xml:space="preserve"><value>P95</value></data>
+  <data name="Admin.Perf.P95ErrLine" xml:space="preserve"><value>P95 {0} · errors {1}</value></data>
+  <data name="Admin.Perf.P95Hint" xml:space="preserve"><value>Slowest 5% latency</value></data>
+  <data name="Admin.Perf.P95Short" xml:space="preserve"><value>P95 (ms)</value></data>
+  <data name="Admin.Perf.P99" xml:space="preserve"><value>P99</value></data>
+  <data name="Admin.Perf.P99Hint" xml:space="preserve"><value>Slowest 1% latency</value></data>
+  <data name="Admin.Perf.PreviousChecks" xml:space="preserve"><value>Previous checks</value></data>
+  <data name="Admin.Perf.PreviousChecksHint" xml:space="preserve"><value>Recent probe results with score and database latency.</value></data>
+  <data name="Admin.Perf.ProcessMemory" xml:space="preserve"><value>Process memory</value></data>
+  <data name="Admin.Perf.Ready" xml:space="preserve"><value>Ready</value></data>
+  <data name="Admin.Perf.RequestVolume" xml:space="preserve"><value>Request volume</value></data>
+  <data name="Admin.Perf.RequestVolumeHint" xml:space="preserve"><value>Requests per minute over the current window.</value></data>
+  <data name="Admin.Perf.Requests" xml:space="preserve"><value>Requests</value></data>
+  <data name="Admin.Perf.RequestsCount" xml:space="preserve"><value>{0} requests</value></data>
+  <data name="Admin.Perf.RequestsLabel" xml:space="preserve"><value>Requests</value></data>
+  <data name="Admin.Perf.RequestsPerMin" xml:space="preserve"><value>Requests / min</value></data>
+  <data name="Admin.Perf.Runtime" xml:space="preserve"><value>Runtime</value></data>
+  <data name="Admin.Perf.RuntimeHint" xml:space="preserve"><value>Runtime version, memory and thread count.</value></data>
+  <data name="Admin.Perf.SamplesRetained" xml:space="preserve"><value>Samples retained</value></data>
+  <data name="Admin.Perf.Score" xml:space="preserve"><value>Score</value></data>
+  <data name="Admin.Perf.ScoreBadge" xml:space="preserve"><value>Score {0}/100</value></data>
+  <data name="Admin.Perf.Since" xml:space="preserve"><value>Since {0}</value></data>
+  <data name="Admin.Perf.Slowest" xml:space="preserve"><value>Slowest endpoints</value></data>
+  <data name="Admin.Perf.SlowestHint" xml:space="preserve"><value>Endpoints ranked by p95 latency.</value></data>
+  <data name="Admin.Perf.SuccessRate" xml:space="preserve"><value>Success rate</value></data>
+  <data name="Admin.Perf.Threads" xml:space="preserve"><value>Threads</value></data>
+  <data name="Admin.Perf.TotalRequests" xml:space="preserve"><value>Total requests</value></data>
+  <data name="Admin.Perf.Unreachable" xml:space="preserve"><value>Unreachable</value></data>
+  <data name="Admin.Perf.Uptime" xml:space="preserve"><value>Uptime</value></data>
+  <data name="Admin.Report.CancelReasonPlaceholder" xml:space="preserve"><value>Why is this warning being cancelled?</value></data>
+  <data name="Admin.Report.CancelWarningAction" xml:space="preserve"><value>Cancel warning</value></data>
+  <data name="Admin.Reports.Actions" xml:space="preserve"><value>Actions</value></data>
+  <data name="Admin.Reports.AllReasons" xml:space="preserve"><value>All reasons</value></data>
+  <data name="Admin.Reports.AllTargets" xml:space="preserve"><value>All targets</value></data>
+  <data name="Admin.Reports.ApplyAction" xml:space="preserve"><value>Apply action</value></data>
+  <data name="Admin.Reports.ConfirmAction" xml:space="preserve"><value>Confirm {0}</value></data>
+  <data name="Admin.Reports.Decide" xml:space="preserve"><value>Decide</value></data>
+  <data name="Admin.Reports.Decision" xml:space="preserve"><value>Decision</value></data>
+  <data name="Admin.Reports.FilterReason" xml:space="preserve"><value>Filter reports by reason</value></data>
+  <data name="Admin.Reports.FilterStatus" xml:space="preserve"><value>Filter reports by status</value></data>
+  <data name="Admin.Reports.FilterTarget" xml:space="preserve"><value>Filter reports by target</value></data>
+  <data name="Admin.Reports.HeadTitle" xml:space="preserve"><value>Report #{0} · {1}</value></data>
+  <data name="Admin.Reports.MessageContext" xml:space="preserve"><value>Message context</value></data>
+  <data name="Admin.Reports.NoAppeals" xml:space="preserve"><value>No appeals match these filters.</value></data>
+  <data name="Admin.Reports.NoAudienceData" xml:space="preserve"><value>No audience data for this range.</value></data>
+  <data name="Admin.Reports.NoRestrictions" xml:space="preserve"><value>No restrictions match these filters.</value></data>
+  <data name="Admin.Reports.NoVisits" xml:space="preserve"><value>No page openings in this range.</value></data>
+  <data name="Admin.Reports.NoWarnings" xml:space="preserve"><value>No warnings match these filters.</value></data>
+  <data name="Admin.Reports.ReasonPlaceholder" xml:space="preserve"><value>Reason for the decision, kept in the audit trail</value></data>
+  <data name="Admin.Reports.Report" xml:space="preserve"><value>Report</value></data>
+  <data name="Admin.Reports.Reported" xml:space="preserve"><value>Reported</value></data>
+  <data name="Admin.Reports.ReportedMessage" xml:space="preserve"><value>Reported message</value></data>
+  <data name="Admin.Reports.ReportedStatus" xml:space="preserve"><value>Reported user status</value></data>
+  <data name="Admin.Reports.ReportedUser" xml:space="preserve"><value>Reported user</value></data>
+  <data name="Admin.Reports.ReportedWarnings" xml:space="preserve"><value>Reported user's warnings</value></data>
+  <data name="Admin.Reports.Reporter" xml:space="preserve"><value>Reporter</value></data>
+  <data name="Admin.Reports.Reviewed" xml:space="preserve"><value>Reviewed</value></data>
+  <data name="Admin.Reports.SearchLabel" xml:space="preserve"><value>Search reports</value></data>
+  <data name="Admin.Reports.SearchPlaceholder" xml:space="preserve"><value>Search by user or message</value></data>
+  <data name="Admin.Reports.ViolationType" xml:space="preserve"><value>Violation type</value></data>
+  <data name="Admin.Restrictions.Indefinite" xml:space="preserve"><value>Indefinite</value></data>
+  <data name="Admin.Restrictions.Reference" xml:space="preserve"><value>Reference</value></data>
+  <data name="Admin.Restrictions.SearchLabel" xml:space="preserve"><value>Search restrictions</value></data>
+  <data name="Admin.Settings.Accent" xml:space="preserve"><value>Accent</value></data>
+  <data name="Admin.Settings.AccentAmber" xml:space="preserve"><value>Amber</value></data>
+  <data name="Admin.Settings.AccentAmberLabel" xml:space="preserve"><value>Amber accent</value></data>
+  <data name="Admin.Settings.AccentMint" xml:space="preserve"><value>Mint</value></data>
+  <data name="Admin.Settings.AccentMintLabel" xml:space="preserve"><value>Mint accent</value></data>
+  <data name="Admin.Settings.AccentPurple" xml:space="preserve"><value>Purple</value></data>
+  <data name="Admin.Settings.AccentPurpleLabel" xml:space="preserve"><value>Purple accent</value></data>
+  <data name="Admin.Settings.AccentSlate" xml:space="preserve"><value>Slate</value></data>
+  <data name="Admin.Settings.AccentSlateLabel" xml:space="preserve"><value>Slate accent</value></data>
+  <data name="Admin.Settings.ActiveTheme" xml:space="preserve"><value>Active theme</value></data>
+  <data name="Admin.Settings.AdminTheme" xml:space="preserve"><value>Console theme</value></data>
+  <data name="Admin.Settings.AllowRegistration" xml:space="preserve"><value>Allow new registrations</value></data>
+  <data name="Admin.Settings.Appearance" xml:space="preserve"><value>Appearance</value></data>
+  <data name="Admin.Settings.AppearanceHint" xml:space="preserve"><value>Theme, accent and language for the console.</value></data>
+  <data name="Admin.Settings.AuditReason" xml:space="preserve"><value>Change reason</value></data>
+  <data name="Admin.Settings.AuditReasonPlaceholder" xml:space="preserve"><value>Why are these settings changing?</value></data>
+  <data name="Admin.Settings.BanThreshold" xml:space="preserve"><value>Strike threshold for ban</value></data>
+  <data name="Admin.Settings.BreakMinutes" xml:space="preserve"><value>Short break (minutes)</value></data>
+  <data name="Admin.Settings.English" xml:space="preserve"><value>English</value></data>
+  <data name="Admin.Settings.FocusMinutes" xml:space="preserve"><value>Focus block (minutes)</value></data>
+  <data name="Admin.Settings.Language" xml:space="preserve"><value>Language</value></data>
+  <data name="Admin.Settings.LanguageGroup" xml:space="preserve"><value>Console language</value></data>
+  <data name="Admin.Settings.LongBreakMinutes" xml:space="preserve"><value>Long break (minutes)</value></data>
+  <data name="Admin.Settings.MaintenanceMode" xml:space="preserve"><value>Maintenance mode</value></data>
+  <data name="Admin.Settings.MaxUpload" xml:space="preserve"><value>Max upload (MB)</value></data>
+  <data name="Admin.Settings.PlatformConfig" xml:space="preserve"><value>Platform configuration</value></data>
+  <data name="Admin.Settings.PlatformConfigHint" xml:space="preserve"><value>Study defaults, upload limits and moderation thresholds.</value></data>
+  <data name="Admin.Settings.Primary" xml:space="preserve"><value>Primary</value></data>
+  <data name="Admin.Settings.Save" xml:space="preserve"><value>Save settings</value></data>
+  <data name="Admin.Settings.Theme" xml:space="preserve"><value>Theme</value></data>
+  <data name="Admin.Settings.ThemeDarkName" xml:space="preserve"><value>Dark</value></data>
+  <data name="Admin.Settings.ThemeGroup" xml:space="preserve"><value>Choose theme</value></data>
+  <data name="Admin.Settings.ThemeLightName" xml:space="preserve"><value>Light</value></data>
+  <data name="Admin.Settings.Updated" xml:space="preserve"><value>Last updated</value></data>
+  <data name="Admin.Settings.WeekStarts" xml:space="preserve"><value>Week starts on</value></data>
+  <data name="Admin.Shell.CloseNav" xml:space="preserve"><value>Close navigation</value></data>
+  <data name="Admin.Shell.ConsoleTitle" xml:space="preserve"><value>Admin console</value></data>
+  <data name="Admin.Shell.Nav" xml:space="preserve"><value>Admin navigation</value></data>
+  <data name="Admin.Shell.OpenNav" xml:space="preserve"><value>Open navigation</value></data>
+  <data name="Admin.Shell.QuickNav" xml:space="preserve"><value>Quick navigation</value></data>
+  <data name="Admin.Shell.Refresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="Admin.Shell.SwitchLanguage" xml:space="preserve"><value>Switch language</value></data>
+  <data name="Admin.Shell.ToggleTheme" xml:space="preserve"><value>Toggle theme</value></data>
+  <data name="Admin.Target.ChannelMessage" xml:space="preserve"><value>Channel message</value></data>
+  <data name="Admin.Target.DirectMessage" xml:space="preserve"><value>Direct message</value></data>
+  <data name="Admin.Team.AccessMode" xml:space="preserve"><value>Access mode</value></data>
+  <data name="Admin.Team.AddReasonPlaceholder" xml:space="preserve"><value>Why is this member being added?</value></data>
+  <data name="Admin.Team.Create" xml:space="preserve"><value>Create team</value></data>
+  <data name="Admin.Team.DeleteHint" xml:space="preserve"><value>Deleting a team removes its tasks and messages. Members keep their accounts.</value></data>
+  <data name="Admin.Team.EditReasonPlaceholder" xml:space="preserve"><value>Why is this team being edited?</value></data>
+  <data name="Admin.Team.HeadMeta" xml:space="preserve"><value>{0} · {1} · owner {2}</value></data>
+  <data name="Admin.Team.Lock" xml:space="preserve"><value>Lock team</value></data>
+  <data name="Admin.Team.LockReasonLine" xml:space="preserve"><value>Locked: {0}</value></data>
+  <data name="Admin.Team.LockReasonPlaceholder" xml:space="preserve"><value>Why is this team being locked?</value></data>
+  <data name="Admin.Team.LockTitle" xml:space="preserve"><value>Lock {0}</value></data>
+  <data name="Admin.Team.LockedToast" xml:space="preserve"><value>Team locked.</value></data>
+  <data name="Admin.Team.Member" xml:space="preserve"><value>Member</value></data>
+  <data name="Admin.Team.MemberTasks" xml:space="preserve"><value>{0} done</value></data>
+  <data name="Admin.Team.ModeClosed" xml:space="preserve"><value>Closed</value></data>
+  <data name="Admin.Team.ModeNormal" xml:space="preserve"><value>Normal</value></data>
+  <data name="Admin.Team.ModeOpen" xml:space="preserve"><value>Open</value></data>
+  <data name="Admin.Team.ModePomodoro" xml:space="preserve"><value>Pomodoro</value></data>
+  <data name="Admin.Team.Name" xml:space="preserve"><value>Team name</value></data>
+  <data name="Admin.Team.NewOwner" xml:space="preserve"><value>New owner</value></data>
+  <data name="Admin.Team.OwnerId" xml:space="preserve"><value>Owner user ID</value></data>
+  <data name="Admin.Team.RemoveReasonPlaceholder" xml:space="preserve"><value>Why is this member being removed?</value></data>
+  <data name="Admin.Team.StudyMode" xml:space="preserve"><value>Study mode</value></data>
+  <data name="Admin.Team.TransferAction" xml:space="preserve"><value>Transfer ownership</value></data>
+  <data name="Admin.Team.TransferReasonPlaceholder" xml:space="preserve"><value>Why is ownership being transferred?</value></data>
+  <data name="Admin.Team.Unlock" xml:space="preserve"><value>Unlock team</value></data>
+  <data name="Admin.Team.UnlockReasonPlaceholder" xml:space="preserve"><value>Why is this team being unlocked?</value></data>
+  <data name="Admin.Team.UnlockTitle" xml:space="preserve"><value>Unlock {0}</value></data>
+  <data name="Admin.Team.UnlockedToast" xml:space="preserve"><value>Team unlocked.</value></data>
+  <data name="Admin.Team.UserId" xml:space="preserve"><value>User ID</value></data>
+  <data name="Admin.Teams.AllTeams" xml:space="preserve"><value>All teams</value></data>
+  <data name="Admin.Teams.FilterLabel" xml:space="preserve"><value>Filter teams by status</value></data>
+  <data name="Admin.Teams.NewTeam" xml:space="preserve"><value>New team</value></data>
+  <data name="Admin.Teams.SearchLabel" xml:space="preserve"><value>Search teams</value></data>
+  <data name="Admin.Teams.SearchPlaceholder" xml:space="preserve"><value>Search by team name</value></data>
+  <data name="Admin.Users.BecomesAdmin" xml:space="preserve"><value>an administrator</value></data>
+  <data name="Admin.Users.BecomesUser" xml:space="preserve"><value>a regular user</value></data>
+  <data name="Admin.Users.CreateAccount" xml:space="preserve"><value>Create account</value></data>
+  <data name="Admin.Users.CreateInvalid" xml:space="preserve"><value>Enter a full name, a valid email and a password of 8+ characters.</value></data>
+  <data name="Admin.Users.DeleteConfirm" xml:space="preserve"><value>Delete account</value></data>
+  <data name="Admin.Users.DemoteAction" xml:space="preserve"><value>Demote</value></data>
+  <data name="Admin.Users.DemoteConfirm" xml:space="preserve"><value>Demote to user</value></data>
+  <data name="Admin.Users.FilterRole" xml:space="preserve"><value>Filter users by role</value></data>
+  <data name="Admin.Users.FilterStatus" xml:space="preserve"><value>Filter users by status</value></data>
+  <data name="Admin.Users.FullName" xml:space="preserve"><value>Full name</value></data>
+  <data name="Admin.Users.NewAccount" xml:space="preserve"><value>New account</value></data>
+  <data name="Admin.Users.PromoteAction" xml:space="preserve"><value>Promote</value></data>
+  <data name="Admin.Users.PromoteConfirm" xml:space="preserve"><value>Promote to admin</value></data>
+  <data name="Admin.Users.RoleChangeMessage" xml:space="preserve"><value>{0} ({1}) is now {2}.</value></data>
+  <data name="Admin.Users.SearchLabel" xml:space="preserve"><value>Search users</value></data>
+  <data name="Admin.Users.SearchPlaceholder" xml:space="preserve"><value>Search by name or email</value></data>
+  <data name="Admin.Users.SortActive" xml:space="preserve"><value>Recently active</value></data>
+  <data name="Admin.Users.SortLabel" xml:space="preserve"><value>Sort users</value></data>
+  <data name="Admin.Users.SortName" xml:space="preserve"><value>Name (A–Z)</value></data>
+  <data name="Admin.Users.SortNewest" xml:space="preserve"><value>Newest first</value></data>
+  <data name="Admin.Users.SortOldest" xml:space="preserve"><value>Oldest first</value></data>
+  <data name="Admin.Users.SuspendDays" xml:space="preserve"><value>Suspension length (days)</value></data>
+  <data name="Admin.Users.TeamRow" xml:space="preserve"><value>{0} done · joined {1}</value></data>
+  <data name="Admin.Users.TempPassword" xml:space="preserve"><value>Temporary password</value></data>
+  <data name="Admin.Violation.Cheating" xml:space="preserve"><value>Cheating</value></data>
+  <data name="Admin.Violation.Harassment" xml:space="preserve"><value>Harassment</value></data>
+  <data name="Admin.Violation.HateSpeech" xml:space="preserve"><value>Hate speech</value></data>
+  <data name="Admin.Violation.Impersonation" xml:space="preserve"><value>Impersonation</value></data>
+  <data name="Admin.Violation.Inappropriate" xml:space="preserve"><value>Inappropriate content</value></data>
+  <data name="Admin.Violation.Other" xml:space="preserve"><value>Other</value></data>
+  <data name="Admin.Violation.Spam" xml:space="preserve"><value>Spam</value></data>
+  <data name="Admin.Warnings.SearchLabel" xml:space="preserve"><value>Search warnings</value></data>
+  <data name="Admin.Warnings.SearchPlaceholder" xml:space="preserve"><value>Search by user or violation</value></data>
+  <data name="Admin.Warnings.Violation" xml:space="preserve"><value>Violation</value></data>
+  <data name="Admin.Weekday.Monday" xml:space="preserve"><value>Monday</value></data>
+  <data name="Admin.Weekday.Saturday" xml:space="preserve"><value>Saturday</value></data>
+  <data name="Admin.Weekday.Sunday" xml:space="preserve"><value>Sunday</value></data>
 </root>
