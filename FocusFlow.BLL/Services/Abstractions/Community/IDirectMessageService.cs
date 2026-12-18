@@ -9,6 +9,7 @@ public interface IDirectMessageService
     Task DeleteAsync(string userId, string peerId, int messageId, CancellationToken cancellationToken = default);
     Task<DirectMessageDto> ToggleReactionAsync(string userId, string peerId, int messageId, ToggleReactionRequest request, CancellationToken cancellationToken = default);
     Task<IReadOnlyList<string>> GetBlockedUserIdsAsync(string userId, CancellationToken cancellationToken = default);
+    Task<DirectMessageBlockStateDto> GetBlockStateAsync(string userId, string peerId, CancellationToken cancellationToken = default);
     Task BlockUserAsync(string userId, string peerId, CancellationToken cancellationToken = default);
     Task UnblockUserAsync(string userId, string peerId, CancellationToken cancellationToken = default);
     Task MarkReadAsync(string userId, string peerId, CancellationToken cancellationToken = default);

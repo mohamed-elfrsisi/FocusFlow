@@ -8,11 +8,13 @@ public class SessionRepository : GenericRepository<FocusSession>, ISessionReposi
 
     public Task<FocusSession?> GetWithDetailsAsync(int sessionId, CancellationToken cancellationToken = default)
         => Set.AsSplitQuery()
-            .Include(s => s.Team)
+            .Include(s => s.Team).ThenInclude(t => t!.Owner)
             .Include(s => s.StartedByUser)
             .Include(s => s.HostUser)
             .Include(s => s.Participants).ThenInclude(p => p.User)
             .Include(s => s.Participants).ThenInclude(p => p.SessionTasks).ThenInclude(st => st.Task)
+            .Include(s => s.Participants).ThenInclude(p => p.SessionTasks).ThenInclude(st => st.AssignedBy)
+            .Include(s => s.LastTimerActionByUser)
             .FirstOrDefaultAsync(s => s.SessionId == sessionId, cancellationToken);
 
     public Task<FocusSession?> GetActiveForTeamAsync(int teamId, CancellationToken cancellationToken = default)
@@ -37,6 +39,7 @@ public class SessionRepository : GenericRepository<FocusSession>, ISessionReposi
     public Task<SessionParticipant?> GetParticipantAsync(int sessionId, string userId, CancellationToken cancellationToken = default)
         => Context.SessionParticipants
             .Include(p => p.SessionTasks).ThenInclude(st => st.Task)
+            .Include(p => p.SessionTasks).ThenInclude(st => st.AssignedBy)
             .FirstOrDefaultAsync(p => p.SessionId == sessionId && p.UserId == userId, cancellationToken);
 
     public Task<List<FocusSession>> GetActivePomodoroSessionsAsync(CancellationToken cancellationToken = default)

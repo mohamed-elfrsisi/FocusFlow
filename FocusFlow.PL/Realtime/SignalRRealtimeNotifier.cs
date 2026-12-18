@@ -59,6 +59,9 @@ public class SignalRRealtimeNotifier : IRealtimeNotifier
     public Task NotifySharedBoxChangedAsync(int sessionId, IReadOnlyList<TeamTaskDto> tasks, CancellationToken cancellationToken = default)
         => _sessionHub.Clients.Group(SessionGroups.Session(sessionId)).SendAsync("SharedBoxChanged", tasks, cancellationToken);
 
+    public Task NotifyTeamTasksChangedAsync(int teamId, IReadOnlyList<TeamTaskDto> tasks, CancellationToken cancellationToken = default)
+        => _teamHub.Clients.Group(TeamGroups.Team(teamId)).SendAsync("SharedBoxChanged", tasks, cancellationToken);
+
     public Task NotifyTimerStateAsync(int sessionId, TimerStateDto state, CancellationToken cancellationToken = default)
         => _sessionHub.Clients.Group(SessionGroups.Session(sessionId)).SendAsync("TimerState", state, cancellationToken);
 

@@ -90,6 +90,18 @@ public class TeamsController : ControllerBase
     public async Task<IActionResult> UpdateTask(int id, int taskId, [FromBody] UpdateTeamTaskRequest request, CancellationToken cancellationToken)
         => Ok(await _teams.UpdateTeamTaskAsync(User.GetUserId(), id, taskId, request, cancellationToken));
 
+    [HttpPost("{id:int}/tasks/assign")]
+    public async Task<IActionResult> AssignTask(int id, [FromBody] AssignTeamTaskRequest request, CancellationToken cancellationToken)
+        => Ok(await _teams.AssignTaskAsync(User.GetUserId(), id, request, cancellationToken));
+
+    [HttpPost("{id:int}/tasks/{taskId:int}/respond")]
+    public async Task<IActionResult> RespondToTask(int id, int taskId, [FromBody] RespondTeamTaskRequest request, CancellationToken cancellationToken)
+        => Ok(await _teams.RespondToAssignedTaskAsync(User.GetUserId(), id, taskId, request, cancellationToken));
+
+    [HttpPatch("{id:int}/tasks/{taskId:int}/my-priority")]
+    public async Task<IActionResult> SetMyTaskPriority(int id, int taskId, [FromBody] SetTeamTaskPriorityRequest request, CancellationToken cancellationToken)
+        => Ok(await _teams.SetMyTaskPriorityAsync(User.GetUserId(), id, taskId, request, cancellationToken));
+
     [HttpDelete("{id:int}/tasks/{taskId:int}")]
     public async Task<IActionResult> DeleteTask(int id, int taskId, CancellationToken cancellationToken)
     {

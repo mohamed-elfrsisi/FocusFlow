@@ -12,6 +12,7 @@ public record SessionDto(
     string StartedByName,
     DateTime StartedAt,
     bool IsHost,
+    bool IsOwner,
     bool CanClose,
     TimerStateDto TimerState,
     IReadOnlyList<SessionParticipantDto> Participants,

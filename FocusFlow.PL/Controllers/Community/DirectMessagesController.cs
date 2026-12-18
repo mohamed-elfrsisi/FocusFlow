@@ -43,6 +43,10 @@ public class DirectMessagesController : ControllerBase
     public async Task<IActionResult> GetBlockedUsers(CancellationToken cancellationToken)
         => Ok(await _messages.GetBlockedUserIdsAsync(User.GetUserId(), cancellationToken));
 
+    [HttpGet("{peerId}/block-state")]
+    public async Task<IActionResult> GetBlockState(string peerId, CancellationToken cancellationToken)
+        => Ok(await _messages.GetBlockStateAsync(User.GetUserId(), peerId, cancellationToken));
+
     [HttpPost("{peerId}/block")]
     public async Task<IActionResult> Block(string peerId, CancellationToken cancellationToken)
     {

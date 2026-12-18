@@ -176,6 +176,49 @@
   });
   window.addEventListener("beforeunload", () => { if (voice.channelId) C.hub.invoke("LeaveVoice"); });
 
+  /* The dock's styles live in their own namespaced file (voice-controls.css) so they never
+     collide with community.css. It is linked from Teams.cshtml, and also added here when the
+     page was not rebuilt yet, so dropping the files in and reloading is enough. */
+  (function ensureVoiceStyles() {
+    if (document.querySelector('link[rel="stylesheet"][href*="voice-controls.css"]')) return;
+    const anchor = document.querySelector('link[rel="stylesheet"][href*="/css/community.css"]');
+    const link = document.createElement("link");
+    link.id = "ff-voice-controls-css";
+    link.rel = "stylesheet";
+    link.href = anchor ? anchor.getAttribute("href").replace(/community\.css(\?.*)?$/, "voice-controls.css") : "/css/voice-controls.css";
+    document.head.appendChild(link);
+  })();
+
+  /* ---- control icons ---- */
+  /* 24px grid, stroked with currentColor so the same icon works on any state colour. */
+  const ICON_PATHS = {
+    mic: '<rect x="9" y="3" width="6" height="10" rx="3"/><path d="M6 11a6 6 0 0 0 12 0"/><path d="M12 17v4"/><path d="M8.5 21h7"/>',
+    micOff: '<rect x="9" y="3" width="6" height="10" rx="3" fill="currentColor"/><path d="M12 17v4"/><path d="M8.5 21h7"/><path d="M4.4 4.4 19.6 19.6"/>',
+    screen: '<rect x="3" y="4.5" width="18" height="12" rx="2.2"/><path d="M9 20h6"/><path d="M12 16.6V20"/>',
+    screenOff: '<rect x="3" y="4.5" width="18" height="12" rx="2.2"/><path d="M9 20h6"/><path d="M12 16.6V20"/><path d="M4 3.2 20 21"/>',
+    hangup: '<path d="M4.7 14.4c4.1-3.4 10.5-3.4 14.6 0l1.2-1.9c.5-.8.3-1.9-.5-2.4A15.2 15.2 0 0 0 12 7.6c-3.1 0-6.1 1-8 2.5-.8.6-1 1.6-.5 2.4z"/><path d="M9.6 13.2 8.9 17"/><path d="M14.4 13.2 15.1 17"/>'
+  };
+
+  function svgIcon(name, className) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "1.9");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("focusable", "false");
+    if (className) svg.setAttribute("class", className);
+    svg.innerHTML = ICON_PATHS[name] || "";
+    return svg;
+  }
+
+  /** The resx voice labels start with an emoji; the drawn icon replaces it in the visible label. */
+  function iconLabel(key) {
+    return String(T(key) || "").replace(/^[^\p{L}\p{N}]+/u, "").trim();
+  }
+
   /* ---- stage + dock UI ---- */
   C.mountVoiceUi = function () {
     const dock = document.getElementById("cm-voice-dock");
@@ -194,21 +237,28 @@
         return;
       }
       const channel = C.channel(voice.channelId);
+      const muteLabel = iconLabel(voice.muted ? "Voice.Unmute" : "Voice.Mute");
       const mute = UI.el("button", {
         type: "button",
-        class: "m-voicebar-btn" + (voice.muted ? " danger" : ""),
-        text: voice.muted ? "🔇" : "🎙",
-        title: voice.muted ? "Unmute" : "Mute",
-        "aria-label": voice.muted ? "Unmute" : "Mute"
-      });
+        class: "m-voicebar-btn" + (voice.muted ? " is-muted" : ""),
+        title: muteLabel,
+        "aria-label": muteLabel,
+        "aria-pressed": voice.muted ? "true" : "false"
+      }, [svgIcon(voice.muted ? "micOff" : "mic")]);
       mute.addEventListener("click", voice.toggleMute);
-      const leave = UI.el("button", { type: "button", class: "m-voicebar-btn danger", text: "☎", title: "Leave voice", "aria-label": "Leave voice" });
+      const leaveLabel = iconLabel("Voice.Leave");
+      const leave = UI.el("button", { type: "button", class: "m-voicebar-btn is-leave", title: leaveLabel, "aria-label": leaveLabel }, [svgIcon("hangup")]);
       leave.addEventListener("click", () => voice.leave());
       const count = (C.state.voice[voice.channelId] || []).length;
       mobileBar.append(
         UI.el("div", { class: "m-voicebar-main" }, [
-          UI.el("div", { class: "m-voicebar-title", text: "Voice · " + (channel ? channel.name : "") }),
-          UI.el("div", { class: "m-voicebar-sub", text: count + (count === 1 ? " person connected" : " people connected") + (voice.muted ? " · muted" : "") })
+          UI.el("div", { class: "m-voicebar-title", text: "🔊 " + (channel ? channel.name : "") }),
+          UI.el("div", { class: "m-voicebar-sub" }, [
+            // The count sentence is still English until it has a resx key; isolate it so
+            // Arabic keeps the right-to-left order instead of flipping the number.
+            UI.el("span", { dir: "ltr", text: count + (count === 1 ? " person connected" : " people connected") }),
+            voice.muted ? UI.el("span", { text: " · " + T("Voice.Muted") }) : null
+          ])
         ]),
         mute,
         leave
@@ -222,13 +272,49 @@
       stage.hidden = !voice.channelId;
       if (!voice.channelId) { UI.clear(stage); videos.clear(); return; }
       const channel = C.channel(voice.channelId);
-      const mute = UI.el("button", { type: "button", class: "btn btn-sm" + (voice.muted ? " btn-danger" : ""), text: voice.muted ? T("Voice.Unmute") : T("Voice.Mute") });
+      const name = channel ? channel.name : "";
+
+      const head = UI.el("div", { class: "ffv-head" }, [
+        UI.el("span", { class: "ffv-live", "aria-hidden": "true" }),
+        UI.el("span", { class: "ffv-chan", title: name }, [
+          UI.el("span", { class: "ffv-chan-ico", "aria-hidden": "true", text: "🔊" }),
+          UI.el("span", { class: "ffv-chan-name", text: name })
+        ])
+      ]);
+
+      // Always rendered, so the dock never changes height when a state toggles.
+      const status = UI.el("div", { class: "ffv-status", role: "status", "aria-live": "polite" });
+      if (voice.muted) status.appendChild(UI.el("span", { class: "ffv-chip is-muted" }, [svgIcon("micOff"), UI.el("span", { text: T("Voice.Muted") })]));
+      if (voice.sharing) status.appendChild(UI.el("span", { class: "ffv-chip is-sharing" }, [svgIcon("screen"), UI.el("span", { text: T("Voice.SharingScreen") })]));
+
+      const muteLabel = iconLabel(voice.muted ? "Voice.Unmute" : "Voice.Mute");
+      const mute = UI.el("button", {
+        type: "button",
+        class: "ffv-btn" + (voice.muted ? " is-muted" : ""),
+        title: muteLabel,
+        "aria-label": muteLabel,
+        "aria-pressed": voice.muted ? "true" : "false"
+      }, [UI.el("span", { class: "ffv-ico", "aria-hidden": "true" }, [svgIcon(voice.muted ? "micOff" : "mic")]), UI.el("span", { class: "ffv-txt", text: muteLabel })]);
       mute.addEventListener("click", voice.toggleMute);
-      const share = UI.el("button", { type: "button", class: "btn btn-sm" + (voice.sharing ? " btn-primary" : ""), text: voice.sharing ? T("Voice.StopShare") : T("Voice.ShareScreen") });
+
+      const shareLabel = iconLabel(voice.sharing ? "Voice.StopShare" : "Voice.ShareScreen");
+      const share = UI.el("button", {
+        type: "button",
+        class: "ffv-btn" + (voice.sharing ? " is-sharing" : ""),
+        title: shareLabel,
+        "aria-label": shareLabel,
+        "aria-pressed": voice.sharing ? "true" : "false"
+      }, [UI.el("span", { class: "ffv-ico", "aria-hidden": "true" }, [svgIcon(voice.sharing ? "screenOff" : "screen")]), UI.el("span", { class: "ffv-txt", text: shareLabel })]);
       share.addEventListener("click", voice.toggleScreen);
-      const leave = UI.el("button", { type: "button", class: "btn btn-sm btn-danger", text: T("Voice.Leave") });
+
+      const leaveLabel = iconLabel("Voice.Leave");
+      const leave = UI.el("button", { type: "button", class: "ffv-btn ffv-leave", title: leaveLabel, "aria-label": leaveLabel }, [
+        UI.el("span", { class: "ffv-ico", "aria-hidden": "true" }, [svgIcon("hangup")]),
+        UI.el("span", { class: "ffv-txt", text: leaveLabel })
+      ]);
       leave.addEventListener("click", () => voice.leave());
-      dock.append(UI.el("div", { class: "cm-dock-title" }, [UI.el("span", { class: "cm-live-dot" }), UI.el("span", { text: "Voice connected · " + (channel ? channel.name : "") })]), UI.el("div", { class: "cm-dock-actions" }, [mute, share, leave]));
+
+      dock.appendChild(UI.el("div", { class: "ffv" }, [head, status, UI.el("div", { class: "ffv-grid" }, [mute, share]), leave]));
       renderStage();
       renderMobileBar();
     }

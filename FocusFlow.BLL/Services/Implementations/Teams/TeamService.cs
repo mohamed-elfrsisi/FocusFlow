@@ -823,6 +823,175 @@ public class TeamService : ITeamService
         }
     }
 
+    /// <summary>
+    /// Owner hands a task to one member with a priority he sets. Sending a
+    /// TeamTaskId reassigns an existing card instead of creating a new one.
+    /// </summary>
+    public async Task<TeamTaskDto> AssignTaskAsync(string userId, int teamId, AssignTeamTaskRequest request, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            var team = await RequireOwnerAsync(userId, teamId, cancellationToken);
+            var assigneeId = request.AssigneeUserId?.Trim();
+            if (string.IsNullOrWhiteSpace(assigneeId))
+            {
+                throw new ValidationException("Choose the member this task is for.", new { field = "assigneeUserId" });
+            }
+
+            if (await _uow.Teams.GetMembershipAsync(teamId, assigneeId, cancellationToken) is null)
+            {
+                throw new NotFoundException("Member not found in this team.");
+            }
+
+            var assignee = await _uow.Users.GetByIdAsync(assigneeId, cancellationToken)
+                ?? throw new NotFoundException("User not found.");
+            var assigner = await _uow.Users.GetByIdAsync(userId, cancellationToken)
+                ?? throw new NotFoundException("User not found.");
+            var priority = InputValidator.Priority(request.Priority);
+            var now = _clock.UtcNow;
+
+            TeamTask task;
+            if (request.TeamTaskId.HasValue)
+            {
+                task = await _uow.Teams.GetTaskAsync(teamId, request.TeamTaskId.Value, cancellationToken)
+                    ?? throw new NotFoundException("Team task not found.");
+                if (request.Title is not null)
+                {
+                    task.Title = InputValidator.RequiredText(request.Title, "Title", 1, 200);
+                }
+
+                task.Priority = priority;
+                task.MemberPriority = null;
+                task.RespondedAt = null;
+            }
+            else
+            {
+                task = new TeamTask
+                {
+                    TeamId = teamId,
+                    Title = InputValidator.RequiredText(request.Title, "Title", 1, 200),
+                    Priority = priority,
+                    IsDone = false,
+                    CreatedAt = now
+                };
+                await _uow.TeamTasks.AddAsync(task, cancellationToken);
+            }
+
+            task.AssignedToUserId = assigneeId;
+            task.AssignedTo = assignee;
+            task.AssignedByUserId = userId;
+            task.AssignedBy = assigner;
+            task.AssignmentStatus = TaskAssignmentStatus.Pending;
+            task.AssignedAt = now;
+            await _uow.SaveChangesAsync(cancellationToken);
+
+            await SafeNotifyAssignedAsync(assigneeId, assigner.FullName, team.TeamName, task.Title, teamId, cancellationToken);
+            await BroadcastSharedBoxAsync(teamId, cancellationToken);
+            return TeamMapper.ToDto(task);
+        }
+        catch (AppException)
+        {
+            throw;
+        }
+        catch (System.Exception ex)
+        {
+            if (ex.Message.StartsWith(":(", System.StringComparison.Ordinal))
+            {
+                throw;
+            }
+
+            throw new System.Exception($":( {ex.Message}", ex);
+        }
+    }
+
+    /// <summary>The assignee accepts or rejects a task the owner handed to him.</summary>
+    public async Task<TeamTaskDto> RespondToAssignedTaskAsync(string userId, int teamId, int teamTaskId, RespondTeamTaskRequest request, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            await RequireMemberAsync(userId, teamId, cancellationToken);
+            var task = await _uow.Teams.GetTaskAsync(teamId, teamTaskId, cancellationToken)
+                ?? throw new NotFoundException("Team task not found.");
+            EnsureOwnAssignment(task, userId);
+
+            var action = request.Action?.Trim().ToLowerInvariant();
+            var now = _clock.UtcNow;
+            switch (action)
+            {
+                case "accept":
+                    task.AssignmentStatus = TaskAssignmentStatus.Accepted;
+                    task.RespondedAt = now;
+                    if (request.Priority is not null)
+                    {
+                        task.MemberPriority = InputValidator.Priority(request.Priority);
+                    }
+
+                    break;
+                case "reject":
+                    task.AssignmentStatus = TaskAssignmentStatus.Rejected;
+                    task.RespondedAt = now;
+                    task.MemberPriority = null;
+                    break;
+                default:
+                    throw new ValidationException("Action must be accept or reject.", new { field = "action" });
+            }
+
+            await _uow.SaveChangesAsync(cancellationToken);
+            await BroadcastSharedBoxAsync(teamId, cancellationToken);
+            return TeamMapper.ToDto(task);
+        }
+        catch (AppException)
+        {
+            throw;
+        }
+        catch (System.Exception ex)
+        {
+            if (ex.Message.StartsWith(":(", System.StringComparison.Ordinal))
+            {
+                throw;
+            }
+
+            throw new System.Exception($":( {ex.Message}", ex);
+        }
+    }
+
+    /// <summary>
+    /// After accepting, the member sets the priority that matters to him. The
+    /// owner's priority stays untouched so both can be compared.
+    /// </summary>
+    public async Task<TeamTaskDto> SetMyTaskPriorityAsync(string userId, int teamId, int teamTaskId, SetTeamTaskPriorityRequest request, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            await RequireMemberAsync(userId, teamId, cancellationToken);
+            var task = await _uow.Teams.GetTaskAsync(teamId, teamTaskId, cancellationToken)
+                ?? throw new NotFoundException("Team task not found.");
+            EnsureOwnAssignment(task, userId);
+            if (task.AssignmentStatus != TaskAssignmentStatus.Accepted)
+            {
+                throw new ValidationException("Accept the task before setting your own priority.");
+            }
+
+            task.MemberPriority = InputValidator.Priority(request.Priority);
+            await _uow.SaveChangesAsync(cancellationToken);
+            await BroadcastSharedBoxAsync(teamId, cancellationToken);
+            return TeamMapper.ToDto(task);
+        }
+        catch (AppException)
+        {
+            throw;
+        }
+        catch (System.Exception ex)
+        {
+            if (ex.Message.StartsWith(":(", System.StringComparison.Ordinal))
+            {
+                throw;
+            }
+
+            throw new System.Exception($":( {ex.Message}", ex);
+        }
+    }
+
     public async Task DeleteTeamTaskAsync(string userId, int teamId, int teamTaskId, CancellationToken cancellationToken = default)
     {
         try
@@ -909,15 +1078,42 @@ public class TeamService : ITeamService
         return team;
     }
 
+    private static void EnsureOwnAssignment(TeamTask task, string userId)
+    {
+        if (task.AssignedToUserId is null || task.AssignmentStatus is null)
+        {
+            throw new ValidationException("This task is not assigned to anyone.");
+        }
+
+        if (task.AssignedToUserId != userId)
+        {
+            throw new ForbiddenException("Only the member this task is assigned to can respond to it.");
+        }
+    }
+
+    private async Task SafeNotifyAssignedAsync(string assigneeId, string assignerName, string teamName, string taskTitle, int teamId, CancellationToken cancellationToken)
+    {
+        try
+        {
+            await _notifications.NotifyTaskAssignedAsync(assigneeId, assignerName, teamName, taskTitle, teamId, cancellationToken);
+        }
+        catch (System.Exception)
+        {
+            // A missed notification must not fail the assignment itself.
+        }
+    }
+
     private async Task BroadcastSharedBoxAsync(int teamId, CancellationToken cancellationToken)
     {
+        var tasks = (await _uow.Teams.GetTasksAsync(teamId, cancellationToken)).Select(TeamMapper.ToDto).ToList();
+        await _notifier.NotifyTeamTasksChangedAsync(teamId, tasks, cancellationToken);
+
         var active = await _uow.Sessions.GetActiveForTeamAsync(teamId, cancellationToken);
         if (active is null)
         {
             return;
         }
 
-        var tasks = await _uow.Teams.GetTasksAsync(teamId, cancellationToken);
-        await _notifier.NotifySharedBoxChangedAsync(active.SessionId, tasks.Select(TeamMapper.ToDto).ToList(), cancellationToken);
+        await _notifier.NotifySharedBoxChangedAsync(active.SessionId, tasks, cancellationToken);
     }
 }

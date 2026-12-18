@@ -183,3 +183,90 @@
   background:var(--c-surface);box-shadow:var(--shadow);
 }
 .cm-msg:hover > .cm-actions,.cm-msg.cm-tools-open > .cm-actions{display:flex}
+
+/* ---------- DM block state: a Slack-style system line inside the conversation ---------- */
+/* The block is an event in the conversation, not a banner over it: one hairline-ruled system line at
+   the newest position, and a quiet bar that replaces the composer while messaging is frozen. */
+.cm-sys{
+  display:flex;align-items:center;gap:10px;
+  padding:14px 0 10px;margin:0;color:var(--c-text-muted);
+  font-size:12.5px;line-height:1.6;
+}
+.cm-sys[hidden]{display:none}
+.cm-sys::before,.cm-sys::after{content:"";flex:1 1 0;min-width:8px;height:1px;background:var(--c-border)}
+.cm-sys-inner{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;min-width:0;max-width:100%}
+.cm-sys-ico{flex:none;width:14px;height:14px;opacity:.85}
+.cm-sys-text{min-width:0;overflow-wrap:anywhere}
+.cm-sys-action{display:inline-flex;align-items:center}
+.cm-sys-action:empty{display:none}
+.cm-sys-link{
+  flex:none;background:none;border:0;padding:0;margin:0;
+  font:inherit;font-size:12.5px;font-weight:600;line-height:1.6;
+  color:var(--c-primary);cursor:pointer;text-decoration:none;border-radius:4px;
+}
+.cm-sys-link:hover{text-decoration:underline;text-underline-offset:2px}
+.cm-sys-link:focus-visible{outline:2px solid var(--c-primary);outline-offset:2px}
+.cm-sys-link:disabled{color:var(--c-text-muted);cursor:progress}
+/* The composer is swapped for one quiet bar that says why messaging is off; it wraps instead of clipping. */
+.cm-composer[hidden]{display:none}
+.cm-composer-blocked{
+  display:block;margin:0 16px 14px;padding:9px 14px;
+  border:1px solid var(--c-border);border-radius:var(--radius);background:var(--c-bg);
+  color:var(--c-text-muted);font-size:12.5px;line-height:1.5;text-align:center;
+}
+.cm-composer-blocked[hidden]{display:none}
+.cm-dm .cm-composer-blocked{margin:8px 0 0}
+@media (max-width:760px){.cm-composer-blocked{margin:0 10px 10px}.cm-dm .cm-composer-blocked{margin:8px 0 0}}
+.cm-composer.is-blocked .chat-attach-btn{display:none}
+.cm-input:disabled{cursor:not-allowed;background:var(--c-bg);color:var(--c-text-muted)}
+.cm-send:disabled,.cm-composer-btn:disabled{cursor:not-allowed;opacity:.5}
+.ff-side-item.blocked{cursor:pointer}
+
+/* ---------- /friends DM: message column, hover tools and scrollbars ---------- */
+/* The bubble is measured against the message row, not against the shrink-to-fit wrapper.
+   A percentage cap on the inner bubble made the wrapper collapse to a few characters, so a
+   short message broke into one-letter lines and every bubble looked like a narrow strip. */
+.cm-dm-bubble{max-width:min(85%,42rem);min-width:0}
+.cm-dm-bubble .cm-bubble{max-width:100%}
+/* The hover toolbar is anchored to the message row, not to the bubble, so a narrow bubble can
+   never push it past the pane edge and make a horizontal scrollbar appear and disappear. */
+.cm-dm-msg{position:relative}
+.cm-dm-bubble{position:static}
+.cm-dm-bubble .cm-actions{top:-14px;inset-inline-start:0;inset-inline-end:auto}
+.cm-dm-msg.mine .cm-dm-bubble .cm-actions{inset-inline-start:auto;inset-inline-end:0}
+.cm-dm-msg .cm-actions{z-index:2}
+/* No sideways scrolling in a conversation: bubbles wrap instead. */
+.cm-dm-list{overflow-x:hidden}
+/* A quiet scrollbar instead of the bright native one, in light and dark themes. */
+.cm-dm-list{scrollbar-width:thin;scrollbar-color:rgba(127,127,160,.45) transparent}
+.cm-dm-list::-webkit-scrollbar{width:10px;height:10px}
+.cm-dm-list::-webkit-scrollbar-track{background:transparent}
+.cm-dm-list::-webkit-scrollbar-thumb{background:rgba(127,127,160,.4);border-radius:999px;border:3px solid transparent;background-clip:content-box}
+.cm-dm-list::-webkit-scrollbar-thumb:hover{background:rgba(127,127,160,.65);background-clip:content-box}
+/* Desktop: an open conversation gets the width the page already has. The contacts list keeps its
+   640px column, because this only applies while a conversation is rendered inside the card. */
+@media (min-width:1024px){
+  .cm-friends-page:has(.cm-dm){max-width:1040px}
+}
+/* Dark theme: the Unblock action was the dark brand purple on a dark card, so it was unreadable. */
+body.user-dark .cm-sys-link{color:color-mix(in srgb,var(--c-primary) 42%,#fff)}
+@media (max-width:760px){.cm-dm-bubble{max-width:92%}}
+
+/* ---------- Hover tools sit beside the message, not on top of it ---------- */
+/* The quick-reaction and the ... buttons belong to the message's own flex line, so they are laid
+   out in the gutter beside the bubble and centred on it. They keep their space while hidden
+   (visibility, not display), so revealing them never reflows the conversation or moves a bubble. */
+@media (min-width:761px){
+  .cm-dm-bubble .cm-actions{
+    position:static;top:auto;inset:auto;
+    display:flex;visibility:hidden;flex:none;align-self:center;
+    gap:2px;padding:2px;border:1px solid var(--c-border);border-radius:8px;
+    background:var(--c-surface);box-shadow:var(--shadow);
+  }
+  .cm-dm-msg:hover .cm-dm-bubble .cm-actions,
+  .cm-dm-msg:focus-within .cm-dm-bubble .cm-actions,
+  .cm-dm-msg.cm-tools-open .cm-dm-bubble .cm-actions,
+  .cm-dm-bubble .cm-actions.show{visibility:visible}
+  /* The gutter the toolbar needs is added on top of the bubble cap, so long messages keep their width. */
+  .cm-dm-bubble{max-width:min(calc(85% + 72px),calc(42rem + 72px))}
+}

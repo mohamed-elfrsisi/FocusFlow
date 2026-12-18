@@ -23,8 +23,11 @@ public class FocusSessionConfiguration : IEntityTypeConfiguration<FocusSession>
         builder.Property(s => s.PausedElapsedSeconds).HasDefaultValue(0);
         builder.Property(s => s.StartedAt).HasColumnType("datetime2").HasDefaultValueSql("SYSUTCDATETIME()");
         builder.Property(s => s.EndedAt).HasColumnType("datetime2");
+        builder.Property(s => s.LastTimerAction).HasMaxLength(20);
+        builder.Property(s => s.LastTimerActionAt).HasColumnType("datetime2");
         builder.HasOne(s => s.StartedByUser).WithMany(u => u.StartedSessions).HasForeignKey(s => s.StartedBy).OnDelete(DeleteBehavior.NoAction);
         builder.HasOne(s => s.HostUser).WithMany().HasForeignKey(s => s.HostUserId).OnDelete(DeleteBehavior.NoAction);
+        builder.HasOne(s => s.LastTimerActionByUser).WithMany().HasForeignKey(s => s.LastTimerActionByUserId).OnDelete(DeleteBehavior.NoAction);
         builder.HasOne(s => s.Team).WithMany(t => t.Sessions).HasForeignKey(s => s.TeamId).OnDelete(DeleteBehavior.Cascade);
         builder.HasIndex(s => s.TeamId).HasDatabaseName("UX_FocusSessions_OneActivePerTeam").IsUnique().HasFilter("[Status] = 'Active' AND [TeamId] IS NOT NULL");
     }

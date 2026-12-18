@@ -12,23 +12,47 @@
     <div id="session-error" hidden></div>
 
     <div id="session-content" hidden>
-      <div class="session-room-header">
-        <div>
-          <a class="back-link" id="back-link" href="/teams">@L["SessionRoom.BackTeam"]</a>
-          <h1 id="session-title">@L["SessionRoom.FocusSession"]</h1>
-          <div class="meta" id="session-meta"></div>
+      <a class="back-link" id="back-link" href="/teams">@L["SessionRoom.BackTeam"]</a>
+
+      <section class="session-hero" id="session-hero" aria-labelledby="session-title">
+        <div class="session-hero-body">
+          <div class="session-hero-text">
+            <div class="session-hero-eyebrow">
+              <span class="session-hero-live"><span class="dot" aria-hidden="true"></span><span id="hero-live">@L["SR.HeroLive"]</span></span>
+              <span class="session-hero-sep" aria-hidden="true">·</span>
+              <span id="hero-mode"></span>
+            </div>
+            <h1 class="session-hero-title" id="session-title">@L["SessionRoom.FocusSession"]</h1>
+            <div class="meta session-hero-meta" id="session-meta"></div>
+          </div>
+          <div class="session-hero-aside">
+            <div class="session-hero-phase">
+              <span class="session-hero-phase-label">@L["SR.HeroPhaseLabel"]</span>
+              <strong class="session-hero-phase-value" id="hero-phase">@L["SessionRoom.Focus"]</strong>
+              <span class="session-hero-phase-sub" id="hero-phase-sub"></span>
+            </div>
+            <div class="session-hero-people">
+              <div class="session-hero-avatars" id="hero-avatars"></div>
+              <span class="session-hero-count" id="hero-count"></span>
+            </div>
+            <button class="btn btn-sm session-hero-btn" type="button" id="chat-toggle" aria-expanded="true">@L["SessionRoom.HideChat"]</button>
+          </div>
         </div>
-        <div class="row row-wrap">
-          <button class="btn btn-sm" type="button" id="chat-toggle" aria-expanded="true">@L["SessionRoom.HideChat"]</button>
-        </div>
-      </div>
+        <div class="session-hero-progress" aria-hidden="true"><span id="hero-progress"></span></div>
+      </section>
 
       <div class="session-room-grid">
         <div class="session-main">
           <section class="timer-card" aria-labelledby="timer-value">
-            <div class="timer-phase" id="timer-phase">@L["SessionRoom.Focus"]</div>
-            <div class="timer-ring"><h2 class="timer-value" id="timer-value" aria-live="polite">25:00</h2></div>
-            <p class="timer-sub" id="timer-sub">@L["SessionRoom.Pomodoro"]</p>
+            <div class="timer-phase is-empty" id="timer-phase"></div>
+            <div class="timer-ring">
+              <svg class="timer-progress-ring" viewBox="0 0 100 100" aria-hidden="true">
+                <circle class="timer-progress-track" cx="50" cy="50" r="46"></circle>
+                <circle class="timer-progress-arc" cx="50" cy="50" r="46"></circle>
+              </svg>
+              <h2 class="timer-value" id="timer-value" aria-live="polite">25:00</h2>
+            </div>
+            <p class="timer-sub" id="timer-sub"></p>
             <div class="phase-banner" id="phase-banner" hidden></div>
             <div class="timer-actions" id="host-controls">
               <button class="btn" type="button" id="timer-toggle" hidden>@L["SessionRoom.Pause"]</button>

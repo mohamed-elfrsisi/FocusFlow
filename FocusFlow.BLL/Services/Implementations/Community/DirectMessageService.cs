@@ -56,11 +56,9 @@ public class DirectMessageService : IDirectMessageService
 
     public async Task<IReadOnlyList<DirectMessageDto>> GetMessagesAsync(string userId, string peerId, int? beforeId, int limit, CancellationToken cancellationToken = default)
     {
-        if (await IsBlockedAsync(userId, peerId, cancellationToken))
-        {
-            throw new ForbiddenException("You cannot view messages from this user.", "dm_blocked");
-        }
-
+        // A block stops new writes, it does not erase the thread. Both sides already received
+        // these messages, so the history stays readable and the DM view can show the block state
+        // (and the Unblock button) inside the conversation instead of dropping the user back to the list.
         var conversation = await _uow.DirectMessages.GetConversationAsync(userId, peerId, cancellationToken);
         if (conversation is null)
         {
@@ -250,6 +248,15 @@ public class DirectMessageService : IDirectMessageService
     {
         var rows = await _uow.UserBlocks.FindAsync(b => b.UserId == userId, cancellationToken);
         return rows.Select(b => b.BlockedUserId).ToList();
+    }
+
+    public async Task<DirectMessageBlockStateDto> GetBlockStateAsync(string userId, string peerId, CancellationToken cancellationToken = default)
+    {
+        var blockedByMe = await _uow.UserBlocks.AnyAsync(
+            b => b.UserId == userId && b.BlockedUserId == peerId, cancellationToken);
+        var blockedMe = await _uow.UserBlocks.AnyAsync(
+            b => b.UserId == peerId && b.BlockedUserId == userId, cancellationToken);
+        return new DirectMessageBlockStateDto(blockedByMe, blockedMe);
     }
 
     public async Task BlockUserAsync(string userId, string peerId, CancellationToken cancellationToken = default)

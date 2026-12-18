@@ -12,6 +12,9 @@ public interface ISessionService
     Task<SessionTaskDto> AddTaskAsync(string userId, int sessionId, AddSessionTaskRequest request, CancellationToken cancellationToken = default);
     Task<SessionTaskDto> CheckTaskAsync(string userId, int sessionId, int taskId, CheckSessionTaskRequest request, CancellationToken cancellationToken = default);
     Task RemoveTaskAsync(string userId, int sessionId, int taskId, CancellationToken cancellationToken = default);
+    Task<SessionTaskDto> AssignTaskToParticipantAsync(string userId, int sessionId, AssignSessionTaskRequest request, CancellationToken cancellationToken = default);
+    Task<SessionTaskDto?> RespondToAssignedTaskAsync(string userId, int sessionId, int taskId, RespondSessionTaskRequest request, CancellationToken cancellationToken = default);
+    Task<SessionTaskDto> SetAssignedTaskPriorityAsync(string userId, int sessionId, int taskId, SetSessionTaskPriorityRequest request, CancellationToken cancellationToken = default);
     Task<ActiveSessionDto?> GetActiveSessionAsync(string userId, CancellationToken cancellationToken = default);
     Task AdvanceActiveTimersAsync(CancellationToken cancellationToken = default);
     Task<IReadOnlyList<TeamTaskDto>> GetSharedTasksAsync(string userId, int sessionId, CancellationToken cancellationToken = default);

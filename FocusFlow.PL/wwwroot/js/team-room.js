@@ -27,6 +27,11 @@
   const sharedForm = document.getElementById("shared-task-form");
   const sharedTitle = document.getElementById("shared-title");
   const sharedPriority = document.getElementById("shared-priority");
+  const assignForm = document.getElementById("assign-task-form");
+  const assignTitle = document.getElementById("assign-title");
+  const assignMember = document.getElementById("assign-member");
+  const assignPriority = document.getElementById("assign-priority");
+  const assignHint = document.getElementById("assign-hint");
 
   let room = null;
   let requests = [];
@@ -34,6 +39,11 @@
   let hub = null;
   const openCommunity = document.getElementById("open-community");
   if (openCommunity) openCommunity.href = "/teams?teamId=" + teamId;
+
+  /** Pomodoro / Normal as a localized label. */
+  function modeLabel(mode) {
+    return String(mode) === "Normal" ? T("TR.ModeNormal") : T("TR.ModePomodoro");
+  }
 
   function currentUser() {
     return Api.getUser() || {};
@@ -47,9 +57,9 @@
   function renderHeader() {
     nameEl.textContent = room.teamName;
     UI.clear(metaEl);
-    metaEl.appendChild(UI.el("span", { class: "chip", text: T("TR.ModeChip", room.studyMode) }));
+    metaEl.appendChild(UI.el("span", { class: "chip", text: T("TR.ModeChip", modeLabel(room.studyMode)) }));
     metaEl.appendChild(UI.el("span", { class: "chip", text: T("TR.AccessChip", room.accessMode) }));
-    metaEl.appendChild(UI.el("span", { class: "badge " + (room.role === "Owner" ? "badge-primary" : ""), text: room.role === "Owner" ? T("TR.Owner") : room.role }));
+    metaEl.appendChild(UI.el("span", { class: "badge " + (room.role === "Owner" ? "badge-primary" : ""), text: room.role === "Owner" ? T("TR.Owner") : T("TR.Member") }));
     metaEl.appendChild(UI.el("span", { class: "small muted", text: room.memberCount === 1 ? T("Teams.MemberOne") : T("Teams.MemberWord", room.memberCount) }));
     document.title = room.teamName + " — Focus Flow";
 
@@ -60,7 +70,7 @@
       activeBanner.hidden = false;
       UI.clear(activeBanner);
       activeBanner.append(
-        UI.el("span", { text: room.activeSession.startedByName + " started a " + room.activeSession.timerMode.toLowerCase() + " session." }),
+        UI.el("span", { text: T("TR.SessionStartedBanner", room.activeSession.startedByName, modeLabel(room.activeSession.timerMode)) }),
         (() => {
           const link = UI.el("a", { class: "btn btn-sm btn-primary", href: "/session-room?sessionId=" + room.activeSession.sessionId, text: T("TR.EnterSession") });
           return link;
@@ -79,7 +89,7 @@
     room.members.forEach((member) => {
       const name = UI.el("div", { class: "member-name" }, [
         UI.el("span", { text: member.name }),
-        isYou(member.userId) ? UI.el("span", { class: "you-tag", text: "you" }) : null,
+        isYou(member.userId) ? UI.el("span", { class: "you-tag", text: T("Dm.You") }) : null,
         member.role === "Owner" ? UI.el("span", { class: "badge badge-primary", text: T("TR.Owner") }) : null
       ]);
       membersEl.appendChild(UI.el("div", { class: "member-row" }, [
@@ -87,7 +97,7 @@
         UI.rankBadge(member.rank),
         UI.el("div", { class: "member-main" }, [
           name,
-          UI.el("div", { class: "member-sub", text: member.totalCompleted + (member.totalCompleted === 1 ? " task completed" : " tasks completed") })
+          UI.el("div", { class: "member-sub", text: member.totalCompleted === 1 ? T("TR.TasksDoneOne") : T("TR.TasksDoneMany", member.totalCompleted) })
         ]),
         UI.el("div", { class: "member-total", text: String(member.totalCompleted) })
       ]));
@@ -142,7 +152,7 @@
           room.accessMode = mode;
           renderHeader();
           renderOwnerPanel();
-          UI.toast(T("TR.AccessSetTo", mode), "success");
+          UI.toast(T("TR.AccessSetTo", T(mode === "Open" ? "TR.Open" : "TR.Closed")), "success");
         } catch (error) {
           UI.toast(error.message, "error");
         }
@@ -191,6 +201,73 @@
     }
   }
 
+  function priorityOptions(selected) {
+    return ["High", "Medium", "Low"].map((value) =>
+      UI.el("option", { value, text: T("Common.Priority." + value), selected: value === selected })
+    );
+  }
+
+  async function respondToTask(task, action, button) {
+    UI.setLoading(button, true, "…");
+    try {
+      await Api.post("/teams/" + teamId + "/tasks/" + task.teamTaskId + "/respond", { action });
+      UI.toast(T("TR.ResponseSaved"), "success");
+      await loadSharedTasks(false);
+    } catch (error) {
+      UI.toast(error.message, "error");
+      UI.setLoading(button, false);
+    }
+  }
+
+  /** Who the task belongs to, and the member's answer on it. */
+  function assignmentMeta(task) {
+    if (!task.assignmentStatus) return null;
+    const mine = isYou(task.assignedToUserId);
+    const who = mine ? T("TR.ForYou") : (task.assignedToName || T("Teams.Member"));
+    const label = task.assignmentStatus === "Pending"
+      ? T("TR.AssignmentPending", who)
+      : (task.assignmentStatus === "Accepted" ? T("TR.AssignmentAccepted", who) : T("TR.AssignmentRejected", who));
+    const meta = UI.el("div", { class: "mini-task-meta" });
+    meta.appendChild(UI.el("span", { class: "assign-chip " + String(task.assignmentStatus).toLowerCase(), text: label }));
+    if (task.ownerPriority && task.ownerPriority !== task.priority) {
+      meta.appendChild(UI.el("span", { class: "assign-chip owner", text: T("TR.OwnerPriority", T("Common.Priority." + task.ownerPriority)) }));
+    }
+
+    if (mine && task.assignmentStatus === "Pending") {
+      const accept = UI.el("button", { class: "btn btn-primary btn-sm", type: "button", text: T("TR.Accept") });
+      accept.addEventListener("click", (event) => {
+        event.preventDefault();
+        respondToTask(task, "accept", accept);
+      });
+      const reject = UI.el("button", { class: "btn btn-ghost btn-sm", type: "button", text: T("TR.Reject") });
+      reject.addEventListener("click", (event) => {
+        event.preventDefault();
+        respondToTask(task, "reject", reject);
+      });
+      meta.appendChild(UI.el("span", { class: "assign-actions" }, [accept, reject]));
+    }
+
+    if (mine && task.assignmentStatus === "Accepted") {
+      const select = UI.el("select", { class: "select assign-priority", "aria-label": T("TR.MyPriority"), title: T("TR.MyPriority") },
+        priorityOptions(task.memberPriority || task.priority));
+      select.addEventListener("click", (event) => event.preventDefault());
+      select.addEventListener("change", async () => {
+        select.disabled = true;
+        try {
+          await Api.patch("/teams/" + teamId + "/tasks/" + task.teamTaskId + "/my-priority", { priority: select.value });
+          UI.toast(T("TR.PrioritySaved"), "success");
+          await loadSharedTasks(false);
+        } catch (error) {
+          UI.toast(error.message, "error");
+          select.disabled = false;
+        }
+      });
+      meta.appendChild(select);
+    }
+
+    return meta;
+  }
+
   function renderSharedTasks() {
     UI.clear(sharedTasksEl);
     const tasks = sharedTasks || [];
@@ -203,9 +280,13 @@
     ["High", "Medium", "Low"].forEach((priority) => {
       const items = groups[priority];
       if (!items.length) return;
-      sharedTasksEl.appendChild(UI.el("div", { class: "mini-priority " + priority.toLowerCase(), text: priority + " (" + items.length + ")" }));
+      sharedTasksEl.appendChild(UI.el("div", { class: "mini-priority " + priority.toLowerCase(), text: T("Common.Priority." + priority) + " (" + items.length + ")" }));
       items.forEach((task) => {
+        const meta = assignmentMeta(task);
         const checkbox = UI.el("input", { type: "checkbox", checked: task.isDone, "aria-label": T("Dash.MarkDone", task.title) });
+        if (task.assignmentStatus === "Pending" && isYou(task.assignedToUserId)) {
+          checkbox.disabled = true;
+        }
         checkbox.addEventListener("change", async () => {
           checkbox.disabled = true;
           try {
@@ -222,34 +303,102 @@
         edit.addEventListener("click", () => editSharedTask(task));
         const remove = UI.el("button", { class: "btn btn-ghost btn-sm", type: "button", text: "×", "aria-label": T("Tasks.DeleteAria", task.title) });
         remove.addEventListener("click", () => deleteSharedTask(task));
-        sharedTasksEl.appendChild(UI.el("label", { class: "mini-task" + (task.isDone ? " done" : "") }, [
-          checkbox,
-          UI.el("span", { text: task.title }),
-          UI.el("span", { class: "task-actions", style: "margin-left:auto" }, [edit, remove])
-        ]));
+        const actions = [edit];
+        if (room && room.isOwner) {
+          const assign = UI.el("button", { class: "btn btn-ghost btn-sm", type: "button", text: T("TR.AssignAction"), "aria-label": T("TR.AssignTask") });
+          assign.addEventListener("click", () => assignExistingTask(task));
+          actions.push(assign);
+        }
+        actions.push(remove);
+
+        const row = UI.el(meta ? "div" : "label", { class: "mini-task" + (task.isDone ? " done" : "") + (meta ? " assigned" : "") });
+        const head = meta ? UI.el("label", { class: "mini-task-main" }) : row;
+        head.appendChild(checkbox);
+        head.appendChild(UI.el("span", { text: task.title }));
+        head.appendChild(UI.el("span", { class: "task-actions", style: "margin-left:auto" }, actions));
+        if (meta) {
+          row.appendChild(head);
+          row.appendChild(meta);
+        }
+        sharedTasksEl.appendChild(row);
       });
+    });
+  }
+
+  /** Owner hands an existing shared task to a member. */
+  function assignExistingTask(task) {
+    const member = UI.el("select", { class: "select" }, (room.members || []).map((m) =>
+      UI.el("option", { value: m.userId, text: m.name, selected: m.userId === task.assignedToUserId })
+    ));
+    const priority = UI.el("select", { class: "select" }, priorityOptions(task.ownerPriority || task.priority));
+    UI.modal({
+      title: T("TR.AssignTask"),
+      body: UI.el("form", null, [UI.field(T("TR.AssignTo"), member), UI.field(T("TeamRoom.Priority"), priority)]),
+      actions: [
+        { label: T("Common.Cancel"), className: "btn-ghost" },
+        {
+          label: T("TR.AssignAction"),
+          className: "btn-primary",
+          onClick: async ({ button }) => {
+            if (!member.value) {
+              UI.showFieldError(member, T("TR.ChooseMember"));
+              return false;
+            }
+            UI.setLoading(button, true, T("Common.Saving"));
+            try {
+              await Api.post("/teams/" + teamId + "/tasks/assign", {
+                teamTaskId: task.teamTaskId,
+                assigneeUserId: member.value,
+                priority: priority.value
+              });
+              await loadSharedTasks(false);
+              UI.toast(T("TR.AssignedOk", member.options[member.selectedIndex].text), "success");
+            } catch (error) {
+              UI.toast(error.message, "error");
+              UI.setLoading(button, false);
+              return false;
+            }
+          }
+        }
+      ]
+    });
+  }
+
+  /** Owner-only composer that creates a task already assigned to a member. */
+  function renderAssignForm() {
+    if (!assignForm) return;
+    const owner = !!(room && room.isOwner);
+    assignForm.hidden = !owner;
+    if (assignHint) assignHint.hidden = !owner;
+    if (!owner) return;
+    const previous = assignMember.value;
+    UI.clear(assignMember);
+    (room.members || []).forEach((member) => {
+      assignMember.appendChild(UI.el("option", {
+        value: member.userId,
+        text: isYou(member.userId) ? member.name + " (" + T("Dm.You") + ")" : member.name,
+        selected: member.userId === previous
+      }));
     });
   }
 
   function editSharedTask(task) {
     const title = UI.el("input", { class: "input", type: "text", value: task.title, maxlength: "200" });
-    const priority = UI.el("select", { class: "select" }, ["High", "Medium", "Low"].map((value) =>
-      UI.el("option", { value, text: value, selected: value === task.priority })
-    ));
+    const priority = UI.el("select", { class: "select" }, priorityOptions(task.priority));
     UI.modal({
       title: T("TR.EditShared"),
-      body: UI.el("form", null, [UI.field("Title", title), UI.field("Priority", priority)]),
+      body: UI.el("form", null, [UI.field(T("Tasks.TitleLabel"), title), UI.field(T("Tasks.Priority"), priority)]),
       actions: [
-        { label: "Cancel", className: "btn-ghost" },
+        { label: T("Common.Cancel"), className: "btn-ghost" },
         {
-          label: "Save",
+          label: T("Common.Save"),
           className: "btn-primary",
           onClick: async ({ button }) => {
             if (!title.value.trim()) {
               UI.showFieldError(title, T("Tasks.EnterTitle"));
               return false;
             }
-            UI.setLoading(button, true, "Saving…");
+            UI.setLoading(button, true, T("Common.Saving"));
             try {
               await Api.patch("/teams/" + teamId + "/tasks/" + task.teamTaskId, {
                 title: title.value.trim(),
@@ -270,9 +419,9 @@
 
   async function deleteSharedTask(task) {
     const ok = await UI.confirmDialog({
-      title: "Delete shared task?",
-      message: "“" + task.title + "” will be removed for everyone in the team.",
-      confirmLabel: "Delete task"
+      title: T("TR.DeleteSharedTitle"),
+      message: T("TR.DeleteSharedConfirm", task.title),
+      confirmLabel: T("Common.Delete")
     });
     if (!ok) return;
     try {
@@ -332,6 +481,7 @@
       renderHeader();
       renderMembers();
       renderOwnerPanel();
+      renderAssignForm();
       await Promise.all([loadRequests(), loadSharedTasks()]);
       if (hub && hub.state === signalR.HubConnectionState.Connected) {
         hub.invoke("JoinTeam", teamId).catch(() => {});
@@ -354,6 +504,11 @@
     hub.on("MemberLeft", () => loadRoom(false));
     hub.on("LeaderboardUpdated", () => loadRoom(false));
     hub.on("JoinRequestReceived", () => loadRequests());
+    hub.on("SharedBoxChanged", (tasks) => {
+      if (!Array.isArray(tasks)) return;
+      sharedTasks = tasks;
+      renderSharedTasks();
+    });
     hub.on("SessionStarted", (payload) => {
       if (payload && Number(payload.teamId) === teamId) loadRoom(false);
     });
@@ -379,7 +534,7 @@
   sharedForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!sharedTitle.value.trim()) {
-      UI.showFieldError(sharedTitle, "Enter a task title.");
+      UI.showFieldError(sharedTitle, T("Tasks.EnterTitle"));
       return;
     }
     const button = sharedForm.querySelector("button[type=submit]");
@@ -397,6 +552,38 @@
       UI.setLoading(button, false);
     }
   });
+
+  if (assignForm) {
+    assignForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const title = assignTitle.value.trim();
+      if (!title) {
+        UI.showFieldError(assignTitle, T("Tasks.EnterTitle"));
+        return;
+      }
+      if (!assignMember.value) {
+        UI.showFieldError(assignMember, T("TR.ChooseMember"));
+        return;
+      }
+      const button = assignForm.querySelector("button[type=submit]");
+      UI.setLoading(button, true, T("Common.Saving"));
+      try {
+        await Api.post("/teams/" + teamId + "/tasks/assign", {
+          assigneeUserId: assignMember.value,
+          title,
+          priority: assignPriority.value
+        });
+        assignTitle.value = "";
+        UI.clearFieldErrors(assignForm);
+        await loadSharedTasks(false);
+        UI.toast(T("TR.AssignedOk", assignMember.options[assignMember.selectedIndex].text), "success");
+      } catch (error) {
+        UI.toast(error.message, "error");
+      } finally {
+        UI.setLoading(button, false);
+      }
+    });
+  }
 
   startSession.addEventListener("click", async () => {
     startSession.disabled = true;

@@ -13,6 +13,10 @@
   var gsap = window.gsap;
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var page = document.body.dataset.page || "login";
+  // Text direction, read once: Bemo's bubble leans away from the reading direction.
+  var docLang = ((window.FocusFlowI18n && window.FocusFlowI18n.getLang && window.FocusFlowI18n.getLang()) ||
+    document.documentElement.getAttribute("lang") || "en").toLowerCase();
+  var lang = docLang.indexOf("ar") === 0 ? "ar" : "en";
   var $ = function (id) { return document.getElementById(id); };
 
   /* ------------------------------------------------------------------ */
@@ -193,23 +197,33 @@
 
   /* ----- arms ----- */
   var covering = false;
+  // One place decides whether the eyes are on screen. Every call cancels the previous
+  // tween, so a delayed hide can never land after a newer show (that left Bemo blind).
+  function eyes(on, delay) {
+    gsap.killTweensOf(els.eyes);
+    gsap.to(els.eyes, { autoAlpha: on ? 1 : 0, duration: dur(on ? 0.1 : 0.15), delay: dur(delay || 0) });
+  }
   function cover(on, peek) {
-    if (covering === on && !peek) return;
+    if (covering === on && !peek) {
+      // A click can leave the eyes hidden while `covering` is already false; heal that.
+      if (!on) eyes(true);
+      return;
+    }
     covering = on;
     if (on) {
       setFace("open");
       gsap.to(els.armL, { x: 40, y: -44, rotation: 0, duration: dur(0.3), ease: "back.out(1.6)" });
       gsap.to(els.armR, { x: -40, y: -44, rotation: 0, duration: dur(0.3), ease: "back.out(1.6)" });
-      gsap.to(els.eyes, { autoAlpha: 0, duration: dur(0.15), delay: 0.12 });
+      eyes(false, 0.12);
     } else {
-      gsap.to(els.eyes, { autoAlpha: 1, duration: dur(0.1) });
+      eyes(true);
       gsap.to(els.armL, { x: 0, y: 0, rotation: 14, duration: dur(0.3), ease: "power2.out" });
       gsap.to(els.armR, { x: 0, y: 0, rotation: -14, duration: dur(0.3), ease: "power2.out" });
     }
   }
   function peekOnce() {
     // lift one arm a little so one eye peeks out
-    gsap.to(els.eyes, { autoAlpha: 1, duration: dur(0.1) });
+    eyes(true);
     gsap.to(els.armR, { x: -22, y: -26, rotation: -30, duration: dur(0.25), ease: "power2.out" });
   }
   function wave() {
@@ -387,6 +401,17 @@
       say(M.submit, { force: true });
     });
   }
+
+  // A click anywhere that does not land on a masked password field brings his eyes back.
+  // Focus can move to a button or to nothing at all, and then no blur handler ran.
+  document.addEventListener("pointerdown", function () {
+    setTimeout(function () {
+      var active = document.activeElement;
+      var masked = active && active.tagName === "INPUT" && inputs.indexOf(active) > -1 &&
+        (isPassword(active) || isConfirm(active)) && active.type === "password";
+      if (!masked) cover(false);
+    }, 0);
+  }, true);
 
   bemoEl.addEventListener("click", function () {
     wakeUp();

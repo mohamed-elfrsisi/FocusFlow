@@ -43,6 +43,10 @@ public class FriendsController : ControllerBase
         return NoContent();
     }
 
+    [HttpGet("search")]
+    public async Task<IActionResult> Search([FromQuery] string? q, CancellationToken cancellationToken)
+        => Ok(await _friends.SearchAsync(User.GetUserId(), q, cancellationToken));
+
     [HttpGet("nickname")]
     public async Task<IActionResult> GetNickname(CancellationToken cancellationToken)
         => Ok(await _nicknames.GetOrCreateAsync(User.GetUserId(), cancellationToken));

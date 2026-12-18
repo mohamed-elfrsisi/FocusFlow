@@ -390,3 +390,151 @@
   .goal-pill{flex:1 1 100%}
   .dx-kpis{grid-template-columns:1fr 1fr}
 }
+
+/* ------------------------------------------------------------ session hero */
+.session-hero{position:relative;overflow:hidden;border-radius:20px;padding:22px 24px;margin-bottom:18px;color:#fff;
+  background:linear-gradient(135deg,var(--c-primary-dark) 0%,var(--c-primary) 55%,var(--ff-violet,#7C3AED) 100%);
+  box-shadow:0 18px 40px rgba(74,21,75,.26)}
+.session-hero-glow{position:absolute;inset-inline-end:-70px;top:-110px;width:280px;height:280px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.22),transparent 66%);pointer-events:none}
+.session-hero-body{position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.session-hero-text{flex:1 1 300px;min-width:0}
+.session-hero-eyebrow{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:rgba(255,255,255,.78)}
+.session-hero-live{display:inline-flex;align-items:center;gap:6px}
+.session-hero-live .dot{width:7px;height:7px;border-radius:50%;background:#7CF2B0;box-shadow:0 0 0 3px rgba(124,242,176,.22)}
+.session-hero.ended .session-hero-live .dot{background:#FFC2D4;box-shadow:0 0 0 3px rgba(255,194,212,.2)}
+.session-hero-sep{opacity:.5}
+.session-hero-title{font-size:26px;line-height:1.22;letter-spacing:-.02em;margin:6px 0 10px;color:#fff;overflow-wrap:anywhere}
+.session-hero-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:rgba(255,255,255,.82)}
+.session-hero-meta .chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.16);color:#fff}
+.session-hero-aside{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.session-hero-phase{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 16px;min-width:132px}
+.session-hero-phase-label{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.68)}
+.session-hero-phase-value{display:block;font-size:18px;font-weight:750;line-height:1.3;margin-top:2px}
+.session-hero-phase-sub{display:block;font-size:11.5px;line-height:1.4;color:rgba(255,255,255,.75);margin-top:2px;max-width:170px}
+.session-hero-people{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.session-hero-avatars{display:flex;align-items:center;gap:5px}
+.session-hero-avatars .avatar{width:28px;height:28px;font-size:11px;letter-spacing:.02em;
+  border:2px solid rgba(255,255,255,.55);background:rgba(255,255,255,.24);color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.16)}
+.session-hero-more{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;
+  border:2px solid rgba(255,255,255,.55);background:rgba(74,21,75,.55);font-size:11px;font-weight:700;color:#fff}
+.session-hero-count{font-size:12px;color:rgba(255,255,255,.8)}
+.session-hero-btn{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);color:#fff}
+.session-hero-btn:hover{background:rgba(255,255,255,.26);border-color:rgba(255,255,255,.4);color:#fff}
+.session-hero-progress{position:absolute;inset-inline:0;bottom:0;height:3px;background:rgba(255,255,255,.16)}
+.session-hero-progress span{display:block;width:0;height:100%;background:#7CF2B0;transition:width .4s linear}
+body.user-dark .session-hero{box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.avatar-xs{width:26px;height:26px;font-size:11px}
+
+/* --------------------------------------------------------- task assignment */
+.mini-task.assigned{display:block;cursor:default}
+.mini-task.assigned .mini-task-main{display:flex;align-items:flex-start;gap:9px;cursor:pointer}
+.mini-task.assigned .mini-task-main input{width:16px;height:16px;margin-top:1px;accent-color:var(--c-primary);flex:none;cursor:pointer}
+.mini-task.assigned .mini-task-main > span{flex:1;min-width:0;line-height:1.45;word-break:break-word}
+.mini-task-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px;padding-inline-start:25px}
+.assign-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.01em;white-space:nowrap}
+.assign-chip.pending{background:var(--c-medium-soft);color:#8A5B00}
+.assign-chip.accepted{background:var(--c-low-soft);color:#1E6B45}
+.assign-chip.rejected{background:var(--c-high-soft);color:#B0262B}
+.assign-chip.owner{background:var(--c-primary-soft);color:var(--c-primary-dark)}
+.assign-actions{display:inline-flex;align-items:center;gap:6px}
+.assign-actions .btn{padding:3px 10px;font-size:12px;opacity:1}
+.mini-task .assign-actions .btn{opacity:1}
+.assign-priority{width:auto;min-width:92px;max-width:112px;padding:3px 8px;font-size:12px;height:auto}
+.assign-form{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:0}
+.assign-form .input{flex:1 1 100%;min-width:0;width:100%}
+.assign-form .select{flex:0 0 auto;width:auto;min-width:92px}
+.assign-form .btn{flex:0 0 auto}
+.participant-assign{margin-top:10px;padding-top:10px;border-top:1px dashed var(--c-border)}
+.assign-task-form{margin-top:0;border-top:1px dashed var(--c-border)}
+.assign-hint{margin:6px 0 0;font-size:12px}
+body.user-dark .assign-chip.pending{background:#3A2E12;color:#F5C661}
+body.user-dark .assign-chip.accepted{background:#16321F;color:#7CF2B0}
+body.user-dark .assign-chip.rejected{background:#3A1A1C;color:#FF9EA6}
+body.user-dark .assign-chip.owner{background:#3A2240;color:#E4B8EA}
+body.user-dark .mini-task.assigned{background:rgba(255,255,255,.03)}
+
+@media(max-width:760px){
+  .session-hero{padding:18px 16px;border-radius:16px}
+  .session-hero-title{font-size:21px;margin:4px 0 8px}
+  .session-hero-body{gap:14px}
+  .session-hero-aside{width:100%;justify-content:space-between;gap:10px}
+  .session-hero-phase{flex:1 1 auto;min-width:0;padding:9px 12px}
+  .session-hero-phase-sub{max-width:none}
+  .session-hero-people{align-items:flex-start}
+  .session-hero-btn{flex:0 0 auto}
+  .mini-task-meta{padding-inline-start:0}
+  .assign-form .input{flex:1 1 100%}
+}
+
+/* --------------------------------------------------- friends people search */
+.cm-search{position:relative;margin:0 0 12px}
+.cm-search-field{display:flex;align-items:center;gap:8px;background:var(--c-surface);border:1px solid var(--c-border);border-radius:12px;padding:5px 10px;transition:border-color .15s,box-shadow .15s}
+.cm-search-field:focus-within{border-color:var(--c-primary);box-shadow:0 0 0 3px var(--c-primary-soft)}
+.cm-search-icon{flex:none;font-size:14px;line-height:1;opacity:.65}
+.cm-search .cm-search-input{flex:1;min-width:0;width:auto;border:0;background:transparent;padding:7px 2px;font-size:14px;color:var(--c-text);outline:none;box-shadow:none;appearance:none}
+.cm-search .cm-search-input::-webkit-search-cancel-button{display:none}
+.cm-search .cm-search-input::placeholder{color:var(--c-text-muted)}
+.cm-search-clear{flex:none;border:0;background:transparent;color:var(--c-text-muted);font-size:18px;line-height:1;padding:2px 6px;border-radius:8px;cursor:pointer}
+.cm-search-clear:hover{background:var(--c-primary-soft);color:var(--c-primary-dark)}
+.cm-search-panel{position:absolute;inset-inline:0;top:calc(100% + 6px);z-index:40;background:var(--c-surface);border:1px solid var(--c-border);border-radius:14px;box-shadow:var(--shadow-lg);padding:6px;max-height:340px;overflow:auto}
+.cm-search-group{padding:8px 10px 4px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c-text-muted)}
+.cm-search-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;cursor:pointer}
+.cm-search-row:hover,.cm-search-row.active{background:var(--c-primary-soft)}
+.cm-search-row:focus-visible{outline:2px solid var(--c-primary);outline-offset:-2px}
+.cm-search-text{flex:1;min-width:0}
+.cm-search-name{font-size:14px;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cm-search-row .btn{flex:none}
+.cm-search-state{flex:none;font-size:12px;font-weight:700;color:var(--c-text-muted);white-space:nowrap}
+.cm-search-note{display:flex;align-items:center;gap:8px;margin:0;padding:10px 12px;font-size:13px;color:var(--c-text-muted)}
+.cm-search-empty{padding:0 12px 10px}
+body.user-dark .cm-search-panel{box-shadow:0 18px 40px rgba(0,0,0,.55)}
+body.user-dark .cm-search-row:hover,body.user-dark .cm-search-row.active{background:rgba(124,58,237,.18)}
+@media(max-width:640px){
+  .cm-search-panel{max-height:260px}
+  .cm-search-name{font-size:13.5px}
+  .cm-search-row{padding:7px 8px}
+}
+
+/* =====================================================================
+   Team room: the right details pane
+   ===================================================================== */
+
+/* The pane is narrow, so its composer gives the field a full row of its own.
+   Left in a single flex line the field's basis is 0 and its automatic minimum
+   width is ignored by the shrink, so it collapses to a sliver beside the emoji,
+   attach, mic and send buttons. */
+.cm-right .cm-composer{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 10px 12px}
+.cm-right .cm-composer .cm-input{order:-1;flex:1 0 100%;min-width:0;width:100%;max-height:110px}
+.cm-right .cm-composer .cm-send{margin-inline-start:auto}
+.cm-right .cm-composer .cm-composer-btn,
+.cm-right .cm-composer .chat-attach-btn{flex:none}
+
+/* Tabs keep their label and count on one line, and tighten when the pane is
+   narrow so "Members 2" does not break into two rows. */
+.cm-right .cm-right-tabs{overflow:hidden}
+.cm-right .cm-right-tab{white-space:nowrap}
+.cm-right.ff-pane-tight .cm-right-tab{padding:10px 2px;font-size:12.5px}
+.cm-right.ff-pane-tight .cm-right-tab .badge{margin-inline-start:3px;padding:0 5px;font-size:10px}
+
+/* A long thread title shortens instead of pushing Archive off the pane. */
+.cm-right .cm-thread-head{gap:6px}
+.cm-right .cm-thread-head>strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cm-right .cm-thread-head>span{display:flex;align-items:center;gap:2px;flex:none}
+
+/* User-set width. Below 1101px the pane is a fixed-width overlay with its own
+   rules, so the variable and the grip only apply to the three-column shell. */
+@media (min-width:1101px){
+  #cm-shell{grid-template-columns:var(--ff-side-w) minmax(0,1fr) var(--ff-right-w,308px)}
+  #cm-right{position:relative}
+  .ff-right-grip{position:absolute;inset-block:0;inset-inline-start:-4px;width:9px;z-index:6;padding:0;border:0;background:transparent;cursor:col-resize;touch-action:none}
+  .ff-right-grip::after{content:"";position:absolute;inset-block:0;inset-inline-start:3px;width:2px;background:transparent;transition:background .12s ease}
+  .ff-right-grip:hover::after,
+  .ff-right-grip:focus-visible::after,
+  .ff-right-grip.dragging::after{background:var(--c-primary)}
+  .ff-right-grip:focus-visible{outline:none}
+  body.ff-right-dragging{cursor:col-resize}
+  body.ff-right-dragging *{user-select:none!important}
+}
+@media (max-width:1100px){.ff-right-grip{display:none}}

@@ -558,6 +558,144 @@
     $("ws-dms-head").querySelector(".ff-caret").classList.toggle("closed", body.hidden);
   });
 
+  /* ------------------------------------------------------ right pane width */
+  // The details pane width is the user's, so it is remembered per user id and
+  // survives a reload. Drag the grip on the pane's inner edge, or focus it and
+  // use the arrow keys; a double-click goes back to the default width.
+  const RIGHT_MIN = 260;
+  const RIGHT_MAX = 640;
+  const RIGHT_DEFAULT = 308;
+  const MAIN_MIN = 420;
+  const WIDE_QUERY = "(min-width: 1101px)";
+  let rightPreferred = RIGHT_DEFAULT;
+
+  const isRtl = () => document.documentElement.dir === "rtl";
+  const rightKey = () => "ff_right_w:" + ((C.me() && C.me().userId) || "anon");
+
+  function readRightWidth() {
+    try {
+      const value = Math.round(Number(localStorage.getItem(rightKey())));
+      return value >= RIGHT_MIN && value <= RIGHT_MAX ? value : null;
+    } catch (error) { return null; }
+  }
+
+  function saveRightWidth(width) {
+    try { localStorage.setItem(rightKey(), String(Math.round(width))); } catch (error) { /* storage can be blocked */ }
+  }
+
+  function clampRightWidth(width) {
+    const shell = $("cm-shell");
+    const shellWidth = shell ? shell.getBoundingClientRect().width : 0;
+    if (!shellWidth) return Math.round(width);
+    const left = parseFloat(getComputedStyle(shell).getPropertyValue("--ff-side-w")) || 264;
+    const ceiling = Math.min(RIGHT_MAX, Math.max(RIGHT_MIN, shellWidth - left - MAIN_MIN));
+    return Math.max(RIGHT_MIN, Math.min(Math.round(width), ceiling));
+  }
+
+  function applyRightWidth(width) {
+    const shell = $("cm-shell");
+    if (shell) shell.style.setProperty("--ff-right-w", clampRightWidth(width) + "px");
+  }
+
+  // The user id is what keys the stored width, so re-read it whenever it
+  // changes: the first paint can happen before the signed-in user is known.
+  let rightKeyUsed = null;
+  function syncRightWidth() {
+    const key = rightKey();
+    if (key !== rightKeyUsed) {
+      rightKeyUsed = key;
+      const stored = readRightWidth();
+      if (stored) rightPreferred = stored;
+    }
+    applyRightWidth(rightPreferred);
+  }
+
+  function mountRightGrip() {
+    const panel = $("cm-right");
+    if (!panel || panel.querySelector(".ff-right-grip")) return;
+    const label = T("Teams.ResizePanel");
+    const grip = UI.el("div", {
+      class: "ff-right-grip", role: "separator", tabindex: "0",
+      "aria-orientation": "vertical", "aria-label": label, title: label
+    });
+    panel.appendChild(grip);
+
+    let dragging = false;
+    let startX = 0;
+    let startWidth = 0;
+    const panelWidth = () => Math.round(panel.getBoundingClientRect().width);
+    const isWide = () => window.matchMedia(WIDE_QUERY).matches;
+
+    const stop = (event) => {
+      if (!dragging) return;
+      dragging = false;
+      grip.classList.remove("dragging");
+      document.body.classList.remove("ff-right-dragging");
+      if (event && event.pointerId !== undefined && grip.hasPointerCapture(event.pointerId)) grip.releasePointerCapture(event.pointerId);
+      rightPreferred = panelWidth();
+      saveRightWidth(rightPreferred);
+    };
+
+    grip.addEventListener("pointerdown", (event) => {
+      if (!isWide() || event.button !== 0) return;
+      dragging = true;
+      startX = event.clientX;
+      startWidth = panelWidth();
+      grip.classList.add("dragging");
+      document.body.classList.add("ff-right-dragging");
+      try { grip.setPointerCapture(event.pointerId); } catch (error) { /* older browsers */ }
+      event.preventDefault();
+    });
+    grip.addEventListener("pointermove", (event) => {
+      if (!dragging) return;
+      applyRightWidth(startWidth + (event.clientX - startX) * (isRtl() ? 1 : -1));
+    });
+    grip.addEventListener("pointerup", stop);
+    grip.addEventListener("pointercancel", stop);
+    grip.addEventListener("dblclick", () => {
+      rightPreferred = RIGHT_DEFAULT;
+      applyRightWidth(rightPreferred);
+      saveRightWidth(rightPreferred);
+    });
+    grip.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      const step = event.shiftKey ? 48 : 16;
+      const grows = (event.key === "ArrowLeft") !== isRtl();
+      rightPreferred = clampRightWidth(panelWidth() + (grows ? step : -step));
+      applyRightWidth(rightPreferred);
+      saveRightWidth(rightPreferred);
+    });
+  }
+
+  function initRightPane() {
+    rightPreferred = readRightWidth() || RIGHT_DEFAULT;
+    syncRightWidth();
+    mountRightGrip();
+    // The tab row tightens when the pane is narrow, so "Members 2" stays on one
+    // line instead of breaking into two.
+    const pane = $("cm-right");
+    if (pane && window.ResizeObserver) {
+      const syncPane = () => pane.classList.toggle("ff-pane-tight", pane.getBoundingClientRect().width < 320);
+      syncPane();
+      new ResizeObserver(syncPane).observe(pane);
+    }
+    // The shell is hidden until the team loads, so follow its real width: this
+    // re-applies the remembered width once it is measurable and keeps it inside
+    // the window when the window itself changes size.
+    const shell = $("cm-shell");
+    if (shell && window.ResizeObserver) {
+      let last = 0;
+      new ResizeObserver((entries) => {
+        const width = Math.round(entries[0].contentRect.width);
+        if (!width || width === last) return;
+        last = width;
+        syncRightWidth();
+      }).observe(shell);
+    }
+  }
+  initRightPane();
+
   // Any failure replaces the loader with an error and a retry button.
   async function safeBoot() {
     try { await boot(); }

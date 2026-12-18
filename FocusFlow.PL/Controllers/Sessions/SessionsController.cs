@@ -55,6 +55,18 @@ public class SessionsController : ControllerBase
     public async Task<IActionResult> CheckTask(int id, int taskId, [FromBody] CheckSessionTaskRequest request, CancellationToken cancellationToken)
         => Ok(await _sessions.CheckTaskAsync(User.GetUserId(), id, taskId, request, cancellationToken));
 
+    [HttpPost("{id:int}/tasks/assign")]
+    public async Task<IActionResult> AssignTask(int id, [FromBody] AssignSessionTaskRequest request, CancellationToken cancellationToken)
+        => StatusCode(StatusCodes.Status201Created, await _sessions.AssignTaskToParticipantAsync(User.GetUserId(), id, request, cancellationToken));
+
+    [HttpPost("{id:int}/tasks/{taskId:int}/respond")]
+    public async Task<IActionResult> RespondToTask(int id, int taskId, [FromBody] RespondSessionTaskRequest request, CancellationToken cancellationToken)
+        => Ok(await _sessions.RespondToAssignedTaskAsync(User.GetUserId(), id, taskId, request, cancellationToken));
+
+    [HttpPatch("{id:int}/tasks/{taskId:int}/my-priority")]
+    public async Task<IActionResult> SetAssignedTaskPriority(int id, int taskId, [FromBody] SetSessionTaskPriorityRequest request, CancellationToken cancellationToken)
+        => Ok(await _sessions.SetAssignedTaskPriorityAsync(User.GetUserId(), id, taskId, request, cancellationToken));
+
     [HttpDelete("{id:int}/tasks/{taskId:int}")]
     public async Task<IActionResult> RemoveTask(int id, int taskId, CancellationToken cancellationToken)
     {

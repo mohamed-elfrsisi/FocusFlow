@@ -1,3 +1,5 @@
+using FocusFlow.BLL.Localization;
+
 namespace FocusFlow.BLL.Services.Implementations.Notifications;
 
 public class NotificationService : INotificationService
@@ -88,6 +90,47 @@ public class NotificationService : INotificationService
             }
 
             await _uow.SaveChangesAsync(cancellationToken);
+        }
+        catch (AppException)
+        {
+            throw;
+        }
+        catch (System.Exception ex)
+        {
+            if (ex.Message.StartsWith(":(", System.StringComparison.Ordinal))
+            {
+                throw;
+            }
+
+            throw new System.Exception($":( {ex.Message}", ex);
+        }
+    }
+
+    /// <summary>
+    /// Tells a member the owner handed him a task, so the assignment reaches him
+    /// even when the team room is not open.
+    /// </summary>
+    public async Task NotifyTaskAssignedAsync(string assigneeId, string assignerName, string teamName, string taskTitle, int teamId,
+        CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            var notification = new Notification
+            {
+                UserId = assigneeId,
+                NotifType = NotificationType.TaskAssigned,
+                Message = CultureText.T(
+                    $"{assignerName} assigned you \"{taskTitle}\" in {teamName}.",
+                    $"أسند لك {assignerName} مهمة \"{taskTitle}\" في {teamName}."),
+                ReferenceId = teamId,
+                IsRead = false,
+                IsEmailed = false,
+                CreatedAt = _clock.UtcNow
+            };
+            notification.Message = notification.Message.Length > 300 ? notification.Message[..300] : notification.Message;
+            await _uow.Notifications.AddAsync(notification, cancellationToken);
+            await _uow.SaveChangesAsync(cancellationToken);
+            await PushAsync(assigneeId, notification, cancellationToken);
         }
         catch (AppException)
         {

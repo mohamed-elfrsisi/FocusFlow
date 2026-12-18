@@ -79,12 +79,18 @@
       host.appendChild(UI.el("div", { class: "ff-side-heading", text: T("Dm.Blocked") }));
       const blockedPeople = allPeople().filter((p) => blockedPeers.has(p.userId));
       blockedPeople.forEach((person) => {
-        const row = UI.el("div", { class: "ff-side-item ff-dm blocked" }, [
+        const row = UI.el("div", { class: "ff-side-item ff-dm blocked", role: "button", tabindex: "0" }, [
           UI.el("span", { class: "ff-side-ico" }, UI.avatarElement({ userId: person.userId, name: person.name, avatarUrl: person.avatarUrl }, "avatar-sm")),
           UI.el("span", { class: "ff-side-label", text: person.name })
         ]);
+        // The conversation stays reachable while blocked, so Unblock is also one click away inside it.
+        const open = () => C.openDm(person.userId, person.name);
+        row.addEventListener("click", open);
+        row.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") { event.preventDefault(); open(); }
+        });
         const unblock = UI.el("button", { type: "button", class: "btn btn-ghost btn-sm", text: T("Dm.Unblock") });
-        unblock.addEventListener("click", () => unblockPeer(person.userId, person.name));
+        unblock.addEventListener("click", (event) => { event.stopPropagation(); unblockPeer(person.userId, person.name); });
         row.appendChild(unblock);
         host.appendChild(row);
       });
@@ -101,6 +107,7 @@
     try {
       await Api.del("/dm/" + encodeURIComponent(peerId) + "/block");
       blockedPeers.delete(peerId);
+      if (active && active.peerId === peerId && active.applyBlockState) active.applyBlockState(false, active.block.byPeer);
       C.renderDms();
       UI.toast(T("Dm.Unblocked", name), "success");
     } catch (error) { C.fail(error); }
@@ -111,7 +118,11 @@
       const [rows, blocked] = await Promise.all([Api.get("/dm"), Api.get("/dm/blocks")]);
       conversations = rows;
       blockedPeers = new Set(blocked);
-      if (active && blockedPeers.has(active.peerId)) active.destroy();
+      // A block never closes the open conversation any more: the DM view keeps the history and
+      // shows the block note, so only its state needs to follow the fresh block list.
+      if (active && active.applyBlockState && blockedPeers.has(active.peerId) !== active.block.byMe) {
+        active.applyBlockState(blockedPeers.has(active.peerId), active.block.byPeer);
+      }
       conversations.forEach((c) => {
         // Do not resurrect a count for the chat that is open right now.
         C.state.dmUnread[c.peerId] = active && active.peerId === c.peerId ? 0 : c.unreadCount;
@@ -180,7 +191,7 @@
       { icon: "✎", label: T("Chat.EditMessage"), hidden: !mine, onSelect: () => beginEdit(message, view) },
       { icon: "🗑", label: T("Chat.DeleteMessage"), danger: true, hidden: !mine, onSelect: () => removeMessage(message) },
       { separator: true, hidden: mine },
-      { icon: "🚫", label: T("Dm.BlockUser"), hidden: mine, onSelect: () => askBlock(peerFor(message), message) },
+      { icon: "🚫", label: T("Dm.BlockUser"), hidden: mine || view.block.byMe, onSelect: () => askBlock(peerFor(message), message) },
       { icon: "🚩", label: T("Report.Title"), hidden: mine, onSelect: () => C.reportMessage("DirectMessage", message.directMessageId) }
     ];
   }
@@ -212,7 +223,7 @@
             try {
               await Api.post("/dm/" + encodeURIComponent(peerId) + "/block", {});
               blockedPeers.add(peerId);
-              if (active && active.peerId === peerId) active.destroy();
+              if (active && active.peerId === peerId && active.applyBlockState) active.applyBlockState(true, active.block.byPeer);
               C.renderDms();
               UI.toast(T("Dm.BlockedToast", name), "success");
             } catch (error) { C.fail(error); UI.setLoading(button, false); return false; }
@@ -225,7 +236,7 @@
             try {
               await Api.post("/dm/" + encodeURIComponent(peerId) + "/block", {});
               blockedPeers.add(peerId);
-              if (active && active.peerId === peerId) active.destroy();
+              if (active && active.peerId === peerId && active.applyBlockState) active.applyBlockState(true, active.block.byPeer);
               C.renderDms();
               UI.setLoading(button, false);
               C.reportMessage("DirectMessage", message.directMessageId);
@@ -295,6 +306,31 @@
     ]);
   }
 
+  /** The Slack-style system line for the blocked state: a lock, a muted sentence, one inline action. */
+  function blockNotice() {
+    const text = UI.el("span", { class: "cm-sys-text" });
+    const action = UI.el("span", { class: "cm-sys-action" });
+    const el = UI.el("div", { class: "cm-sys cm-sys-block", hidden: true, role: "status", "aria-live": "polite" }, [
+      UI.el("span", { class: "cm-sys-inner" }, [blockGlyph(), text, action])
+    ]);
+    return { el, text, action };
+  }
+
+  /** A small lock drawn inline, so the notice needs no icon font and no image. */
+  function blockGlyph() {
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("class", "cm-sys-ico");
+    svg.setAttribute("viewBox", "0 0 16 16");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("focusable", "false");
+    const path = document.createElementNS(ns, "path");
+    path.setAttribute("fill", "currentColor");
+    path.setAttribute("d", "M8 1.4A2.6 2.6 0 0 0 5.4 4v1.4H5A1.6 1.6 0 0 0 3.4 7v6A1.6 1.6 0 0 0 5 14.6h6A1.6 1.6 0 0 0 12.6 13V7A1.6 1.6 0 0 0 11 5.4h-.4V4A2.6 2.6 0 0 0 8 1.4Zm0 1.5c.6 0 1.1.5 1.1 1.1v1.4H6.9V4c0-.6.5-1.1 1.1-1.1ZM8 8.1a1.15 1.15 0 0 1 .65 2.1v1.05a.65.65 0 0 1-1.3 0V10.2A1.15 1.15 0 0 1 8 8.1Z");
+    svg.appendChild(path);
+    return svg;
+  }
+
   function createDmView(peerId, name) {
     const list = UI.el("div", { class: "cm-messages ws-dm-list", "aria-live": "polite" });
     const input = UI.el("textarea", { class: "cm-input", rows: "1", maxlength: String(C.state.config.maxMessageLength || 2000), placeholder: T("Dm.MessagePlaceholder", name), "aria-label": T("Dm.DirectMessage") });
@@ -302,8 +338,79 @@
     const send = UI.el("button", { type: "button", class: "btn btn-primary cm-send", text: T("Chat.Send") });
     const composer = UI.el("div", { class: "cm-composer" }, [emoji, input, send]);
     const attach = window.ChatAttachments ? ChatAttachments.mount(composer, input) : null;
-    const root = UI.el("div", { class: "cm-pane ws-dm-pane" }, [list, composer]);
-    const view = { root, peerId, name, messages: new Map() };
+    // Blocked state, Slack style: a system line inside the conversation, and the composer swapped for a bar.
+    const notice = blockNotice();
+    const blockedBar = UI.el("div", { class: "cm-composer-blocked", hidden: true });
+    const root = UI.el("div", { class: "cm-pane ws-dm-pane" }, [list, composer, blockedBar]);
+    const view = { root, peerId, name, messages: new Map(), block: { byMe: false, byPeer: false } };
+
+    /** Unblock, right where the block was noticed: no reload, the composer comes back. */
+    function unblockButton() {
+      const button = UI.el("button", { type: "button", class: "cm-sys-link", text: T("Dm.Unblock") });
+      button.addEventListener("click", async () => {
+        button.disabled = true;
+        const label = button.textContent;
+        button.textContent = "…";
+        try {
+          await Api.del("/dm/" + encodeURIComponent(peerId) + "/block");
+          blockedPeers.delete(peerId);
+          view.applyBlockState(false, view.block.byPeer);
+          C.renderDms();
+          UI.toast(T("Dm.Unblocked", name), "success");
+        } catch (error) {
+          button.disabled = false;
+          button.textContent = label;
+          C.fail(error);
+        }
+      });
+      return button;
+    }
+
+    /**
+     * Apply who blocked whom. History always stays rendered; only the composer is frozen.
+     * "I blocked them" gets the Unblock button, "they blocked me" does not: it is not ours to undo.
+     */
+    view.applyBlockState = (byMe, byPeer) => {
+      view.block = { byMe: !!byMe, byPeer: !!byPeer };
+      const blocked = view.block.byMe || view.block.byPeer;
+      // The notice is an event in the conversation, not a banner over it: it sits after the newest message.
+      UI.clear(notice.action);
+      if (view.block.byMe) {
+        notice.text.textContent = T("Dm.YouBlockedTitle");
+        notice.action.appendChild(unblockButton());
+      } else if (view.block.byPeer) {
+        notice.text.textContent = T("Dm.PeerBlockedBanner");
+      }
+      if (blocked) {
+        notice.el.hidden = false;
+        if (notice.el.parentNode !== list) {
+          list.appendChild(notice.el);
+          list.scrollTop = list.scrollHeight;
+        }
+      } else {
+        notice.el.hidden = true;
+        notice.el.remove();
+      }
+      input.disabled = blocked;
+      send.disabled = blocked;
+      emoji.disabled = blocked;
+      if (attach && attach.button) attach.button.disabled = blocked;
+      if (blocked && attach) attach.clear();
+      composer.classList.toggle("is-blocked", blocked);
+      // The composer is swapped for a bar that wraps, so the reason never clips on a phone.
+      composer.hidden = blocked;
+      blockedBar.hidden = !blocked;
+      blockedBar.textContent = view.block.byMe ? T("Dm.ComposerBlockedByMe")
+        : view.block.byPeer ? T("Dm.ComposerBlockedByPeer") : "";
+      input.placeholder = T("Dm.MessagePlaceholder", name);
+    };
+
+    view.refreshBlockState = async () => {
+      try {
+        const state = await Api.get("/dm/" + encodeURIComponent(peerId) + "/block-state");
+        view.applyBlockState(state.blockedByMe, state.blockedMe);
+      } catch { /* keep the conversation as it is; sending is still refused by the server */ }
+    };
 
     view.upsert = (message) => {
       const stick = list.scrollHeight - list.scrollTop - list.clientHeight < 140;
@@ -313,7 +420,10 @@
         existing.el.replaceWith(el);
       } else {
         const next = [...view.messages.values()].find((row) => row.data.directMessageId > message.directMessageId);
-        if (next) next.el.before(el); else list.appendChild(el);
+        // The block notice always stays the newest item, so late history lands above it.
+        if (next) next.el.before(el);
+        else if (notice.el.parentNode === list) notice.el.before(el);
+        else list.appendChild(el);
       }
       view.messages.set(message.directMessageId, { data: message, el });
       if (!existing && stick) list.scrollTop = list.scrollHeight;
@@ -323,6 +433,7 @@
     view.focus = () => input.focus();
 
     async function submit() {
+      if (view.block.byMe || view.block.byPeer) return;
       const content = input.value.trim();
       const file = attach ? attach.file() : null;
       if (!content && !file) return;
@@ -350,6 +461,7 @@
     let intro = introBlock(peerId, name);
     list.appendChild(intro);
     view.refreshIntro = () => { const next = introBlock(peerId, name); intro.replaceWith(next); intro = next; };
+    view.refreshBlockState();
     Api.get("/dm/" + encodeURIComponent(peerId) + "/messages?limit=50").then((page) => {
       page.forEach(view.draw);
       list.scrollTop = list.scrollHeight;
@@ -394,7 +506,11 @@
     loadConversations();
   });
   C.on("DirectMessagesRead", loadConversations);
-  C.on("DirectMessagesChanged", loadConversations);
+  C.on("DirectMessagesChanged", () => {
+    loadConversations();
+    // The other side blocking or unblocking arrives here; keep the open conversation in step.
+    if (active && active.refreshBlockState) active.refreshBlockState();
+  });
   C.on("PresenceChanged", C.renderDms);
   C.on("MembersRendered", C.renderDms);
   C.on("FriendsLoaded", () => { if (active && active.refreshIntro) active.refreshIntro(); C.renderDms(); });

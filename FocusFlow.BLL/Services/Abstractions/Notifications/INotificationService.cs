@@ -9,4 +9,5 @@ public interface INotificationService
     Task NotifySessionStartedAsync(int teamId, string teamName, int sessionId, string starterId, string starterName, IReadOnlyList<string> memberIds, CancellationToken cancellationToken = default);
     Task NotifyJoinRequestAsync(string ownerId, int teamId, string teamName, string requesterName, CancellationToken cancellationToken = default);
     Task NotifyRequestDecisionAsync(string userId, int teamId, string teamName, bool accepted, CancellationToken cancellationToken = default);
+    Task NotifyTaskAssignedAsync(string assigneeId, string assignerName, string teamName, string taskTitle, int teamId, CancellationToken cancellationToken = default);
 }

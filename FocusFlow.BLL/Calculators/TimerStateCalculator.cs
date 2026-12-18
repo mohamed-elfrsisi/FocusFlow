@@ -111,7 +111,10 @@ public static class TimerStateCalculator
             duration,
             elapsed,
             nowUtc,
-            snapshot.IsPaused);
+            snapshot.IsPaused,
+            snapshot.LastActionByUserId,
+            snapshot.LastAction,
+            snapshot.LastActionAt);
     }
 
     public static int PhaseDurationSeconds(TimerSessionSnapshot snapshot) => snapshot.Phase switch

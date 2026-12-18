@@ -52,7 +52,7 @@
         UI.el("div", { class: "cm-member-text" }, [
           UI.el("div", { class: "cm-member-name" }, [
             UI.el("span", { class: "cm-member-label", text: member.name + (you ? " (you)" : "") }),
-            member.role === T("Members.Owner") ? UI.el("span", { class: "badge badge-primary", text: T("Members.Owner") }) : null,
+            member.role === "Owner" ? UI.el("span", { class: "badge badge-primary", text: T("Members.Owner") }) : null,
             member.voiceChannelId ? UI.el("span", { title: T("Members.InVoice"), text: "🎙" }) : null,
             isMuted(member) ? UI.el("span", { title: T("Members.MutedBy"), text: "🔇" }) : null
           ]),
@@ -83,7 +83,7 @@
           const copyLink = UI.el("button", { type: "button", class: "btn btn-sm", text: T("Members.CopyLink") });
           copyLink.addEventListener("click", () => copy(window.App.friendLink(member.userId), T("Members.LinkCopied")));
           buttons.push(copyId, copyLink);
-          if (C.state.isOwner && member.role !== T("Members.Owner")) {
+          if (C.state.isOwner && member.role !== "Owner") {
             if (isMuted(member)) {
               const unmute = UI.el("button", { type: "button", class: "btn btn-sm", text: T("Members.Unmute") });
               unmute.addEventListener("click", () => action(Api.post(C.teamPath("/members/" + encodeURIComponent(member.userId) + "/unmute")), T("Members.Unmuted")));

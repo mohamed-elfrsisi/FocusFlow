@@ -399,6 +399,16 @@
     return groups;
   }
 
+  function setTimerProgress(card, progress) {
+    if (!card) return;
+    const arc = card.querySelector(".timer-progress-arc");
+    if (!arc) return;
+    const circumference = 2 * Math.PI * 46;
+    const percent = Math.max(0, Math.min(100, Number(progress) || 0));
+    arc.style.strokeDasharray = String(circumference);
+    arc.style.strokeDashoffset = String(circumference * (1 - percent / 100));
+  }
+
   function dateInputValue(date) {
     const d = date || new Date();
     const offset = d.getTimezoneOffset();
@@ -414,6 +424,6 @@
     formatDate, formatDateLong, formatDateTime, formatTime, relativeTime, formatBytes, formatDuration,
     initials, avatarElement, invalidateAvatarCache, rankBadge, priorityClass, priorityChip,
     emptyState, loadingBlock, errorBlock, debounce, field, showFieldError, clearFieldErrors,
-    showFormError, clearFormError, groupTasks, groupSessionTasks, dateInputValue, todayDate
+    showFormError, clearFormError, groupTasks, groupSessionTasks, setTimerProgress, dateInputValue, todayDate
   };
 })();

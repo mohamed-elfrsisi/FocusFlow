@@ -35,9 +35,32 @@ public class SpamGuard : ISpamGuard
             return;
         }
 
+        var sample = content.Length > 200 ? content[..200] : content;
         var strikeSince = now.AddMinutes(-_options.StrikeWindowMinutes);
-        var strikes = await _uow.SpamIncidents.CountAsync(
-            i => i.TeamId == member.TeamId && i.UserId == member.UserId && i.CreatedAt >= strikeSince, cancellationToken) + 1;
+
+        // A rejected message is never delivered, so the usual next step is to press send again on the same
+        // text. That retry is the same attempt, not a new strike: without this, one message pressed three
+        // times mutes its author for the whole mute window.
+        var repeated = await _uow.SpamIncidents.AnyAsync(
+            i => i.TeamId == member.TeamId && i.UserId == member.UserId && i.CreatedAt >= strikeSince
+                 && i.Reason == reason.Value && i.ContentSample == sample,
+            cancellationToken);
+        if (repeated)
+        {
+            throw new ConflictException(Describe(reason.Value), "spam_blocked");
+        }
+
+        // Being fast is a cooldown, not spam: a burst of ordinary messages is refused one at a time and must
+        // never add up to a mute. Only content that was actually blocked counts as a strike.
+        var strikes = 1;
+        if (reason.Value != SpamReason.RateLimit)
+        {
+            strikes = await _uow.SpamIncidents.CountAsync(
+                i => i.TeamId == member.TeamId && i.UserId == member.UserId && i.CreatedAt >= strikeSince
+                     && i.Reason != SpamReason.RateLimit,
+                cancellationToken) + 1;
+        }
+
         var mute = strikes >= _options.StrikesBeforeMute;
 
         await _uow.SpamIncidents.AddAsync(new SpamIncident
@@ -47,7 +70,7 @@ public class SpamGuard : ISpamGuard
             UserId = member.UserId,
             Reason = reason.Value,
             Action = mute ? SpamAction.Muted : SpamAction.Flagged,
-            ContentSample = content.Length > 200 ? content[..200] : content,
+            ContentSample = sample,
             CreatedAt = now
         }, cancellationToken);
 

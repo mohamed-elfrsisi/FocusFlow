@@ -2,14 +2,27 @@ namespace FocusFlow.BLL.Mappers;
 
 public static class TeamMapper
 {
+    /// <summary>
+    /// Shared-box card. The card sits under the priority the member chose for
+    /// himself once he accepted an assignment; the owner's priority is kept
+    /// alongside it so both are visible.
+    /// </summary>
     public static TeamTaskDto ToDto(TeamTask task) => new(
         task.TeamTaskId,
         task.TeamId,
         task.Title,
-        task.Priority.ToString(),
+        (task.MemberPriority ?? task.Priority).ToString(),
         task.IsDone,
         task.CreatedAt,
-        task.CompletedAt);
+        task.CompletedAt,
+        task.Priority.ToString(),
+        task.MemberPriority?.ToString(),
+        task.AssignmentStatus?.ToString(),
+        task.AssignedToUserId,
+        task.AssignedTo?.FullName,
+        task.AssignedBy?.FullName,
+        task.AssignedAt,
+        task.RespondedAt);
 
     public static MessageDto ToDto(TeamMessage message) => new(
         message.MessageId,

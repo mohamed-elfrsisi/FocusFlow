@@ -1204,7 +1204,7 @@ namespace FocusFlow.DAL.Migrations
 
                     b.ToTable("Notifications", null, t =>
                         {
-                            t.HasCheckConstraint("CK_Notifications_NotifType", "[NotifType] IN ('SessionStarted','JoinRequest','RequestAccepted','RequestRejected','Announcement','Mention','ThreadReply','DirectMessage','FriendRequest','FriendAccepted','SpamMuted')");
+                            t.HasCheckConstraint("CK_Notifications_NotifType", "[NotifType] IN ('SessionStarted','JoinRequest','RequestAccepted','RequestRejected','Announcement','Mention','ThreadReply','DirectMessage','FriendRequest','FriendAccepted','SpamMuted','TaskAssigned')");
                         });
                 });
 
@@ -1598,6 +1598,16 @@ namespace FocusFlow.DAL.Migrations
                         .HasColumnType("bit")
                         .HasDefaultValue(false);
 
+                    b.Property<string>("LastTimerAction")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<DateTime?>("LastTimerActionAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("LastTimerActionByUserId")
+                        .HasColumnType("nvarchar(450)");
+
                     b.Property<int>("LongBreakMinutes")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int")
@@ -1640,6 +1650,8 @@ namespace FocusFlow.DAL.Migrations
                     b.HasKey("SessionId");
 
                     b.HasIndex("HostUserId");
+
+                    b.HasIndex("LastTimerActionByUserId");
 
                     b.HasIndex("StartedBy");
 
@@ -1707,6 +1719,16 @@ namespace FocusFlow.DAL.Migrations
                     b.Property<int>("TaskId")
                         .HasColumnType("int");
 
+                    b.Property<DateTime?>("AssignedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("AssignedByUserId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("AssignmentStatus")
+                        .HasMaxLength(8)
+                        .HasColumnType("nvarchar(8)");
+
                     b.Property<DateTime?>("CheckedAt")
                         .HasColumnType("datetime2");
 
@@ -1715,11 +1737,25 @@ namespace FocusFlow.DAL.Migrations
                         .HasColumnType("bit")
                         .HasDefaultValue(false);
 
+                    b.Property<string>("MemberPriority")
+                        .HasMaxLength(6)
+                        .HasColumnType("nvarchar(6)");
+
+                    b.Property<DateTime?>("RespondedAt")
+                        .HasColumnType("datetime2");
+
                     b.HasKey("ParticipantId", "TaskId");
+
+                    b.HasIndex("AssignedByUserId");
 
                     b.HasIndex("TaskId");
 
-                    b.ToTable("SessionTasks", (string)null);
+                    b.ToTable("SessionTasks", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_SessionTasks_AssignmentStatus", "[AssignmentStatus] IS NULL OR [AssignmentStatus] IN ('Pending','Accepted','Rejected')");
+
+                            t.HasCheckConstraint("CK_SessionTasks_MemberPriority", "[MemberPriority] IS NULL OR [MemberPriority] IN ('High','Medium','Low')");
+                        });
                 });
 
             modelBuilder.Entity("FocusFlow.DAL.Entities.Teams.Team", b =>
@@ -1950,6 +1986,19 @@ namespace FocusFlow.DAL.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("TeamTaskId"));
 
+                    b.Property<DateTime?>("AssignedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("AssignedByUserId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("AssignedToUserId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("AssignmentStatus")
+                        .HasMaxLength(8)
+                        .HasColumnType("nvarchar(8)");
+
                     b.Property<DateTime?>("CompletedAt")
                         .HasColumnType("datetime2");
 
@@ -1963,10 +2012,17 @@ namespace FocusFlow.DAL.Migrations
                         .HasColumnType("bit")
                         .HasDefaultValue(false);
 
+                    b.Property<string>("MemberPriority")
+                        .HasMaxLength(6)
+                        .HasColumnType("nvarchar(6)");
+
                     b.Property<string>("Priority")
                         .IsRequired()
                         .HasMaxLength(6)
                         .HasColumnType("nvarchar(6)");
+
+                    b.Property<DateTime?>("RespondedAt")
+                        .HasColumnType("datetime2");
 
                     b.Property<int>("TeamId")
                         .HasColumnType("int");
@@ -1978,10 +2034,19 @@ namespace FocusFlow.DAL.Migrations
 
                     b.HasKey("TeamTaskId");
 
+                    b.HasIndex("AssignedByUserId");
+
+                    b.HasIndex("AssignedToUserId")
+                        .HasDatabaseName("IX_TeamTasks_AssignedTo");
+
                     b.HasIndex("TeamId");
 
                     b.ToTable("TeamTasks", null, t =>
                         {
+                            t.HasCheckConstraint("CK_TeamTasks_AssignmentStatus", "[AssignmentStatus] IS NULL OR [AssignmentStatus] IN ('Pending','Accepted','Rejected')");
+
+                            t.HasCheckConstraint("CK_TeamTasks_MemberPriority", "[MemberPriority] IS NULL OR [MemberPriority] IN ('High','Medium','Low')");
+
                             t.HasCheckConstraint("CK_TeamTasks_Priority", "[Priority] IN ('High','Medium','Low')");
                         });
                 });
@@ -2399,6 +2464,11 @@ namespace FocusFlow.DAL.Migrations
                         .HasForeignKey("HostUserId")
                         .OnDelete(DeleteBehavior.NoAction);
 
+                    b.HasOne("FocusFlow.DAL.Entities.Accounts.User", "LastTimerActionByUser")
+                        .WithMany()
+                        .HasForeignKey("LastTimerActionByUserId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
                     b.HasOne("FocusFlow.DAL.Entities.Accounts.User", "StartedByUser")
                         .WithMany("StartedSessions")
                         .HasForeignKey("StartedBy")
@@ -2411,6 +2481,8 @@ namespace FocusFlow.DAL.Migrations
                         .OnDelete(DeleteBehavior.Cascade);
 
                     b.Navigation("HostUser");
+
+                    b.Navigation("LastTimerActionByUser");
 
                     b.Navigation("StartedByUser");
 
@@ -2438,6 +2510,11 @@ namespace FocusFlow.DAL.Migrations
 
             modelBuilder.Entity("FocusFlow.DAL.Entities.Sessions.SessionTask", b =>
                 {
+                    b.HasOne("FocusFlow.DAL.Entities.Accounts.User", "AssignedBy")
+                        .WithMany()
+                        .HasForeignKey("AssignedByUserId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
                     b.HasOne("FocusFlow.DAL.Entities.Sessions.SessionParticipant", "Participant")
                         .WithMany("SessionTasks")
                         .HasForeignKey("ParticipantId")
@@ -2449,6 +2526,8 @@ namespace FocusFlow.DAL.Migrations
                         .HasForeignKey("TaskId")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
+
+                    b.Navigation("AssignedBy");
 
                     b.Navigation("Participant");
 
@@ -2525,11 +2604,25 @@ namespace FocusFlow.DAL.Migrations
 
             modelBuilder.Entity("FocusFlow.DAL.Entities.Teams.TeamTask", b =>
                 {
+                    b.HasOne("FocusFlow.DAL.Entities.Accounts.User", "AssignedBy")
+                        .WithMany()
+                        .HasForeignKey("AssignedByUserId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
+                    b.HasOne("FocusFlow.DAL.Entities.Accounts.User", "AssignedTo")
+                        .WithMany()
+                        .HasForeignKey("AssignedToUserId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
                     b.HasOne("FocusFlow.DAL.Entities.Teams.Team", "Team")
                         .WithMany("Tasks")
                         .HasForeignKey("TeamId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("AssignedBy");
+
+                    b.Navigation("AssignedTo");
 
                     b.Navigation("Team");
                 });

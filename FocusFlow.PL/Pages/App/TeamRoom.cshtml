@@ -27,7 +27,7 @@
       <div id="active-banner" class="banner-active" hidden></div>
       <div id="request-banner" class="team-notice" hidden></div>
 
-      <div class="tabs team-room-tabs" role="tablist" aria-label="Team room sections">
+      <div class="tabs team-room-tabs" role="tablist" aria-label="@L["TR.SectionsAria"]">
         <button class="tab active" type="button" data-room-tab="members">@L["Teams.Members"]</button>
         <button class="tab" type="button" data-room-tab="chat">@L["TeamRoom.Chat"]</button>
         <button class="tab" type="button" data-room-tab="tasks">@L["TeamRoom.SharedTasks"]</button>
@@ -70,6 +70,17 @@
             </select>
             <button class="btn btn-primary" type="submit">@L["TeamRoom.Add"]</button>
           </form>
+          <form class="shared-task-form assign-task-form" id="assign-task-form" hidden>
+            <input class="input" id="assign-title" type="text" maxlength="200" placeholder="@L["TR.AssignTask"]" aria-label="@L["TR.AssignTask"]" required>
+            <select class="select" id="assign-member" aria-label="@L["TR.AssignTo"]" style="flex:1 1 140px;min-width:120px"></select>
+            <select class="select" id="assign-priority" aria-label="@L["TeamRoom.Priority"]" style="max-width:110px">
+              <option value="High">@L["TeamRoom.High"]</option>
+              <option value="Medium" selected>@L["TeamRoom.Medium"]</option>
+              <option value="Low">@L["TeamRoom.Low"]</option>
+            </select>
+            <button class="btn btn-primary" type="submit">@L["TR.AssignAction"]</button>
+          </form>
+          <p class="small muted assign-hint" id="assign-hint" hidden>@L["TR.AssignHint"]</p>
         </section>
       </div>
     </div>

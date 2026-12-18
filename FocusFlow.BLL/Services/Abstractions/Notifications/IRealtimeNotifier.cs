@@ -14,6 +14,7 @@ public interface IRealtimeNotifier
     Task NotifyParticipantLeftAsync(int sessionId, string userId, CancellationToken cancellationToken = default);
     Task NotifyBoxChangedAsync(int sessionId, string userId, IReadOnlyList<SessionTaskDto> box, CancellationToken cancellationToken = default);
     Task NotifySharedBoxChangedAsync(int sessionId, IReadOnlyList<TeamTaskDto> tasks, CancellationToken cancellationToken = default);
+    Task NotifyTeamTasksChangedAsync(int teamId, IReadOnlyList<TeamTaskDto> tasks, CancellationToken cancellationToken = default);
     Task NotifyTimerStateAsync(int sessionId, TimerStateDto state, CancellationToken cancellationToken = default);
     Task NotifyPhaseChangedAsync(int sessionId, PhaseChangedDto payload, CancellationToken cancellationToken = default);
     Task NotifyHostChangedAsync(int sessionId, string userId, CancellationToken cancellationToken = default);

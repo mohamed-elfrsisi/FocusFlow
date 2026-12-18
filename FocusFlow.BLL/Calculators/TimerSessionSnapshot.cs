@@ -10,7 +10,10 @@ public record TimerSessionSnapshot(
     int CompletedFocusCycles,
     bool IsPaused,
     int PausedElapsedSeconds,
-    DateTime StartedAt)
+    DateTime StartedAt,
+    string? LastActionByUserId = null,
+    string? LastAction = null,
+    DateTime? LastActionAt = null)
 {
     public static TimerSessionSnapshot FromEntity(FocusSession session) => new(
         session.TimerMode,
@@ -22,7 +25,10 @@ public record TimerSessionSnapshot(
         session.CompletedFocusCycles,
         session.IsPaused,
         session.PausedElapsedSeconds,
-        session.StartedAt);
+        session.StartedAt,
+        session.LastTimerActionByUserId,
+        session.LastTimerAction,
+        session.LastTimerActionAt);
 
     public void ApplyTo(FocusSession session)
     {
@@ -31,5 +37,8 @@ public record TimerSessionSnapshot(
         session.CompletedFocusCycles = CompletedFocusCycles;
         session.IsPaused = IsPaused;
         session.PausedElapsedSeconds = PausedElapsedSeconds;
+        session.LastTimerActionByUserId = LastActionByUserId;
+        session.LastTimerAction = LastAction;
+        session.LastTimerActionAt = LastActionAt;
     }
 }

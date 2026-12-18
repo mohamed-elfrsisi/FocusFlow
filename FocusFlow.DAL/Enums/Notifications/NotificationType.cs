@@ -12,5 +12,6 @@ public enum NotificationType
     DirectMessage,
     FriendRequest,
     FriendAccepted,
-    SpamMuted
+    SpamMuted,
+    TaskAssigned
 }

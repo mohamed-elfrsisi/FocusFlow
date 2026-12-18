@@ -19,6 +19,9 @@ public interface ITeamService
     Task<IReadOnlyList<TeamTaskDto>> GetTeamTasksAsync(string userId, int teamId, CancellationToken cancellationToken = default);
     Task<TeamTaskDto> CreateTeamTaskAsync(string userId, int teamId, CreateTeamTaskRequest request, CancellationToken cancellationToken = default);
     Task<TeamTaskDto> UpdateTeamTaskAsync(string userId, int teamId, int teamTaskId, UpdateTeamTaskRequest request, CancellationToken cancellationToken = default);
+    Task<TeamTaskDto> AssignTaskAsync(string userId, int teamId, AssignTeamTaskRequest request, CancellationToken cancellationToken = default);
+    Task<TeamTaskDto> RespondToAssignedTaskAsync(string userId, int teamId, int teamTaskId, RespondTeamTaskRequest request, CancellationToken cancellationToken = default);
+    Task<TeamTaskDto> SetMyTaskPriorityAsync(string userId, int teamId, int teamTaskId, SetTeamTaskPriorityRequest request, CancellationToken cancellationToken = default);
     Task DeleteTeamTaskAsync(string userId, int teamId, int teamTaskId, CancellationToken cancellationToken = default);
     Task<IReadOnlyList<LeaderboardEntryDto>> GetLeaderboardAsync(string userId, int teamId, CancellationToken cancellationToken = default);
 }

@@ -88,13 +88,18 @@ public class TeamRepository : GenericRepository<Team>, ITeamRepository
 
     public Task<List<TeamTask>> GetTasksAsync(int teamId, CancellationToken cancellationToken = default)
         => Context.TeamTasks.AsNoTracking()
+            .Include(t => t.AssignedTo)
+            .Include(t => t.AssignedBy)
             .Where(t => t.TeamId == teamId)
             .OrderBy(t => t.Priority)
             .ThenBy(t => t.CreatedAt)
             .ToListAsync(cancellationToken);
 
     public Task<TeamTask?> GetTaskAsync(int teamId, int teamTaskId, CancellationToken cancellationToken = default)
-        => Context.TeamTasks.FirstOrDefaultAsync(t => t.TeamId == teamId && t.TeamTaskId == teamTaskId, cancellationToken);
+        => Context.TeamTasks
+            .Include(t => t.AssignedTo)
+            .Include(t => t.AssignedBy)
+            .FirstOrDefaultAsync(t => t.TeamId == teamId && t.TeamTaskId == teamTaskId, cancellationToken);
 
     public Task<int> CountMembersAsync(int teamId, CancellationToken cancellationToken = default)
         => Context.TeamMembers.CountAsync(m => m.TeamId == teamId, cancellationToken);

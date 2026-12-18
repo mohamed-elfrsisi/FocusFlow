@@ -468,6 +468,9 @@ public class SessionService : ISessionService
                 }
 
                 snapshot.ApplyTo(session);
+                session.LastTimerActionByUserId = userId;
+                session.LastTimerAction = action == "skipbreak" ? "skipBreak" : action;
+                session.LastTimerActionAt = now;
                 await _uow.SaveChangesAsync(cancellationToken);
                 var state = TimerStateCalculator.BuildState(snapshot, now);
                 await SafeNotifyAsync(() => _notifier.NotifyTimerStateAsync(sessionId, state, cancellationToken), "timer state");
@@ -639,6 +642,190 @@ public class SessionService : ISessionService
             _uow.SessionTasks.Remove(sessionTask);
             await _uow.SaveChangesAsync(cancellationToken);
             await BroadcastBoxAsync(sessionId, participant, cancellationToken);
+        }
+        catch (AppException)
+        {
+            throw;
+        }
+        catch (System.Exception ex)
+        {
+            if (ex.Message.StartsWith(":(", System.StringComparison.Ordinal))
+            {
+                throw;
+            }
+
+            throw new System.Exception($":( {ex.Message}", ex);
+        }
+    }
+
+    /// <summary>
+    /// The team owner or session host drops a task into a member's box with a
+    /// priority he sets. The member still has to accept it before it counts.
+    /// </summary>
+    public async Task<SessionTaskDto> AssignTaskToParticipantAsync(string userId, int sessionId, AssignSessionTaskRequest request, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            var session = await LoadSessionAsync(sessionId, cancellationToken);
+            await EnsureCanAccessAsync(session, userId, cancellationToken);
+            EnsureTeamSession(session);
+            EnsureActive(session);
+            if (session.HostUserId != userId && session.Team?.OwnerId != userId)
+            {
+                throw new ForbiddenException("Only the session host or team owner can assign tasks.");
+            }
+
+            var assigneeId = request.AssigneeUserId?.Trim();
+            if (string.IsNullOrWhiteSpace(assigneeId))
+            {
+                throw new ValidationException("Choose the participant this task is for.", new { field = "assigneeUserId" });
+            }
+
+            var target = session.Participants.FirstOrDefault(p => p.UserId == assigneeId && p.LeftAt is null)
+                ?? throw new NotFoundException("That member is not in this session.");
+            var assigner = await _uow.Users.GetByIdAsync(userId, cancellationToken)
+                ?? throw new NotFoundException("User not found.");
+            var now = _clock.UtcNow;
+
+            var task = new TaskItem
+            {
+                UserId = assigneeId,
+                Title = InputValidator.RequiredText(request.Title, "Title", 1, 200),
+                Priority = InputValidator.Priority(request.Priority),
+                DueDate = DateOnly.FromDateTime(now),
+                IsDone = false,
+                CreatedAt = now
+            };
+            await _uow.Tasks.AddAsync(task, cancellationToken);
+            await _uow.SaveChangesAsync(cancellationToken);
+
+            var sessionTask = new SessionTask
+            {
+                ParticipantId = target.ParticipantId,
+                TaskId = task.TaskId,
+                Task = task,
+                IsChecked = false,
+                AssignedByUserId = userId,
+                AssignedBy = assigner,
+                AssignmentStatus = TaskAssignmentStatus.Pending,
+                AssignedAt = now
+            };
+            target.SessionTasks.Add(sessionTask);
+            await _uow.SaveChangesAsync(cancellationToken);
+
+            await SafeNotifyAsync(() => _notifications.NotifyTaskAssignedAsync(
+                assigneeId,
+                assigner.FullName,
+                session.Team?.TeamName ?? string.Empty,
+                task.Title,
+                session.TeamId ?? 0,
+                cancellationToken), "task assigned");
+            await BroadcastBoxAsync(sessionId, target, cancellationToken);
+            return ToSessionTaskDto(sessionTask, task);
+        }
+        catch (AppException)
+        {
+            throw;
+        }
+        catch (System.Exception ex)
+        {
+            if (ex.Message.StartsWith(":(", System.StringComparison.Ordinal))
+            {
+                throw;
+            }
+
+            throw new System.Exception($":( {ex.Message}", ex);
+        }
+    }
+
+    /// <summary>
+    /// The member accepts or rejects a task the host put in his box. A rejected
+    /// assignment leaves the box, and the task it created goes with it.
+    /// </summary>
+    public async Task<SessionTaskDto?> RespondToAssignedTaskAsync(string userId, int sessionId, int taskId, RespondSessionTaskRequest request, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            var session = await LoadSessionAsync(sessionId, cancellationToken);
+            await EnsureCanAccessAsync(session, userId, cancellationToken);
+            EnsureActive(session);
+            var participant = session.Participants.FirstOrDefault(p => p.UserId == userId && p.LeftAt is null)
+                ?? throw new ForbiddenException("Enter the session before editing your box.");
+            var sessionTask = participant.SessionTasks.FirstOrDefault(st => st.TaskId == taskId)
+                ?? throw new NotFoundException("This task is not in your box.");
+            if (sessionTask.AssignedByUserId is null || sessionTask.AssignmentStatus is null)
+            {
+                throw new ValidationException("This task was not assigned to you.");
+            }
+
+            var action = request.Action?.Trim().ToLowerInvariant();
+            switch (action)
+            {
+                case "accept":
+                    sessionTask.AssignmentStatus = TaskAssignmentStatus.Accepted;
+                    sessionTask.RespondedAt = _clock.UtcNow;
+                    if (request.Priority is not null)
+                    {
+                        sessionTask.MemberPriority = InputValidator.Priority(request.Priority);
+                    }
+
+                    await _uow.SaveChangesAsync(cancellationToken);
+                    await BroadcastBoxAsync(sessionId, participant, cancellationToken);
+                    return ToSessionTaskDto(sessionTask, sessionTask.Task);
+                case "reject":
+                    var rejected = sessionTask.Task;
+                    participant.SessionTasks.Remove(sessionTask);
+                    _uow.SessionTasks.Remove(sessionTask);
+                    await _uow.SaveChangesAsync(cancellationToken);
+                    _uow.Tasks.Remove(rejected);
+                    await _uow.SaveChangesAsync(cancellationToken);
+                    await BroadcastBoxAsync(sessionId, participant, cancellationToken);
+                    return null;
+                default:
+                    throw new ValidationException("Action must be accept or reject.", new { field = "action" });
+            }
+        }
+        catch (AppException)
+        {
+            throw;
+        }
+        catch (System.Exception ex)
+        {
+            if (ex.Message.StartsWith(":(", System.StringComparison.Ordinal))
+            {
+                throw;
+            }
+
+            throw new System.Exception($":( {ex.Message}", ex);
+        }
+    }
+
+    /// <summary>The member sets the priority that matters to him on a task he accepted.</summary>
+    public async Task<SessionTaskDto> SetAssignedTaskPriorityAsync(string userId, int sessionId, int taskId, SetSessionTaskPriorityRequest request, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            var session = await LoadSessionAsync(sessionId, cancellationToken);
+            await EnsureCanAccessAsync(session, userId, cancellationToken);
+            EnsureActive(session);
+            var participant = session.Participants.FirstOrDefault(p => p.UserId == userId && p.LeftAt is null)
+                ?? throw new ForbiddenException("Enter the session before editing your box.");
+            var sessionTask = participant.SessionTasks.FirstOrDefault(st => st.TaskId == taskId)
+                ?? throw new NotFoundException("This task is not in your box.");
+            if (sessionTask.AssignedByUserId is null)
+            {
+                throw new ValidationException("This task was not assigned to you.");
+            }
+
+            if (sessionTask.AssignmentStatus != TaskAssignmentStatus.Accepted)
+            {
+                throw new ValidationException("Accept the task before setting your own priority.");
+            }
+
+            sessionTask.MemberPriority = InputValidator.Priority(request.Priority);
+            await _uow.SaveChangesAsync(cancellationToken);
+            await BroadcastBoxAsync(sessionId, participant, cancellationToken);
+            return ToSessionTaskDto(sessionTask, sessionTask.Task);
         }
         catch (AppException)
         {
@@ -884,6 +1071,13 @@ public class SessionService : ISessionService
         var hostName = session.HostUser?.FullName
             ?? session.Participants.FirstOrDefault(p => p.UserId == session.HostUserId)?.User.FullName;
 
+        if (string.IsNullOrWhiteSpace(hostName) && !string.IsNullOrWhiteSpace(session.HostUserId))
+        {
+            hostName = (await _uow.Users.GetByIdAsync(session.HostUserId, cancellationToken))?.FullName;
+        }
+
+        hostName ??= session.StartedByUser.FullName;
+
         return new SessionDto(
             session.SessionId,
             session.TeamId,
@@ -896,6 +1090,7 @@ public class SessionService : ISessionService
             session.StartedByUser.FullName,
             session.StartedAt,
             session.HostUserId == userId,
+            session.Team?.OwnerId == userId,
             session.Status == SessionStatus.Active && (session.TeamId is null ? session.StartedBy == userId : session.HostUserId == userId),
             advance.State,
             participants,
@@ -946,6 +1141,10 @@ public class SessionService : ISessionService
         }
     }
 
+    /// <summary>
+    /// Every participant may pause or resume the timer; the session records who
+    /// did it so the whole room can see it.
+    /// </summary>
     private async Task EnsureCanControlAsync(FocusSession session, string userId, CancellationToken cancellationToken)
     {
         await EnsureCanAccessAsync(session, userId, cancellationToken);
@@ -959,9 +1158,9 @@ public class SessionService : ISessionService
             return;
         }
 
-        if (session.HostUserId != userId)
+        if (session.Participants.All(p => p.UserId != userId || p.LeftAt is not null))
         {
-            throw new ForbiddenException("Only the host can control the timer.");
+            throw new ForbiddenException("Enter the session before controlling the timer.");
         }
     }
 
@@ -1037,7 +1236,7 @@ public class SessionService : ISessionService
     private async Task BroadcastBoxAsync(int sessionId, SessionParticipant participant, CancellationToken cancellationToken)
     {
         var tasks = participant.SessionTasks
-            .OrderBy(st => st.Task.Priority)
+            .OrderBy(st => st.MemberPriority ?? st.Task.Priority)
             .ThenBy(st => st.TaskId)
             .Select(st => ToSessionTaskDto(st, st.Task))
             .ToList();
@@ -1047,7 +1246,7 @@ public class SessionService : ISessionService
     private SessionParticipantDto BuildParticipantDto(SessionParticipant participant, string currentUserId, string? hostUserId)
     {
         var tasks = participant.SessionTasks
-            .OrderBy(st => st.Task.Priority)
+            .OrderBy(st => st.MemberPriority ?? st.Task.Priority)
             .ThenBy(st => st.TaskId)
             .Select(st => ToSessionTaskDto(st, st.Task))
             .ToList();
@@ -1066,9 +1265,16 @@ public class SessionService : ISessionService
     private static SessionTaskDto ToSessionTaskDto(SessionTask sessionTask, TaskItem task) => new(
         task.TaskId,
         task.Title,
-        task.Priority.ToString(),
+        (sessionTask.MemberPriority ?? task.Priority).ToString(),
         sessionTask.IsChecked,
-        sessionTask.CheckedAt);
+        sessionTask.CheckedAt,
+        task.Priority.ToString(),
+        sessionTask.MemberPriority?.ToString(),
+        sessionTask.AssignmentStatus?.ToString(),
+        sessionTask.AssignedByUserId,
+        sessionTask.AssignedBy?.FullName,
+        sessionTask.AssignedAt,
+        sessionTask.RespondedAt);
 
     private async Task<IReadOnlyList<LeaderboardEntryDto>> GetLeaderboardCoreAsync(int teamId, CancellationToken cancellationToken)
     {

@@ -3,6 +3,9 @@ namespace FocusFlow.BLL.Services.Implementations.Community;
 public class FriendService : IFriendService
 {
     private const int MaxOutgoingPending = 50;
+    private const int SearchMinLength = 2;
+    private const int SearchMaxResults = 10;
+    private const int SearchCandidatePool = 40;
 
     private readonly IUnitOfWork _uow;
     private readonly IClock _clock;
@@ -179,6 +182,71 @@ public class FriendService : IFriendService
         await _uow.SaveChangesAsync(cancellationToken);
         await _notifier.NotifyFriendsChangedAsync(other, cancellationToken);
         await _notifier.NotifyFriendsChangedAsync(userId, cancellationToken);
+    }
+
+    /// <summary>
+    /// People search: matches display name and nickname, drops the caller, existing friends and
+    /// anyone blocked in either direction, and keeps pending requests so the row can show
+    /// "Requested" or offer to accept.
+    /// </summary>
+    public async Task<IReadOnlyList<UserSearchResultDto>> SearchAsync(string userId, string? query, CancellationToken cancellationToken = default)
+    {
+        var term = (query ?? string.Empty).Trim().TrimStart('@');
+        if (term.Length < SearchMinLength)
+        {
+            return Array.Empty<UserSearchResultDto>();
+        }
+
+        if (term.Length > 64)
+        {
+            term = term[..64];
+        }
+
+        var candidates = await _uow.Users.SearchAsync(term, SearchCandidatePool, cancellationToken);
+        if (candidates.Count == 0)
+        {
+            return Array.Empty<UserSearchResultDto>();
+        }
+
+        var links = (await _uow.Friendships.GetForUserAsync(userId, cancellationToken))
+            .ToDictionary(f => f.RequesterId == userId ? f.AddresseeId : f.RequesterId, f => f, StringComparer.Ordinal);
+        var blocks = await _uow.UserBlocks.FindAsync(b => b.UserId == userId || b.BlockedUserId == userId, cancellationToken);
+        var blocked = blocks
+            .Select(b => b.UserId == userId ? b.BlockedUserId : b.UserId)
+            .ToHashSet(StringComparer.Ordinal);
+
+        var picked = candidates
+            .Where(u => u.UserId != userId)
+            .Where(u => !blocked.Contains(u.UserId))
+            .Where(u => !links.TryGetValue(u.UserId, out var link) || link.Status == FriendshipStatus.Pending)
+            .Take(SearchMaxResults)
+            .ToList();
+
+        if (picked.Count == 0)
+        {
+            return Array.Empty<UserSearchResultDto>();
+        }
+
+        var nicknames = await _nicknames.EnsureForUsersAsync(picked.Select(u => u.UserId).ToList(), cancellationToken);
+        return picked.Select(user =>
+        {
+            var relationship = "none";
+            int? friendshipId = null;
+            if (links.TryGetValue(user.UserId, out var link) && link.Status == FriendshipStatus.Pending)
+            {
+                relationship = link.RequesterId == userId ? "requested" : "incoming";
+                friendshipId = link.FriendshipId;
+            }
+
+            return new UserSearchResultDto(
+                user.UserId,
+                user.FullName,
+                nicknames.TryGetValue(user.UserId, out var nickname) ? nickname : user.Nickname,
+                ApiUrls.Avatar(user.UserId, user.ProfileImage),
+                _presence.IsOnline(user.UserId),
+                relationship,
+                friendshipId);
+        }).ToList();
     }
 
     private async Task AfterAcceptAsync(User accepter, string otherUserId, CancellationToken cancellationToken)

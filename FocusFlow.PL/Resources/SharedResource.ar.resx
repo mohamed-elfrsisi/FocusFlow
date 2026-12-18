@@ -1143,6 +1143,7 @@
   <data name="Teams.Friends" xml:space="preserve"><value>الأصدقاء</value></data>
   <data name="Teams.Archive" xml:space="preserve"><value>أرشفة</value></data>
   <data name="Teams.CloseThread" xml:space="preserve"><value>إغلاق المحادثة</value></data>
+  <data name="Teams.ResizePanel" xml:space="preserve"><value>تغيير حجم اللوحة</value></data>
   <data name="Friends.FriendsMessages" xml:space="preserve"><value>الأصدقاء والرسائل</value></data>
   <data name="Friends.AddPeopleByNicknameUser" xml:space="preserve"><value>أضف أشخاصاً بالاسم أو المعرّف وتحدث معهم بشكل خاص.</value></data>
   <data name="TeamRoom.TeamRoom" xml:space="preserve"><value>غرفة الفريق</value></data>
@@ -1254,437 +1255,79 @@
   <data name="Tasks.Hint.Delegate" xml:space="preserve"><value>عاجلة وغير مهمة، فوّضها لشخص آخر.</value></data>
   <data name="Tasks.Hint.Eliminate" xml:space="preserve"><value>غير عاجلة وغير مهمة، تخلّص منها.</value></data>
 
-  <!-- i18n admin console batch (ar) -->
-  <data name="Admin.Shell.Nav" xml:space="preserve"><value>تنقل لوحة الإدارة</value></data>
-  <data name="Admin.Shell.CloseNav" xml:space="preserve"><value>إغلاق التنقل</value></data>
-  <data name="Admin.Shell.OpenNav" xml:space="preserve"><value>فتح التنقل</value></data>
-  <data name="Admin.Shell.SwitchLanguage" xml:space="preserve"><value>تبديل اللغة</value></data>
-  <data name="Admin.Shell.ToggleTheme" xml:space="preserve"><value>تبديل الوضع الفاتح/الداكن</value></data>
-  <data name="Admin.Shell.Refresh" xml:space="preserve"><value>تحديث البيانات</value></data>
-  <data name="Admin.Shell.QuickNav" xml:space="preserve"><value>تنقل سريع في لوحة الإدارة</value></data>
-  <data name="Admin.Shell.ConsoleTitle" xml:space="preserve"><value>لوحة الإدارة</value></data>
-  <data name="Admin.Common.When" xml:space="preserve"><value>الوقت</value></data>
-  <data name="Admin.Common.Action" xml:space="preserve"><value>الإجراء</value></data>
-  <data name="Admin.Common.Target" xml:space="preserve"><value>الهدف</value></data>
-  <data name="Admin.Common.Details" xml:space="preserve"><value>التفاصيل</value></data>
-  <data name="Admin.Common.Status" xml:space="preserve"><value>الحالة</value></data>
-  <data name="Admin.Common.Reason" xml:space="preserve"><value>السبب</value></data>
-  <data name="Admin.Common.Type" xml:space="preserve"><value>النوع</value></data>
-  <data name="Admin.Common.Role" xml:space="preserve"><value>الدور</value></data>
-  <data name="Admin.Common.Email" xml:space="preserve"><value>البريد الإلكتروني</value></data>
-  <data name="Admin.Common.Team" xml:space="preserve"><value>الفريق</value></data>
-  <data name="Admin.Common.Message" xml:space="preserve"><value>الرسالة</value></data>
-  <data name="Admin.Common.Members" xml:space="preserve"><value>الأعضاء</value></data>
-  <data name="Admin.Common.Messages" xml:space="preserve"><value>الرسائل</value></data>
-  <data name="Admin.Common.Teams" xml:space="preserve"><value>الفرق</value></data>
-  <data name="Admin.Common.Reports" xml:space="preserve"><value>البلاغات</value></data>
-  <data name="Admin.Common.Created" xml:space="preserve"><value>تاريخ الإنشاء</value></data>
-  <data name="Admin.Common.Owner" xml:space="preserve"><value>المالك</value></data>
-  <data name="Admin.Common.Active" xml:space="preserve"><value>نشط</value></data>
-  <data name="Admin.Common.Suspended" xml:space="preserve"><value>موقوف</value></data>
-  <data name="Admin.Common.Banned" xml:space="preserve"><value>محظور</value></data>
-  <data name="Admin.Common.Locked" xml:space="preserve"><value>مقفل</value></data>
-  <data name="Admin.Common.Ownerless" xml:space="preserve"><value>بلا مالك</value></data>
-  <data name="Admin.Common.AllRoles" xml:space="preserve"><value>كل الأدوار</value></data>
-  <data name="Admin.Common.AllStatuses" xml:space="preserve"><value>كل الحالات</value></data>
-  <data name="Admin.Common.Escalated" xml:space="preserve"><value>مُصعّد</value></data>
-  <data name="Admin.Common.Resolved" xml:space="preserve"><value>تم الحل</value></data>
-  <data name="Admin.Common.Dismissed" xml:space="preserve"><value>مُستبعَد</value></data>
-  <data name="Admin.Common.Approved" xml:space="preserve"><value>مقبول</value></data>
-  <data name="Admin.Common.Rejected" xml:space="preserve"><value>مرفوض</value></data>
-  <data name="Admin.Common.Expired" xml:space="preserve"><value>منتهي</value></data>
-  <data name="Admin.Common.Unknown" xml:space="preserve"><value>غير معروف</value></data>
-  <data name="Admin.Common.Live" xml:space="preserve"><value>مباشر</value></data>
-  <data name="Admin.Common.ViewAll" xml:space="preserve"><value>عرض الكل</value></data>
-  <data name="Admin.Common.AllTime" xml:space="preserve"><value>منذ البداية</value></data>
-  <data name="Admin.Common.Mode" xml:space="preserve"><value>الوضع</value></data>
-  <data name="Admin.Common.Method" xml:space="preserve"><value>الطريقة</value></data>
-  <data name="Admin.Common.Errors" xml:space="preserve"><value>الأخطاء</value></data>
-  <data name="Admin.Common.IssuedBy" xml:space="preserve"><value>صادر من</value></data>
-  <data name="Admin.Common.Issued" xml:space="preserve"><value>تاريخ الإصدار</value></data>
-  <data name="Admin.Common.Expires" xml:space="preserve"><value>ينتهي في</value></data>
-  <data name="Admin.Common.State" xml:space="preserve"><value>الوضع</value></data>
-  <data name="Admin.Common.Country" xml:space="preserve"><value>الدولة</value></data>
-  <data name="Admin.Common.City" xml:space="preserve"><value>المدينة</value></data>
-  <data name="Admin.Common.Page" xml:space="preserve"><value>الصفحة</value></data>
-  <data name="Admin.Common.Warning" xml:space="preserve"><value>تحذير</value></data>
-  <data name="Admin.Common.Strike" xml:space="preserve"><value>إنذار</value></data>
-  <data name="Admin.Common.StrikeSuffix" xml:space="preserve"><value>· إنذار</value></data>
-  <data name="Admin.Common.SaveChanges" xml:space="preserve"><value>حفظ التغييرات</value></data>
-  <data name="Admin.Common.Dark" xml:space="preserve"><value>داكن</value></data>
-  <data name="Admin.Common.Light" xml:space="preserve"><value>فاتح</value></data>
-  <data name="Admin.Common.JustNow" xml:space="preserve"><value>الآن</value></data>
-  <data name="Admin.Common.MinutesAgo" xml:space="preserve"><value>قبل {0} دقيقة</value></data>
-  <data name="Admin.Common.HoursAgo" xml:space="preserve"><value>قبل {0} ساعة</value></data>
-  <data name="Admin.Common.DaysAgo" xml:space="preserve"><value>قبل {0} يومًا</value></data>
-  <data name="Admin.Common.LoadingUsers" xml:space="preserve"><value>جارٍ تحميل المستخدمين…</value></data>
-  <data name="Admin.Common.LoadingTeams" xml:space="preserve"><value>جارٍ تحميل الفرق…</value></data>
-  <data name="Admin.Common.LoadingReports" xml:space="preserve"><value>جارٍ تحميل البلاغات…</value></data>
-  <data name="Admin.Common.LoadingWarnings" xml:space="preserve"><value>جارٍ تحميل التحذيرات…</value></data>
-  <data name="Admin.Common.LoadingRestrictions" xml:space="preserve"><value>جارٍ تحميل القيود…</value></data>
-  <data name="Admin.Common.LoadingAppeals" xml:space="preserve"><value>جارٍ تحميل الطعون…</value></data>
-  <data name="Admin.Common.LoadingActivity" xml:space="preserve"><value>جارٍ تحميل النشاط…</value></data>
-  <data name="Admin.Overview.AccountHealth" xml:space="preserve"><value>صحة الحسابات والمجتمع</value></data>
-  <data name="Admin.Overview.SafetyHealthTitle" xml:space="preserve"><value>صحة الفرق والسلامة</value></data>
-  <data name="Admin.Overview.ComputingInsights" xml:space="preserve"><value>جارٍ حساب المؤشرات…</value></data>
-  <data name="Admin.Overview.GrowthPulse" xml:space="preserve"><value>نبض النمو والنشاط</value></data>
-  <data name="Admin.Overview.GrowthPulseHint" xml:space="preserve"><value>التسجيلات مقابل نشاط المنصة خلال آخر 30 يومًا.</value></data>
-  <data name="Admin.Overview.Trend30d" xml:space="preserve"><value>اتجاه 30 يومًا</value></data>
-  <data name="Admin.Overview.TopCountries" xml:space="preserve"><value>أكثر 10 دول</value></data>
-  <data name="Admin.Overview.TopCountriesHint" xml:space="preserve"><value>الجمهور المسجل والزائر حسب الدولة.</value></data>
-  <data name="Admin.Overview.AudienceMap" xml:space="preserve"><value>خريطة الجمهور</value></data>
-  <data name="Admin.Overview.Features" xml:space="preserve"><value>استخدام الميزات والأجهزة</value></data>
-  <data name="Admin.Overview.FeaturesHint" xml:space="preserve"><value>استخدام ميزات المنصة وتوزيع أجهزة الزوار.</value></data>
-  <data name="Admin.Overview.Flow" xml:space="preserve"><value>مسار المنصة والسلامة</value></data>
-  <data name="Admin.Overview.FlowHint" xml:space="preserve"><value>رحلة المستخدم من التسجيل إلى التركيز والإشراف.</value></data>
-  <data name="Admin.Overview.Flowchart" xml:space="preserve"><value>مخطط انسيابي</value></data>
-  <data name="Admin.Overview.PeakHours" xml:space="preserve"><value>ساعات الذروة والحركة (24 ساعة بتوقيت UTC)</value></data>
-  <data name="Admin.Overview.PeakHoursHint" xml:space="preserve"><value>التوزيع الساعي للزيارات والجلسات والمهام والرسائل وعمليات الدخول.</value></data>
-  <data name="Admin.Overview.Analyzing" xml:space="preserve"><value>جارٍ التحليل…</value></data>
-  <data name="Admin.Overview.ModQueue" xml:space="preserve"><value>قائمة الإشراف</value></data>
-  <data name="Admin.Overview.ModQueueHint" xml:space="preserve"><value>بلاغات تنتظر قرارًا.</value></data>
-  <data name="Admin.Overview.OpenQueue" xml:space="preserve"><value>فتح القائمة</value></data>
-  <data name="Admin.Overview.Pulse" xml:space="preserve"><value>نبض المنصة</value></data>
-  <data name="Admin.Overview.PulseHint" xml:space="preserve"><value>إجماليات الحسابات والمجتمع الآن.</value></data>
-  <data name="Admin.Overview.RecentActivity" xml:space="preserve"><value>آخر نشاط إداري</value></data>
-  <data name="Admin.Overview.RecentActivityHint" xml:space="preserve"><value>سجل غير قابل للتعديل للإجراءات الإدارية.</value></data>
-  <data name="Admin.Kpi.ActiveUsers" xml:space="preserve"><value>المستخدمون النشطون</value></data>
-  <data name="Admin.Kpi.New30dLabel" xml:space="preserve"><value>جديد · 30 يومًا</value></data>
-  <data name="Admin.Kpi.TasksOpen" xml:space="preserve"><value>مهام مفتوحة</value></data>
-  <data name="Admin.Kpi.TasksDone" xml:space="preserve"><value>مهام مكتملة</value></data>
-  <data name="Admin.Kpi.TotalTasks" xml:space="preserve"><value>إجمالي المهام</value></data>
-  <data name="Admin.Kpi.RatioOf" xml:space="preserve"><value>{0} من {1} ({2}%)</value></data>
-  <data name="Admin.Kpi.LiveCount" xml:space="preserve"><value>{0} نشطة</value></data>
-  <data name="Admin.Kpi.NoTeamsYet" xml:space="preserve"><value>لا توجد فرق بعد</value></data>
-  <data name="Admin.Insight.HoursLogged" xml:space="preserve"><value>{0} مسجلة على مستوى المنصة</value></data>
-  <data name="Admin.Insight.TasksSummary" xml:space="preserve"><value>{0} مهمة ({1} مفتوحة، {2} مكتملة · {3} لكل مستخدم) و{4} رسالة في الفرق.</value></data>
-  <data name="Admin.Chart.Devices" xml:space="preserve"><value>الأجهزة</value></data>
-  <data name="Admin.Chart.DevicesHint" xml:space="preserve"><value>زيارات الصفحات حسب نوع الجهاز.</value></data>
-  <data name="Admin.Chart.Browsers" xml:space="preserve"><value>المتصفحات</value></data>
-  <data name="Admin.Chart.BrowsersHint" xml:space="preserve"><value>زيارات الصفحات حسب المتصفح.</value></data>
-  <data name="Admin.Chart.PeakLoad" xml:space="preserve"><value>ذروة التحميل عند {0} UTC ({1} حدثًا)</value></data>
-  <data name="Admin.Chart.NoHourlyTraffic" xml:space="preserve"><value>لا توجد حركة ساعية بعد</value></data>
-  <data name="Admin.Chart.NodeUsers" xml:space="preserve"><value>المستخدمون ({0})</value></data>
-  <data name="Admin.Chart.NodeTeams" xml:space="preserve"><value>الفرق ({0})</value></data>
-  <data name="Admin.Chart.NodeFocus" xml:space="preserve"><value>جلسات التركيز ({0} نشطة)</value></data>
-  <data name="Admin.Chart.NodeTasks" xml:space="preserve"><value>المهام ({0} إجمالًا · {1} مكتملة)</value></data>
-  <data name="Admin.Chart.NodeChat" xml:space="preserve"><value>الدردشة ({0})</value></data>
-  <data name="Admin.Chart.NodeReports" xml:space="preserve"><value>البلاغات ({0})</value></data>
-  <data name="Admin.Chart.NodeWarnings" xml:space="preserve"><value>التحذيرات ({0})</value></data>
-  <data name="Admin.Users.SearchPlaceholder" xml:space="preserve"><value>ابحث بالاسم أو البريد</value></data>
-  <data name="Admin.Users.SearchLabel" xml:space="preserve"><value>البحث في المستخدمين</value></data>
-  <data name="Admin.Users.FilterRole" xml:space="preserve"><value>تصفية حسب الدور</value></data>
-  <data name="Admin.Users.FilterStatus" xml:space="preserve"><value>تصفية حسب الحالة</value></data>
-  <data name="Admin.Users.SortLabel" xml:space="preserve"><value>ترتيب المستخدمين</value></data>
-  <data name="Admin.Users.SortNewest" xml:space="preserve"><value>الأحدث أولًا</value></data>
-  <data name="Admin.Users.SortOldest" xml:space="preserve"><value>الأقدم أولًا</value></data>
-  <data name="Admin.Users.SortName" xml:space="preserve"><value>الاسم أبجديًا</value></data>
-  <data name="Admin.Users.SortActive" xml:space="preserve"><value>الأكثر نشاطًا مؤخرًا</value></data>
-  <data name="Admin.Users.NewAccount" xml:space="preserve"><value>حساب جديد</value></data>
-  <data name="Admin.Users.PromoteConfirm" xml:space="preserve"><value>ترقية إلى مدير؟</value></data>
-  <data name="Admin.Users.DemoteConfirm" xml:space="preserve"><value>إزالة صلاحية المدير؟</value></data>
-  <data name="Admin.Users.RoleChangeMessage" xml:space="preserve"><value>سيصبح {0} ({1}) {2}</value></data>
-  <data name="Admin.Users.BecomesAdmin" xml:space="preserve"><value>مديرًا.</value></data>
-  <data name="Admin.Users.BecomesUser" xml:space="preserve"><value>مستخدمًا عاديًا.</value></data>
-  <data name="Admin.Users.PromoteAction" xml:space="preserve"><value>ترقية</value></data>
-  <data name="Admin.Users.DemoteAction" xml:space="preserve"><value>إلغاء الترقية</value></data>
-  <data name="Admin.Users.SuspendDays" xml:space="preserve"><value>عدد الأيام (اتركه فارغًا لغير محدد)</value></data>
-  <data name="Admin.Users.DeleteConfirm" xml:space="preserve"><value>حذف الحساب</value></data>
-  <data name="Admin.Users.FullName" xml:space="preserve"><value>الاسم الكامل</value></data>
-  <data name="Admin.Users.TempPassword" xml:space="preserve"><value>كلمة مرور مؤقتة</value></data>
-  <data name="Admin.Users.CreateAccount" xml:space="preserve"><value>إنشاء حساب</value></data>
-  <data name="Admin.Users.CreateInvalid" xml:space="preserve"><value>أكمل كل الحقول؛ كلمة المرور تحتاج 8 أحرف على الأقل.</value></data>
-  <data name="Admin.Users.TeamRow" xml:space="preserve"><value>{0} مهمة · انضم في {1}</value></data>
-  <data name="Admin.Teams.SearchPlaceholder" xml:space="preserve"><value>ابحث عن فريق أو مالك</value></data>
-  <data name="Admin.Teams.SearchLabel" xml:space="preserve"><value>البحث في الفرق</value></data>
-  <data name="Admin.Teams.FilterLabel" xml:space="preserve"><value>تصفية الفرق</value></data>
-  <data name="Admin.Teams.AllTeams" xml:space="preserve"><value>كل الفرق</value></data>
-  <data name="Admin.Teams.NewTeam" xml:space="preserve"><value>فريق جديد</value></data>
-  <data name="Admin.Team.Name" xml:space="preserve"><value>اسم الفريق</value></data>
-  <data name="Admin.Team.OwnerId" xml:space="preserve"><value>معرّف المستخدم المالك</value></data>
-  <data name="Admin.Team.StudyMode" xml:space="preserve"><value>نمط الدراسة</value></data>
-  <data name="Admin.Team.AccessMode" xml:space="preserve"><value>نمط الوصول</value></data>
-  <data name="Admin.Team.ModePomodoro" xml:space="preserve"><value>بومودورو</value></data>
-  <data name="Admin.Team.ModeNormal" xml:space="preserve"><value>عادي</value></data>
-  <data name="Admin.Team.ModeClosed" xml:space="preserve"><value>مغلق</value></data>
-  <data name="Admin.Team.ModeOpen" xml:space="preserve"><value>مفتوح</value></data>
-  <data name="Admin.Team.Create" xml:space="preserve"><value>إنشاء فريق</value></data>
-  <data name="Admin.Team.EditReasonPlaceholder" xml:space="preserve"><value>سبب تعديل إعدادات الفريق</value></data>
-  <data name="Admin.Team.UserId" xml:space="preserve"><value>معرّف المستخدم</value></data>
-  <data name="Admin.Team.AddReasonPlaceholder" xml:space="preserve"><value>لماذا يُضاف هذا المستخدم؟</value></data>
-  <data name="Admin.Team.Member" xml:space="preserve"><value>العضو</value></data>
-  <data name="Admin.Team.RemoveReasonPlaceholder" xml:space="preserve"><value>سبب إزالة هذا العضو</value></data>
-  <data name="Admin.Team.LockReasonPlaceholder" xml:space="preserve"><value>لماذا يُقفل هذا الفريق؟</value></data>
-  <data name="Admin.Team.UnlockReasonPlaceholder" xml:space="preserve"><value>لماذا يُفتح هذا الفريق؟</value></data>
-  <data name="Admin.Team.LockTitle" xml:space="preserve"><value>قفل {0}</value></data>
-  <data name="Admin.Team.UnlockTitle" xml:space="preserve"><value>فتح {0}</value></data>
-  <data name="Admin.Team.Lock" xml:space="preserve"><value>قفل الفريق</value></data>
-  <data name="Admin.Team.Unlock" xml:space="preserve"><value>فتح الفريق</value></data>
-  <data name="Admin.Team.LockedToast" xml:space="preserve"><value>تم قفل الفريق.</value></data>
-  <data name="Admin.Team.UnlockedToast" xml:space="preserve"><value>تم فتح الفريق.</value></data>
-  <data name="Admin.Team.NewOwner" xml:space="preserve"><value>المالك الجديد</value></data>
-  <data name="Admin.Team.TransferReasonPlaceholder" xml:space="preserve"><value>اشرح سبب نقل الملكية</value></data>
-  <data name="Admin.Team.TransferAction" xml:space="preserve"><value>نقل</value></data>
-  <data name="Admin.Team.DeleteHint" xml:space="preserve"><value>ستُحذف رسائل الفريق ومهامه. تحتفظ البلاغات بسجلها لكنها تفقد الإشارة إلى الفريق.</value></data>
-  <data name="Admin.Team.HeadMeta" xml:space="preserve"><value>{0} · {1} · المالك {2}</value></data>
-  <data name="Admin.Team.MemberTasks" xml:space="preserve"><value>{0} مهمة</value></data>
-  <data name="Admin.Reports.SearchPlaceholder" xml:space="preserve"><value>ابحث عن مُبلِّغ أو هدف أو فريق</value></data>
-  <data name="Admin.Reports.SearchLabel" xml:space="preserve"><value>البحث في البلاغات</value></data>
-  <data name="Admin.Reports.FilterStatus" xml:space="preserve"><value>تصفية حالة البلاغ</value></data>
-  <data name="Admin.Reports.AllReasons" xml:space="preserve"><value>كل الأسباب</value></data>
-  <data name="Admin.Reports.FilterReason" xml:space="preserve"><value>تصفية سبب البلاغ</value></data>
-  <data name="Admin.Reports.AllTargets" xml:space="preserve"><value>كل الأهداف</value></data>
-  <data name="Admin.Reports.FilterTarget" xml:space="preserve"><value>تصفية هدف البلاغ</value></data>
-  <data name="Admin.Reports.Report" xml:space="preserve"><value>البلاغ</value></data>
-  <data name="Admin.Reports.Reporter" xml:space="preserve"><value>المُبلِّغ</value></data>
-  <data name="Admin.Reports.Reported" xml:space="preserve"><value>المُبلَّغ عنه</value></data>
-  <data name="Admin.Reports.HeadTitle" xml:space="preserve"><value>بلاغ #{0} · {1}</value></data>
-  <data name="Admin.Reports.ReportedUser" xml:space="preserve"><value>المستخدم المُبلَّغ عنه</value></data>
-  <data name="Admin.Reports.ReportedStatus" xml:space="preserve"><value>حالة المُبلَّغ عنه</value></data>
-  <data name="Admin.Reports.Reviewed" xml:space="preserve"><value>تاريخ المراجعة</value></data>
-  <data name="Admin.Reports.Decision" xml:space="preserve"><value>القرار</value></data>
-  <data name="Admin.Reports.ReportedMessage" xml:space="preserve"><value>الرسالة المُبلَّغ عنها</value></data>
-  <data name="Admin.Reports.MessageContext" xml:space="preserve"><value>سياق الرسالة</value></data>
-  <data name="Admin.Reports.ReportedWarnings" xml:space="preserve"><value>تحذيرات المستخدم المُبلَّغ عنه</value></data>
-  <data name="Admin.Reports.Actions" xml:space="preserve"><value>إجراءات الإشراف</value></data>
-  <data name="Admin.Reports.ReasonPlaceholder" xml:space="preserve"><value>يُسجَّل في سجل التدقيق</value></data>
-  <data name="Admin.Reports.ViolationType" xml:space="preserve"><value>نوع المخالفة</value></data>
-  <data name="Admin.Reports.ConfirmAction" xml:space="preserve"><value>تأكيد: {0}</value></data>
-  <data name="Admin.Reports.ApplyAction" xml:space="preserve"><value>تنفيذ الإجراء</value></data>
-  <data name="Admin.Reports.NoWarnings" xml:space="preserve"><value>لا توجد تحذيرات.</value></data>
-  <data name="Admin.Reports.NoRestrictions" xml:space="preserve"><value>لا توجد قيود.</value></data>
-  <data name="Admin.Reports.NoAppeals" xml:space="preserve"><value>لا توجد طعون.</value></data>
-  <data name="Admin.Reports.NoVisits" xml:space="preserve"><value>لم تُسجَّل زيارات بعد.</value></data>
-  <data name="Admin.Reports.NoAudienceData" xml:space="preserve"><value>لا توجد بيانات إضافية عن الجمهور.</value></data>
-  <data name="Admin.Reports.Decide" xml:space="preserve"><value>اتخاذ قرار</value></data>
-  <data name="Admin.Mod.UnderReview" xml:space="preserve"><value>تحديد كقيد المراجعة</value></data>
-  <data name="Admin.Mod.Resolve" xml:space="preserve"><value>حل</value></data>
-  <data name="Admin.Mod.Dismiss" xml:space="preserve"><value>استبعاد</value></data>
-  <data name="Admin.Mod.Escalate" xml:space="preserve"><value>تصعيد</value></data>
-  <data name="Admin.Mod.IssueWarning" xml:space="preserve"><value>إصدار تحذير</value></data>
-  <data name="Admin.Mod.IssueStrike" xml:space="preserve"><value>إصدار إنذار</value></data>
-  <data name="Admin.Mod.SuspendUser" xml:space="preserve"><value>إيقاف المستخدم المُبلَّغ عنه</value></data>
-  <data name="Admin.Mod.BanUser" xml:space="preserve"><value>حظر المستخدم المُبلَّغ عنه</value></data>
-  <data name="Admin.Mod.DeleteMessage" xml:space="preserve"><value>حذف الرسالة المُبلَّغ عنها</value></data>
-  <data name="Admin.Mod.DeleteTeam" xml:space="preserve"><value>حذف الفريق</value></data>
-  <data name="Admin.Violation.Harassment" xml:space="preserve"><value>تحرش</value></data>
-  <data name="Admin.Violation.Spam" xml:space="preserve"><value>محتوى مزعج</value></data>
-  <data name="Admin.Violation.HateSpeech" xml:space="preserve"><value>خطاب كراهية</value></data>
-  <data name="Admin.Violation.Inappropriate" xml:space="preserve"><value>محتوى غير لائق</value></data>
-  <data name="Admin.Violation.Impersonation" xml:space="preserve"><value>انتحال شخصية</value></data>
-  <data name="Admin.Violation.Cheating" xml:space="preserve"><value>غش</value></data>
-  <data name="Admin.Violation.Other" xml:space="preserve"><value>أخرى</value></data>
-  <data name="Admin.Target.ChannelMessage" xml:space="preserve"><value>رسالة قناة</value></data>
-  <data name="Admin.Target.DirectMessage" xml:space="preserve"><value>رسالة خاصة</value></data>
-  <data name="Admin.Warnings.SearchPlaceholder" xml:space="preserve"><value>ابحث عن مستخدم أو بريد أو سبب</value></data>
-  <data name="Admin.Warnings.SearchLabel" xml:space="preserve"><value>البحث في التحذيرات</value></data>
-  <data name="Admin.Warnings.Violation" xml:space="preserve"><value>المخالفة</value></data>
-  <data name="Admin.Restrictions.SearchLabel" xml:space="preserve"><value>البحث في القيود</value></data>
-  <data name="Admin.Restrictions.Reference" xml:space="preserve"><value>المرجع</value></data>
-  <data name="Admin.Restrictions.Indefinite" xml:space="preserve"><value>غير محدد</value></data>
-  <data name="Admin.Appeals.FilterLabel" xml:space="preserve"><value>تصفية الطعون</value></data>
-  <data name="Admin.Appeals.AllAppeals" xml:space="preserve"><value>كل الطعون</value></data>
-  <data name="Admin.Appeals.ReviewedBy" xml:space="preserve"><value>راجعه</value></data>
-  <data name="Admin.Appeals.Decision" xml:space="preserve"><value>القرار</value></data>
-  <data name="Admin.Appeals.Approve" xml:space="preserve"><value>قبول · إلغاء العقوبة</value></data>
-  <data name="Admin.Appeals.Reject" xml:space="preserve"><value>رفض · الإبقاء على العقوبة</value></data>
-  <data name="Admin.Appeals.ReasonPlaceholder" xml:space="preserve"><value>اشرح سبب القرار</value></data>
-  <data name="Admin.Appeals.Submit" xml:space="preserve"><value>إرسال القرار</value></data>
-  <data name="Admin.Analytics.UserIdPlaceholder" xml:space="preserve"><value>معرّف المستخدم للتحليل المفصل</value></data>
-  <data name="Admin.Analytics.UserIdLabel" xml:space="preserve"><value>معرّف المستخدم</value></data>
-  <data name="Admin.Analytics.UserAnalytics" xml:space="preserve"><value>تحليلات المستخدم</value></data>
-  <data name="Admin.Analytics.TeamIdPlaceholder" xml:space="preserve"><value>معرّف الفريق</value></data>
-  <data name="Admin.Analytics.TeamIdLabel" xml:space="preserve"><value>معرّف الفريق</value></data>
-  <data name="Admin.Analytics.TeamAnalytics" xml:space="preserve"><value>تحليلات الفريق</value></data>
-  <data name="Admin.Analytics.ActiveUsers7d" xml:space="preserve"><value>المستخدمون النشطون · 7 أيام</value></data>
-  <data name="Admin.Analytics.ActiveUsersHint" xml:space="preserve"><value>آخر نشاط أو دخول</value></data>
-  <data name="Admin.Analytics.NewRegistrations" xml:space="preserve"><value>تسجيلات جديدة · 30 يومًا</value></data>
-  <data name="Admin.Analytics.NewRegistrationsHint" xml:space="preserve"><value>إنشاء الحساب</value></data>
-  <data name="Admin.Analytics.StudySessions" xml:space="preserve"><value>جلسات الدراسة</value></data>
-  <data name="Admin.Analytics.RegistrationsHint" xml:space="preserve"><value>حسابات جديدة خلال الفترة المحددة.</value></data>
-  <data name="Admin.Analytics.Activity" xml:space="preserve"><value>النشاط</value></data>
-  <data name="Admin.Analytics.ActivityHint" xml:space="preserve"><value>المهام والرسائل والجلسات وعمليات الدخول.</value></data>
-  <data name="Admin.Analytics.FeatureUsage" xml:space="preserve"><value>استخدام الميزات</value></data>
-  <data name="Admin.Analytics.FeatureUsageHint" xml:space="preserve"><value>الانتشار على مستوى المنصة.</value></data>
-  <data name="Admin.Analytics.AudienceInsights" xml:space="preserve"><value>رؤى الجمهور</value></data>
-  <data name="Admin.Analytics.AudienceHint" xml:space="preserve"><value>الجهاز والمتصفح والموقع الجغرافي.</value></data>
-  <data name="Admin.Analytics.OpenLocations" xml:space="preserve"><value>فتح المواقع</value></data>
-  <data name="Admin.Analytics.VisitorsByCountry" xml:space="preserve"><value>الزوار حسب الدولة</value></data>
-  <data name="Admin.Analytics.VisitorsByCountryHint" xml:space="preserve"><value>زوار مميزون (مشفّرون) خلال الفترة المحددة.</value></data>
-  <data name="Admin.Analytics.RecentLocations" xml:space="preserve"><value>أحدث مواقع الزوار</value></data>
-  <data name="Admin.Analytics.RecentLocationsHint" xml:space="preserve"><value>أحدث فتحات الصفحات المحددة الموقع.</value></data>
-  <data name="Admin.Analytics.FullTable" xml:space="preserve"><value>الجدول الكامل</value></data>
-  <data name="Admin.Analytics.LoadingVisits" xml:space="preserve"><value>جارٍ تحميل الزيارات…</value></data>
-  <data name="Admin.Analytics.Usage" xml:space="preserve"><value>الاستخدام</value></data>
-  <data name="Admin.Analytics.Visits" xml:space="preserve"><value>الزيارات</value></data>
-  <data name="Admin.Analytics.StudyMinutes" xml:space="preserve"><value>دقائق الدراسة</value></data>
-  <data name="Admin.Analytics.Completed" xml:space="preserve"><value>مكتمل</value></data>
-  <data name="Admin.Analytics.Study" xml:space="preserve"><value>الدراسة</value></data>
-  <data name="Admin.Analytics.Daily" xml:space="preserve"><value>يومي</value></data>
-  <data name="Admin.Analytics.Weekly" xml:space="preserve"><value>أسبوعي</value></data>
-  <data name="Admin.Analytics.Monthly" xml:space="preserve"><value>شهري</value></data>
-  <data name="Admin.Analytics.Completion" xml:space="preserve"><value>نسبة الإنجاز</value></data>
-  <data name="Admin.Analytics.Tasks" xml:space="preserve"><value>المهام</value></data>
-  <data name="Admin.Analytics.Growth7d" xml:space="preserve"><value>النمو · 7 أيام</value></data>
-  <data name="Admin.Analytics.UserPanel" xml:space="preserve"><value>مستخدم · {0}</value></data>
-  <data name="Admin.Analytics.TeamPanel" xml:space="preserve"><value>فريق · {0}</value></data>
-  <data name="Admin.Perf.Runtime" xml:space="preserve"><value>بيئة التشغيل</value></data>
-  <data name="Admin.Perf.RuntimeHint" xml:space="preserve"><value>مقاييس عملية التطبيق.</value></data>
-  <data name="Admin.Perf.Database" xml:space="preserve"><value>قاعدة البيانات</value></data>
-  <data name="Admin.Perf.DatabaseHint" xml:space="preserve"><value>التوفر وأدوات القياس.</value></data>
-  <data name="Admin.Perf.RequestsPerMin" xml:space="preserve"><value>الطلبات / دقيقة</value></data>
-  <data name="Admin.Perf.ProcessMemory" xml:space="preserve"><value>ذاكرة العملية</value></data>
-  <data name="Admin.Perf.Threads" xml:space="preserve"><value>الخيوط</value></data>
-  <data name="Admin.Perf.TotalRequests" xml:space="preserve"><value>إجمالي الطلبات</value></data>
-  <data name="Admin.Perf.SamplesRetained" xml:space="preserve"><value>العينات المحفوظة</value></data>
-  <data name="Admin.Perf.Infrastructure" xml:space="preserve"><value>البنية التحتية</value></data>
-  <data name="Admin.Perf.InfrastructureHint" xml:space="preserve"><value>حالة المضيف وأداة التصدير.</value></data>
-  <data name="Admin.Perf.CheckTitle" xml:space="preserve"><value>فحص السرعة والصحة المباشر</value></data>
-  <data name="Admin.Perf.CheckHint" xml:space="preserve"><value>شغّل فحصًا فوريًا يقيس زمن استجابة قاعدة البيانات وP95 للواجهة ومعدل الأخطاء.</value></data>
-  <data name="Admin.Perf.Ready" xml:space="preserve"><value>جاهز</value></data>
-  <data name="Admin.Perf.CheckMode" xml:space="preserve"><value>نمط الفحص</value></data>
-  <data name="Admin.Perf.ModeDesktop" xml:space="preserve"><value>سطح المكتب</value></data>
-  <data name="Admin.Perf.ModeMobile" xml:space="preserve"><value>الجوال</value></data>
-  <data name="Admin.Perf.ModeApi" xml:space="preserve"><value>فحص الواجهة</value></data>
-  <data name="Admin.Perf.AnalyzeNow" xml:space="preserve"><value>تحليل الآن</value></data>
-  <data name="Admin.Perf.PreviousChecks" xml:space="preserve"><value>نتائج الفحوص السابقة</value></data>
-  <data name="Admin.Perf.PreviousChecksHint" xml:space="preserve"><value>فحوص حقيقية محفوظة في الذاكرة لبيئة التشغيل هذه.</value></data>
-  <data name="Admin.Perf.NoChecks" xml:space="preserve"><value>اضغط «تحليل الآن» لتشغيل أول فحص.</value></data>
-  <data name="Admin.Perf.Score" xml:space="preserve"><value>الدرجة</value></data>
-  <data name="Admin.Perf.Db" xml:space="preserve"><value>قاعدة البيانات</value></data>
-  <data name="Admin.Perf.ApiP95" xml:space="preserve"><value>P95 للواجهة</value></data>
-  <data name="Admin.Perf.Uptime" xml:space="preserve"><value>زمن التشغيل</value></data>
-  <data name="Admin.Perf.Since" xml:space="preserve"><value>منذ {0}</value></data>
-  <data name="Admin.Perf.P50" xml:space="preserve"><value>زمن استجابة P50</value></data>
-  <data name="Admin.Perf.P50Hint" xml:space="preserve"><value>الوسيط</value></data>
-  <data name="Admin.Perf.P95" xml:space="preserve"><value>زمن استجابة P95</value></data>
-  <data name="Admin.Perf.P95Hint" xml:space="preserve"><value>الشريحة المئوية 95</value></data>
-  <data name="Admin.Perf.P99" xml:space="preserve"><value>زمن استجابة P99</value></data>
-  <data name="Admin.Perf.P99Hint" xml:space="preserve"><value>الشريحة المئوية 99</value></data>
-  <data name="Admin.Perf.ErrorRate" xml:space="preserve"><value>معدل الأخطاء</value></data>
-  <data name="Admin.Perf.ErrorRateHint" xml:space="preserve"><value>الاستجابات ≥ 400</value></data>
-  <data name="Admin.Perf.RequestVolume" xml:space="preserve"><value>حجم الطلبات</value></data>
-  <data name="Admin.Perf.RequestVolumeHint" xml:space="preserve"><value>آخر 30 دقيقة، لكل دقيقة.</value></data>
-  <data name="Admin.Perf.Checking" xml:space="preserve"><value>جارٍ الفحص</value></data>
-  <data name="Admin.Perf.Slowest" xml:space="preserve"><value>أبطأ نقاط النهاية</value></data>
-  <data name="Admin.Perf.SlowestHint" xml:space="preserve"><value>متوسط زمن الاستجابة.</value></data>
-  <data name="Admin.Perf.MostCalled" xml:space="preserve"><value>الأكثر استدعاءً</value></data>
-  <data name="Admin.Perf.MostCalledHint" xml:space="preserve"><value>الحركة حسب نقطة النهاية.</value></data>
-  <data name="Admin.Perf.Endpoint" xml:space="preserve"><value>نقطة النهاية</value></data>
-  <data name="Admin.Perf.Requests" xml:space="preserve"><value>الطلبات</value></data>
-  <data name="Admin.Perf.Avg" xml:space="preserve"><value>المتوسط</value></data>
-  <data name="Admin.Perf.P95Short" xml:space="preserve"><value>P95</value></data>
-  <data name="Admin.Perf.NoSamples" xml:space="preserve"><value>لا توجد عينات بعد.</value></data>
-  <data name="Admin.Perf.Healthy" xml:space="preserve"><value>سليم</value></data>
-  <data name="Admin.Perf.Degraded" xml:space="preserve"><value>متدهور</value></data>
-  <data name="Admin.Perf.Unreachable" xml:space="preserve"><value>غير متاح</value></data>
-  <data name="Admin.Perf.ScoreBadge" xml:space="preserve"><value>الدرجة {0}/100</value></data>
-  <data name="Admin.Perf.Overall" xml:space="preserve"><value>الإجمالي</value></data>
-  <data name="Admin.Perf.SuccessRate" xml:space="preserve"><value>نسبة النجاح</value></data>
-  <data name="Admin.Perf.DbSpeed" xml:space="preserve"><value>سرعة قاعدة البيانات</value></data>
-  <data name="Admin.Perf.Health" xml:space="preserve"><value>الصحة</value></data>
-  <data name="Admin.Perf.NoTraffic" xml:space="preserve"><value>لا توجد عينات طلبات بعد. تنقّل في اللوحة لتوليد حركة.</value></data>
-  <data name="Admin.Perf.RequestsCount" xml:space="preserve"><value>{0} طلب</value></data>
-  <data name="Admin.Perf.P95ErrLine" xml:space="preserve"><value>P95 {0} · أخطاء {1}</value></data>
-  <data name="Admin.Perf.RequestsLabel" xml:space="preserve"><value>الطلبات</value></data>
-  <data name="Admin.Health.AppTitle" xml:space="preserve"><value>صحة التطبيق</value></data>
-  <data name="Admin.Health.AppHint" xml:space="preserve"><value>فحص مباشر لقاعدة البيانات.</value></data>
-  <data name="Admin.Health.RunCheck" xml:space="preserve"><value>تشغيل الفحص</value></data>
-  <data name="Admin.Health.Checking" xml:space="preserve"><value>جارٍ الفحص…</value></data>
-  <data name="Admin.Health.RunningDiagnostics" xml:space="preserve"><value>جارٍ تشغيل التشخيص.</value></data>
-  <data name="Admin.Health.ServiceMap" xml:space="preserve"><value>خريطة الخدمات</value></data>
-  <data name="Admin.Health.ServiceMapHint" xml:space="preserve"><value>المكوّنات التي تستخدمها لوحة الإدارة.</value></data>
-  <data name="Admin.Health.PerfTitle" xml:space="preserve"><value>صحة الأداء</value></data>
-  <data name="Admin.Health.PerfHint" xml:space="preserve"><value>حالة بيئة التشغيل وتغطية القياس.</value></data>
-  <data name="Admin.Health.Operational" xml:space="preserve"><value>يعمل</value></data>
-  <data name="Admin.Health.Responding" xml:space="preserve"><value>التطبيق وقاعدة البيانات يستجيبان.</value></data>
-  <data name="Admin.Health.DependenciesDown" xml:space="preserve"><value>خدمة تابعة واحدة أو أكثر غير متاحة.</value></data>
-  <data name="Admin.Health.Status" xml:space="preserve"><value>الحالة</value></data>
-  <data name="Admin.Health.Application" xml:space="preserve"><value>التطبيق</value></data>
-  <data name="Admin.Health.Checked" xml:space="preserve"><value>وقت الفحص</value></data>
-  <data name="Admin.Health.Detail" xml:space="preserve"><value>التفصيل</value></data>
-  <data name="Admin.Health.NoIssues" xml:space="preserve"><value>لا توجد مشكلات.</value></data>
-  <data name="Admin.Health.AdminApi" xml:space="preserve"><value>واجهة الإدارة</value></data>
-  <data name="Admin.Health.RequestMetrics" xml:space="preserve"><value>مقاييس الطلبات</value></data>
-  <data name="Admin.Health.AuditTrail" xml:space="preserve"><value>سجل التدقيق</value></data>
-  <data name="Admin.Health.ModerationEngine" xml:space="preserve"><value>محرك الإشراف</value></data>
-  <data name="Admin.Health.CdnCharts" xml:space="preserve"><value>رسوم CDN</value></data>
-  <data name="Admin.Health.Geolocation" xml:space="preserve"><value>تحديد الموقع</value></data>
-  <data name="Admin.Health.Authenticated" xml:space="preserve"><value>موثّق</value></data>
-  <data name="Admin.Health.InProcess" xml:space="preserve"><value>داخل العملية</value></data>
-  <data name="Admin.Health.Persistent" xml:space="preserve"><value>دائم</value></data>
-  <data name="Admin.Health.AutomatedEscalation" xml:space="preserve"><value>تصعيد تلقائي</value></data>
-  <data name="Admin.Health.Optional" xml:space="preserve"><value>اختياري</value></data>
-  <data name="Admin.Health.Unavailable" xml:space="preserve"><value>غير متاح</value></data>
-  <data name="Admin.Settings.Appearance" xml:space="preserve"><value>مظهر اللوحة</value></data>
-  <data name="Admin.Settings.AppearanceHint" xml:space="preserve"><value>بدّل بين وضع Obsidian الداكن ووضع FocusFlow الفاتح (محفوظ في SQL Server).</value></data>
-  <data name="Admin.Settings.AccentPurple" xml:space="preserve"><value>بنفسجي باذنجاني (#611F69)</value></data>
-  <data name="Admin.Settings.AccentPurpleLabel" xml:space="preserve"><value>لون تمييز بنفسجي</value></data>
-  <data name="Admin.Settings.AccentAmber" xml:space="preserve"><value>ذهبي كهرماني (#ECB22E)</value></data>
-  <data name="Admin.Settings.AccentAmberLabel" xml:space="preserve"><value>لون تمييز كهرماني</value></data>
-  <data name="Admin.Settings.AccentSlate" xml:space="preserve"><value>أزرق حجري (#2F6F8F)</value></data>
-  <data name="Admin.Settings.AccentSlateLabel" xml:space="preserve"><value>لون تمييز حجري</value></data>
-  <data name="Admin.Settings.AccentMint" xml:space="preserve"><value>أخضر نعناعي (#2EB67D)</value></data>
-  <data name="Admin.Settings.AccentMintLabel" xml:space="preserve"><value>لون تمييز نعناعي</value></data>
-  <data name="Admin.Settings.Theme" xml:space="preserve"><value>نمط اللوحة</value></data>
-  <data name="Admin.Settings.ThemeGroup" xml:space="preserve"><value>نمط اللوحة</value></data>
-  <data name="Admin.Settings.Language" xml:space="preserve"><value>لغة اللوحة</value></data>
-  <data name="Admin.Settings.LanguageGroup" xml:space="preserve"><value>لغة اللوحة</value></data>
-  <data name="Admin.Settings.English" xml:space="preserve"><value>الإنجليزية</value></data>
-  <data name="Admin.Settings.ActiveTheme" xml:space="preserve"><value>النمط الحالي</value></data>
-  <data name="Admin.Settings.ThemeDarkName" xml:space="preserve"><value>Obsidian (داكن)</value></data>
-  <data name="Admin.Settings.ThemeLightName" xml:space="preserve"><value>FocusFlow (فاتح)</value></data>
-  <data name="Admin.Settings.Primary" xml:space="preserve"><value>اللون الأساسي</value></data>
-  <data name="Admin.Settings.Accent" xml:space="preserve"><value>لون التمييز</value></data>
-  <data name="Admin.Settings.Updated" xml:space="preserve"><value>آخر تحديث</value></data>
-  <data name="Admin.Settings.PlatformConfig" xml:space="preserve"><value>إعدادات المنصة</value></data>
-  <data name="Admin.Settings.PlatformConfigHint" xml:space="preserve"><value>إعدادات مباشرة محفوظة في SQL Server ومطبقة على كل المنصة.</value></data>
-  <data name="Admin.Settings.AdminTheme" xml:space="preserve"><value>نمط الإدارة</value></data>
-  <data name="Admin.Settings.WeekStarts" xml:space="preserve"><value>بداية الأسبوع</value></data>
-  <data name="Admin.Settings.MaxUpload" xml:space="preserve"><value>أقصى حجم للرفع (ميجابايت)</value></data>
-  <data name="Admin.Settings.FocusMinutes" xml:space="preserve"><value>التركيز (دقيقة)</value></data>
-  <data name="Admin.Settings.BreakMinutes" xml:space="preserve"><value>الراحة (دقيقة)</value></data>
-  <data name="Admin.Settings.LongBreakMinutes" xml:space="preserve"><value>الراحة الطويلة (دقيقة)</value></data>
-  <data name="Admin.Settings.BanThreshold" xml:space="preserve"><value>حد الحظر (عدد التحذيرات)</value></data>
-  <data name="Admin.Settings.AllowRegistration" xml:space="preserve"><value>السماح بتسجيل المستخدمين العامة (/register)</value></data>
-  <data name="Admin.Settings.MaintenanceMode" xml:space="preserve"><value>وضع الصيانة</value></data>
-  <data name="Admin.Settings.AuditReason" xml:space="preserve"><value>سبب التعديل (اختياري)</value></data>
-  <data name="Admin.Settings.AuditReasonPlaceholder" xml:space="preserve"><value>لماذا تغيّر هذه الإعدادات؟</value></data>
-  <data name="Admin.Settings.Save" xml:space="preserve"><value>حفظ الإعدادات</value></data>
-  <data name="Admin.Weekday.Saturday" xml:space="preserve"><value>السبت</value></data>
-  <data name="Admin.Weekday.Sunday" xml:space="preserve"><value>الأحد</value></data>
-  <data name="Admin.Weekday.Monday" xml:space="preserve"><value>الاثنين</value></data>
-  <data name="Admin.Audience.Title" xml:space="preserve"><value>الجمهور</value></data>
-  <data name="Admin.Audience.CountriesHint" xml:space="preserve"><value>الزوار والمستخدمون المسجلون حسب الدولة المحددة.</value></data>
-  <data name="Admin.Audience.EmptyCountries" xml:space="preserve"><value>لم تُحدَّد أي دولة بعد. افتح صفحة من متصفح أو شبكة أخرى ثم حدّث بعد انتهاء تحديد الموقع في الخلفية.</value></data>
-  <data name="Admin.Audience.CountriesCount" xml:space="preserve"><value>{0} دولة</value></data>
-  <data name="Admin.Audience.VisitorsCount" xml:space="preserve"><value>{0} زائر</value></data>
-  <data name="Admin.Audience.CountryRow" xml:space="preserve"><value>{0} زائر مسجّل الدخول · {1} تسجيل جديد</value></data>
-  <data name="Admin.Audience.NoDevices" xml:space="preserve"><value>لا توجد بيانات أجهزة بعد.</value></data>
-  <data name="Admin.Audience.NoBrowsers" xml:space="preserve"><value>لا توجد بيانات متصفحات بعد.</value></data>
-  <data name="Admin.Audience.RecentOpenings" xml:space="preserve"><value>أحدث فتحات الصفحات</value></data>
-  <data name="Admin.Audience.RecentOpeningsHint" xml:space="preserve"><value>أحدث الزيارات المتتبعة مع المدينة والجهاز المحددين.</value></data>
-  <data name="Admin.Audience.NewestFirst" xml:space="preserve"><value>الأحدث أولًا</value></data>
-  <data name="Admin.Audience.Device" xml:space="preserve"><value>الجهاز</value></data>
-  <data name="Admin.Audience.Browser" xml:space="preserve"><value>المتصفح</value></data>
-  <data name="Admin.Audience.User" xml:space="preserve"><value>المستخدم</value></data>
-  <data name="Admin.Audience.NoRecentVisits" xml:space="preserve"><value>لا توجد زيارات حديثة مسجلة.</value></data>
-  <data name="Admin.Audience.NoVisitsYet" xml:space="preserve"><value>لا زيارات بعد</value></data>
-  <data name="Admin.Audience.SignedIn" xml:space="preserve"><value>مسجّل الدخول</value></data>
-  <data name="Admin.Audience.Guest" xml:space="preserve"><value>زائر</value></data>
-  <data name="Admin.Common.To" xml:space="preserve"><value>إلى</value></data>
-  <data name="Admin.Audit.SearchPlaceholder" xml:space="preserve"><value>ابحث عن إجراء أو هدف أو مدير</value></data>
-  <data name="Admin.Audit.SearchLabel" xml:space="preserve"><value>البحث في سجل التدقيق</value></data>
-  <data name="Admin.Audit.FilterPlaceholder" xml:space="preserve"><value>تصفية بادئة الإجراء</value></data>
-  <data name="Admin.Audit.FilterLabel" xml:space="preserve"><value>تصفية الإجراء</value></data>
-  <data name="Admin.Audit.Filter" xml:space="preserve"><value>تصفية</value></data>
-  <data name="Admin.Restrictions.Ban" xml:space="preserve"><value>حظر</value></data>
-  <data name="Admin.Team.LockReasonLine" xml:space="preserve"><value>سبب القفل: {0}</value></data>
-  <data name="Admin.Report.CancelReasonPlaceholder" xml:space="preserve"><value>لماذا يُلغى هذا التحذير؟</value></data>
-  <data name="Admin.Report.CancelWarningAction" xml:space="preserve"><value>إلغاء التحذير</value></data>
-  <!-- i18n admin console batch 2 (ar) -->
-  <data name="Admin.Common.Joined" xml:space="preserve"><value>تاريخ الانضمام</value></data>
-  <data name="Admin.Health.Database" xml:space="preserve"><value>قاعدة البيانات</value></data>
-  <!-- i18n admin console batch 3 (ar) -->
-  <data name="Admin.Common.HoursShort" xml:space="preserve"><value>ساعة</value></data>
+  <data name="SR.HeroPhase" xml:space="preserve"><value>المرحلة</value></data>
+  <data name="SR.HeroLive" xml:space="preserve"><value>مباشر</value></data>
+  <data name="SR.HeroEnded" xml:space="preserve"><value>انتهت</value></data>
+  <data name="SR.HeroPhaseLabel" xml:space="preserve"><value>المرحلة</value></data>
+  <data name="SR.Paused" xml:space="preserve"><value>متوقف</value></data>
+  <data name="SR.PausedBy" xml:space="preserve"><value>متوقف بواسطة {0}</value></data>
+  <data name="SR.TimerPausedBy" xml:space="preserve"><value>{0} أوقف المؤقت.</value></data>
+  <data name="SR.TimerResumedBy" xml:space="preserve"><value>{0} استأنف المؤقت.</value></data>
+  <data name="SR.TimerSkippedBy" xml:space="preserve"><value>{0} تخطى الاستراحة.</value></data>
+  <data name="SR.TimerAnyone" xml:space="preserve"><value>أي حد في الغرفة يقدر يوقف المؤقت أو يكمّله أو يتخطى الاستراحة.</value></data>
+  <data name="SR.You" xml:space="preserve"><value>أنت</value></data>
+  <data name="SR.AssignTask" xml:space="preserve"><value>إسناد مهمة</value></data>
+  <data name="SR.AssignTo" xml:space="preserve"><value>أسند مهمة إلى {0}</value></data>
+  <data name="SR.AssignAction" xml:space="preserve"><value>إسناد</value></data>
+  <data name="SR.AssignHint" xml:space="preserve"><value>المضيف فقط يقدر يسند مهام.</value></data>
+  <data name="SR.AssignedBy" xml:space="preserve"><value>من {0}</value></data>
+  <data name="SR.AssignmentPending" xml:space="preserve"><value>في انتظار ردك</value></data>
+  <data name="SR.AssignmentAccepted" xml:space="preserve"><value>مقبولة</value></data>
+  <data name="SR.AssignmentRejected" xml:space="preserve"><value>مرفوضة</value></data>
+  <data name="SR.AcceptTask" xml:space="preserve"><value>قبول</value></data>
+  <data name="SR.RejectTask" xml:space="preserve"><value>رفض</value></data>
+  <data name="SR.MyPriority" xml:space="preserve"><value>أولويتي</value></data>
+  <data name="SR.OwnerPriority" xml:space="preserve"><value>أولوية المضيف: {0}</value></data>
+  <data name="SR.TaskAssigned" xml:space="preserve"><value>تم إسناد المهمة إلى {0}.</value></data>
+  <data name="SR.TaskAccepted" xml:space="preserve"><value>تم قبول المهمة.</value></data>
+  <data name="SR.TaskRejected" xml:space="preserve"><value>تم رفض المهمة.</value></data>
+  <data name="SR.PrioritySaved" xml:space="preserve"><value>تم تحديث الأولوية.</value></data>
+  <data name="SR.EnterTitle" xml:space="preserve"><value>اكتب عنوان المهمة.</value></data>
+  <data name="SR.WaitingYourAnswer" xml:space="preserve"><value>{0} في انتظار ردك</value></data>
+  <data name="TR.AssignTask" xml:space="preserve"><value>إسناد مهمة</value></data>
+  <data name="TR.AssignTo" xml:space="preserve"><value>العضو</value></data>
+  <data name="TR.AssignAction" xml:space="preserve"><value>إسناد</value></data>
+  <data name="TR.AssignHint" xml:space="preserve"><value>الأونر يسند المهام، والعضو يقبلها أو يرفضها.</value></data>
+  <data name="TR.AssignedTo" xml:space="preserve"><value>إلى {0}</value></data>
+  <data name="TR.AssignmentPending" xml:space="preserve"><value>في انتظار {0}</value></data>
+  <data name="TR.AssignmentAccepted" xml:space="preserve"><value>قبلها {0}</value></data>
+  <data name="TR.AssignmentRejected" xml:space="preserve"><value>رفضها {0}</value></data>
+  <data name="TR.MyPriority" xml:space="preserve"><value>أولويتي</value></data>
+  <data name="TR.OwnerPriority" xml:space="preserve"><value>الأونر: {0}</value></data>
+  <data name="TR.AssignedOk" xml:space="preserve"><value>تم إسناد المهمة إلى {0}.</value></data>
+  <data name="TR.ResponseSaved" xml:space="preserve"><value>تم حفظ الرد.</value></data>
+  <data name="TR.PrioritySaved" xml:space="preserve"><value>تم تحديث الأولوية.</value></data>
+  <data name="TR.ForYou" xml:space="preserve"><value>لك</value></data>
+  <data name="TR.ChooseMember" xml:space="preserve"><value>اختر عضوًا.</value></data>
+
+  <data name="SR.WaitingAnswer" xml:space="preserve"><value>في انتظار {0}</value></data>
+  <data name="SR.PhaseFocus" xml:space="preserve"><value>تركيز</value></data>
+  <data name="SR.PhaseBreak" xml:space="preserve"><value>استراحة</value></data>
+  <data name="SR.PhaseLongBreak" xml:space="preserve"><value>استراحة طويلة</value></data>
+  <data name="Teams.Member" xml:space="preserve"><value>عضو</value></data>
+  <data name="SR.HostBadge" xml:space="preserve"><value>المضيف</value></data>
+  <data name="SR.ParticipantsOne" xml:space="preserve"><value>مشارك واحد</value></data>
+  <data name="SR.ParticipantsMany" xml:space="preserve"><value>{0} مشاركين</value></data>
+  <data name="TR.Member" xml:space="preserve"><value>عضو</value></data>
+  <data name="TR.TasksDoneOne" xml:space="preserve"><value>مهمة واحدة مكتملة</value></data>
+  <data name="TR.TasksDoneMany" xml:space="preserve"><value>المهام المكتملة: {0}</value></data>
+  <data name="TR.ModePomodoro" xml:space="preserve"><value>بومودورو</value></data>
+  <data name="TR.ModeNormal" xml:space="preserve"><value>عادي</value></data>
+  <data name="TR.SessionStartedBanner" xml:space="preserve"><value>{0} بدأ جلسة {1}.</value></data>
+  <data name="TR.DeleteSharedTitle" xml:space="preserve"><value>حذف المهمة المشتركة؟</value></data>
+  <data name="TR.DeleteSharedConfirm" xml:space="preserve"><value>سيُحذف «{0}» لكل أعضاء الفريق.</value></data>
+  <data name="TR.SectionsAria" xml:space="preserve"><value>أقسام غرفة الفريق</value></data>
+  <data name="SR.TimerAnyoneNormal" xml:space="preserve"><value>أي حد في الغرفة يقدر يوقف المؤقت أو يكمّله.</value></data>
+  <data name="Friends.SearchAria" xml:space="preserve"><value>ابحث عن أشخاص</value></data>
+  <data name="Friends.SearchPlaceholder" xml:space="preserve"><value>ابحث عن أشخاص بالاسم أو @اللقب</value></data>
+  <data name="Friends.SearchMinChars" xml:space="preserve"><value>اكتب حرفين على الأقل للبحث.</value></data>
+  <data name="Friends.Searching" xml:space="preserve"><value>جارٍ البحث…</value></data>
+  <data name="Friends.SearchNoResults" xml:space="preserve"><value>لا يوجد أحد باسم «{0}».</value></data>
+  <data name="Friends.SearchSendExact" xml:space="preserve"><value>أرسل طلبًا إلى «{0}»</value></data>
+  <data name="Friends.SearchAdd" xml:space="preserve"><value>أضف صديقًا</value></data>
+  <data name="Friends.SearchRequested" xml:space="preserve"><value>تم الإرسال</value></data>
+  <data name="Friends.SearchAccepted" xml:space="preserve"><value>تم قبول طلب الصداقة.</value></data>
+  <data name="Friends.SearchYourFriends" xml:space="preserve"><value>أصدقاؤك</value></data>
+  <data name="Friends.SearchClear" xml:space="preserve"><value>مسح البحث</value></data>
+  <data name="Friends.SearchResults" xml:space="preserve"><value>نتائج البحث</value></data>
 </root>

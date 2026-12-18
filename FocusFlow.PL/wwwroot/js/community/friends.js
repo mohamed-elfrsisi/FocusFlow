@@ -15,6 +15,10 @@
 
     const unreadTotal = () => state.conversations.reduce((sum, c) => sum + c.unreadCount, 0);
 
+    /** A @nickname always reads left to right, even inside an Arabic line. */
+    const atNickname = (nickname) =>
+      UI.el("span", { dir: "ltr", style: "unicode-bidi:isolate", text: "@" + nickname });
+
     async function loadAll() {
       try {
         const [overview, conversations, nickname] = await Promise.all([Api.get("/friends"), Api.get("/dm"), Api.get("/friends/nickname")]);
@@ -50,24 +54,258 @@
       link.addEventListener("click", () => window.App.copyText(window.App.friendLink(), T("Friends.LinkCopied")));
       return UI.el("div", { class: "cm-nick" }, [
         UI.el("span", { class: "small muted", text: T("Friends.YourNickname") }),
-        UI.el("strong", { text: state.nickname ? "@" + state.nickname : "…" }), edit, copy, link,
+        UI.el("strong", null, [state.nickname ? atNickname(state.nickname) : "…"]), edit, copy, link,
         UI.el("div", { class: "cm-myid small muted", title: T("Friends.ShareId") }, [
           T("Friends.IdLabel"), UI.el("code", { text: String(C.me().userId || "") })])]);
     }
 
-    function addForm() {
-      const input = UI.el("input", { class: "input", type: "text", placeholder: T("Friends.AddBy"), "aria-label": T("Friends.NicknameOrId"), maxlength: "450" });
-      const button = UI.el("button", { type: "submit", class: "btn btn-primary btn-sm", text: T("People.SendRequest") });
-      const form = UI.el("form", { class: "cm-add-friend" }, [input, button]);
-      form.addEventListener("submit", async (event) => {
-        event.preventDefault();
-        if (!input.value.trim()) return;
-        UI.setLoading(button, true, "…");
-        try { await Api.post("/friends/requests", { identifier: input.value }); input.value = ""; UI.toast(T("Friends.RequestSent"), "success"); await loadAll(); }
-        catch (error) { C.fail(error); }
-        finally { UI.setLoading(button, false); }
+    /* --------------------------------------------------------- people search */
+    /* One box to find someone by name or @nickname, then add, accept or message. */
+    function searchBox() {
+      const box = UI.el("div", { class: "cm-search" });
+      const input = UI.el("input", {
+        class: "cm-search-input", type: "search", autocomplete: "off", spellcheck: "false", maxlength: "64",
+        placeholder: T("Friends.SearchPlaceholder"), "aria-label": T("Friends.SearchAria"),
+        role: "combobox", "aria-expanded": "false", "aria-autocomplete": "list", "aria-controls": "cm-search-results"
       });
-      return form;
+      const clear = UI.el("button", { type: "button", class: "cm-search-clear", "aria-label": T("Friends.SearchClear"), text: "×" });
+      clear.hidden = true;
+      const panel = UI.el("div", { class: "cm-search-panel", id: "cm-search-results", role: "listbox", "aria-label": T("Friends.SearchResults") });
+      panel.hidden = true;
+      box.append(
+        UI.el("div", { class: "cm-search-field" }, [UI.el("span", { class: "cm-search-icon", "aria-hidden": "true", text: "🔍" }), input, clear]),
+        panel);
+
+      const view = { term: "", results: [], rows: [], active: -1, loading: false, seq: 0, error: "" };
+      let timer = null;
+
+      function close() {
+        panel.hidden = true;
+        input.setAttribute("aria-expanded", "false");
+        view.active = -1;
+      }
+
+      function open() {
+        panel.hidden = false;
+        input.setAttribute("aria-expanded", "true");
+      }
+
+      function highlight() {
+        view.rows.forEach((row, index) => {
+          const on = index === view.active;
+          row.el.classList.toggle("active", on);
+          row.el.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        if (view.active >= 0 && view.rows[view.active]) {
+          input.setAttribute("aria-activedescendant", view.rows[view.active].el.id);
+          view.rows[view.active].el.scrollIntoView({ block: "nearest" });
+        } else {
+          input.removeAttribute("aria-activedescendant");
+        }
+      }
+
+      /** The button a result row carries: add, accept, message, or a quiet "Requested". */
+      function actionFor(entry) {
+        if (entry.relationship === "requested") {
+          return { el: UI.el("span", { class: "cm-search-state", text: T("Friends.SearchRequested") }), run: null };
+        }
+        if (entry.relationship === "friends") {
+          const button = UI.el("button", { type: "button", class: "btn btn-sm btn-ghost", text: T("Friends.Message") });
+          const run = () => { reset(); openDm(entry.userId, entry.name); };
+          button.addEventListener("click", run);
+          return { el: button, run };
+        }
+
+        const incoming = entry.relationship === "incoming";
+        const button = UI.el("button", { type: "button", class: "btn btn-sm btn-primary", text: incoming ? T("Friends.Accept") : T("Friends.SearchAdd") });
+        const run = async () => {
+          button.disabled = true;
+          try {
+            if (incoming && entry.friendshipId) {
+              await Api.post("/friends/" + entry.friendshipId + "/accept");
+              UI.toast(T("Friends.SearchAccepted"), "success");
+              await loadAll();
+              return;
+            }
+            await Api.post("/friends/requests", { identifier: entry.userId });
+            entry.relationship = "requested";
+            UI.toast(T("Friends.RequestSent"), "success");
+            renderRows();
+          } catch (error) {
+            C.fail(error);
+            button.disabled = false;
+          }
+        };
+        button.addEventListener("click", run);
+        return { el: button, run };
+      }
+
+      function friendMatches(term) {
+        const needle = term.toLowerCase();
+        return (state.overview.friends || []).filter((friend) =>
+          String(friend.name || "").toLowerCase().includes(needle) ||
+          (friend.nickname && String(friend.nickname).toLowerCase().includes(needle))
+        ).slice(0, 3);
+      }
+
+      function rowFor(entry, index) {
+        const action = actionFor(entry);
+        const row = UI.el("div", {
+          class: "cm-search-row", id: "cm-search-row-" + index, role: "option", "aria-selected": "false", tabindex: "-1"
+        }, [
+          UI.el("span", { class: "cm-avatar-wrap" }, [
+            UI.avatarElement({ userId: entry.userId, name: entry.name, avatarUrl: entry.avatarUrl }, "avatar-sm"),
+            UI.el("span", { class: "cm-status-dot" + (entry.isOnline ? " on" : "") })]),
+          UI.el("div", { class: "cm-search-text" }, [
+            UI.el("div", { class: "cm-search-name", text: entry.name }),
+            entry.nickname ? UI.el("div", { class: "small muted" }, [atNickname(entry.nickname)]) : null]),
+          action.el]);
+        if (action.run) {
+          row.addEventListener("click", (event) => {
+            if (event.target.closest("button")) return;
+            action.run();
+          });
+        }
+        view.rows.push({ el: row, run: action.run });
+        return row;
+      }
+
+      async function sendExact() {
+        const identifier = view.term;
+        if (!identifier) return;
+        try {
+          await Api.post("/friends/requests", { identifier });
+          UI.toast(T("Friends.RequestSent"), "success");
+          reset();
+        } catch (error) {
+          C.fail(error);
+        }
+      }
+
+      function renderRows() {
+        UI.clear(panel);
+        view.rows = [];
+        view.active = -1;
+
+        if (view.loading) {
+          panel.appendChild(UI.el("div", { class: "cm-search-note" }, [
+            UI.el("span", { class: "spinner", "aria-hidden": "true" }),
+            UI.el("span", { text: T("Friends.Searching") })]));
+          open();
+          return;
+        }
+
+        if (view.error) {
+          panel.appendChild(UI.el("p", { class: "cm-search-note", text: view.error }));
+          open();
+          return;
+        }
+
+        const results = view.results || [];
+        const friends = friendMatches(view.term);
+        if (!results.length && !friends.length) {
+          const exact = UI.el("button", { type: "button", class: "btn btn-sm", text: T("Friends.SearchSendExact", view.term) });
+          exact.addEventListener("click", sendExact);
+          panel.append(
+            UI.el("p", { class: "cm-search-note", text: T("Friends.SearchNoResults", view.term) }),
+            UI.el("div", { class: "cm-search-empty" }, [exact]));
+          open();
+          return;
+        }
+
+        results.forEach((entry) => panel.appendChild(rowFor(entry, view.rows.length)));
+        if (friends.length) {
+          panel.appendChild(UI.el("div", { class: "cm-search-group", text: T("Friends.SearchYourFriends") }));
+          friends.forEach((friend) => panel.appendChild(rowFor({
+            userId: friend.userId,
+            name: friend.name,
+            nickname: friend.nickname,
+            avatarUrl: friend.avatarUrl,
+            isOnline: friend.isOnline,
+            relationship: "friends"
+          }, view.rows.length)));
+        }
+
+        highlight();
+        open();
+      }
+
+      async function run() {
+        const seq = ++view.seq;
+        try {
+          const results = await Api.get("/friends/search?q=" + encodeURIComponent(view.term));
+          if (seq !== view.seq) return;
+          view.results = results || [];
+          view.error = "";
+        } catch (error) {
+          if (seq !== view.seq) return;
+          view.results = [];
+          view.error = error.message;
+        } finally {
+          if (seq === view.seq) {
+            view.loading = false;
+            renderRows();
+          }
+        }
+      }
+
+      function reset() {
+        view.seq++;
+        view.term = "";
+        view.results = [];
+        view.error = "";
+        view.loading = false;
+        input.value = "";
+        clear.hidden = true;
+        UI.clear(panel);
+        close();
+      }
+
+      input.addEventListener("input", () => {
+        view.term = input.value.trim();
+        clear.hidden = input.value.length === 0;
+        view.active = -1;
+        view.error = "";
+        if (timer) window.clearTimeout(timer);
+        if (view.term.length < 2) {
+          view.loading = false;
+          view.results = [];
+          UI.clear(panel);
+          if (!view.term) { close(); return; }
+          panel.appendChild(UI.el("p", { class: "cm-search-note", text: T("Friends.SearchMinChars") }));
+          open();
+          return;
+        }
+        view.loading = true;
+        renderRows();
+        timer = window.setTimeout(run, 250);
+      });
+
+      input.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+          if (!view.rows.length) return;
+          event.preventDefault();
+          const step = event.key === "ArrowDown" ? 1 : -1;
+          view.active = (view.active + step + view.rows.length) % view.rows.length;
+          highlight();
+          return;
+        }
+        if (event.key === "Enter") {
+          if (view.active >= 0 && view.rows[view.active] && view.rows[view.active].run) {
+            event.preventDefault();
+            view.rows[view.active].run();
+          }
+          return;
+        }
+        if (event.key === "Escape") {
+          event.preventDefault();
+          reset();
+        }
+      });
+
+      input.addEventListener("blur", () => { window.setTimeout(close, 150); });
+      clear.addEventListener("click", () => { reset(); input.focus(); });
+      return box;
     }
 
     function person(entry, buttons) {
@@ -75,7 +313,7 @@
         UI.el("span", { class: "cm-avatar-wrap" }, [
           UI.avatarElement({ userId: entry.userId, name: entry.name, avatarUrl: entry.avatarUrl }, "avatar-sm"),
           entry.isOnline !== undefined ? UI.el("span", { class: "cm-status-dot" + (entry.isOnline ? " on" : "") }) : null]),
-        UI.el("div", { class: "cm-friend-text" }, [UI.el("div", { text: entry.name }), entry.nickname ? UI.el("div", { class: "small muted", text: "@" + entry.nickname }) : null]),
+        UI.el("div", { class: "cm-friend-text" }, [UI.el("div", { text: entry.name }), entry.nickname ? UI.el("div", { class: "small muted" }, [atNickname(entry.nickname)]) : null]),
         UI.el("div", { class: "cm-friend-actions" }, buttons)
       ]);
     }
@@ -315,7 +553,7 @@
         tab.addEventListener("click", () => { state.tab = id; render(); });
         return tab;
       }));
-      root.append(nicknameBlock(), addForm(), tabs, state.tab === "friends" ? friendsTab() : state.tab === "requests" ? requestsTab() : messagesTab());
+      root.append(nicknameBlock(), searchBox(), tabs, state.tab === "friends" ? friendsTab() : state.tab === "requests" ? requestsTab() : messagesTab());
       C.emit("DmUnread", unreadTotal());
     }
 

@@ -18,9 +18,13 @@ public class FocusSession
     public string? HostUserId { get; set; }
     public DateTime StartedAt { get; set; }
     public DateTime? EndedAt { get; set; }
+    public string? LastTimerActionByUserId { get; set; }
+    public string? LastTimerAction { get; set; }
+    public DateTime? LastTimerActionAt { get; set; }
 
     public User StartedByUser { get; set; } = null!;
     public User? HostUser { get; set; }
+    public User? LastTimerActionByUser { get; set; }
     public Team? Team { get; set; }
     public ICollection<SessionParticipant> Participants { get; set; } = new List<SessionParticipant>();
 }

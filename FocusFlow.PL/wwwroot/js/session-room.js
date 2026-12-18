@@ -40,6 +40,14 @@
   const backLink = document.getElementById("back-link");
   const sessionTitle = document.getElementById("session-title");
   const sessionMeta = document.getElementById("session-meta");
+  const heroEl = document.getElementById("session-hero");
+  const heroLive = document.getElementById("hero-live");
+  const heroMode = document.getElementById("hero-mode");
+  const heroPhase = document.getElementById("hero-phase");
+  const heroPhaseSub = document.getElementById("hero-phase-sub");
+  const heroAvatars = document.getElementById("hero-avatars");
+  const heroCount = document.getElementById("hero-count");
+  const heroProgress = document.getElementById("hero-progress");
 
   let session = null;
   let timer = null;
@@ -52,6 +60,7 @@
   let chatLoaded = false;
   let messages = [];
   let phaseTimeout = null;
+  let timerSeen = false;
 
   function parseUtc(value) {
     if (!value) return new Date();
@@ -60,7 +69,9 @@
   }
 
   function phaseLabel(phase) {
-    return phase === "LongBreak" ? "Long break" : phase;
+    if (phase === "LongBreak") return T("SR.PhaseLongBreak");
+    if (phase === "Break") return T("SR.PhaseBreak");
+    return T("SR.PhaseFocus");
   }
 
   function me() {
@@ -75,18 +86,50 @@
     return (session.participants || []).filter((p) => !p.leftAt);
   }
 
+  /** The host's display name, from whichever source the payload carries. */
+  function hostDisplayName() {
+    if (!session) return "";
+    if (session.hostName) return session.hostName;
+    const person = (session.participants || []).find((p) => String(p.userId) === String(session.hostUserId));
+    if (person) return person.name;
+    return session.startedByName || "";
+  }
+
+  function participantName(userId) {
+    if (!userId) return "";
+    if (isYou(userId)) return T("SR.You");
+    const person = (session && session.participants || []).find((p) => String(p.userId) === String(userId));
+    return person ? person.name : T("SR.Participant");
+  }
+
+  /** Tell the room who touched the timer, whoever did it. */
+  function announceTimerAction(state) {
+    if (!state || !state.lastActionByUserId || isYou(state.lastActionByUserId)) return;
+    const name = participantName(state.lastActionByUserId);
+    const key = state.lastAction === "pause"
+      ? "SR.TimerPausedBy"
+      : (state.lastAction === "resume" ? "SR.TimerResumedBy" : "SR.TimerSkippedBy");
+    const message = T(key, name);
+    showPhase(message, false);
+    UI.toast(message, "info", 5000);
+  }
+
   function syncTimer(state) {
     if (!state) return;
     const previousPhase = timer && timer.phase;
+    const previousActionAt = timer && timer.lastActionAt;
     timer = state;
     localSyncAt = Date.now();
     if (previousPhase && previousPhase !== state.phase) {
       const message = state.phase === "Focus"
         ? T("Focus.BreakOver")
         : (state.phase === "LongBreak" ? T("Focus.LongBreakTime") : T("Focus.BreakTime"));
-      showPhase(message);
+      showPhase(message, state.phase !== "Focus");
       UI.toast(message, "info", 5000);
+    } else if (timerSeen && state.lastActionAt && state.lastActionAt !== previousActionAt) {
+      announceTimerAction(state);
     }
+    timerSeen = true;
     renderTimer();
   }
 
@@ -103,23 +146,67 @@
     const isNormal = timer.mode === "Normal";
     const remaining = Math.max(0, (timer.phaseDurationSec || 0) - elapsed);
     const total = timer.phaseDurationSec || 0;
-    timerValue.closest(".timer-card").style.setProperty("--p", !isNormal && total ? Math.min(100, elapsed / total * 100) : 0);
+    const progress = !isNormal && total ? Math.min(100, elapsed / total * 100) : 0;
+    UI.setTimerProgress(timerValue.closest(".timer-card"), progress);
     timerValue.textContent = UI.formatDuration(isNormal ? elapsed : remaining);
-    timerPhase.textContent = isNormal ? T("Focus.NormalClock") : phaseLabel(timer.phase);
-    timerSub.textContent = (isNormal ? T("Focus.NormalClock") : T("Tasks.ModePomodoro")) + (timer.isPaused ? T("SR.PausedDot") : T("SR.ServerSynced"));
-    const host = session && session.isHost && session.status === "Active";
-    timerToggle.hidden = !host;
-    skipBreak.hidden = !host || isNormal || timer.phase === "Focus";
+    timerPhase.textContent = phaseLabel(timer.phase);
+    const pausedBy = timer.isPaused ? participantName(timer.lastActionByUserId) : "";
+    timerSub.textContent = timer.isPaused
+      ? (pausedBy ? T("SR.PausedBy", pausedBy) : T("SR.PausedDot"))
+      : T("SR.ServerSynced");
+    const live = !!(session && session.status === "Active");
+    timerToggle.hidden = !live;
+    skipBreak.hidden = !live || isNormal || timer.phase === "Focus";
     timerToggle.textContent = timer.isPaused ? T("Focus.Resume") : T("Focus.Pause");
-    hostControls.hidden = !host;
+    hostControls.hidden = !live;
     closeButton.hidden = !(session && session.canClose && session.status === "Active");
+    updateHeroProgress(progress);
   }
 
-  function showPhase(message) {
+  /* ------------------------------------------------------------ hero banner */
+  function renderHero() {
+    if (!session || !heroEl) return;
+    const live = session.status === "Active";
+    heroEl.classList.toggle("ended", !live);
+    heroLive.textContent = live ? T("SR.HeroLive") : T("SR.HeroEnded");
+    heroMode.textContent = session.timerMode === "Normal" ? T("TR.ModeNormal") : T("TR.ModePomodoro");
+    const pausedBy = timer && timer.isPaused ? participantName(timer.lastActionByUserId) : "";
+    heroPhase.textContent = timer && timer.isPaused ? T("SR.Paused") : phaseLabel(timer ? timer.phase : "Focus");
+    heroPhaseSub.textContent = pausedBy
+      ? T("SR.PausedBy", pausedBy)
+      : (session.timerMode === "Normal" ? T("SR.TimerAnyoneNormal") : T("SR.TimerAnyone"));
+    renderHeroPeople();
+    updateHeroProgress(null);
+  }
+
+  function renderHeroPeople() {
+    if (!heroAvatars) return;
+    UI.clear(heroAvatars);
+    const people = activeParticipants();
+    people.slice(0, 4).forEach((person) => {
+      heroAvatars.appendChild(UI.avatarElement({ userId: person.userId, name: person.name, avatarUrl: person.avatarUrl }, "avatar-xs"));
+    });
+    if (people.length > 4) {
+      heroAvatars.appendChild(UI.el("span", { class: "session-hero-more", text: "+" + (people.length - 4) }));
+    }
+    heroCount.textContent = T("SR.InRoom", people.length);
+  }
+
+  function updateHeroProgress(value) {
+    if (!heroProgress) return;
+    let percent = value;
+    if (percent === null || percent === undefined) {
+      const total = timer ? timer.phaseDurationSec || 0 : 0;
+      percent = timer && timer.mode !== "Normal" && total ? Math.min(100, estimatedElapsed() / total * 100) : 0;
+    }
+    heroProgress.style.width = percent.toFixed(2) + "%";
+  }
+
+  function showPhase(message, isBreak) {
     if (!message) return;
     phaseBanner.hidden = false;
     phaseBanner.textContent = message;
-    phaseBanner.classList.toggle("break", message.toLowerCase().includes("break"));
+    phaseBanner.classList.toggle("break", !!isBreak);
     if (phaseTimeout) window.clearTimeout(phaseTimeout);
     phaseTimeout = window.setTimeout(() => { phaseBanner.hidden = true; }, 6000);
   }
@@ -158,15 +245,16 @@
     closed = false;
     backLink.href = session.teamId ? "/team-room?teamId=" + session.teamId : "/tasks";
     backLink.textContent = session.teamId ? T("SR.BackToTeam") : T("SR.BackToTasks");
-    sessionTitle.textContent = session.teamId ? (session.teamName || T("SR.Team")) + " — " + T("Nav.Session") : T("SR.Solo");
+    sessionTitle.textContent = session.teamId ? (session.teamName || T("SR.Team")) : T("SR.Solo");
     UI.clear(sessionMeta);
-    sessionMeta.append(
-      UI.el("span", { class: "chip", text: session.timerMode + " timer" }),
-      UI.el("span", { class: "chip", text: session.status }),
-      UI.el("span", { text: T("SR.HostPrefix") + " " + (session.hostName || "—") }),
-      UI.el("span", { text: T("SR.InRoom", activeParticipants().length) })
-    );
+    sessionMeta.appendChild(UI.el("span", { class: "chip", text: session.status === "Active" ? T("SR.HeroLive") : T("SR.HeroEnded") }));
+    const hostLabel = hostDisplayName();
+    if (hostLabel) {
+      sessionMeta.appendChild(UI.el("span", { class: "chip", text: T("SR.HostPrefix") + " " + hostLabel }));
+    }
+    sessionMeta.appendChild(UI.el("span", { class: "chip", text: T("SR.InRoom", activeParticipants().length) }));
     renderParticipants();
+    renderHero();
     renderShared();
     if (session.teamId) {
       sharedCard.hidden = false;
@@ -205,7 +293,7 @@
 
   function taskControls(participant, task) {
     const checkbox = UI.el("input", { type: "checkbox", checked: task.isChecked, "aria-label": T("Dash.MarkDone", task.title) });
-    if (!participant.isYou) {
+    if (!participant.isYou || task.assignmentStatus === "Pending") {
       checkbox.disabled = true;
       return checkbox;
     }
@@ -224,12 +312,122 @@
     return checkbox;
   }
 
+  function priorityOptions(selected) {
+    return ["High", "Medium", "Low"].map((value) =>
+      UI.el("option", { value, text: T("Common.Priority." + value), selected: value === selected })
+    );
+  }
+
+  async function respondToTask(task, action, button, priority) {
+    UI.setLoading(button, true, "…");
+    try {
+      await Api.post("/sessions/" + sessionId + "/tasks/" + task.taskId + "/respond", { action, priority: priority || null });
+      UI.toast(action === "accept" ? T("SR.TaskAccepted") : T("SR.TaskRejected"), "success");
+      await loadSession(false);
+    } catch (error) {
+      UI.toast(error.message, "error");
+      UI.setLoading(button, false);
+    }
+  }
+
+  /** Chips and buttons that belong to an assigned task, shown under its title. */
+  function assignmentMeta(participant, task) {
+    if (!task.assignmentStatus) return null;
+    const meta = UI.el("div", { class: "mini-task-meta" });
+    const state = String(task.assignmentStatus).toLowerCase();
+    const label = task.assignmentStatus === "Pending"
+      ? (participant.isYou ? T("SR.AssignmentPending") : T("SR.WaitingAnswer", participant.name))
+      : (task.assignmentStatus === "Accepted" ? T("SR.AssignmentAccepted") : T("SR.AssignmentRejected"));
+    const chip = UI.el("span", { class: "assign-chip " + state, text: label });
+    if (task.assignedByName) chip.title = T("SR.AssignedBy", task.assignedByName);
+    meta.appendChild(chip);
+    if (task.ownerPriority && task.ownerPriority !== task.priority) {
+      meta.appendChild(UI.el("span", { class: "assign-chip owner", text: T("SR.OwnerPriority", T("Common.Priority." + task.ownerPriority)) }));
+    }
+
+    if (participant.isYou && task.assignmentStatus === "Pending") {
+      const priority = UI.el("select", { class: "select assign-priority", "aria-label": T("SR.MyPriority"), title: T("SR.MyPriority") },
+        priorityOptions(task.priority || "Medium"));
+      priority.addEventListener("click", (event) => event.preventDefault());
+      const accept = UI.el("button", { class: "btn btn-primary btn-sm", type: "button", text: T("SR.AcceptTask") });
+      accept.addEventListener("click", (event) => {
+        event.preventDefault();
+        respondToTask(task, "accept", accept, priority.value);
+      });
+      const reject = UI.el("button", { class: "btn btn-ghost btn-sm", type: "button", text: T("SR.RejectTask") });
+      reject.addEventListener("click", (event) => {
+        event.preventDefault();
+        respondToTask(task, "reject", reject);
+      });
+      meta.appendChild(UI.el("span", { class: "assign-actions" }, [priority, accept, reject]));
+    }
+
+    if (participant.isYou && task.assignmentStatus === "Accepted") {
+      const select = UI.el("select", { class: "select assign-priority", "aria-label": T("SR.MyPriority"), title: T("SR.MyPriority") },
+        priorityOptions(task.memberPriority || task.priority));
+      select.addEventListener("click", (event) => event.preventDefault());
+      select.addEventListener("change", async () => {
+        select.disabled = true;
+        try {
+          await Api.patch("/sessions/" + sessionId + "/tasks/" + task.taskId + "/my-priority", { priority: select.value });
+          UI.toast(T("SR.PrioritySaved"), "success");
+          await loadSession(false);
+        } catch (error) {
+          UI.toast(error.message, "error");
+          select.disabled = false;
+        }
+      });
+      meta.appendChild(select);
+    }
+
+    return meta;
+  }
+
+  /** Owner or host: drop a task into this participant's box. */
+  function assignForm(participant) {
+    if (!(session.isHost || session.isOwner) || participant.isYou || session.status !== "Active" || !session.teamId) return null;
+    const input = UI.el("input", {
+      class: "input",
+      type: "text",
+      maxlength: "200",
+      placeholder: T("SR.AssignTask"),
+      "aria-label": T("SR.AssignTo", participant.name)
+    });
+    const priority = UI.el("select", { class: "select", "aria-label": T("SR.Priority") }, priorityOptions("Medium"));
+    const submit = UI.el("button", { class: "btn btn-primary btn-sm", type: "submit", text: T("SR.AssignAction") });
+    const form = UI.el("form", { class: "assign-form" }, [input, priority, submit]);
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const title = input.value.trim();
+      if (!title) {
+        UI.showFieldError(input, T("SR.EnterTitle"));
+        return;
+      }
+      UI.setLoading(submit, true, "…");
+      try {
+        await Api.post("/sessions/" + sessionId + "/tasks/assign", {
+          assigneeUserId: participant.userId,
+          title,
+          priority: priority.value
+        });
+        input.value = "";
+        UI.clearFieldErrors(form);
+        UI.toast(T("SR.TaskAssigned", participant.name), "success");
+        await loadSession(false);
+      } catch (error) {
+        UI.toast(error.message, "error");
+        UI.setLoading(submit, false);
+      }
+    });
+    return UI.el("div", { class: "participant-assign" }, [form]);
+  }
+
   function participantBox(participant) {
     const box = UI.el("article", { class: "participant-box" + (participant.isYou ? " you" : "") });
     const head = UI.el("div", { class: "participant-head" }, [
       UI.avatarElement({ userId: participant.userId, name: participant.name, avatarUrl: participant.avatarUrl }, "avatar-sm"),
       UI.el("div", { class: "participant-name", text: participant.name + (participant.isYou ? " (you)" : "") }),
-      participant.isHost ? UI.el("span", { class: "badge badge-primary", text: "Host" }) : null
+      participant.isHost ? UI.el("span", { class: "badge badge-primary", text: T("SR.HostBadge") }) : null
     ]);
     box.appendChild(head);
     const body = UI.el("div", { class: "participant-tasks" });
@@ -243,19 +441,24 @@
         if (!items.length) return;
         body.appendChild(UI.el("div", { class: "mini-priority " + priority.toLowerCase(), text: T("Common.Priority." + priority) + " (" + items.length + ")" }));
         items.forEach((task) => {
-          const label = UI.el("label", { class: "mini-task" + (task.isChecked ? " done" : "") }, [
-            taskControls(participant, task),
-            UI.el("span", { text: task.title })
-          ]);
-          if (participant.isYou) {
+          const meta = assignmentMeta(participant, task);
+          const row = UI.el(meta ? "div" : "label", { class: "mini-task" + (task.isChecked ? " done" : "") + (meta ? " assigned" : "") });
+          const head = meta ? UI.el("label", { class: "mini-task-main" }) : row;
+          head.appendChild(taskControls(participant, task));
+          head.appendChild(UI.el("span", { text: task.title }));
+          if (participant.isYou && !task.assignmentStatus) {
             const remove = UI.el("button", { class: "btn btn-ghost btn-sm", type: "button", text: "×", "aria-label": "Remove " + task.title, style: "margin-left:auto;padding:0 6px" });
             remove.addEventListener("click", (event) => {
               event.preventDefault();
               removeTask(task);
             });
-            label.appendChild(remove);
+            head.appendChild(remove);
           }
-          body.appendChild(label);
+          if (meta) {
+            row.appendChild(head);
+            row.appendChild(meta);
+          }
+          body.appendChild(row);
         });
       });
     }
@@ -287,6 +490,9 @@
       });
       box.appendChild(form);
     }
+
+    const assign = assignForm(participant);
+    if (assign) box.appendChild(assign);
     return box;
   }
 
@@ -296,7 +502,9 @@
       if (a.isYou !== b.isYou) return a.isYou ? -1 : 1;
       return new Date(a.joinedAt) - new Date(b.joinedAt);
     });
-    participantSummary.textContent = participants.length + " participant" + (participants.length === 1 ? "" : "s");
+    participantSummary.textContent = participants.length === 1
+      ? T("SR.ParticipantsOne")
+      : T("SR.ParticipantsMany", participants.length);
     participants.forEach((participant) => participantGrid.appendChild(participantBox(participant)));
   }
 
@@ -517,7 +725,7 @@
     hub.on("TimerState", (state) => syncTimer(state));
     hub.on("PhaseChanged", (payload) => {
       if (payload) {
-        showPhase(payload.message || phaseLabel(payload.phase));
+        showPhase(payload.message || phaseLabel(payload.phase), payload.phase && payload.phase !== "Focus");
         UI.toast(payload.message || phaseLabel(payload.phase), "info", 5000);
       }
     });
@@ -574,7 +782,7 @@
     try {
       const state = await Api.post("/sessions/" + sessionId + "/timer", { action: "skipBreak" });
       syncTimer(state);
-      showPhase(T("Focus.BreakSkipped"));
+      showPhase(T("Focus.BreakSkipped"), false);
     } catch (error) {
       UI.toast(error.message, "error");
     } finally {

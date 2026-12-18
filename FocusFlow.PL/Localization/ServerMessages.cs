@@ -196,6 +196,17 @@ public static class ServerMessages
         ["You have too many pending friend requests."] = "لديك عدد كبير جدًا من طلبات الصداقة المعلقة.",
         ["You have used today's AI requests. Try again tomorrow."] = "لقد استخدمت طلبات الذكاء الاصطناعي المخصصة لليوم. حاول مرة أخرى غدًا.",
         ["You must be signed in to report."] = "يجب تسجيل الدخول للإبلاغ.",
+        ["Accept the task before setting your own priority."] = "اقبل المهمة قبل أن تحدد أولويتك.",
+        ["Action must be accept or reject."] = "يجب أن يكون الإجراء قبولًا أو رفضًا.",
+        ["Choose the member this task is for."] = "اختر العضو الذي ستُسند إليه المهمة.",
+        ["Choose the participant this task is for."] = "اختر المشارك الذي ستُسند إليه المهمة.",
+        ["Enter the session before controlling the timer."] = "ادخل الجلسة قبل التحكم في المؤقت.",
+        ["Only the member this task is assigned to can respond to it."] = "العضو المُسندة إليه المهمة فقط يمكنه الرد عليها.",
+        ["Only the session host can assign tasks."] = "مضيف الجلسة فقط يمكنه إسناد المهام.",
+        ["Only the session host or team owner can assign tasks."] = "مضيف الجلسة أو مالك الفريق فقط يمكنه إسناد المهام.",
+        ["That member is not in this session."] = "هذا العضو ليس في هذه الجلسة.",
+        ["This task is not assigned to anyone."] = "هذه المهمة غير مُسندة لأي شخص.",
+        ["This task was not assigned to you."] = "هذه المهمة لم تُسند إليك.",
         ["Your account is suspended."] = "حسابك موقوف.",
     };
 
