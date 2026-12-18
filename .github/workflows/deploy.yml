@@ -26,17 +26,11 @@ jobs:
 
       - name: Apply EF Core migrations
         env:
-          APPSETTINGS_JSON: ${{ secrets.APPSETTINGS_PRODUCTION_JSON }}
+          ASPNETCORE_ENVIRONMENT: Production
         run: |
-          set -euo pipefail
-          CONN=$(printf '%s' "$APPSETTINGS_JSON" | jq -r '.ConnectionStrings.DefaultConnection')
-          if [ -z "$CONN" ] || [ "$CONN" = "null" ]; then
-            echo "DefaultConnection not found in APPSETTINGS_PRODUCTION_JSON"
-            exit 1
-          fi
           dotnet tool install --global dotnet-ef --version "10.*"
           export PATH="$PATH:$HOME/.dotnet/tools"
-          dotnet ef database update --project FocusFlow.DAL --startup-project FocusFlow.PL --connection "$CONN"
+          dotnet ef database update --project FocusFlow.DAL --startup-project FocusFlow.PL
 
       - name: Publish FocusFlow.PL
         run: dotnet publish FocusFlow.PL/FocusFlow.PL.csproj -c Release -o ./publish
