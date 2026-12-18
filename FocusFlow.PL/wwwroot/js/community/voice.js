@@ -11,8 +11,22 @@
   const voice = (C.voice = { channelId: null, selfId: null, muted: false, sharing: false, localStream: null, screenStream: null });
   const audioHost = () => document.getElementById("cm-audio");
 
-  const send = (target, kind, payload) => C.hub.invoke("SendVoiceSignal", target, kind, JSON.stringify(payload));
+  const send = (target, kind, payload) => C.hub.invoke("SendVoiceSignal", target, kind, JSON.stringify(payload))
+    .then((result) => {
+      if (result && result.ok === false) console.warn("Voice signal rejected:", kind, result.error);
+      return result;
+    })
+    .catch((error) => {
+      console.warn("Voice signal failed:", kind, error);
+      return { ok: false };
+    });
   const pushState = () => C.hub.invoke("SetVoiceState", voice.muted, voice.sharing);
+
+  /* The mesh encodes the screen once per peer, so both the capture and every screen sender are
+     capped. An uncapped share starves a home uplink and the peers that never receive a decodable
+     frame stay black while the sharer's own preview (the raw capture) looks perfect. */
+  const SCREEN_CAPTURE = { frameRate: { max: 15 }, width: { max: 1920 }, height: { max: 1080 } };
+  const SCREEN_MAX_BITRATE = 1500000;
 
   function createPeer(remoteId, userId) {
     const pc = new RTCPeerConnection({ iceServers: C.state.config.iceServers.map((s) => ({ urls: s.urls, username: s.username || undefined, credential: s.credential || undefined })) });
@@ -45,8 +59,11 @@
       }
     };
     pc.onconnectionstatechange = () => {
-      if (["failed", "closed"].includes(pc.connectionState)) closePeer(remoteId);
+      if (pc.connectionState === "connected") { peer.recoveries = 0; return; }
+      if (pc.connectionState === "failed") { restartPeer(remoteId, peer); return; }
+      if (pc.connectionState === "closed") closePeer(remoteId);
     };
+    pc.onsignalingstatechange = () => { if (pc.signalingState === "stable") capPeerScreen(peer); };
     return peer;
   }
 
@@ -57,6 +74,28 @@
     try { peer.pc.close(); } catch { /* already closed */ }
     audioHost().querySelectorAll('[data-peer="' + remoteId + '"]').forEach((node) => node.remove());
     C.emit("RemoteVideoEnded", { connectionId: remoteId });
+  }
+
+  /* A pair that cannot be punched through still fires ontrack from the SDP alone, so the peer
+     keeps a black tile. Restart ICE twice before giving up on the participant. */
+  function restartPeer(remoteId, peer) {
+    peer.recoveries = (peer.recoveries || 0) + 1;
+    if (peer.recoveries > 2) { closePeer(remoteId); return; }
+    console.warn("Voice connection failed, restarting ICE (attempt " + peer.recoveries + ")");
+    try { peer.pc.restartIce(); } catch (error) { console.warn("ICE restart failed", error); closePeer(remoteId); }
+  }
+
+  /** Keep each screen sender inside a bitrate the sharer's uplink can actually carry. */
+  function capPeerScreen(peer) {
+    peer.screenSenders.forEach((sender) => {
+      try {
+        const parameters = sender.getParameters();
+        if (!parameters.encodings || !parameters.encodings.length) return;
+        parameters.encodings.forEach((encoding) => { encoding.maxBitrate = SCREEN_MAX_BITRATE; });
+        parameters.degradationPreference = "maintain-resolution";
+        sender.setParameters(parameters).catch((error) => console.warn("Screen sender parameters rejected", error));
+      } catch (error) { console.warn("Screen sender parameters unavailable", error); }
+    });
   }
 
   C.on("VoiceSignal", async ({ fromConnectionId, fromUserId, kind, data }) => {
@@ -161,10 +200,15 @@
       return;
     }
     try {
-      voice.screenStream = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 15 }, audio: false });
+      voice.screenStream = await navigator.mediaDevices.getDisplayMedia({ video: SCREEN_CAPTURE, audio: false });
     } catch { return; /* the user cancelled the picker */ }
+    const screenTrack = voice.screenStream.getVideoTracks()[0];
+    if (screenTrack) screenTrack.contentHint = "detail";
     voice.sharing = true;
-    peers.forEach((peer) => voice.screenStream.getTracks().forEach((track) => peer.screenSenders.push(peer.pc.addTrack(track, voice.screenStream))));
+    peers.forEach((peer) => {
+      voice.screenStream.getTracks().forEach((track) => peer.screenSenders.push(peer.pc.addTrack(track, voice.screenStream)));
+      capPeerScreen(peer);
+    });
     voice.screenStream.getVideoTracks()[0].addEventListener("ended", () => stopScreen(false));
     C.emit("RemoteVideo", { connectionId: "self", userId: C.me().userId, stream: voice.screenStream, local: true });
     pushState();
@@ -344,6 +388,7 @@
       if (videos.has(connectionId)) videos.get(connectionId).remove();
       const video = UI.el("video", { autoplay: true, playsinline: true, muted: !!local });
       video.srcObject = stream;
+      if (!local && video.play) video.play().catch((error) => console.warn("Remote screen could not autoplay", error));
       const label = (C.state.members.find((m) => m.userId === userId) || {}).name || "Someone";
       const full = UI.el("button", { type: "button", class: "btn btn-sm btn-ghost", text: "⛶" });
       full.addEventListener("click", () => video.requestFullscreen && video.requestFullscreen());
