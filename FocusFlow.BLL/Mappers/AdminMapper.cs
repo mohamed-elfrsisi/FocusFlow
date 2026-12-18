@@ -25,6 +25,7 @@ public static class AdminMapper
         report.TeamId,
         teamName,
         report.MessageId,
+        report.TargetId,
         report.CreatedAt,
         report.ReviewedAt,
         report.AdminDecision);

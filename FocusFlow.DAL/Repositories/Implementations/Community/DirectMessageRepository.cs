@@ -25,7 +25,8 @@ public class DirectMessageRepository : GenericRepository<DirectMessage>, IDirect
 
     public async Task<List<DirectMessage>> GetPageAsync(int conversationId, int? beforeId, int limit, CancellationToken cancellationToken = default)
     {
-        var query = Set.AsNoTracking().Include(m => m.Sender).Where(m => m.ConversationId == conversationId);
+        var query = Set.AsNoTracking().Include(m => m.Sender).Include(m => m.Reactions)
+            .Where(m => m.ConversationId == conversationId);
         if (beforeId.HasValue)
         {
             query = query.Where(m => m.DirectMessageId < beforeId.Value);
@@ -35,6 +36,19 @@ public class DirectMessageRepository : GenericRepository<DirectMessage>, IDirect
         page.Reverse();
         return page;
     }
+
+    public Task<DirectMessage?> GetWithDetailsAsync(int messageId, CancellationToken cancellationToken = default)
+        => Set.AsNoTracking()
+            .Include(m => m.Sender)
+            .Include(m => m.Conversation)
+            .Include(m => m.Reactions)
+            .FirstOrDefaultAsync(m => m.DirectMessageId == messageId, cancellationToken);
+
+    public Task<DirectMessage?> GetForUpdateAsync(int messageId, CancellationToken cancellationToken = default)
+        => Set.Include(m => m.Sender)
+            .Include(m => m.Conversation)
+            .Include(m => m.Reactions)
+            .FirstOrDefaultAsync(m => m.DirectMessageId == messageId, cancellationToken);
 
     public async Task<Dictionary<int, DirectMessage>> GetLastMessagesAsync(IReadOnlyCollection<int> conversationIds, CancellationToken cancellationToken = default)
     {

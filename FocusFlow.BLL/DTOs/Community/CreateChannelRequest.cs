@@ -1,3 +1,3 @@
 namespace FocusFlow.BLL.DTOs.Community;
 
-public record CreateChannelRequest(string Name, string Type, int? CategoryId, string? Topic);
+public record CreateChannelRequest(string Name, int? CategoryId, string? Topic);

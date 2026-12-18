@@ -42,7 +42,9 @@ public class UnitOfWork : IUnitOfWork
         IGenericRepository<SpamIncident> spamIncidents,
         IGenericRepository<DirectConversation> directConversations,
         IDirectMessageRepository directMessages,
-        IFriendshipRepository friendships)
+        IGenericRepository<DirectMessageReaction> directMessageReactions,
+        IFriendshipRepository friendships,
+        IGenericRepository<UserBlock> userBlocks)
     {
         _context = context;
         Users = users;
@@ -79,7 +81,9 @@ public class UnitOfWork : IUnitOfWork
         SpamIncidents = spamIncidents;
         DirectConversations = directConversations;
         DirectMessages = directMessages;
+        DirectMessageReactions = directMessageReactions;
         Friendships = friendships;
+        UserBlocks = userBlocks;
     }
 
     public IUserRepository Users { get; }
@@ -116,7 +120,9 @@ public class UnitOfWork : IUnitOfWork
     public IGenericRepository<SpamIncident> SpamIncidents { get; }
     public IGenericRepository<DirectConversation> DirectConversations { get; }
     public IDirectMessageRepository DirectMessages { get; }
+    public IGenericRepository<DirectMessageReaction> DirectMessageReactions { get; }
     public IFriendshipRepository Friendships { get; }
+    public IGenericRepository<UserBlock> UserBlocks { get; }
 
     public Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
         => _context.SaveChangesAsync(cancellationToken);

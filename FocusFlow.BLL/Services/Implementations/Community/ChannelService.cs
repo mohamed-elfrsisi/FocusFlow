@@ -84,7 +84,7 @@ public class ChannelService : IChannelService
     public async Task<ChannelDto> CreateChannelAsync(string userId, int teamId, CreateChannelRequest request, CancellationToken cancellationToken = default)
     {
         await _guard.EnsureOwnerAsync(userId, teamId, cancellationToken);
-        var type = ParseType(request.Type);
+        var type = ChannelType.Text;
         var name = NormalizeName(request.Name, type);
         if (await _uow.Channels.CountAsync(c => c.TeamId == teamId, cancellationToken) >= MaxChannels)
         {
@@ -240,16 +240,6 @@ public class ChannelService : IChannelService
         {
             gate.Release();
         }
-    }
-
-    private static ChannelType ParseType(string? value)
-    {
-        if (!Enum.TryParse<ChannelType>(value, true, out var type) || !Enum.IsDefined(type))
-        {
-            throw new ValidationException("Channel type must be Text or Voice.", new { field = "type" });
-        }
-
-        return type;
     }
 
     private static string NormalizeName(string? raw, ChannelType type)

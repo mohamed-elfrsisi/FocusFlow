@@ -39,7 +39,9 @@ public class FocusFlowDbContext : DbContext
     public DbSet<MessageReaction> MessageReactions => Set<MessageReaction>();
     public DbSet<DirectConversation> DirectConversations => Set<DirectConversation>();
     public DbSet<DirectMessage> DirectMessages => Set<DirectMessage>();
+    public DbSet<DirectMessageReaction> DirectMessageReactions => Set<DirectMessageReaction>();
     public DbSet<Friendship> Friendships => Set<Friendship>();
+    public DbSet<UserBlock> UserBlocks => Set<UserBlock>();
     public DbSet<SpamIncident> SpamIncidents => Set<SpamIncident>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)

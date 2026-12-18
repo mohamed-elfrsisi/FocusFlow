@@ -48,7 +48,7 @@ public class DirectMessageService : IDirectMessageService
                 nicknames.TryGetValue(peer.UserId, out var nick) ? nick : null,
                 ApiUrls.Avatar(peer.UserId, peer.ProfileImage),
                 _presence.IsOnline(peer.UserId),
-                lastMessage?.Content,
+                lastMessage is null ? null : lastMessage.IsDeleted ? "This message was deleted." : lastMessage.Content,
                 lastMessage?.SentAt,
                 unread.TryGetValue(c.ConversationId, out var count) ? count : 0);
         }).ToList();
@@ -56,6 +56,11 @@ public class DirectMessageService : IDirectMessageService
 
     public async Task<IReadOnlyList<DirectMessageDto>> GetMessagesAsync(string userId, string peerId, int? beforeId, int limit, CancellationToken cancellationToken = default)
     {
+        if (await IsBlockedAsync(userId, peerId, cancellationToken))
+        {
+            throw new ForbiddenException("You cannot view messages from this user.", "dm_blocked");
+        }
+
         var conversation = await _uow.DirectMessages.GetConversationAsync(userId, peerId, cancellationToken);
         if (conversation is null)
         {
@@ -71,6 +76,11 @@ public class DirectMessageService : IDirectMessageService
         if (userId == peerId)
         {
             throw new ValidationException("You cannot message yourself.");
+        }
+
+        if (await IsBlockedAsync(userId, peerId, cancellationToken))
+        {
+            throw new ForbiddenException("You cannot message this user.", "dm_blocked");
         }
 
         var peer = await _uow.Users.GetByIdAsync(peerId, cancellationToken);
@@ -139,8 +149,159 @@ public class DirectMessageService : IDirectMessageService
         return dto;
     }
 
-    public async Task MarkReadAsync(string userId, string peerId, CancellationToken cancellationToken = default)
+    public async Task<DirectMessageDto> EditAsync(string userId, string peerId, int messageId, EditDirectMessageRequest request, CancellationToken cancellationToken = default)
     {
+        var message = await LoadMessageAsync(userId, peerId, messageId, cancellationToken);
+        if (message.SenderId != userId)
+        {
+            throw new ForbiddenException("You can only edit your own messages.");
+        }
+
+        if (message.IsDeleted)
+        {
+            throw new ConflictException("This message was deleted.", "message_deleted");
+        }
+
+        var content = (request.Content ?? string.Empty).Trim();
+        if (content.Length == 0 || content.Length > _options.MaxMessageLength)
+        {
+            throw new ValidationException($"Messages must be between 1 and {_options.MaxMessageLength} characters.", new { field = "content" });
+        }
+
+        message.Content = content;
+        message.EditedAt = _clock.UtcNow;
+        await _uow.SaveChangesAsync(cancellationToken);
+
+        var recipientId = message.SenderId == peerId ? userId : peerId;
+        var dto = CommunityMapper.ToDto(message, recipientId);
+        await _notifier.NotifyDirectMessageUpdatedAsync(peerId, dto, cancellationToken);
+        return dto;
+    }
+
+    public async Task DeleteAsync(string userId, string peerId, int messageId, CancellationToken cancellationToken = default)
+    {
+        var message = await LoadMessageAsync(userId, peerId, messageId, cancellationToken);
+        if (message.SenderId != userId)
+        {
+            throw new ForbiddenException("You can only delete your own messages.");
+        }
+
+        if (message.IsDeleted)
+        {
+            return;
+        }
+
+        message.IsDeleted = true;
+        message.ReadAt ??= _clock.UtcNow;
+        await _uow.SaveChangesAsync(cancellationToken);
+
+                var recipientId = message.SenderId == peerId ? userId : peerId;
+        var dto = CommunityMapper.ToDto(message, recipientId);
+        await _notifier.NotifyDirectMessageUpdatedAsync(peerId, dto, cancellationToken);
+    }
+
+    public async Task<DirectMessageDto> ToggleReactionAsync
+(string userId, string peerId, int messageId, ToggleReactionRequest request, CancellationToken cancellationToken = default)
+    {
+        var message = await LoadMessageAsync(userId, peerId, messageId, cancellationToken);
+        if (message.IsDeleted)
+        {
+            throw new NotFoundException("Message not found.");
+        }
+
+        var emoji = EmojiValidator.Validate(request.Emoji);
+        var existing = message.Reactions.FirstOrDefault(r => r.UserId == userId && r.Emoji == emoji);
+        if (existing is not null)
+        {
+            _uow.DirectMessageReactions.Remove(existing);
+            message.Reactions.Remove(existing);
+        }
+        else
+        {
+            if (message.Reactions.Select(r => r.Emoji).Distinct().Count() >= 20 &&
+                message.Reactions.All(r => r.Emoji != emoji))
+            {
+                throw new ConflictException("This message has too many different reactions.", "reaction_limit");
+            }
+
+            var reaction = new DirectMessageReaction
+            {
+                DirectMessageId = messageId,
+                UserId = userId,
+                Emoji = emoji,
+                CreatedAt = _clock.UtcNow
+            };
+            await _uow.DirectMessageReactions.AddAsync(reaction, cancellationToken);
+            message.Reactions.Add(reaction);
+        }
+
+                await _uow.SaveChangesAsync(cancellationToken);
+        var recipientId = message.SenderId == peerId ? userId : peerId;
+        var dto = CommunityMapper.ToDto(message, recipientId);
+        await _notifier.NotifyDirectMessageUpdatedAsync(peerId, dto, cancellationToken);
+        return dto;
+    }
+
+    public async Task<IReadOnlyList<string>> GetBlockedUserIdsAsync(string userId, CancellationToken cancellationToken = default)
+    {
+        var rows = await _uow.UserBlocks.FindAsync(b => b.UserId == userId, cancellationToken);
+        return rows.Select(b => b.BlockedUserId).ToList();
+    }
+
+    public async Task BlockUserAsync(string userId, string peerId, CancellationToken cancellationToken = default)
+    {
+        if (userId == peerId)
+        {
+            throw new ValidationException("You cannot block yourself.");
+        }
+
+        var peer = await _uow.Users.GetByIdAsync(peerId, cancellationToken);
+        if (peer is null || !peer.IsActive)
+        {
+            throw new NotFoundException("User not found.");
+        }
+
+        var existing = await _uow.UserBlocks.FirstOrDefaultAsync(
+            b => b.UserId == userId && b.BlockedUserId == peerId, cancellationToken);
+        if (existing is not null)
+        {
+            return;
+        }
+
+        await _uow.UserBlocks.AddAsync(new UserBlock
+        {
+            UserId = userId,
+            BlockedUserId = peerId,
+            CreatedAt = _clock.UtcNow
+        }, cancellationToken);
+        await _uow.SaveChangesAsync(cancellationToken);
+        await _notifier.NotifyDirectMessagesChangedAsync(userId, cancellationToken);
+        await _notifier.NotifyDirectMessagesChangedAsync(peerId, cancellationToken);
+    }
+
+    public async Task UnblockUserAsync(string userId, string peerId, CancellationToken cancellationToken = default)
+    {
+        var existing = await _uow.UserBlocks.FirstOrDefaultAsync(
+            b => b.UserId == userId && b.BlockedUserId == peerId, cancellationToken);
+        if (existing is null)
+        {
+            return;
+        }
+
+        _uow.UserBlocks.Remove(existing);
+        await _uow.SaveChangesAsync(cancellationToken);
+        await _notifier.NotifyDirectMessagesChangedAsync(userId, cancellationToken);
+        await _notifier.NotifyDirectMessagesChangedAsync(peerId, cancellationToken);
+    }
+
+    public async Task MarkReadAsync
+(string userId, string peerId, CancellationToken cancellationToken = default)
+    {
+        if (await IsBlockedAsync(userId, peerId, cancellationToken))
+        {
+            return;
+        }
+
         var conversation = await _uow.DirectMessages.GetConversationAsync(userId, peerId, cancellationToken);
         if (conversation is null)
         {
@@ -161,5 +322,31 @@ public class DirectMessageService : IDirectMessageService
 
         await _uow.SaveChangesAsync(cancellationToken);
         await _notifier.NotifyDirectMessagesReadAsync(peerId, new DirectMessageReadDto(conversation.ConversationId, userId), cancellationToken);
+    }
+
+    private async Task<bool> IsBlockedAsync(string userA, string userB, CancellationToken cancellationToken)
+        => await _uow.UserBlocks.AnyAsync(b =>
+            (b.UserId == userA && b.BlockedUserId == userB) ||
+            (b.UserId == userB && b.BlockedUserId == userA), cancellationToken);
+
+    private async Task<DirectMessage> LoadMessageAsync(string userId, string peerId, int messageId, CancellationToken cancellationToken)
+    {
+        if (await IsBlockedAsync(userId, peerId, cancellationToken))
+        {
+            throw new NotFoundException("Message not found.");
+        }
+
+        var message = await _uow.DirectMessages.GetForUpdateAsync(messageId, cancellationToken)
+            ?? throw new NotFoundException("Message not found.");
+
+        var conversation = message.Conversation;
+        var participant = conversation.UserLowId == userId && conversation.UserHighId == peerId
+            || conversation.UserLowId == peerId && conversation.UserHighId == userId;
+        if (!participant)
+        {
+            throw new NotFoundException("Message not found.");
+        }
+
+        return message;
     }
 }

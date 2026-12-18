@@ -12,6 +12,13 @@ public static class CommunityMapper
             .Select(g => new ReactionDto(g.Key, g.Select(r => r.UserId).ToList()))
             .ToList();
 
+    public static IReadOnlyList<ReactionDto> ToReactions(IEnumerable<DirectMessageReaction> reactions)
+        => reactions
+            .GroupBy(r => r.Emoji)
+            .OrderBy(g => g.Min(r => r.ReactionId))
+            .Select(g => new ReactionDto(g.Key, g.Select(r => r.UserId).ToList()))
+            .ToList();
+
     public static ChannelMessageDto ToDto(ChannelMessage message, ChannelThread? startedThread = null, int replyCount = 0)
     {
         IReadOnlyList<ReactionDto> reactions = message.IsDeleted
@@ -42,6 +49,10 @@ public static class CommunityMapper
 
     public static DirectMessageDto ToDto(DirectMessage message, string recipientId) => new(
         message.DirectMessageId, message.ConversationId, message.SenderId, message.Sender?.FullName ?? string.Empty,
-        recipientId, message.Content, message.SentAt, message.ReadAt,
-        message.AttachmentUrl, message.AttachmentName, message.AttachmentKind);
+        recipientId, message.IsDeleted ? string.Empty : message.Content, message.SentAt, message.ReadAt,
+        ApiUrls.Avatar(message.SenderId, message.Sender?.ProfileImage), message.EditedAt, message.IsDeleted,
+        message.IsDeleted ? Array.Empty<ReactionDto>() : ToReactions(message.Reactions),
+        message.IsDeleted ? null : message.AttachmentUrl,
+        message.IsDeleted ? null : message.AttachmentName,
+        message.IsDeleted ? null : message.AttachmentKind);
 }

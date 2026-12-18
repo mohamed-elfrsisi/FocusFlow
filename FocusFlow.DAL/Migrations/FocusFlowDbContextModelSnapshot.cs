@@ -178,8 +178,9 @@ namespace FocusFlow.DAL.Migrations
 
                     b.HasKey("UserId");
 
-                    b.HasAlternateKey("Email")
-                        .HasName("UQ_Users_Email");
+                    b.HasIndex("Email")
+                        .IsUnique()
+                        .HasDatabaseName("UX_Users_Email");
 
                     b.HasIndex("IsActive")
                         .HasDatabaseName("IX_Users_IsActive");
@@ -458,6 +459,14 @@ namespace FocusFlow.DAL.Migrations
                     b.Property<int>("ConversationId")
                         .HasColumnType("int");
 
+                    b.Property<DateTime?>("EditedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsDeleted")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false);
+
                     b.Property<DateTime?>("ReadAt")
                         .HasColumnType("datetime2");
 
@@ -480,6 +489,43 @@ namespace FocusFlow.DAL.Migrations
                         .HasDatabaseName("IX_DirectMessages_Sender_Sent");
 
                     b.ToTable("DirectMessages", (string)null);
+                });
+
+            modelBuilder.Entity("FocusFlow.DAL.Entities.Community.DirectMessageReaction", b =>
+                {
+                    b.Property<int>("ReactionId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ReactionId"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("SYSUTCDATETIME()");
+
+                    b.Property<int>("DirectMessageId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Emoji")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("ReactionId");
+
+                    b.HasIndex("UserId");
+
+                    b.HasIndex("DirectMessageId", "UserId", "Emoji")
+                        .IsUnique()
+                        .HasDatabaseName("UX_DirectMessageReactions_Message_User_Emoji");
+
+                    b.ToTable("DirectMessageReactions", (string)null);
                 });
 
             modelBuilder.Entity("FocusFlow.DAL.Entities.Community.Friendship", b =>
@@ -669,6 +715,29 @@ namespace FocusFlow.DAL.Migrations
                         {
                             t.HasCheckConstraint("CK_TeamChannels_Type", "[Type] IN ('Text','Voice')");
                         });
+                });
+
+            modelBuilder.Entity("FocusFlow.DAL.Entities.Community.UserBlock", b =>
+                {
+                    b.Property<string>("UserId")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("BlockedUserId")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("SYSUTCDATETIME()");
+
+                    b.HasKey("UserId", "BlockedUserId");
+
+                    b.HasIndex("BlockedUserId")
+                        .HasDatabaseName("IX_UserBlocks_BlockedUser");
+
+                    b.ToTable("UserBlocks", (string)null);
                 });
 
             modelBuilder.Entity("FocusFlow.DAL.Entities.Moderation.MessageInspection", b =>
@@ -2033,6 +2102,25 @@ namespace FocusFlow.DAL.Migrations
                     b.Navigation("Sender");
                 });
 
+            modelBuilder.Entity("FocusFlow.DAL.Entities.Community.DirectMessageReaction", b =>
+                {
+                    b.HasOne("FocusFlow.DAL.Entities.Community.DirectMessage", "Message")
+                        .WithMany("Reactions")
+                        .HasForeignKey("DirectMessageId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("FocusFlow.DAL.Entities.Accounts.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("Message");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("FocusFlow.DAL.Entities.Community.Friendship", b =>
                 {
                     b.HasOne("FocusFlow.DAL.Entities.Accounts.User", "Addressee")
@@ -2106,6 +2194,25 @@ namespace FocusFlow.DAL.Migrations
                     b.Navigation("Category");
 
                     b.Navigation("Team");
+                });
+
+            modelBuilder.Entity("FocusFlow.DAL.Entities.Community.UserBlock", b =>
+                {
+                    b.HasOne("FocusFlow.DAL.Entities.Accounts.User", "BlockedUser")
+                        .WithMany()
+                        .HasForeignKey("BlockedUserId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("FocusFlow.DAL.Entities.Accounts.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("BlockedUser");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("FocusFlow.DAL.Entities.Moderation.ModerationAppeal", b =>
@@ -2482,6 +2589,11 @@ namespace FocusFlow.DAL.Migrations
             modelBuilder.Entity("FocusFlow.DAL.Entities.Community.DirectConversation", b =>
                 {
                     b.Navigation("Messages");
+                });
+
+            modelBuilder.Entity("FocusFlow.DAL.Entities.Community.DirectMessage", b =>
+                {
+                    b.Navigation("Reactions");
                 });
 
             modelBuilder.Entity("FocusFlow.DAL.Entities.Community.TeamChannel", b =>

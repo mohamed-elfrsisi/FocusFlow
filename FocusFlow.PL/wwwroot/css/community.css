@@ -60,6 +60,10 @@
 .cm-mention{background:var(--c-primary-soft);color:var(--c-primary);border-radius:4px;padding:0 3px;font-weight:600}
 .cm-actions{position:absolute;right:8px;top:-12px;display:none;gap:2px;background:var(--c-surface);border:1px solid var(--c-border);border-radius:8px;padding:2px;box-shadow:var(--shadow)}
 .cm-msg:hover .cm-actions,.cm-msg:focus-within .cm-actions{display:flex}
+.ws-dm-msg .cm-actions{position:static;display:flex;align-self:flex-start;margin-left:auto;box-shadow:none}
+.ff-side-heading{padding:10px 10px 4px;color:var(--c-text-muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.ff-side-item.blocked{opacity:.65;cursor:default}
+.ff-side-item.blocked .btn{margin-left:auto}
 .cm-action{background:none;border:0;cursor:pointer;padding:3px 7px;border-radius:6px;font-size:14px}
 .cm-action:hover{background:rgba(127,127,160,.2)}.cm-action.danger:hover{background:var(--c-high-soft)}
 .cm-reactions{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}

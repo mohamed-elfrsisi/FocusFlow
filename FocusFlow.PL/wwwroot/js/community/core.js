@@ -80,6 +80,32 @@
     }, 0);
   };
 
+  C.reportMessage = function (targetType, targetId) {
+    const reason = UI.el("select", { class: "select" }, [
+      "Spam", "Harassment", "HateSpeech", "InappropriateContent", "Impersonation", "Cheating", "Other"
+    ].map((value) => UI.el("option", { value, text: value === "HateSpeech" ? "Hate speech"
+      : value === "InappropriateContent" ? "Inappropriate content" : value })));
+    const details = UI.el("textarea", { class: "input", rows: "3", maxlength: "2000", placeholder: "What happened? (optional)" });
+    const form = UI.el("form", null, [UI.field("Reason", reason), UI.field("Details", details)]);
+    form.addEventListener("submit", (event) => event.preventDefault());
+    UI.modal({
+      title: "Report message",
+      body: form,
+      actions: [{ label: "Cancel", className: "btn-ghost" }, {
+        label: "Submit report", className: "btn-danger",
+        onClick: async ({ button }) => {
+          UI.setLoading(button, true, "…");
+          try {
+            await Api.post("/moderation/reports", {
+              targetType, targetId, reason: reason.value, details: details.value || null
+            });
+            UI.toast("Report submitted. Thank you.", "success");
+          } catch (error) { C.fail(error); UI.setLoading(button, false); return false; }
+        }
+      }]
+    });
+  };
+
   C.formatWhen = (value) => {
     const date = new Date(value);
     const today = new Date();

@@ -64,6 +64,11 @@
         del.addEventListener("click", () => removeMessage(message));
         bar.appendChild(del);
       }
+      if (!C.isMe(message.senderId)) {
+        const report = UI.el("button", { type: "button", class: "cm-action", title: "Report", "aria-label": "Report message", text: "🚩" });
+        report.addEventListener("click", () => C.reportMessage("ChannelMessage", message.messageId));
+        bar.appendChild(report);
+      }
       return bar;
     }
 

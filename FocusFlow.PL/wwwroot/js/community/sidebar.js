@@ -7,14 +7,12 @@
   function channelForm(existing, categories, defaults) {
     const name = UI.el("input", { class: "input", type: "text", maxlength: "60", value: existing ? existing.name : "", placeholder: "new-channel" });
     const topic = UI.el("input", { class: "input", type: "text", maxlength: "250", value: existing && existing.topic ? existing.topic : "", placeholder: "What is this channel about?" });
-    const type = UI.el("select", { class: "select", disabled: !!existing }, ["Text", "Voice"].map((value) =>
-      UI.el("option", { value, text: value, selected: (existing ? existing.type : defaults.type) === value })));
     const options = [UI.el("option", { value: "", text: "No category" })].concat(categories.map((category) =>
       UI.el("option", { value: String(category.categoryId), text: category.name, selected: (existing ? existing.categoryId : defaults.categoryId) === category.categoryId })));
     const category = UI.el("select", { class: "select" }, options);
-    const form = UI.el("form", null, [UI.field("Name", name), UI.field("Type", type), UI.field("Category", category), UI.field("Topic (optional)", topic)]);
+    const form = UI.el("form", null, [UI.field("Name", name), UI.field("Category", category), UI.field("Topic (optional)", topic)]);
     form.addEventListener("submit", (event) => event.preventDefault());
-    return { form, name, topic, type, category };
+    return { form, name, topic, category };
   }
 
   function createChannel(defaults) {
@@ -28,7 +26,7 @@
           UI.setLoading(button, true, "Creating…");
           try {
             await Api.post(C.teamPath("/channels"), {
-              name: f.name.value, type: f.type.value, topic: f.topic.value || null,
+              name: f.name.value, topic: f.topic.value || null,
               categoryId: f.category.value ? Number(f.category.value) : null
             });
           } catch (error) { C.fail(error); UI.setLoading(button, false); return false; }
@@ -148,7 +146,8 @@
     layout.categories.forEach((category) => {
       const key = "c" + category.categoryId;
       const tools = C.state.isOwner ? UI.el("span", { class: "cm-category-tools" }, [
-        iconButton("Add channel", "+", () => createChannel({ categoryId: category.categoryId, type: "Text" })),
+          iconButton("Add channel", "+", () => createChannel({ categoryId: category.categoryId })),
+
         iconButton("Rename section", "✎", () => categoryDialog(category)),
         iconButton("Delete section", "🗑", () => deleteCategory(category))
       ]) : null;
@@ -164,7 +163,7 @@
     if (C.state.isOwner) {
       const add = UI.el("button", { type: "button", class: "ff-side-item ff-add" }, [
         UI.el("span", { class: "ff-side-ico", text: "+" }), UI.el("span", { class: "ff-side-label", text: "Add channel" })]);
-      add.addEventListener("click", () => createChannel({ type: "Text" }));
+      add.addEventListener("click", () => createChannel({}));
       const addSection = UI.el("button", { type: "button", class: "ff-side-item ff-add" }, [
         UI.el("span", { class: "ff-side-ico", text: "+" }), UI.el("span", { class: "ff-side-label", text: "Add section" })]);
       addSection.addEventListener("click", () => categoryDialog(null));

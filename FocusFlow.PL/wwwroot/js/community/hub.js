@@ -3,8 +3,8 @@
   "use strict";
   const C = window.Community;
   const EVENTS = ["LayoutChanged", "MessageCreated", "MessageUpdated", "MessageDeleted", "ReactionsChanged", "ThreadChanged",
-    "MemberMuteChanged", "FriendsChanged", "DirectMessageReceived", "DirectMessagesRead", "PresenceChanged", "Typing",
-    "VoiceStateChanged", "VoiceSignal"];
+    "MemberMuteChanged", "FriendsChanged", "DirectMessageReceived", "DirectMessageUpdated", "DirectMessagesRead", "DirectMessagesChanged",
+    "PresenceChanged", "Typing", "VoiceStateChanged", "VoiceSignal"];
 
   const hub = (C.hub = {
     connection: null,

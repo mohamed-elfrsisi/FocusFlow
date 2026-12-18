@@ -37,6 +37,13 @@ public class SignalRCommunityNotifier : ICommunityNotifier
         => _hub.Clients.Groups(new[] { CommunityGroups.User(recipientId), CommunityGroups.User(message.SenderId) })
             .SendAsync("DirectMessageReceived", message, cancellationToken);
 
+    public Task NotifyDirectMessageUpdatedAsync(string peerId, DirectMessageDto message, CancellationToken cancellationToken = default)
+        => _hub.Clients.Groups(new[] { CommunityGroups.User(message.RecipientId), CommunityGroups.User(message.SenderId) })
+            .SendAsync("DirectMessageUpdated", message, cancellationToken);
+
     public Task NotifyDirectMessagesReadAsync(string peerId, DirectMessageReadDto read, CancellationToken cancellationToken = default)
         => _hub.Clients.Group(CommunityGroups.User(peerId)).SendAsync("DirectMessagesRead", read, cancellationToken);
+
+    public Task NotifyDirectMessagesChangedAsync(string userId, CancellationToken cancellationToken = default)
+        => _hub.Clients.Group(CommunityGroups.User(userId)).SendAsync("DirectMessagesChanged", cancellationToken);
 }

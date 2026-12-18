@@ -10,6 +10,7 @@ public record AdminReportListItemDto(
     int? TeamId,
     string? TeamName,
     int? MessageId,
+    int TargetId,
     DateTime CreatedAt,
     DateTime? ReviewedAt,
     string? AdminDecision);

@@ -7,19 +7,22 @@ public class AdminModerationService : IAdminModerationService
     private readonly IClock _clock;
     private readonly IAdminUserService _adminUsers;
     private readonly IAdminTeamService _adminTeams;
+    private readonly ICommunityNotifier _community;
 
     public AdminModerationService(
         IUnitOfWork uow,
         IAuditLogWriter audit,
         IClock clock,
         IAdminUserService adminUsers,
-        IAdminTeamService adminTeams)
+        IAdminTeamService adminTeams,
+        ICommunityNotifier community)
     {
         _uow = uow;
         _audit = audit;
         _clock = clock;
         _adminUsers = adminUsers;
         _adminTeams = adminTeams;
+        _community = community;
     }
 
     public async Task<AdminReportListDto> GetReportsAsync(
@@ -90,7 +93,7 @@ public class AdminModerationService : IAdminModerationService
         string? reportedContent = null;
         var note = "Reported content is only available for message reports.";
 
-        if (report.MessageId.HasValue)
+        if (report.TargetType == ReportTargetType.Message && report.MessageId.HasValue)
         {
             var message = await _uow.TeamMessages.Query().AsNoTracking()
                 .Include(m => m.Sender)
@@ -114,22 +117,60 @@ public class AdminModerationService : IAdminModerationService
                     m.SentAt,
                     m.MessageId == message.MessageId)).ToList();
 
-                await _uow.MessageInspections.AddAsync(new MessageInspection
-                {
-                    AdminUserId = admin.UserId,
-                    ReportId = report.ReportId,
-                    MessageId = message.MessageId,
-                    ReviewReason = string.IsNullOrWhiteSpace(reviewReason)
-                        ? "Authorized review of reported message"
-                        : reviewReason.Trim(),
-                    AccessedAt = _clock.UtcNow
-                }, cancellationToken);
-
-                await _audit.WriteAsync(admin.UserId, admin.Email, "moderation.message.inspect", "Report", report.ReportId.ToString(),
-                    $"Inspected message #{message.MessageId} for report #{report.ReportId}.", cancellationToken);
-                await _uow.SaveChangesAsync(cancellationToken);
-
+                await RecordInspectionAsync(admin, report.ReportId, message.MessageId, reviewReason, cancellationToken);
                 note = "Only the reported message and a small surrounding context window were accessed. This inspection is audited.";
+            }
+        }
+        else if (report.TargetType == ReportTargetType.ChannelMessage)
+        {
+            var message = await _uow.ChannelMessages.GetWithDetailsAsync(report.TargetId, cancellationToken);
+            if (message is not null)
+            {
+                reportedContent = message.IsDeleted ? string.Empty : message.Content;
+                var surrounding = await _uow.ChannelMessages.Query().AsNoTracking()
+                    .Include(m => m.Sender)
+                    .Where(m => m.ChannelId == message.ChannelId && m.ThreadId == message.ThreadId &&
+                        m.MessageId >= message.MessageId - 4 && m.MessageId <= message.MessageId + 4)
+                    .OrderBy(m => m.MessageId)
+                    .ToListAsync(cancellationToken);
+
+                context = surrounding.Select(m => new AdminMessageDto(
+                    m.MessageId,
+                    message.Channel.TeamId,
+                    m.SenderId,
+                    m.Sender?.FullName ?? "Unknown",
+                    m.IsDeleted ? string.Empty : m.Content,
+                    m.CreatedAt,
+                    m.MessageId == message.MessageId)).ToList();
+
+                await RecordInspectionAsync(admin, report.ReportId, message.MessageId, reviewReason, cancellationToken);
+                note = "Only the reported channel message and a small surrounding context window were accessed. This inspection is audited.";
+            }
+        }
+        else if (report.TargetType == ReportTargetType.DirectMessage)
+        {
+            var message = await _uow.DirectMessages.GetWithDetailsAsync(report.TargetId, cancellationToken);
+            if (message is not null)
+            {
+                reportedContent = message.IsDeleted ? string.Empty : message.Content;
+                var surrounding = await _uow.DirectMessages.Query().AsNoTracking()
+                    .Include(m => m.Sender)
+                    .Where(m => m.ConversationId == message.ConversationId &&
+                        m.DirectMessageId >= message.DirectMessageId - 4 && m.DirectMessageId <= message.DirectMessageId + 4)
+                    .OrderBy(m => m.DirectMessageId)
+                    .ToListAsync(cancellationToken);
+
+                context = surrounding.Select(m => new AdminMessageDto(
+                    m.DirectMessageId,
+                    0,
+                    m.SenderId,
+                    m.Sender?.FullName ?? "Unknown",
+                    m.IsDeleted ? string.Empty : m.Content,
+                    m.SentAt,
+                    m.DirectMessageId == message.DirectMessageId)).ToList();
+
+                await RecordInspectionAsync(admin, report.ReportId, message.DirectMessageId, reviewReason, cancellationToken);
+                note = "Only the reported direct message and a small surrounding context window were accessed. This inspection is audited.";
             }
         }
 
@@ -145,6 +186,7 @@ public class AdminModerationService : IAdminModerationService
             .Include(r => r.Team)
             .Where(r => r.ReportId != report.ReportId
                 && ((report.MessageId != null && r.MessageId == report.MessageId)
+                    || (r.TargetType == report.TargetType && r.TargetId == report.TargetId)
                     || (r.ReportedUserId != null && r.ReportedUserId == report.ReportedUserId)
                     || (r.TeamId != null && r.TeamId == report.TeamId)))
             .OrderByDescending(r => r.CreatedAt)
@@ -212,14 +254,46 @@ public class AdminModerationService : IAdminModerationService
                 break;
 
             case "deletemessage":
-                if (!report.MessageId.HasValue)
+                if (report.TargetType == ReportTargetType.Message && report.MessageId.HasValue)
+                {
+                    var teamMessage = await _uow.TeamMessages.GetByIdAsync(report.MessageId.Value, cancellationToken)
+                        ?? throw new NotFoundException("The reported message no longer exists.");
+                    _uow.TeamMessages.Remove(teamMessage);
+                }
+                else if (report.TargetType == ReportTargetType.ChannelMessage)
+                {
+                    var channelMessage = await _uow.ChannelMessages.GetWithDetailsAsync(report.TargetId, cancellationToken)
+                        ?? throw new NotFoundException("The reported message no longer exists.");
+                    if (!channelMessage.IsDeleted)
+                    {
+                        channelMessage.IsDeleted = true;
+                        channelMessage.Content = string.Empty;
+                        var dto = CommunityMapper.ToDto(channelMessage);
+                        await _community.NotifyMessageDeletedAsync(channelMessage.Channel.TeamId,
+                            new MessageDeletedDto(channelMessage.ChannelId, channelMessage.ThreadId, channelMessage.MessageId), cancellationToken);
+                        await _community.NotifyMessageUpdatedAsync(channelMessage.Channel.TeamId, dto, cancellationToken);
+                    }
+                }
+                else if (report.TargetType == ReportTargetType.DirectMessage)
+                {
+                    var directMessage = await _uow.DirectMessages.GetWithDetailsAsync(report.TargetId, cancellationToken)
+                        ?? throw new NotFoundException("The reported message no longer exists.");
+                    if (!directMessage.IsDeleted)
+                    {
+                        directMessage.IsDeleted = true;
+                        directMessage.Content = string.Empty;
+                        var peerId = directMessage.Conversation.UserLowId == directMessage.SenderId
+                            ? directMessage.Conversation.UserHighId
+                            : directMessage.Conversation.UserLowId;
+                        var dto = CommunityMapper.ToDto(directMessage, peerId);
+                        await _community.NotifyDirectMessageUpdatedAsync(peerId, dto, cancellationToken);
+                    }
+                }
+                else
                 {
                     throw new ValidationException("This report has no message to delete.");
                 }
 
-                var message = await _uow.TeamMessages.GetByIdAsync(report.MessageId.Value, cancellationToken)
-                    ?? throw new NotFoundException("The reported message no longer exists.");
-                _uow.TeamMessages.Remove(message);
                 report.Status = ReportStatus.Resolved;
                 report.AdminDecision = "MessageDeleted";
                 report.AdminReason = reason;
@@ -411,8 +485,9 @@ public class AdminModerationService : IAdminModerationService
     {
         var reason = InputValidator.RequiredText(request.Reason, "Reason", 2, 200);
         var targetType = Enum.TryParse<ReportTargetType>(request.TargetType, true, out var parsed)
+            && parsed is ReportTargetType.Message or ReportTargetType.Team or ReportTargetType.ChannelMessage or ReportTargetType.DirectMessage
             ? parsed
-            : throw new ValidationException("Target type must be Message or Team.");
+            : throw new ValidationException("Target type must be Message, ChannelMessage, DirectMessage or Team.");
 
         var reporter = await _uow.Users.GetByIdAsync(reporterUserId, cancellationToken)
             ?? throw new ForbiddenException("You must be signed in to report.");
@@ -439,6 +514,43 @@ public class AdminModerationService : IAdminModerationService
 
             teamId = message.TeamId;
             messageId = message.MessageId;
+            reportedUserId = message.SenderId;
+        }
+        else if (targetType == ReportTargetType.ChannelMessage)
+        {
+            var message = await _uow.ChannelMessages.GetWithDetailsAsync(request.TargetId, cancellationToken)
+                ?? throw new NotFoundException("Message not found.");
+            var isMember = await _uow.TeamMembers.AnyAsync(
+                m => m.TeamId == message.Channel.TeamId && m.UserId == reporterUserId, cancellationToken);
+            if (!isMember)
+            {
+                throw new ForbiddenException("You can only report messages in teams you belong to.");
+            }
+
+            if (message.SenderId == reporterUserId)
+            {
+                throw new ConflictException("You cannot report your own message.", "self_report");
+            }
+
+            teamId = message.Channel.TeamId;
+            reportedUserId = message.SenderId;
+        }
+        else if (targetType == ReportTargetType.DirectMessage)
+        {
+            var message = await _uow.DirectMessages.GetWithDetailsAsync(request.TargetId, cancellationToken)
+                ?? throw new NotFoundException("Message not found.");
+            var conversation = message.Conversation;
+            var isParticipant = conversation.UserLowId == reporterUserId || conversation.UserHighId == reporterUserId;
+            if (!isParticipant)
+            {
+                throw new ForbiddenException("You can only report messages from your own conversations.");
+            }
+
+            if (message.SenderId == reporterUserId)
+            {
+                throw new ConflictException("You cannot report your own message.", "self_report");
+            }
+
             reportedUserId = message.SenderId;
         }
         else
@@ -574,7 +686,7 @@ public class AdminModerationService : IAdminModerationService
             ViolationType = ParseViolation(violationType, report.Reason),
             IsStrike = isStrike,
             Reason = reason,
-            EvidenceReference = report.MessageId.HasValue ? $"Message #{report.MessageId}" : $"Report #{report.ReportId}",
+            EvidenceReference = report.TargetType == ReportTargetType.Team ? $"Report #{report.ReportId}" : $"Message #{report.TargetId}",
             IssuedByUserId = admin.UserId,
             IssuedAt = _clock.UtcNow,
             Status = WarningStatus.Active
@@ -602,6 +714,24 @@ public class AdminModerationService : IAdminModerationService
             await _adminUsers.BanAsync(admin.UserId, userId,
                 new AdminBanRequest($"Automatic enforcement after warning #{warningNumber}. {reason}"), cancellationToken);
         }
+    }
+
+    private async Task RecordInspectionAsync(User admin, int reportId, int messageId, string? reviewReason, CancellationToken cancellationToken)
+    {
+        await _uow.MessageInspections.AddAsync(new MessageInspection
+        {
+            AdminUserId = admin.UserId,
+            ReportId = reportId,
+            MessageId = messageId,
+            ReviewReason = string.IsNullOrWhiteSpace(reviewReason)
+                ? "Authorized review of reported message"
+                : reviewReason.Trim(),
+            AccessedAt = _clock.UtcNow
+        }, cancellationToken);
+
+        await _audit.WriteAsync(admin.UserId, admin.Email, "moderation.message.inspect", "Report", reportId.ToString(),
+            $"Inspected message #{messageId} for report #{reportId}.", cancellationToken);
+        await _uow.SaveChangesAsync(cancellationToken);
     }
 
     private async Task<List<AdminUserWarningDto>> LoadWarningsForUserAsync(string userId, CancellationToken cancellationToken)

@@ -6,6 +6,7 @@
   const LIMIT_COLLAPSED = 8;
 
   let conversations = [];
+  let blockedPeers = new Set();
   let showAll = false;
   let active = null; // { peerId, name, draw }
 
@@ -14,7 +15,7 @@
   const convFor = (userId) => conversations.find((c) => c.peerId === userId) || null;
 
   /** Everybody the user can message, deduplicated: teammates, friends and past conversations. */
-  function people() {
+  function allPeople() {
     const map = new Map();
     const put = (userId, patch) => {
       if (!userId || C.isMe(userId)) return;
@@ -33,6 +34,8 @@
       Number(b.isOnline) - Number(a.isOnline) ||
       a.name.localeCompare(b.name));
   }
+
+  const people = () => allPeople().filter((person) => !blockedPeers.has(person.userId));
 
   function totalUnread() {
     return Object.values(C.state.dmUnread).reduce((sum, n) => sum + n, 0);
@@ -67,6 +70,20 @@
       host.appendChild(more);
     }
     if (!list.length) host.appendChild(UI.el("p", { class: "ff-side-empty", text: "Nobody to message yet. Invite teammates or add a friend by ID." }));
+    if (blockedPeers.size) {
+      host.appendChild(UI.el("div", { class: "ff-side-heading", text: "Blocked" }));
+      const blockedPeople = allPeople().filter((p) => blockedPeers.has(p.userId));
+      blockedPeople.forEach((person) => {
+        const row = UI.el("div", { class: "ff-side-item ff-dm blocked" }, [
+          UI.el("span", { class: "ff-side-ico" }, UI.avatarElement({ userId: person.userId, name: person.name, avatarUrl: person.avatarUrl }, "avatar-sm")),
+          UI.el("span", { class: "ff-side-label", text: person.name })
+        ]);
+        const unblock = UI.el("button", { type: "button", class: "btn btn-ghost btn-sm", text: "Unblock" });
+        unblock.addEventListener("click", () => unblockPeer(person.userId, person.name));
+        row.appendChild(unblock);
+        host.appendChild(row);
+      });
+    }
     const add = UI.el("button", { type: "button", class: "ff-side-item ff-add" }, [
       UI.el("span", { class: "ff-side-ico", text: "+" }), UI.el("span", { class: "ff-side-label", text: "Add friend by ID" })
     ]);
@@ -75,9 +92,21 @@
     C.emit("DmUnread", totalUnread());
   };
 
+  async function unblockPeer(peerId, name) {
+    try {
+      await Api.del("/dm/" + encodeURIComponent(peerId) + "/block");
+      blockedPeers.delete(peerId);
+      C.renderDms();
+      UI.toast(name + " is unblocked.", "success");
+    } catch (error) { C.fail(error); }
+  }
+
   async function loadConversations() {
     try {
-      conversations = await Api.get("/dm");
+      const [rows, blocked] = await Promise.all([Api.get("/dm"), Api.get("/dm/blocks")]);
+      conversations = rows;
+      blockedPeers = new Set(blocked);
+      if (active && blockedPeers.has(active.peerId)) active.destroy();
       conversations.forEach((c) => {
         // Do not resurrect a count for the chat that is open right now.
         C.state.dmUnread[c.peerId] = active && active.peerId === c.peerId ? 0 : c.unreadCount;
@@ -86,21 +115,150 @@
     } catch { /* the sidebar still works without recent chats */ }
   }
 
-  function messageRow(message) {
+  const peerFor = (message) => C.isMe(message.senderId) ? message.recipientId : message.senderId;
+
+  function reactionRow(message) {
+    const row = UI.el("div", { class: "cm-reactions" });
+    (message.reactions || []).forEach((reaction) => {
+      const mine = reaction.userIds.some(C.isMe);
+      const chip = UI.el("button", {
+        type: "button", class: "cm-reaction" + (mine ? " mine" : ""),
+        title: reaction.userIds.length + (reaction.userIds.length === 1 ? " person" : " people")
+      }, [UI.el("span", { text: reaction.emoji }), UI.el("span", { class: "cm-reaction-count", text: String(reaction.userIds.length) })]);
+      chip.addEventListener("click", () => toggleReaction(message, reaction.emoji));
+      row.appendChild(chip);
+    });
+    return row;
+  }
+
+  async function toggleReaction(message, emoji) {
+    try {
+      await Api.post("/dm/" + encodeURIComponent(peerFor(message)) + "/messages/" + message.directMessageId + "/reactions", { emoji });
+    } catch (error) { C.fail(error); }
+  }
+
+  function messageRow(message, view) {
     const mine = C.isMe(message.senderId);
     const name = mine ? (C.me().fullName || C.me().name || "You") : message.senderName;
-    const attachment = window.ChatAttachments ? ChatAttachments.render(message) : null;
-    return UI.el("div", { class: "cm-msg ws-dm-msg", dataset: { id: String(message.directMessageId) } }, [
-      UI.avatarElement({ userId: message.senderId, name }, "avatar-sm"),
-      UI.el("div", { class: "cm-msg-main" }, [
-        UI.el("div", { class: "cm-msg-head" }, [
-          UI.el("span", { class: "cm-author" + (mine ? " me" : ""), text: mine ? "You" : name }),
-          UI.el("span", { class: "cm-time", text: C.formatWhen(message.sentAt) + (mine && message.readAt ? " · Seen" : "") })
-        ]),
-        UI.el("div", { class: "cm-body" }, C.richText(message.content)),
-        attachment
-      ])
+    const body = message.isDeleted
+      ? UI.el("div", { class: "cm-body cm-deleted", text: "This message was deleted." })
+      : UI.el("div", { class: "cm-body" }, C.richText(message.content));
+    const attachment = !message.isDeleted && window.ChatAttachments ? ChatAttachments.render(message) : null;
+    const main = UI.el("div", { class: "cm-msg-main" }, [
+      UI.el("div", { class: "cm-msg-head" }, [
+        UI.el("span", { class: "cm-author" + (mine ? " me" : ""), text: mine ? "You" : name }),
+        UI.el("span", { class: "cm-time", text: C.formatWhen(message.sentAt) + (mine && message.readAt ? " · Seen" : "") }),
+        message.editedAt && !message.isDeleted ? UI.el("span", { class: "cm-edited", text: "(edited)" }) : null
+      ]),
+      body,
+      attachment,
+      !message.isDeleted && message.reactions && message.reactions.length ? reactionRow(message) : null
     ]);
+    const el = UI.el("div", { class: "cm-msg ws-dm-msg", dataset: { id: String(message.directMessageId) } }, [
+      UI.avatarElement({ userId: message.senderId, name, avatarUrl: message.senderAvatarUrl }, "avatar-sm"),
+      main,
+      message.isDeleted ? null : actionButtons(message, view)
+    ]);
+    return el;
+  }
+
+  function actionButtons(message, view) {
+    const bar = UI.el("div", { class: "cm-actions" });
+    const react = UI.el("button", { type: "button", class: "cm-action", title: "Add reaction", "aria-label": "Add reaction", text: "😊" });
+    react.addEventListener("click", () => C.pickEmoji(react, (emoji) => toggleReaction(message, emoji)));
+    bar.appendChild(react);
+    if (C.isMe(message.senderId)) {
+      const edit = UI.el("button", { type: "button", class: "cm-action", title: "Edit", "aria-label": "Edit message", text: "✎" });
+      edit.addEventListener("click", () => beginEdit(message, view));
+      bar.appendChild(edit);
+      const del = UI.el("button", { type: "button", class: "cm-action danger", title: "Delete", "aria-label": "Delete message", text: "🗑" });
+      del.addEventListener("click", () => removeMessage(message));
+      bar.appendChild(del);
+    } else {
+      const block = UI.el("button", { type: "button", class: "cm-action", title: "Block user", "aria-label": "Block user", text: "🚫" });
+      block.addEventListener("click", () => askBlock(peerFor(message), message));
+      bar.appendChild(block);
+      const report = UI.el("button", { type: "button", class: "cm-action", title: "Report", "aria-label": "Report message", text: "🚩" });
+      report.addEventListener("click", () => C.reportMessage("DirectMessage", message.directMessageId));
+      bar.appendChild(report);
+    }
+    return bar;
+  }
+
+  function askBlock(peerId, message) {
+    const person = allPeople().find((p) => p.userId === peerId);
+    const name = person ? person.name : message.senderName || "this user";
+    const body = UI.el("div", null, [
+      UI.el("p", { class: "muted", text: "Block " + name + " from direct messaging you? You can undo this later." })
+    ]);
+    UI.modal({
+      title: "Block user",
+      body,
+      actions: [
+        { label: "Cancel", className: "btn-ghost" },
+        {
+          label: "Block only", className: "btn-primary",
+          onClick: async ({ button }) => {
+            UI.setLoading(button, true, "…");
+            try {
+              await Api.post("/dm/" + encodeURIComponent(peerId) + "/block", {});
+              blockedPeers.add(peerId);
+              if (active && active.peerId === peerId) active.destroy();
+              C.renderDms();
+              UI.toast(name + " is blocked.", "success");
+            } catch (error) { C.fail(error); UI.setLoading(button, false); return false; }
+          }
+        },
+        {
+          label: "Block + report", className: "btn-danger",
+          onClick: async ({ button }) => {
+            UI.setLoading(button, true, "…");
+            try {
+              await Api.post("/dm/" + encodeURIComponent(peerId) + "/block", {});
+              blockedPeers.add(peerId);
+              if (active && active.peerId === peerId) active.destroy();
+              C.renderDms();
+              UI.setLoading(button, false);
+              C.reportMessage("DirectMessage", message.directMessageId);
+            } catch (error) { C.fail(error); UI.setLoading(button, false); return false; }
+          }
+        }
+      ]
+    });
+  }
+
+  async function removeMessage(message) {
+    const ok = await UI.confirmDialog({ title: "Delete message?", message: "This removes the message from the conversation.", confirmLabel: "Delete" });
+    if (!ok) return;
+    try { await Api.del("/dm/" + encodeURIComponent(peerFor(message)) + "/messages/" + message.directMessageId); }
+    catch (error) { C.fail(error); }
+  }
+
+  function beginEdit(message, view) {
+    const row = view.messages.get(message.directMessageId);
+    if (!row) return;
+    const body = row.el.querySelector(".cm-body");
+    const field = UI.el("textarea", { class: "cm-input cm-edit", rows: "2", maxlength: String(C.state.config.maxMessageLength || 2000) });
+    field.value = message.content;
+    const save = UI.el("button", { type: "button", class: "btn btn-primary btn-sm", text: "Save" });
+    const cancel = UI.el("button", { type: "button", class: "btn btn-ghost btn-sm", text: "Cancel" });
+    const box = UI.el("div", { class: "cm-edit-box" }, [field, UI.el("div", { class: "cm-edit-actions" }, [save, cancel])]);
+    body.replaceWith(box);
+    field.focus();
+    cancel.addEventListener("click", () => view.upsert(message));
+    const submit = async () => {
+      const content = field.value.trim();
+      if (!content) return;
+      UI.setLoading(save, true, "…");
+      try {
+        await Api.patch("/dm/" + encodeURIComponent(peerFor(message)) + "/messages/" + message.directMessageId, { content });
+      } catch (error) { C.fail(error); UI.setLoading(save, false); }
+    };
+    save.addEventListener("click", submit);
+    field.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); submit(); }
+      if (event.key === "Escape") view.upsert(message);
+    });
   }
 
   function introBlock(peerId, name) {
@@ -136,14 +294,22 @@
     const composer = UI.el("div", { class: "cm-composer" }, [emoji, input, send]);
     const attach = window.ChatAttachments ? ChatAttachments.mount(composer, input) : null;
     const root = UI.el("div", { class: "cm-pane ws-dm-pane" }, [list, composer]);
-    const view = { root, peerId, name };
+    const view = { root, peerId, name, messages: new Map() };
 
-    view.draw = (message) => {
-      if (list.querySelector('[data-id="' + message.directMessageId + '"]')) return;
+    view.upsert = (message) => {
       const stick = list.scrollHeight - list.scrollTop - list.clientHeight < 140;
-      list.appendChild(messageRow(message));
-      if (stick) list.scrollTop = list.scrollHeight;
+      const existing = view.messages.get(message.directMessageId);
+      const el = messageRow(message, view);
+      if (existing) {
+        existing.el.replaceWith(el);
+      } else {
+        const next = [...view.messages.values()].find((row) => row.data.directMessageId > message.directMessageId);
+        if (next) next.el.before(el); else list.appendChild(el);
+      }
+      view.messages.set(message.directMessageId, { data: message, el });
+      if (!existing && stick) list.scrollTop = list.scrollHeight;
     };
+    view.draw = view.upsert;
     view.destroy = () => { if (active === view) active = null; root.remove(); };
     view.focus = () => input.focus();
 
@@ -213,7 +379,13 @@
     }
     loadConversations();
   });
+  C.on("DirectMessageUpdated", (message) => {
+    const peerId = peerFor(message);
+    if (active && active.peerId === peerId) active.upsert(message);
+    loadConversations();
+  });
   C.on("DirectMessagesRead", loadConversations);
+  C.on("DirectMessagesChanged", loadConversations);
   C.on("PresenceChanged", C.renderDms);
   C.on("MembersRendered", C.renderDms);
   C.on("FriendsLoaded", () => { if (active && active.refreshIntro) active.refreshIntro(); C.renderDms(); });

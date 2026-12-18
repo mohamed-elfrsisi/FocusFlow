@@ -12,5 +12,7 @@ public interface ICommunityNotifier
     Task NotifyMemberMuteChangedAsync(int teamId, string userId, DateTime? mutedUntil, CancellationToken cancellationToken = default);
     Task NotifyFriendsChangedAsync(string userId, CancellationToken cancellationToken = default);
     Task NotifyDirectMessageAsync(string recipientId, DirectMessageDto message, CancellationToken cancellationToken = default);
+    Task NotifyDirectMessageUpdatedAsync(string peerId, DirectMessageDto message, CancellationToken cancellationToken = default);
     Task NotifyDirectMessagesReadAsync(string peerId, DirectMessageReadDto read, CancellationToken cancellationToken = default);
+    Task NotifyDirectMessagesChangedAsync(string userId, CancellationToken cancellationToken = default);
 }

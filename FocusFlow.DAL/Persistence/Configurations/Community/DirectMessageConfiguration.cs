@@ -13,6 +13,8 @@ public class DirectMessageConfiguration : IEntityTypeConfiguration<DirectMessage
         builder.Property(m => m.SenderId).HasMaxLength(450).IsRequired();
         builder.Property(m => m.SentAt).HasColumnType("datetime2").HasDefaultValueSql("SYSUTCDATETIME()");
         builder.Property(m => m.ReadAt).HasColumnType("datetime2");
+        builder.Property(m => m.EditedAt).HasColumnType("datetime2");
+        builder.Property(m => m.IsDeleted).HasDefaultValue(false).IsRequired();
         builder.HasOne(m => m.Conversation).WithMany(c => c.Messages).HasForeignKey(m => m.ConversationId).OnDelete(DeleteBehavior.Cascade);
         builder.HasOne(m => m.Sender).WithMany().HasForeignKey(m => m.SenderId).OnDelete(DeleteBehavior.NoAction);
         builder.HasIndex(m => new { m.ConversationId, m.DirectMessageId }).HasDatabaseName("IX_DirectMessages_Conversation_Id");

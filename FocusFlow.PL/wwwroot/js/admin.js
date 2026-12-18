@@ -1499,7 +1499,7 @@
         const row = UI.el("tr", { class: "clickable" });
         row.addEventListener("click", () => openReport(report.reportId));
         row.appendChild(textCell("#" + report.reportId));
-        row.appendChild(textCell(statusLabel(report.targetType)));
+        row.appendChild(textCell(statusLabel(report.targetType) + " #" + report.targetId));
         row.appendChild(textCell(statusLabel(report.reason)));
         row.appendChild(textCell(report.reporterName));
         row.appendChild(textCell(report.reportedUserName || "—"));
@@ -1529,7 +1529,7 @@
       ["Reported user", report.reportedUserName || "—"],
       ["Reported status", detail.reportedUserStatus || "—"],
       ["Team", report.teamName || "—"],
-      ["Message", report.messageId ? "#" + report.messageId : "—"],
+      ["Message", report.targetType === "Team" ? "—" : "#" + report.targetId],
       ["Reviewed", report.reviewedAt ? fmtDateTime(report.reviewedAt) : "—"],
       ["Decision", report.adminDecision || "—"]
     ].forEach(([label, value]) => grid.appendChild(UI.el("div", {}, [UI.el("span", { text: label }), UI.el("strong", { text: value })])));
@@ -1584,7 +1584,7 @@
       ["Suspend reported user", "suspend", "danger"],
       ["Ban reported user", "ban", "danger"]
     ];
-    if (report.messageId) buttons.push(["Delete reported message", "deletemessage", "danger"]);
+    if (report.targetType !== "Team") buttons.push(["Delete reported message", "deletemessage", "danger"]);
     if (report.teamId) {
       buttons.push(["Lock team", "lockteam", "ghost"]);
       buttons.push(["Delete team", "deleteteam", "danger"]);

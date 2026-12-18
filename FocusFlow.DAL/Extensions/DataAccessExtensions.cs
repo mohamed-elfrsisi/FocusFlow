@@ -52,7 +52,9 @@ public static class DataAccessExtensions
         services.AddScoped<IGenericRepository<SpamIncident>, GenericRepository<SpamIncident>>();
         services.AddScoped<IGenericRepository<DirectConversation>, GenericRepository<DirectConversation>>();
         services.AddScoped<IDirectMessageRepository, DirectMessageRepository>();
+        services.AddScoped<IGenericRepository<DirectMessageReaction>, GenericRepository<DirectMessageReaction>>();
         services.AddScoped<IFriendshipRepository, FriendshipRepository>();
+        services.AddScoped<IGenericRepository<UserBlock>, GenericRepository<UserBlock>>();
         services.AddScoped<IUnitOfWork, UnitOfWork>();
 
         return services;

@@ -36,7 +36,9 @@ public interface IUnitOfWork
     IGenericRepository<SpamIncident> SpamIncidents { get; }
     IGenericRepository<DirectConversation> DirectConversations { get; }
     IDirectMessageRepository DirectMessages { get; }
+    IGenericRepository<DirectMessageReaction> DirectMessageReactions { get; }
     IFriendshipRepository Friendships { get; }
+    IGenericRepository<UserBlock> UserBlocks { get; }
 
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
     Task<IUnitOfWorkTransaction> BeginTransactionAsync(CancellationToken cancellationToken = default);

@@ -314,7 +314,7 @@
 
   function composeMenu() {
     const items = [];
-    if (C.state.isOwner) items.push({ label: "New channel", icon: "hash", onClick: () => C.createChannelDialog({ type: "Text" }) });
+    if (C.state.isOwner) items.push({ label: "New channel", icon: "hash", onClick: () => C.createChannelDialog({}) });
     items.push({ label: "New task", icon: "tasks", onClick: () => window.App.openQuickTask() });
     items.push({ label: "Start focus session", icon: "focus", onClick: startSession });
     items.push("-");
