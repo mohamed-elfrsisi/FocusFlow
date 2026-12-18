@@ -1,6 +1,11 @@
 /* Message pane: used for a channel timeline and for a thread. Handles sending, reactions, edit/delete and typing. */
 (function () {
   "use strict";
+
+  /** Translate a UI key; extra arguments fill {0}, {1}, ... in the string. */
+  function T(key) {
+    return window.FocusFlowI18n ? window.FocusFlowI18n.t.apply(null, arguments) : key;
+  }
   const C = window.Community;
   const panes = new Set();
   const PAGE = 50;
@@ -8,14 +13,14 @@
   C.createPane = function (options) {
     const pane = { channelId: options.channelId, threadId: options.threadId || null, messages: new Map(), root: null };
     const list = UI.el("div", { class: "cm-messages", "aria-live": "polite" });
-    const older = UI.el("button", { type: "button", class: "btn btn-ghost btn-sm cm-load-older", text: "Load older messages", hidden: true });
+    const older = UI.el("button", { type: "button", class: "btn btn-ghost btn-sm cm-load-older", text: T("Chat.LoadOlder"), hidden: true });
     const typingEl = UI.el("div", { class: "cm-typing" });
     const input = UI.el("textarea", {
       class: "cm-input", rows: "1", maxlength: String(C.state.config.maxMessageLength),
-      placeholder: options.placeholder || "Write a message…", "aria-label": "Message"
+      placeholder: options.placeholder || T("Chat.Placeholder"), "aria-label": T("Chat.Message")
     });
-    const emojiButton = UI.el("button", { type: "button", class: "btn btn-ghost cm-composer-btn", "aria-label": "Insert emoji", text: "😊" });
-    const sendButton = UI.el("button", { type: "button", class: "btn btn-primary cm-send", text: "Send" });
+    const emojiButton = UI.el("button", { type: "button", class: "btn btn-ghost cm-composer-btn", "aria-label": T("Chat.Emoji"), text: "😊" });
+    const sendButton = UI.el("button", { type: "button", class: "btn btn-primary cm-send", text: T("Chat.Send") });
     const composer = UI.el("div", { class: "cm-composer" }, [emojiButton, input, sendButton]);
     const attach = window.ChatAttachments ? ChatAttachments.mount(composer, input) : null;
     pane.root = UI.el("div", { class: "cm-pane" }, [list, typingEl, composer]);
@@ -44,36 +49,24 @@
       catch (error) { C.fail(error); }
     }
 
-    function actionButtons(message) {
-      const bar = UI.el("div", { class: "cm-actions" });
-      const react = UI.el("button", { type: "button", class: "cm-action", title: "Add reaction", "aria-label": "Add reaction", text: "😊" });
-      react.addEventListener("click", () => C.pickEmoji(react, (emoji) => toggleReaction(message, emoji)));
-      bar.appendChild(react);
-      if (!pane.threadId && options.onOpenThread) {
-        const thread = UI.el("button", { type: "button", class: "cm-action", title: "Start or open thread", "aria-label": "Open thread", text: "💬" });
-        thread.addEventListener("click", () => options.onOpenThread(message));
-        bar.appendChild(thread);
-      }
-      if (C.isMe(message.senderId)) {
-        const edit = UI.el("button", { type: "button", class: "cm-action", title: "Edit", "aria-label": "Edit message", text: "✎" });
-        edit.addEventListener("click", () => beginEdit(message));
-        bar.appendChild(edit);
-      }
-      if (C.isMe(message.senderId) || C.state.isOwner) {
-        const del = UI.el("button", { type: "button", class: "cm-action danger", title: "Delete", "aria-label": "Delete message", text: "🗑" });
-        del.addEventListener("click", () => removeMessage(message));
-        bar.appendChild(del);
-      }
-      if (!C.isMe(message.senderId)) {
-        const report = UI.el("button", { type: "button", class: "cm-action", title: "Report", "aria-label": "Report message", text: "🚩" });
-        report.addEventListener("click", () => C.reportMessage("ChannelMessage", message.messageId));
-        bar.appendChild(report);
-      }
-      return bar;
+    /** Everything the ⋯ menu offers on a channel message. */
+    function menuItems(message, ctx) {
+      const mine = C.isMe(message.senderId);
+      const text = (message.content || "").trim() || message.attachmentName || "";
+      return [
+        { icon: "😊", label: T("Chat.AddReaction"), onSelect: () => C.pickEmoji(ctx.row || ctx.trigger, (emoji) => toggleReaction(message, emoji)) },
+        { icon: "💬", label: T("Chat.ReplyInThreadShort"), hidden: !(!pane.threadId && options.onOpenThread), onSelect: () => options.onOpenThread(message) },
+        { icon: "⧉", label: T("Chat.CopyText"), hidden: !text, onSelect: () => window.App.copyText(text, T("Chat.MessageCopied")) },
+        { separator: true },
+        { icon: "✎", label: T("Chat.EditMessage"), hidden: !mine, onSelect: () => beginEdit(message) },
+        { icon: "🗑", label: T("Chat.DeleteMessage"), danger: true, hidden: !(mine || C.state.isOwner), onSelect: () => removeMessage(message) },
+        { separator: true, hidden: mine },
+        { icon: "🚩", label: T("Report.Title"), hidden: mine, onSelect: () => C.reportMessage("ChannelMessage", message.messageId) }
+      ];
     }
 
     async function removeMessage(message) {
-      const ok = await UI.confirmDialog({ title: "Delete message?", message: "This removes the message for everyone in the team.", confirmLabel: "Delete" });
+      const ok = await UI.confirmDialog({ title: T("Chat.DeleteTitle"), message: T("Chat.DeleteConfirm"), confirmLabel: T("Common.Delete") });
       if (!ok) return;
       try { await Api.del(C.channelPath(message.channelId, "/messages/" + message.messageId)); }
       catch (error) { C.fail(error); }
@@ -85,8 +78,8 @@
       const body = row.el.querySelector(".cm-body");
       const field = UI.el("textarea", { class: "cm-input cm-edit", rows: "2", maxlength: String(C.state.config.maxMessageLength) });
       field.value = message.content;
-      const save = UI.el("button", { type: "button", class: "btn btn-primary btn-sm", text: "Save" });
-      const cancel = UI.el("button", { type: "button", class: "btn btn-ghost btn-sm", text: "Cancel" });
+      const save = UI.el("button", { type: "button", class: "btn btn-primary btn-sm", text: T("Chat.Save") });
+      const cancel = UI.el("button", { type: "button", class: "btn btn-ghost btn-sm", text: T("Common.Cancel") });
       const box = UI.el("div", { class: "cm-edit-box" }, [field, UI.el("div", { class: "cm-edit-actions" }, [save, cancel])]);
       body.replaceWith(box);
       field.focus();
@@ -112,7 +105,7 @@
         message.editedAt && !message.isDeleted ? UI.el("span", { class: "cm-edited", text: "(edited)" }) : null
       ]);
       const body = message.isDeleted
-        ? UI.el("div", { class: "cm-body cm-deleted", text: "This message was deleted." })
+        ? UI.el("div", { class: "cm-body cm-deleted", text: T("Chat.Deleted") })
         : UI.el("div", { class: "cm-body" }, C.richText(message.content));
       const attachment = !message.isDeleted && window.ChatAttachments ? ChatAttachments.render(message) : null;
       const children = [header, body];
@@ -125,11 +118,20 @@
         children.push(open);
       }
       const main = UI.el("div", { class: "cm-msg-main" }, children);
+      const bar = UI.el("div", { class: "cm-actions", role: "toolbar", "aria-label": T("Chat.MessageActions") });
       const el = UI.el("div", { class: "cm-msg", dataset: { id: String(message.messageId) } }, [
         UI.avatarElement({ userId: message.senderId, name: message.senderName, avatarUrl: message.senderAvatarUrl }, "avatar-sm"),
         main,
-        message.isDeleted ? null : actionButtons(message)
+        message.isDeleted ? null : bar
       ]);
+      if (!message.isDeleted) {
+        C.msgMenu.attach({
+          row: el,
+          host: bar,
+          onReact: (anchor) => C.pickEmoji(anchor, (emoji) => toggleReaction(message, emoji)),
+          items: (ctx) => menuItems(message, ctx)
+        });
+      }
       return el;
     }
 
@@ -164,7 +166,7 @@
         older.hidden = page.length < PAGE;
         if (before) list.scrollTop = list.scrollHeight - previousHeight; else scrollDown();
         if (!pane.messages.size) {
-          list.appendChild(UI.el("p", { class: "cm-empty small muted", text: pane.threadId ? "No replies yet." : "This is the start of the channel. Say hello!" }));
+          list.appendChild(UI.el("p", { class: "cm-empty small muted", text: pane.threadId ? T("Chat.NoReplies") : T("Chat.ChannelStart") }));
         }
       } catch (error) { C.fail(error); }
     }
@@ -218,7 +220,7 @@
       (C.state.typing.get(key()) || new Map()).forEach((entry, userId) => {
         if (now - entry.at < 4000) names.push(entry.name); else C.state.typing.get(key()).delete(userId);
       });
-      typingEl.textContent = names.length === 0 ? "" : names.length === 1 ? names[0] + " is typing…" : names.slice(0, 2).join(", ") + (names.length > 2 ? " and others" : "") + " are typing…";
+      typingEl.textContent = names.length === 0 ? "" : names.length === 1 ? names[0] + T("Chat.TypingOneSuffix") : names.slice(0, 2).join(", ") + (names.length > 2 ? T("Chat.AndOthers") : "") + T("Chat.TypingManySuffix");
     }, 1000);
 
     pane.focus = () => input.focus();

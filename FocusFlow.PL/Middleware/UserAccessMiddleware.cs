@@ -7,6 +7,9 @@ public class UserAccessMiddleware
 {
     private static readonly TimeSpan ActivityWriteInterval = TimeSpan.FromMinutes(1);
 
+    /// <summary>Page a suspended account is sent to. Kept in one place so the allow-list below cannot drift from it.</summary>
+    private const string SuspendedPagePath = "/suspended";
+
     private readonly RequestDelegate _next;
     private readonly ILogger<UserAccessMiddleware> Logger;
 
@@ -18,7 +21,9 @@ public class UserAccessMiddleware
 
     public async Task InvokeAsync(HttpContext context, IUnitOfWork uow, IClock clock)
     {
-        if (string.Equals(context.Request.Path.Value, "/api/auth/logout", StringComparison.OrdinalIgnoreCase))
+        // Signing in and out must work for an account that is currently switched off, and the
+        // suspended page itself has to stay reachable or the redirect below would loop.
+        if (IsAlwaysAllowed(context.Request.Path))
         {
             await _next(context);
             return;
@@ -45,7 +50,21 @@ public class UserAccessMiddleware
 
         if (!user.IsActive)
         {
-            await WriteErrorAsync(context, StatusCodes.Status403Forbidden, "account_suspended", "This account has been suspended.");
+            // API and hub clients keep the JSON code they switch on; a browser asking for a page is
+            // sent to the page that explains the suspension instead of getting JSON it cannot render.
+            if (IsApiRequest(context.Request.Path))
+            {
+                await WriteErrorAsync(context, StatusCodes.Status403Forbidden, "account_suspended", "This account has been suspended.");
+                return;
+            }
+
+            if (IsStaticAsset(context.Request.Path))
+            {
+                await _next(context);
+                return;
+            }
+
+            context.Response.Redirect(SuspendedPagePath);
             return;
         }
 
@@ -77,6 +96,22 @@ public class UserAccessMiddleware
 
         await _next(context);
     }
+
+    private static bool IsAlwaysAllowed(PathString path)
+        => path.StartsWithSegments("/api/auth", StringComparison.OrdinalIgnoreCase)
+            || path.StartsWithSegments(SuspendedPagePath, StringComparison.OrdinalIgnoreCase);
+
+    private static bool IsApiRequest(PathString path)
+        => path.StartsWithSegments("/api", StringComparison.OrdinalIgnoreCase)
+            || path.StartsWithSegments("/hubs", StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// A file request (css, js, images) that reached the middleware is a missing asset; let it 404
+    /// instead of answering with a redirect. Legacy ".html" entry points are pages, not assets.
+    /// </summary>
+    private static bool IsStaticAsset(PathString path)
+        => Path.HasExtension(path.Value)
+            && !path.Value!.EndsWith(".html", StringComparison.OrdinalIgnoreCase);
 
     private static bool TryGetUserId(ClaimsPrincipal principal, out string userId)
     {

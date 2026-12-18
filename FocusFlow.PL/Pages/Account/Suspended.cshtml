@@ -1,0 +1,43 @@
+@page "/suspended"
+@model FocusFlow.PL.Pages.Account.SuspendedModel
+@{
+    var title = L[Model.IsBanned ? "Account.Banned.Title" : "Account.Suspended.Title"].Value;
+    ViewData["Title"] = title;
+    ViewData["AuthAlt"] = "login";
+}
+
+<section class="sl-state" aria-live="polite">
+  <div class="sl-state-icon bad" aria-hidden="true">!</div>
+  <h1 class="sl-h1">@title</h1>
+  <p class="sl-sub">
+    @(Model.IsBanned
+      ? L["Account.Banned.Body"].Value
+      : L["Account.Suspended.Body"].Value)
+  </p>
+
+  @if (!string.IsNullOrEmpty(Model.Reason))
+  {
+    <div class="sl-alert error" role="status">
+      <strong>@L["Account.Reason"]</strong><br />
+      @Model.Reason
+    </div>
+  }
+
+  <form method="post" asp-page-handler="logout" class="sl-form">
+    <button class="sl-btn" type="submit">@L["Shell.LogOut"]</button>
+  </form>
+
+  @if (!string.IsNullOrEmpty(Model.EndsOn))
+  {
+    <p class="sl-note">@L["Account.ScheduledToEndOn"] <strong>@Model.EndsOn</strong></p>
+  }
+
+  @if (!string.IsNullOrEmpty(Model.SupportEmail))
+  {
+    <p class="sl-note">@L["Account.MistakeEmailUs"] <a href="mailto:@Model.SupportEmail">@Model.SupportEmail</a></p>
+  }
+  else
+  {
+    <p class="sl-note">@L["Account.MistakeContactAdmin"]</p>
+  }
+</section>

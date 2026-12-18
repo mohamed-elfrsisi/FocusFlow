@@ -3,6 +3,12 @@
   "use strict";
 
   const USER_KEY = "ff_user";
+  const SUSPENDED_PATH = "/suspended";
+  const SUSPENDED_MESSAGE = "Your account has been suspended.";
+
+  // Set once the browser has been sent to the suspended page, so nothing keeps calling the API
+  // and a second 403 cannot bounce the user around in a redirect loop.
+  let suspended = false;
 
   class ApiError extends Error {
     constructor(message, status, code, details) {
@@ -34,20 +40,46 @@
     localStorage.removeItem(USER_KEY);
   }
 
-  async function parseError(response) {
-    let payload = null;
+  async function readPayload(response) {
     try {
-      payload = await response.json();
+      return await response.json();
     } catch {
       /* empty body */
+      return null;
     }
+  }
+
+  function toApiError(response, payload) {
     const message =
       (payload && (payload.message || payload.error)) ||
       (response.status === 401 ? "Please log in again." : "Something went wrong. Please try again.");
     return new ApiError(message, response.status, payload && payload.error, payload && payload.details);
   }
 
+  function isSuspended(payload) {
+    return !!payload && payload.error === "account_suspended";
+  }
+
+  function redirectToSuspended() {
+    if (suspended) return;
+    suspended = true;
+    clearSession();
+    if (location.pathname !== SUSPENDED_PATH) location.replace(SUSPENDED_PATH);
+  }
+
+  /** Throws the API error for a failed response, sending a suspended account to the suspended page. */
+  async function throwResponseError(response) {
+    const payload = await readPayload(response);
+    if (isSuspended(payload)) {
+      redirectToSuspended();
+      throw new ApiError((payload && payload.message) || SUSPENDED_MESSAGE, 403, "account_suspended");
+    }
+    throw toApiError(response, payload);
+  }
+
   async function request(path, options = {}) {
+    if (suspended) throw new ApiError(SUSPENDED_MESSAGE, 403, "account_suspended");
+
     const headers = Object.assign({ Accept: "application/json" }, options.headers || {});
 
     let body = options.body;
@@ -75,11 +107,11 @@
       if (!location.pathname.endsWith("/login") && location.pathname !== "/") {
         location.replace("/login?expired=1");
       }
-      throw await parseError(response);
+      throw await throwResponseError(response);
     }
 
     if (!response.ok) {
-      throw await parseError(response);
+      throw await throwResponseError(response);
     }
 
     if (response.status === 204) return null;
@@ -111,6 +143,9 @@
           clearSession();
           location.replace("/login?expired=1");
           reject(new ApiError("Please log in again.", 401, "unauthorized"));
+        } else if (xhr.status === 403 && isSuspended(payload)) {
+          redirectToSuspended();
+          reject(new ApiError((payload && payload.message) || SUSPENDED_MESSAGE, 403, "account_suspended"));
         } else {
           reject(new ApiError(
             (payload && (payload.message || payload.error)) || "Upload failed.",
@@ -133,7 +168,7 @@
     const headers = {};
     const response = await fetch("/api" + path, { headers, credentials: "same-origin", cache: "no-store" });
     if (response.status === 404) missing.add(path);
-    if (!response.ok) throw await parseError(response);
+    if (!response.ok) throw await throwResponseError(response);
     return response.blob();
   }
 

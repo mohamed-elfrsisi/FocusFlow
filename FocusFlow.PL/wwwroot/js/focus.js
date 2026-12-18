@@ -2,6 +2,11 @@
 (function () {
   "use strict";
 
+  /** Translate a UI key; extra arguments fill {0}, {1}, ... in the string. */
+  function T(key) {
+    return window.FocusFlowI18n ? window.FocusFlowI18n.t.apply(null, arguments) : key;
+  }
+
   const sessionParam = UI.getParam("sessionId");
   const sessionId = sessionParam ? Number(sessionParam) : NaN;
   const loading = document.getElementById("session-loading");
@@ -37,7 +42,7 @@
   }
 
   function phaseLabel(phase) {
-    return phase === "LongBreak" ? "Long break" : phase;
+    return phase === "LongBreak" ? T("Focus.LongBreak") : phase;
   }
 
   function syncTimer(state) {
@@ -46,7 +51,7 @@
     timer = state;
     localSyncAt = Date.now();
     if (previousPhase && previousPhase !== state.phase && session && session.status === "Active") {
-      UI.toast(state.phase === "Focus" ? "Break is over. Back to focus." : (state.phase === "LongBreak" ? "Time for a long break." : "Time for a break."), "info", 5000);
+      UI.toast(state.phase === "Focus" ? T("Focus.BreakOver") : (state.phase === "LongBreak" ? T("Focus.LongBreakTime") : T("Focus.BreakTime")), "info", 5000);
     }
     lastPhase = state.phase;
     renderTimer();
@@ -67,11 +72,11 @@
     const total = timer.phaseDurationSec || 0;
     timerValue.closest(".timer-card").style.setProperty("--p", !isNormal && total ? Math.min(100, elapsed / total * 100) : 0);
     timerValue.textContent = UI.formatDuration(isNormal ? elapsed : remaining);
-    timerPhase.textContent = isNormal ? "Normal clock" : phaseLabel(timer.phase);
+    timerPhase.textContent = isNormal ? T("Focus.NormalClock") : phaseLabel(timer.phase);
     timerSub.textContent = isNormal
-      ? (timer.isPaused ? "Paused · counts up" : "Counting up · take your time")
-      : (timer.isPaused ? "Paused" : "Pomodoro · " + phaseLabel(timer.phase).toLowerCase());
-    toggleButton.textContent = timer.isPaused ? "Resume" : "Pause";
+      ? (timer.isPaused ? T("Focus.PausedCountsUp") : T("Focus.CountingUp"))
+      : (timer.isPaused ? T("Focus.Paused") : T("Focus.PomodoroDot") + " " + phaseLabel(timer.phase));
+    toggleButton.textContent = timer.isPaused ? T("Focus.Resume") : T("Focus.Pause");
     toggleButton.disabled = session && session.status !== "Active";
     skipButton.hidden = isNormal || timer.phase === "Focus" || (session && session.status !== "Active");
     endButton.disabled = !session || session.status !== "Active";
@@ -115,21 +120,21 @@
     const participant = session.participants.find((p) => p.isYou) || session.participants[0];
     const tasks = participant ? participant.tasks : [];
     const done = tasks.filter((task) => task.isChecked).length;
-    summary.textContent = done + " of " + tasks.length + " done";
+    summary.textContent = T("Dash.RingOfTasks", done, tasks.length);
     if (!tasks.length) {
-      box.appendChild(UI.emptyState("○", "Your box is empty", "Add a task below to start ticking things off."));
+      box.appendChild(UI.emptyState("○", T("Focus.BoxEmpty"), T("Focus.BoxEmptyHint")));
       return;
     }
     const groups = UI.groupSessionTasks(tasks);
     ["High", "Medium", "Low"].forEach((priority) => {
       const items = groups[priority];
       if (!items.length) return;
-      box.appendChild(UI.el("div", { class: "mini-priority " + priority.toLowerCase(), text: priority + " (" + items.length + ")" }));
+      box.appendChild(UI.el("div", { class: "mini-priority " + priority.toLowerCase(), text: T("Common.Priority." + priority) + " (" + items.length + ")" }));
       items.forEach((task) => {
-        const checkbox = UI.el("input", { type: "checkbox", checked: task.isChecked, "aria-label": "Mark " + task.title + " done" });
+        const checkbox = UI.el("input", { type: "checkbox", checked: task.isChecked, "aria-label": T("Dash.MarkDone", task.title) });
         checkbox.addEventListener("change", () => checkTask(task, checkbox));
         const label = UI.el("label", { class: "mini-task" + (task.isChecked ? " done" : "") }, [checkbox, UI.el("span", { text: task.title })]);
-        const remove = UI.el("button", { class: "btn btn-ghost btn-sm", type: "button", text: "×", "aria-label": "Remove " + task.title + " from session", style: "margin-left:auto;padding:0 6px;color:var(--c-text-muted)" });
+        const remove = UI.el("button", { class: "btn btn-ghost btn-sm", type: "button", text: "×", "aria-label": T("Focus.RemoveAria", task.title), style: "margin-left:auto;padding:0 6px;color:var(--c-text-muted)" });
         remove.addEventListener("click", () => removeTask(task));
         label.appendChild(remove);
         box.appendChild(label);
@@ -158,7 +163,7 @@
     try {
       await Api.del("/sessions/" + sessionId + "/tasks/" + task.taskId);
       await loadSession(false);
-      UI.toast("Task removed from this session.", "success");
+      UI.toast(T("Focus.TaskRemoved"), "success");
     } catch (error) {
       UI.toast(error.message, "error");
     }
@@ -167,17 +172,17 @@
   function showCongratulations() {
     if (!session || session.status !== "Active") return;
     UI.modal({
-      title: "Everything done. Nice work.",
+      title: T("Focus.AllDone"),
       body: UI.el("div", { class: "state-panel" }, [
         UI.el("div", { class: "state-icon success", "aria-hidden": "true", text: "✓" }),
-        UI.el("h2", { text: "You cleared your focus box" }),
-        UI.el("p", { text: "Add a little more, wrap up the session, or take the win and head back." })
+        UI.el("h2", { text: T("Focus.Cleared") }),
+        UI.el("p", { text: T("Focus.ClearedHint") })
       ]),
       actions: [
-        { label: "Add more tasks", className: "btn-ghost", onClick: () => { addTitle.focus(); } },
-        { label: "Back to dashboard", className: "btn", onClick: () => { location.href = "/dashboard"; } },
-        { label: "Finish session", className: "btn-primary", onClick: async ({ button }) => {
-          UI.setLoading(button, true, "Finishing…");
+        { label: T("Focus.AddMore"), className: "btn-ghost", onClick: () => { addTitle.focus(); } },
+        { label: T("Focus.BackToDashboard"), className: "btn", onClick: () => { location.href = "/dashboard"; } },
+        { label: T("Focus.Finish"), className: "btn-primary", onClick: async ({ button }) => {
+          UI.setLoading(button, true, T("Focus.Finishing"));
           const closed = await closeSession();
           if (!closed) {
             UI.setLoading(button, false);
@@ -193,19 +198,19 @@
     results.forEach((result) => {
       list.appendChild(UI.el("div", { class: "result-row" + (result.rank === 1 ? " winner" : "") }, [
         UI.rankBadge(result.rank),
-        UI.el("span", { class: "result-name", text: result.name + (result.userId === (session && session.participants.find((p) => p.isYou) || {}).userId ? " (you)" : "") }),
-        UI.el("span", { class: "result-total", text: result.tasksCompleted + (result.tasksCompleted === 1 ? " task" : " tasks") })
+        UI.el("span", { class: "result-name", text: result.name + (result.userId === (session && session.participants.find((p) => p.isYou) || {}).userId ? T("Focus.YouSuffix") : "") }),
+        UI.el("span", { class: "result-total", text: result.tasksCompleted === 1 ? T("Dash.TaskOne") : T("Dash.TasksCount", result.tasksCompleted) })
       ]));
     });
     UI.modal({
-      title: "Session complete",
+      title: T("Focus.Complete"),
       body: UI.el("div", null, [
-        UI.el("p", { class: "muted small mb-4", text: "Tasks completed in this session." }),
+        UI.el("p", { class: "muted small mb-4", text: T("Focus.CompletedHint") }),
         list
       ]),
       actions: [
-        { label: "Open tasks", className: "btn", onClick: () => { location.href = "/tasks"; } },
-        { label: "Back to dashboard", className: "btn-primary", onClick: () => { location.href = "/dashboard"; } }
+        { label: T("Focus.OpenTasks"), className: "btn", onClick: () => { location.href = "/tasks"; } },
+        { label: T("Focus.BackToDashboard"), className: "btn-primary", onClick: () => { location.href = "/dashboard"; } }
       ],
       onClose: () => { /* stay on page; session is closed */ }
     });
@@ -214,9 +219,9 @@
   async function closeSession() {
     if (!session) return false;
     const ok = await UI.confirmDialog({
-      title: "End this session?",
-      message: "Your completed tasks will be saved and goals will update. This cannot be undone.",
-      confirmLabel: "End session"
+      title: T("Focus.EndTitle"),
+      message: T("Focus.EndConfirm"),
+      confirmLabel: T("Focus.EndAction")
     });
     if (!ok) return false;
     try {
@@ -247,8 +252,8 @@
         content.hidden = true;
         errorBox.hidden = false;
         UI.clear(errorBox);
-        errorBox.appendChild(UI.emptyState("✓", "This session has ended", "Start a new focus session from your tasks page.", {
-          label: "Go to tasks",
+        errorBox.appendChild(UI.emptyState("✓", T("Focus.Ended"), T("Focus.EndedHint"), {
+          label: T("Focus.GoToTasks"),
           onClick: () => location.href = "/tasks"
         }));
         return;
@@ -293,7 +298,7 @@
     try {
       const state = await Api.post("/sessions/" + sessionId + "/timer", { action: "skipBreak" });
       syncTimer(state);
-      UI.toast("Break skipped. Back to focus.", "success");
+      UI.toast(T("Focus.BreakSkipped"), "success");
     } catch (error) {
       UI.toast(error.message, "error");
     } finally {
@@ -306,10 +311,10 @@
   addForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!addTitle.value.trim()) {
-      UI.showFieldError(addTitle, "Enter a task title.");
+      UI.showFieldError(addTitle, T("Tasks.EnterTitle"));
       return;
     }
-    UI.setLoading(addSubmit, true, "Adding…");
+    UI.setLoading(addSubmit, true, T("Common.Adding"));
     try {
       await Api.post("/sessions/" + sessionId + "/tasks", {
         title: addTitle.value.trim(),
@@ -361,7 +366,7 @@
   if (!sessionParam) {
     resolveSessionFromLinks();
   } else if (!sessionId || Number.isNaN(sessionId)) {
-    showError("This session link is incomplete.");
+    showError(T("Focus.LinkIncomplete"));
   } else {
     loadSession(true);
   }

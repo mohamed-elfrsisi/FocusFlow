@@ -1,27 +1,27 @@
 @page "/library"
 @{
-    ViewData["Title"] = Localizer["Library"].Value;
+    ViewData["Title"] = L["Library.Library"].Value;
     ViewData["Page"] = "library";
 }
 
 <main class="container page">
     <div class="page-header">
       <div class="page-header-main">
-        <h1 class="page-title">@Localizer["Library"]</h1>
-        <p class="muted">@Localizer["Keep your notes, slides and references in one calm place."]</p>
+        <h1 class="page-title">@L["Library.Library"]</h1>
+        <p class="muted">@L["Library.KeepNotesSlidesReferencesOne"]</p>
       </div>
-      <button class="btn btn-primary" type="button" id="add-item">+ @Localizer["Add item"]</button>
+      <button class="btn btn-primary" type="button" id="add-item">+ @L["Library.AddItem"]</button>
     </div>
 
     <div class="library-toolbar">
-      <div class="small muted" id="library-summary">@Localizer["Loading your library…"]</div>
-      <button class="btn btn-sm" type="button" id="ai-library-summary">@Localizer["Get study report"]</button>
+      <div class="small muted" id="library-summary">@L["Library.LoadingLibrary"]</div>
+      <button class="btn btn-sm" type="button" id="ai-library-summary">@L["Library.GetStudyReport"]</button>
     </div>
     <div class="ai-result" id="ai-library-summary-out"></div>
 
     <div id="library-loading" class="loading-center">
       <span class="spinner" aria-hidden="true"></span>
-      <span>@Localizer["Opening your library…"]</span>
+      <span>@L["Library.OpeningLibrary"]</span>
     </div>
     <div id="library-error" hidden></div>
     <div class="library-grid" id="library-grid" hidden></div>

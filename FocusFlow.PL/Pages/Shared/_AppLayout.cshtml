@@ -29,6 +29,7 @@
   <link rel="stylesheet" href="~/css/mobile.css" asp-append-version="true">
   <link rel="stylesheet" href="~/css/polish.css" asp-append-version="true">
   <link rel="stylesheet" href="~/css/fresh.css" asp-append-version="true">
+  <link rel="stylesheet" href="~/css/rtl.css" asp-append-version="true">
   @await RenderSectionAsync("Head", required: false)
 </head>
 <body data-page="@(page)" data-auth="@auth" data-shell="@(shell)" data-level="@level">
@@ -42,6 +43,7 @@
   {
     <script src="https://cdn.jsdelivr.net/npm/@@microsoft/signalr@8.0.7/dist/browser/signalr.min.js" defer></script>
   }
+  <script src="/api/i18n/@CultureInfo.CurrentUICulture.TwoLetterISOLanguageName?js=1"></script>
   <script src="~/js/api.js" asp-append-version="true" defer></script>
   <script src="~/js/ui.js" asp-append-version="true" defer></script>
   <script src="~/js/i18n.js" asp-append-version="true" defer></script>

@@ -1,6 +1,6 @@
 @page "/dashboard"
 @{
-    ViewData["Title"] = Localizer["Dashboard"].Value;
+    ViewData["Title"] = L["Dash.PageTitle"].Value;
     ViewData["Page"] = "dashboard";
     ViewData["SignalR"] = true;
 }
@@ -9,30 +9,30 @@
     <header class="dx-hero">
       <div class="dx-hero-copy">
         <p class="dx-date" id="today-label"></p>
-        <h1 class="dx-greeting" id="greeting">@Localizer["Hello there"]</h1>
-        <p class="dx-sub" id="dx-summary">Loading your day…</p>
+        <h1 class="dx-greeting" id="greeting">@L["Dash.HelloThere"]</h1>
+        <p class="dx-sub" id="dx-summary">@L["Dash.LoadingDay"]</p>
       </div>
       <div class="dx-hero-actions">
-        <a class="btn btn-primary" href="/focus">▶ @Localizer["Start focus"]</a>
-        <button class="btn" type="button" id="dx-add-task">＋ @Localizer["New task"]</button>
-        <button class="btn" type="button" id="dx-add-friend">@Localizer["Add friend by ID"]</button>
+        <a class="btn btn-primary" href="/focus">▶ @L["Dash.StartFocus"]</a>
+        <button class="btn" type="button" id="dx-add-task">＋ @L["Dash.NewTask"]</button>
+        <button class="btn" type="button" id="dx-add-friend">@L["Dash.AddFriendById"]</button>
       </div>
     </header>
 
-    <section class="dx-kpis" id="dx-kpis" aria-label="Your numbers"></section>
+    <section class="dx-kpis" id="dx-kpis" aria-label="@L["Dash.NumbersAria"]"></section>
 
     <div class="dx-focus">
       <section class="dx-card" aria-labelledby="dx-upnext-title">
         <div class="dx-card-head">
           <div>
-            <h2 id="dx-upnext-title">@Localizer["Up next"]</h2>
-            <p class="dx-card-sub">@Localizer["Overdue first, then by due date and priority"]</p>
+            <h2 id="dx-upnext-title">@L["Dash.UpNext"]</h2>
+            <p class="dx-card-sub">@L["Dash.UpNextSub"]</p>
           </div>
-          <a class="btn btn-sm" href="/tasks">@Localizer["All tasks"]</a>
+          <a class="btn btn-sm" href="/tasks">@L["Dash.AllTasks"]</a>
         </div>
         <form class="dx-quickadd" id="dx-quickadd">
-          <input class="input" id="dx-quickadd-input" type="text" maxlength="200" placeholder="@Localizer["Add a task for today and press Enter"]" aria-label="@Localizer["New task"]">
-          <button class="btn btn-primary btn-sm" type="submit">@Localizer["Add"]</button>
+          <input class="input" id="dx-quickadd-input" type="text" maxlength="200" placeholder="@L["Dash.QuickAddPlaceholder"]" aria-label="@L["Dash.NewTask"]">
+          <button class="btn btn-primary btn-sm" type="submit">@L["Dash.Add"]</button>
         </form>
         <div id="dx-upnext" class="dx-list"></div>
       </section>
@@ -40,16 +40,16 @@
       <section class="dx-card" aria-labelledby="dx-ai-title">
         <div class="dx-card-head">
           <div>
-            <h2 id="dx-ai-title">@Localizer["Your coach"]</h2>
-            <p class="dx-card-sub">@Localizer["Your status, what to do next, and a short report about you."]</p>
+            <h2 id="dx-ai-title">@L["Dash.Coach"]</h2>
+            <p class="dx-card-sub">@L["Dash.CoachSub"]</p>
           </div>
         </div>
         <div class="dx-next" id="dx-next-steps" aria-live="polite"></div>
         <div class="ai-actions">
-          <button class="btn btn-sm btn-primary" type="button" id="ai-report">@Localizer["Get my report"]</button>
-          <button class="btn btn-sm" type="button" id="ai-explain">@Localizer["Explain my numbers"]</button>
+          <button class="btn btn-sm btn-primary" type="button" id="ai-report">@L["Dash.GetReport"]</button>
+          <button class="btn btn-sm" type="button" id="ai-explain">@L["Dash.ExplainNumbers"]</button>
           <label class="ai-minutes" for="ai-minutes">
-            <span>@Localizer["Minutes available"]</span>
+            <span>@L["Dash.MinutesAvailable"]</span>
             <select class="select" id="ai-minutes">
               <option value="60">60</option>
               <option value="120" selected>120</option>
@@ -57,7 +57,7 @@
               <option value="240">240</option>
             </select>
           </label>
-          <button class="btn btn-sm" type="button" id="ai-plan">@Localizer["Plan my day"]</button>
+          <button class="btn btn-sm" type="button" id="ai-plan">@L["Dash.PlanDay"]</button>
         </div>
         <div class="ai-result" id="ai-report-out"></div>
         <div class="ai-result" id="ai-explain-out"></div>
@@ -67,23 +67,23 @@
 
     <details class="dx-more-panel">
       <summary class="dx-more-summary">
-        <span>@Localizer["More insights"]</span>
-        <span class="dx-more-hint">@Localizer["This week, activity, teams, people, task mix"]</span>
+        <span>@L["Dash.MoreInsights"]</span>
+        <span class="dx-more-hint">@L["Dash.MoreHint"]</span>
       </summary>
       <div class="dx-grid">
         <div class="dx-col">
           <section class="dx-card" aria-labelledby="dx-week-title">
             <div class="dx-card-head">
               <div>
-                <h2 id="dx-week-title">@Localizer["This week"]</h2>
-                <p class="dx-card-sub">@Localizer["Tasks finished per day"]</p>
+                <h2 id="dx-week-title">@L["Dash.ThisWeek"]</h2>
+                <p class="dx-card-sub">@L["Dash.TasksFinishedPerDay"]</p>
               </div>
-              <button class="btn btn-sm" type="button" id="edit-goals">@Localizer["Edit goals"]</button>
+              <button class="btn btn-sm" type="button" id="edit-goals">@L["Dash.EditGoals"]</button>
             </div>
             <div class="dx-week">
               <div class="chart-box dx-chart">
-                <canvas id="week-chart" role="img" aria-label="@Localizer["Tasks finished per day"]"></canvas>
-                <div class="chart-empty" id="week-chart-empty" hidden>No finished tasks yet this week. A small start counts.</div>
+                <canvas id="week-chart" role="img" aria-label="@L["Dash.TasksFinishedPerDay"]"></canvas>
+                <div class="chart-empty" id="week-chart-empty" hidden>@L["Dash.WeekEmpty"]</div>
               </div>
               <div class="dx-rings" id="dx-rings"></div>
             </div>
@@ -92,13 +92,13 @@
           <section class="dx-card" aria-labelledby="dx-activity-title">
             <div class="dx-card-head">
               <div>
-                <h2 id="dx-activity-title">@Localizer["Last 12 weeks"]</h2>
-                <p class="dx-card-sub">@Localizer["Every square is a day. Darker means more tasks finished."]</p>
+                <h2 id="dx-activity-title">@L["Dash.Last12Weeks"]</h2>
+                <p class="dx-card-sub">@L["Dash.HeatmapSub"]</p>
               </div>
             </div>
             <div class="dx-heat-wrap">
-              <div class="dx-heat" id="dx-heatmap" role="img" aria-label="@Localizer["Last 12 weeks"]"></div>
-              <div class="dx-legend"><span>@Localizer["Less"]</span><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>@Localizer["More"]</span></div>
+              <div class="dx-heat" id="dx-heatmap" role="img" aria-label="@L["Dash.Last12Weeks"]"></div>
+              <div class="dx-legend"><span>@L["Dash.Less"]</span><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>@L["Dash.More"]</span></div>
             </div>
             <div class="dx-insights" id="dx-insights"></div>
           </section>
@@ -108,10 +108,10 @@
           <section class="dx-card" aria-labelledby="dx-teams-title">
             <div class="dx-card-head">
               <div>
-                <h2 id="dx-teams-title">@Localizer["My teams"]</h2>
-                <p class="dx-card-sub">@Localizer["Your rank and live sessions"]</p>
+                <h2 id="dx-teams-title">@L["Dash.MyTeams"]</h2>
+                <p class="dx-card-sub">@L["Dash.MyTeamsSub"]</p>
               </div>
-              <a class="btn btn-sm" href="/teams">@Localizer["Open"]</a>
+              <a class="btn btn-sm" href="/teams">@L["Dash.Open"]</a>
             </div>
             <div id="dx-teams" class="dx-list"></div>
           </section>
@@ -119,10 +119,10 @@
           <section class="dx-card" aria-labelledby="dx-people-title">
             <div class="dx-card-head">
               <div>
-                <h2 id="dx-people-title">@Localizer["People"]</h2>
-                <p class="dx-card-sub" id="dx-people-sub">@Localizer["Friends and requests"]</p>
+                <h2 id="dx-people-title">@L["Dash.People"]</h2>
+                <p class="dx-card-sub" id="dx-people-sub">@L["Dash.PeopleSub"]</p>
               </div>
-              <a class="btn btn-sm" href="/friends">@Localizer["Friends"]</a>
+              <a class="btn btn-sm" href="/friends">@L["Dash.Friends"]</a>
             </div>
             <div id="dx-people"></div>
           </section>
@@ -130,15 +130,15 @@
           <section class="dx-card" aria-labelledby="dx-mix-title">
             <div class="dx-card-head">
               <div>
-                <h2 id="dx-mix-title">@Localizer["Open tasks by priority"]</h2>
+                <h2 id="dx-mix-title">@L["Dash.OpenByPriority"]</h2>
                 <p class="dx-card-sub" id="dx-mix-sub"></p>
               </div>
             </div>
             <div id="dx-mix" class="dx-mix"></div>
             <div class="dx-library">
-              <span>@Localizer["Library"]</span>
+              <span>@L["Dash.Library"]</span>
               <strong id="library-count">0</strong>
-              <a class="btn btn-sm" href="/library">@Localizer["Open"]</a>
+              <a class="btn btn-sm" href="/library">@L["Dash.Open"]</a>
             </div>
           </section>
         </div>

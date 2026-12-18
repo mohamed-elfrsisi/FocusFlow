@@ -210,11 +210,15 @@ public class DirectMessageService : IDirectMessageService
         }
 
         var emoji = EmojiValidator.Validate(request.Emoji);
-        var existing = message.Reactions.FirstOrDefault(r => r.UserId == userId && r.Emoji == emoji);
-        if (existing is not null)
+        var existing = message.Reactions.Where(r => r.UserId == userId && r.Emoji == emoji).ToList();
+        if (existing.Count > 0)
         {
-            _uow.DirectMessageReactions.Remove(existing);
-            message.Reactions.Remove(existing);
+            // Remove every duplicate row, not just the first: a double submit used to leave two.
+            foreach (var reaction in existing)
+            {
+                _uow.DirectMessageReactions.Remove(reaction);
+                message.Reactions.Remove(reaction);
+            }
         }
         else
         {

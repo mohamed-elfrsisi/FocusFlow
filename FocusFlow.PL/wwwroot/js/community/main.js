@@ -1,6 +1,11 @@
 /* Bootstrap for the Teams workspace (Slack structure: team sidebar, message pane, details pane). */
 (function () {
   "use strict";
+
+  /** Translate a UI key; extra arguments fill {0}, {1}, ... in the string. */
+  function T(key) {
+    return window.FocusFlowI18n ? window.FocusFlowI18n.t.apply(null, arguments) : key;
+  }
   const C = window.Community;
   const $ = (id) => document.getElementById(id);
   const LAST_TEAM_KEY = "ff_last_team";
@@ -34,7 +39,7 @@
     const original = node.parentElement;
     node.dataset.sheetOpen = "1";
     MobileNav.openSheet({
-      title: "Members",
+      title: T("Community.Members"),
       full: true,
       content: node,
       onClose: () => {
@@ -54,11 +59,11 @@
       UI.clear($("cm-thread-body"));
       $("cm-thread-body").appendChild(UI.el("div", { class: "cm-thread-root" }, [
         UI.el("div", { class: "cm-author", text: message.senderName }), UI.el("div", { class: "cm-body" }, C.richText(message.content))]));
-      threadPane = C.createPane({ channelId: message.channelId, threadId: thread.threadId, placeholder: "Reply in thread…" });
+      threadPane = C.createPane({ channelId: message.channelId, threadId: thread.threadId, placeholder: T("Chat.ReplyInThread") });
       $("cm-thread-body").appendChild(threadPane.root);
       document.querySelector('[data-right-tab="thread"]').hidden = false;
       $("cm-thread-archive").onclick = async () => {
-        try { await Api.post(C.channelPath(message.channelId, "/threads/" + thread.threadId + "/archive")); UI.toast("Thread archived.", "success"); closeThread(); }
+        try { await Api.post(C.channelPath(message.channelId, "/threads/" + thread.threadId + "/archive")); UI.toast(T("Chat.ThreadArchived"), "success"); closeThread(); }
         catch (error) { C.fail(error); }
       };
       showRight("thread");
@@ -67,14 +72,14 @@
   }
 
   async function listThreads() {
-    const channelId = C.state.channelId || ((C.allChannels().find((c) => c.type === "Text") || {}).channelId);
-    if (!channelId) { UI.toast("Create a channel first.", "info"); return; }
-    const body = UI.el("div", null, UI.loadingBlock("Loading threads…"));
-    const dialog = UI.modal({ title: "Threads", body, actions: [{ label: "Close", className: "btn-ghost" }] });
+    const channelId = C.state.channelId || ((C.allChannels().find((c) => c.type === T("Community.Text")) || {}).channelId);
+    if (!channelId) { UI.toast(T("Community.CreateChannelFirst"), "info"); return; }
+    const body = UI.el("div", null, UI.loadingBlock(T("Community.LoadingThreads")));
+    const dialog = UI.modal({ title: T("Community.Threads"), body, actions: [{ label: T("Common.Close"), className: "btn-ghost" }] });
     try {
       const threads = await Api.get(C.channelPath(channelId, "/threads"));
       UI.clear(body);
-      if (!threads.length) body.appendChild(UI.el("p", { class: "small muted", text: "No threads in this channel yet. Use 💬 on a message to start one." }));
+      if (!threads.length) body.appendChild(UI.el("p", { class: "small muted", text: T("Chat.NoThreads") }));
       threads.forEach((thread) => {
         const row = UI.el("button", { type: "button", class: "cm-thread-row" }, [
           UI.el("strong", { text: thread.title }),
@@ -140,7 +145,7 @@
 
   function activeTextChannelId() {
     if (C.state.channelId) return C.state.channelId;
-    const channel = C.allChannels().find((item) => item.type === "Text");
+    const channel = C.allChannels().find((item) => item.type === T("Community.Text"));
     return channel ? channel.channelId : null;
   }
 
@@ -154,10 +159,10 @@
 
   async function openAiRecap() {
     const channelId = activeTextChannelId();
-    if (!channelId) { UI.toast("Open a text channel first.", "info"); return; }
+    if (!channelId) { UI.toast(T("Community.OpenTextFirst"), "info"); return; }
     const channel = C.channel(channelId);
-    const body = UI.el("div", null, UI.loadingBlock("Reading this channel…"));
-    UI.modal({ title: "AI recap" + (channel ? " — #" + channel.name : ""), body, size: "lg", actions: [{ label: "Close", className: "btn-ghost" }] });
+    const body = UI.el("div", null, UI.loadingBlock(T("Community.Reading")));
+    UI.modal({ title: T("Community.AiRecap") + (channel ? " — #" + channel.name : ""), body, size: "lg", actions: [{ label: T("Common.Close"), className: "btn-ghost" }] });
     try {
       const [messages, self] = await Promise.all([
         Api.get(C.channelPath(channelId, "/messages?limit=50")),
@@ -171,11 +176,11 @@
       });
       UI.clear(body);
       body.appendChild(UI.el("div", { class: "ai-report" }, [
-        UI.el("span", { class: "ai-report-label", text: "What the team is talking about" }),
+        UI.el("span", { class: "ai-report-label", text: T("Community.TalkingAbout") }),
         UI.el("p", { text: result.summary }),
         reportList("Do this next", result.actionItems),
         result.focusSuggestion ? UI.el("div", { class: "ai-report-block" }, [
-          UI.el("span", { class: "ai-report-label", text: "Focus idea" }),
+          UI.el("span", { class: "ai-report-label", text: T("Community.FocusIdea") }),
           UI.el("p", { text: result.focusSuggestion })
         ]) : null
       ]));
@@ -187,15 +192,15 @@
 
   async function openMySpamReport() {
     const channelId = activeTextChannelId();
-    if (!channelId) { UI.toast("Open a text channel first.", "info"); return; }
-    const body = UI.el("div", null, UI.loadingBlock("Checking your messages…"));
-    UI.modal({ title: "My message report", body, size: "lg", actions: [{ label: "Close", className: "btn-ghost" }] });
+    if (!channelId) { UI.toast(T("Community.OpenTextFirst"), "info"); return; }
+    const body = UI.el("div", null, UI.loadingBlock(T("Community.CheckingMessages")));
+    UI.modal({ title: T("Community.MyReport"), body, size: "lg", actions: [{ label: T("Common.Close"), className: "btn-ghost" }] });
     try {
       const messages = await Api.get(C.channelPath(channelId, "/messages?limit=100"));
       const mine = messages.filter((message) => C.isMe(message.senderId));
       if (!mine.length) {
         UI.clear(body);
-        body.appendChild(UI.el("p", { class: "small muted", text: "You have not sent anything in this channel yet. Nothing to review." }));
+        body.appendChild(UI.el("p", { class: "small muted", text: T("Community.NothingToReview") }));
         return;
       }
       const result = await Api.post("/ai/team/spam-report", {
@@ -206,11 +211,11 @@
       body.appendChild(UI.el("div", { class: "ai-report" }, [
         UI.el("div", { class: "ai-report-head" }, [
           UI.el("span", { class: "badge " + badgeClass, text: (result.risk || "low").toUpperCase() + " RISK" }),
-          UI.el("strong", { text: result.isSpamming ? "Spam pattern detected" : "Looks normal" })
+          UI.el("strong", { text: result.isSpamming ? T("Community.SpamDetected") : T("Community.LooksNormal") })
         ]),
         UI.el("p", { text: result.summary }),
         reportList("Signals", result.signals),
-        reportList("How to improve", result.advice)
+        reportList(T("Community.HowToImprove"), result.advice)
       ]));
     } catch (error) {
       UI.clear(body);
@@ -243,12 +248,12 @@
 
   C.selectChannel = function (channelId) {
     const channel = C.channel(channelId);
-    if (!channel || channel.type !== "Text") return;
+    if (!channel || channel.type !== T("Community.Text")) return;
     C.state.channelId = channel.channelId;
     C.state.unread[channel.channelId] = 0;
-    const pane = C.createPane({ channelId: channel.channelId, onOpenThread: openThread, placeholder: "Message #" + channel.name });
+    const pane = C.createPane({ channelId: channel.channelId, onOpenThread: openThread, placeholder: T("Community.MessageHash") + channel.name });
     const view = { root: pane.root, destroy: () => pane.destroy(), focus: () => pane.focus() };
-    C.mountView(view, { type: "channel", title: "# " + channel.name, topic: channel.topic || "Add a topic so people know what this channel is for.", threads: true, hash: "channel=" + channel.channelId });
+    C.mountView(view, { type: "channel", title: "# " + channel.name, topic: channel.topic || T("Community.AddTopic"), threads: true, hash: "channel=" + channel.channelId });
     if (threadPane) closeThread();
     view.focus();
   };
@@ -261,7 +266,7 @@
     const node = UI.el(tag, { class: "ff-side-item" + (opts.active ? " active" : ""), href: opts.href || null, type: opts.href ? null : "button" }, [
       UI.el("span", { class: "ff-side-ico", text: opts.glyph }),
       UI.el("span", { class: "ff-side-label", text: opts.label }),
-      opts.live ? UI.el("span", { class: "ff-live-pip", title: "Session running" }) : null
+      opts.live ? UI.el("span", { class: "ff-live-pip", title: T("Shell.SessionRunning") }) : null
     ]);
     if (opts.onClick) node.addEventListener("click", (event) => { event.preventDefault(); opts.onClick(); });
     return node;
@@ -281,47 +286,47 @@
     UI.clear(host);
     const view = C.state.view || {};
     const live = C.state.room && C.state.room.activeSession;
-    host.appendChild(quickItem({ glyph: "🏠", label: "Team home", active: view.type === "home", onClick: () => C.openHome() }));
-    host.appendChild(quickItem({ glyph: "🧵", label: "Threads", onClick: listThreads }));
+    host.appendChild(quickItem({ glyph: "🏠", label: T("Community.TeamHome"), active: view.type === "home", onClick: () => C.openHome() }));
+    host.appendChild(quickItem({ glyph: "🧵", label: T("Community.Threads"), onClick: listThreads }));
     host.appendChild(live
-      ? quickItem({ glyph: "⏱", label: "Join live session", href: "/session-room?sessionId=" + live.sessionId, live: true })
-      : quickItem({ glyph: "⏱", label: "Start focus session", onClick: startSession }));
-    host.appendChild(quickItem({ glyph: "✅", label: "Shared tasks & settings", href: "/team-room?teamId=" + C.state.teamId }));
-    host.appendChild(quickItem({ glyph: "📚", label: "Library", href: "/library" }));
+      ? quickItem({ glyph: "⏱", label: T("Community.JoinLive"), href: "/session-room?sessionId=" + live.sessionId, live: true })
+      : quickItem({ glyph: "⏱", label: T("Community.StartFocus"), onClick: startSession }));
+    host.appendChild(quickItem({ glyph: "✅", label: T("Community.SharedTasksSettings"), href: "/team-room?teamId=" + C.state.teamId }));
+    host.appendChild(quickItem({ glyph: "📚", label: T("Community.Library"), href: "/library" }));
   }
 
   function switcherExtras() {
     const channels = C.allChannels().map((channel) => ({
-      label: (channel.type === "Voice" ? "🔊 " : "# ") + channel.name,
-      hint: channel.type === "Voice" ? "Huddle" : "Channel",
+      label: (channel.type === T("Community.Voice") ? "🔊 " : "# ") + channel.name,
+      hint: channel.type === T("Community.Voice") ? T("Community.Huddle") : T("Community.Channel"),
       icon: "hash",
-      run: () => (channel.type === "Voice" ? C.voice.toggle(channel) : C.selectChannel(channel.channelId))
+      run: () => (channel.type === T("Community.Voice") ? C.voice.toggle(channel) : C.selectChannel(channel.channelId))
     }));
     const people = (C.state.members || []).filter((m) => !C.isMe(m.userId)).map((member) => ({
-      label: member.name, hint: "Message teammate", icon: "teams", run: () => C.openDm(member.userId, member.name)
+      label: member.name, hint: T("Community.MessageTeammate"), icon: "teams", run: () => C.openDm(member.userId, member.name)
     }));
-    return [{ label: "Team home", hint: "Team", icon: "home", run: () => C.openHome() }].concat(channels, people);
+    return [{ label: T("Community.TeamHome"), hint: T("Community.Team"), icon: "home", run: () => C.openHome() }].concat(channels, people);
   }
 
   function teamMenu() {
     const room = C.state.room || {};
-    const extras = [{ label: "Team home", icon: "home", onClick: () => C.openHome() }];
-    if (room.inviteLink) extras.push({ label: "Copy invite link", icon: "link", onClick: () => window.App.copyText(room.inviteLink, "Invite link copied.") });
-    extras.push({ label: "Add friend by ID", icon: "userPlus", onClick: () => window.App.openAddPeople() });
-    extras.push({ label: room.isOwner ? "Team settings & requests" : "Team room & members", icon: "teams", href: "/team-room?teamId=" + C.state.teamId });
+    const extras = [{ label: T("Community.TeamHome"), icon: "home", onClick: () => C.openHome() }];
+    if (room.inviteLink) extras.push({ label: T("TeamHome.CopyInvite"), icon: "link", onClick: () => window.App.copyText(room.inviteLink, "Invite link copied.") });
+    extras.push({ label: T("Community.AddFriend"), icon: "userPlus", onClick: () => window.App.openAddPeople() });
+    extras.push({ label: room.isOwner ? T("Community.TeamSettingsRequests") : T("Community.TeamRoomMembers"), icon: "teams", href: "/team-room?teamId=" + C.state.teamId });
     window.TeamsUi.openSwitcher($("ws-team-btn"), C.state.teamId, extras);
   }
 
   function composeMenu() {
     const items = [];
-    if (C.state.isOwner) items.push({ label: "New channel", icon: "hash", onClick: () => C.createChannelDialog({}) });
-    items.push({ label: "New task", icon: "tasks", onClick: () => window.App.openQuickTask() });
-    items.push({ label: "Start focus session", icon: "focus", onClick: startSession });
+    if (C.state.isOwner) items.push({ label: T("Community.NewChannel"), icon: "hash", onClick: () => C.createChannelDialog({}) });
+    items.push({ label: T("Community.NewTask"), icon: "tasks", onClick: () => window.App.openQuickTask() });
+    items.push({ label: T("Community.StartFocus"), icon: "focus", onClick: startSession });
     items.push("-");
-    items.push({ label: "Add friend by ID", icon: "userPlus", onClick: () => window.App.openAddPeople() });
-    items.push({ label: "Create a team", icon: "plus", onClick: () => window.TeamsUi.openCreateDialog() });
-    items.push({ label: "Join a team", icon: "search", onClick: () => window.TeamsUi.openJoinDialog() });
-    window.App.popover($("ws-compose"), items, { title: "Create", align: "right" });
+    items.push({ label: T("Community.AddFriend"), icon: "userPlus", onClick: () => window.App.openAddPeople() });
+    items.push({ label: T("Community.CreateTeam"), icon: "plus", onClick: () => window.TeamsUi.openCreateDialog() });
+    items.push({ label: T("Community.JoinTeam"), icon: "search", onClick: () => window.TeamsUi.openJoinDialog() });
+    window.App.popover($("ws-compose"), items, { title: T("Common.Create"), align: "right" });
   }
 
   function renderHeadMembers() {
@@ -333,10 +338,10 @@
       host.appendChild(UI.avatarElement({ userId: member.userId, name: member.name, avatarUrl: member.avatarUrl }, "avatar-sm"));
     });
     $("ws-head-count").textContent = String(members.length);
-    const voice = C.allChannels().find((c) => c.type === "Voice");
+    const voice = C.allChannels().find((c) => c.type === T("Community.Voice"));
     const huddle = $("ws-huddle-btn");
     huddle.hidden = !voice;
-    if (voice) huddle.textContent = C.voice && C.voice.channelId === voice.channelId ? "🎧 Leave huddle" : "🎧 Huddle";
+    if (voice) huddle.textContent = C.voice && C.voice.channelId === voice.channelId ? T("Community.LeaveHuddle") : T("Community.HuddleLabel");
   }
 
   /* ------------------------------------------------------------------ boot */
@@ -362,8 +367,8 @@
       if (member) { C.openDm(userId, member.name); return; }
     }
     const channelId = Number((wanted.match(/^channel=(\d+)/) || [])[1]);
-    const channel = C.channel(channelId) || C.allChannels().find((c) => c.type === "Text");
-    if (channel && channel.type === "Text") C.selectChannel(channel.channelId); else C.openHome();
+    const channel = C.channel(channelId) || C.allChannels().find((c) => c.type === T("Community.Text"));
+    if (channel && channel.type === T("Community.Text")) C.selectChannel(channel.channelId); else C.openHome();
   }
 
   function wireEmpty(teamsUi) {
@@ -375,7 +380,7 @@
       host.hidden = !entries.length;
       UI.clear(host);
       entries.forEach(([id, name]) => {
-        const dismiss = UI.el("button", { class: "btn btn-ghost btn-sm", type: "button", text: "Dismiss" });
+        const dismiss = UI.el("button", { class: "btn btn-ghost btn-sm", type: "button", text: T("Teams.Dismiss") });
         dismiss.addEventListener("click", () => teamsUi.clearPending(id));
         host.appendChild(UI.el("div", { class: "ws-pending" }, [UI.el("span", { text: (name || "Team " + id) + " — request sent, waiting for the owner" }), dismiss]));
       });
@@ -472,7 +477,7 @@
         history.replaceState(Object.assign({}, history.state || {}, { screen: screenName }), "", location.href);
       }
       const connected = await C.hub.start();
-      if (!connected) UI.toast("Live updates are unavailable. Reload the page to retry.", "error");
+      if (!connected) UI.toast(T("Community.LiveUnavailable"), "error");
     } catch (error) {
       if (mobileBoot) { delete document.body.dataset.screen; document.body.dataset.level = document.body.dataset.rootLevel || "root"; }
       status.hidden = false;
@@ -494,7 +499,7 @@
   });
   C.on("DmUnread", (count) => { const badge = $("cm-dm-badge"); if (badge) { badge.hidden = !count; badge.textContent = String(count); } });
   C.on("MembersRendered", renderHeadMembers);
-  C.on("Voice", renderHeadMembers);
+  C.on(T("Community.Voice"), renderHeadMembers);
   C.on("VoiceSelf", renderHeadMembers);
 
   document.querySelectorAll("[data-right-tab]").forEach((tab) => tab.addEventListener("click", () => showRight(tab.dataset.rightTab)));
@@ -521,7 +526,7 @@
   if (backList) backList.addEventListener("click", showTeamsList);
   if (isPhone()) {
     const toggle = $("cm-sidebar-toggle");
-    if (toggle) { toggle.textContent = "←"; toggle.setAttribute("aria-label", "Back to channels"); }
+    if (toggle) { toggle.textContent = "←"; toggle.setAttribute("aria-label", T("Community.BackToChannels")); }
     MobileNav.onSwipe(document.querySelector(".cm-main"), {
       edge: 24,
       right: () => { if (document.body.dataset.screen === "chat") MobileNav.Screens.back(); }
@@ -532,7 +537,7 @@
     });
   }
   $("ws-huddle-btn").addEventListener("click", () => {
-    const voice = C.allChannels().find((c) => c.type === "Voice");
+    const voice = C.allChannels().find((c) => c.type === T("Community.Voice"));
     if (voice) C.voice.toggle(voice);
   });
   $("ws-team-btn").addEventListener("click", (event) => { event.stopPropagation(); teamMenu(); });

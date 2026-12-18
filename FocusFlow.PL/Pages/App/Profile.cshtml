@@ -1,27 +1,27 @@
 @page "/profile"
 @{
-    ViewData["Title"] = Localizer["Profile"].Value;
+    ViewData["Title"] = L["Profile.Profile"].Value;
     ViewData["Page"] = "profile";
 }
 
 <main class="container page">
     <div class="page-header">
       <div class="page-header-main">
-        <h1 class="page-title">@Localizer["Profile"]</h1>
-        <p class="muted">@Localizer["Your account, your pace."]</p>
+        <h1 class="page-title">@L["Profile.Profile"]</h1>
+        <p class="muted">@L["Profile.AccountPace"]</p>
       </div>
       <div class="row">
         @if (User.IsInRole("Admin"))
         {
-          <a class="btn btn-primary" href="/admin" id="open-admin-console">@Localizer["Admin console"]</a>
+          <a class="btn btn-primary" href="/admin" id="open-admin-console">@L["Profile.AdminConsole"]</a>
         }
-        <button class="btn" type="button" id="logout">@Localizer["Log out"]</button>
+        <button class="btn" type="button" id="logout">@L["Profile.LogOut"]</button>
       </div>
     </div>
 
     <div id="profile-loading" class="loading-center">
       <span class="spinner" aria-hidden="true"></span>
-      <span>@Localizer["Loading your profile…"]</span>
+      <span>@L["Profile.LoadingProfile"]</span>
     </div>
     <div id="profile-error" hidden></div>
 
@@ -35,41 +35,41 @@
               <div class="profile-email" id="profile-display-email"></div>
             </div>
             <div class="profile-avatar-actions">
-              <button class="btn btn-sm" type="button" id="change-picture">@Localizer["Change picture"]</button>
+              <button class="btn btn-sm" type="button" id="change-picture">@L["Profile.ChangePicture"]</button>
               <input id="picture-input" type="file" accept="image/png,image/jpeg" hidden>
-              <span class="small muted">@Localizer["PNG or JPG, up to 2 MB."]</span>
+              <span class="small muted">@L["Profile.PNGJPGUp2MB"]</span>
             </div>
           </div>
         </section>
 
         <section class="card card-pad" aria-labelledby="profile-id-title">
-          <h2 class="card-title mb-4" id="profile-id-title">@Localizer["Your ID"]</h2>
+          <h2 class="card-title mb-4" id="profile-id-title">@L["Profile.ID"]</h2>
           <div class="pf-id">
-            <p class="small muted">@Localizer["Share your ID or friend link. Anyone who has it can send you a friend request in one tap."]</p>
+            <p class="small muted">@L["Profile.ShareIDFriendLinkAnyone"]</p>
             <code id="profile-user-id"></code>
             <div class="pf-id-actions">
-              <button class="btn btn-sm" type="button" id="copy-user-id">@Localizer["Copy ID"]</button>
-              <button class="btn btn-sm btn-primary" type="button" id="copy-friend-link">@Localizer["Copy friend link"]</button>
-              <button class="btn btn-sm" type="button" id="add-friend-open">@Localizer["Add a friend by ID"]</button>
+              <button class="btn btn-sm" type="button" id="copy-user-id">@L["Profile.CopyID"]</button>
+              <button class="btn btn-sm btn-primary" type="button" id="copy-friend-link">@L["Profile.CopyFriendLink"]</button>
+              <button class="btn btn-sm" type="button" id="add-friend-open">@L["Profile.AddFriendByID"]</button>
             </div>
           </div>
         </section>
 
         <section class="card card-pad">
-          <h2 class="card-title mb-4">@Localizer["Account details"]</h2>
+          <h2 class="card-title mb-4">@L["Profile.AccountDetails"]</h2>
           <form id="profile-form" novalidate>
             <div class="field">
-              <label for="full-name">@Localizer["Full name"]</label>
+              <label for="full-name">@L["Profile.FullName"]</label>
               <input class="input" id="full-name" type="text" maxlength="100" autocomplete="name" required>
             </div>
             <div class="field">
-              <label for="email">@Localizer["Email"]</label>
+              <label for="email">@L["Profile.Email"]</label>
               <input class="input" id="email" type="email" readonly>
-              <div class="hint">@Localizer["Email changes are not available yet."]</div>
+              <div class="hint">@L["Profile.EmailChangesNotAvailableYet"]</div>
             </div>
-            <label class="toggle"><input type="checkbox" id="email-notifications"> @Localizer["Email notifications"]</label>
+            <label class="toggle"><input type="checkbox" id="email-notifications"> @L["Profile.EmailNotifications"]</label>
             <div class="row mt-4">
-              <button class="btn btn-primary" type="submit" id="save-profile">@Localizer["Save changes"]</button>
+              <button class="btn btn-primary" type="submit" id="save-profile">@L["Profile.SaveChanges"]</button>
             </div>
           </form>
         </section>
@@ -79,59 +79,59 @@
         <section class="card card-pad settings-card">
           <div class="settings-card-head">
             <div>
-              <h2 class="card-title">@Localizer["Preferences"]</h2>
-              <p class="small muted">@Localizer["Appearance and language, saved on this device."]</p>
+              <h2 class="card-title">@L["Profile.Preferences"]</h2>
+              <p class="small muted">@L["Profile.AppearanceLanguageSavedDevice"]</p>
             </div>
-            <span class="badge badge-gold">@Localizer["Personal"]</span>
+            <span class="badge badge-gold">@L["Profile.Personal"]</span>
           </div>
           <div class="pref-row">
             <div class="pref-copy">
-              <strong>@Localizer["Appearance"]</strong>
-              <small>@Localizer["Choose the workspace light or dark look."]</small>
+              <strong>@L["Profile.Appearance"]</strong>
+              <small>@L["Profile.ChooseWorkspaceLightDarkLook"]</small>
             </div>
-            <div class="segmented" id="pref-theme" role="group" aria-label="@Localizer["Appearance"]">
-              <button type="button" data-theme="light">@Localizer["Light"]</button>
-              <button type="button" data-theme="dark">@Localizer["Dark"]</button>
+            <div class="segmented" id="pref-theme" role="group" aria-label="@L["Profile.Appearance"]">
+              <button type="button" data-theme="light">@L["Profile.Light"]</button>
+              <button type="button" data-theme="dark">@L["Profile.Dark"]</button>
             </div>
           </div>
           <div class="pref-row">
             <div class="pref-copy">
-              <strong>@Localizer["Language"]</strong>
-              <small>@Localizer["Switch the whole workspace between English and Arabic."]</small>
+              <strong>@L["Profile.Language"]</strong>
+              <small>@L["Profile.SwitchWholeWorkspaceBetweenEnglish"]</small>
             </div>
-            <div class="segmented" id="pref-lang" role="group" aria-label="@Localizer["Language"]">
-              <button type="button" data-lang="en">@Localizer["English"]</button>
+            <div class="segmented" id="pref-lang" role="group" aria-label="@L["Profile.Language"]">
+              <button type="button" data-lang="en">@L["Profile.English"]</button>
               <button type="button" data-lang="ar">العربية</button>
             </div>
           </div>
         </section>
 
         <section class="card card-pad">
-          <h2 class="card-title mb-4">@Localizer["Change password"]</h2>
+          <h2 class="card-title mb-4">@L["Profile.ChangePassword"]</h2>
           <form id="password-form" novalidate>
             <div class="field">
-              <label for="current-password">@Localizer["Current password"]</label>
+              <label for="current-password">@L["Profile.CurrentPassword"]</label>
               <input class="input" id="current-password" type="password" autocomplete="current-password" required>
             </div>
             <div class="field">
-              <label for="new-password">@Localizer["New password"]</label>
+              <label for="new-password">@L["Profile.NewPassword"]</label>
               <input class="input" id="new-password" type="password" autocomplete="new-password" required>
-              <div class="hint">@Localizer["At least 8 characters with a letter and a number."]</div>
+              <div class="hint">@L["Profile.AtLeast8CharactersLetter"]</div>
             </div>
             <div class="field">
-              <label for="confirm-password">@Localizer["Confirm new password"]</label>
+              <label for="confirm-password">@L["Profile.ConfirmNewPassword"]</label>
               <input class="input" id="confirm-password" type="password" autocomplete="new-password" required>
             </div>
             <div class="row mt-4">
-              <button class="btn btn-primary" type="submit" id="change-password">@Localizer["Update password"]</button>
+              <button class="btn btn-primary" type="submit" id="change-password">@L["Profile.UpdatePassword"]</button>
             </div>
           </form>
         </section>
 
         <section class="danger-zone">
-          <h3>@Localizer["Danger zone"]</h3>
-          <p>@Localizer["Deleting your account removes your tasks, library, teams and focus history. This cannot be undone."]</p>
-          <button class="btn btn-danger" type="button" id="delete-account">@Localizer["Delete account"]</button>
+          <h3>@L["Profile.DangerZone"]</h3>
+          <p>@L["Profile.DeletingAccountRemovesTasksLibrary"]</p>
+          <button class="btn btn-danger" type="button" id="delete-account">@L["Profile.DeleteAccount"]</button>
         </section>
       </div>
     </div>

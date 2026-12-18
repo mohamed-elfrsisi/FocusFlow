@@ -2,9 +2,14 @@
 (function () {
   "use strict";
 
+  /** Translate a UI key; extra arguments fill {0}, {1}, ... in the string. */
+  function T(key) {
+    return window.FocusFlowI18n ? window.FocusFlowI18n.t.apply(null, arguments) : key;
+  }
+
   const MAX_BYTES = 20 * 1024 * 1024;
   const ALLOWED_EXTENSIONS = ["pdf", "docx", "pptx", "xlsx", "txt", "png", "jpg", "jpeg"];
-  const ALLOWED_LABEL = "PDF, DOCX, PPTX, XLSX, TXT, PNG, JPG or JPEG";
+  const ALLOWED_LABEL = T("Library.AllowedTypes");
   const grid = document.getElementById("library-grid");
   const loading = document.getElementById("library-loading");
   const errorBox = document.getElementById("library-error");
@@ -40,13 +45,13 @@
     UI.clear(grid);
     const totalBytes = items.reduce((sum, item) => sum + (Number(item.fileSize) || 0), 0);
     summary.textContent = items.length
-      ? items.length + (items.length === 1 ? " item" : " items") + " · " + UI.formatBytes(totalBytes) + " stored"
-      : "Your library is empty.";
+      ? T("Library.Summary", items.length === 1 ? T("Library.ItemOne") : T("Library.ItemsCount", items.length), UI.formatBytes(totalBytes))
+      : T("Library.Empty");
 
     if (!items.length) {
       grid.hidden = false;
-      const empty = UI.emptyState("▤", "Your library is empty", "Upload notes, slides or references and they will be waiting here.", {
-        label: "Add item",
+      const empty = UI.emptyState("▤", T("Library.EmptyTitle"), T("Library.EmptyHint"), {
+        label: T("Library.AddItem"),
         onClick: openAddDialog
       });
       empty.style.gridColumn = "1 / -1";
@@ -56,11 +61,11 @@
 
     grid.hidden = false;
     items.forEach((item) => {
-      const download = UI.el("button", { class: "btn btn-sm", type: "button", text: "Download" });
+      const download = UI.el("button", { class: "btn btn-sm", type: "button", text: T("Library.Download") });
       download.addEventListener("click", () => downloadItem(item, download));
-      const rename = UI.el("button", { class: "btn btn-ghost btn-sm", type: "button", text: "Rename" });
+      const rename = UI.el("button", { class: "btn btn-ghost btn-sm", type: "button", text: T("Library.Rename") });
       rename.addEventListener("click", () => renameItem(item));
-      const remove = UI.el("button", { class: "btn btn-ghost btn-sm danger", type: "button", text: "Delete" });
+      const remove = UI.el("button", { class: "btn btn-ghost btn-sm danger", type: "button", text: T("Common.Delete") });
       remove.addEventListener("click", () => deleteItem(item));
 
       grid.appendChild(UI.el("article", { class: "library-item" }, [
@@ -96,25 +101,25 @@
   function renameItem(item) {
     const input = UI.el("input", { class: "input", type: "text", value: item.name, maxlength: "150" });
     UI.modal({
-      title: "Rename item",
-      body: UI.el("form", null, [UI.field("Item name", input)]),
+      title: T("Library.RenameTitle"),
+      body: UI.el("form", null, [UI.field(T("Library.ItemName"), input)]),
       actions: [
-        { label: "Cancel", className: "btn-ghost" },
+        { label: T("Common.Cancel"), className: "btn-ghost" },
         {
-          label: "Save name",
+          label: T("Library.SaveName"),
           className: "btn-primary",
           onClick: async ({ button }) => {
             const name = input.value.trim();
             if (!name) {
-              UI.showFieldError(input, "Enter an item name.");
+              UI.showFieldError(input, T("Library.EnterName"));
               return false;
             }
-            UI.setLoading(button, true, "Saving…");
+            UI.setLoading(button, true, T("Library.Saving"));
             try {
               const updated = await Api.put("/library/" + item.itemId, { name });
               Object.assign(item, updated);
               render();
-              UI.toast("Item renamed.", "success");
+              UI.toast(T("Library.Renamed"), "success");
             } catch (error) {
               UI.toast(error.message, "error");
               UI.setLoading(button, false);
@@ -128,16 +133,16 @@
 
   async function deleteItem(item) {
     const ok = await UI.confirmDialog({
-      title: "Delete this item?",
-      message: "“" + item.name + "” will be removed from your library. This cannot be undone.",
-      confirmLabel: "Delete item"
+      title: T("Library.DeleteTitle"),
+      message: T("Library.DeleteConfirm", item.name),
+      confirmLabel: T("Library.DeleteItem")
     });
     if (!ok) return;
     try {
       await Api.del("/library/" + item.itemId);
       items = items.filter((entry) => entry.itemId !== item.itemId);
       render();
-      UI.toast("Item deleted.", "success");
+      UI.toast(T("Library.Deleted"), "success");
     } catch (error) {
       UI.toast(error.message, "error");
     }
@@ -148,7 +153,7 @@
       class: "input",
       type: "text",
       maxlength: "150",
-      placeholder: "e.g. Week 4 lecture notes",
+      placeholder: T("Library.NamePlaceholder"),
       autocomplete: "off"
     });
     const fileInput = UI.el("input", {
@@ -160,23 +165,23 @@
     });
     const fileName = UI.el("div", { class: "drop-file" });
     const progressBar = UI.el("div", { class: "progress-bar", style: "width:0" });
-    const progressText = UI.el("div", { class: "upload-progress-text", text: "Preparing upload…" });
+    const progressText = UI.el("div", { class: "upload-progress-text", text: T("Library.Preparing") });
     const progressWrap = UI.el("div", { class: "upload-progress", hidden: true }, [
-      UI.el("div", { class: "progress", role: "progressbar", "aria-label": "Upload progress", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": "0" }, [progressBar]),
+      UI.el("div", { class: "progress", role: "progressbar", "aria-label": T("Library.UploadProgress"), "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": "0" }, [progressBar]),
       progressText
     ]);
     const zone = UI.el("div", {
       class: "drop-zone",
       role: "button",
       tabindex: "0",
-      "aria-label": "Choose a file or drop it here"
+      "aria-label": T("Library.DropHere")
     }, [
       UI.el("div", { class: "drop-zone-icon", "aria-hidden": "true", text: "⇪" }),
       UI.el("div", { class: "drop-zone-text" }, [
-        UI.el("b", { text: "Click to choose a file" }),
-        document.createTextNode(" or drag and drop it here")
+        UI.el("b", { text: T("Library.ClickToChoose") }),
+        document.createTextNode(T("Library.OrDrag"))
       ]),
-      UI.el("div", { class: "small muted mt-2", text: ALLOWED_LABEL + " · up to 20 MB" }),
+      UI.el("div", { class: "small muted mt-2", text: T("Library.AllowedAndLimit", ALLOWED_LABEL) }),
       fileName
     ]);
 
@@ -186,12 +191,12 @@
       if (!file) return;
       const extension = extensionOf(file.name);
       if (!ALLOWED_EXTENSIONS.includes(extension)) {
-        UI.toast("That file type is not supported. Use " + ALLOWED_LABEL + ".", "error");
+        UI.toast(T("Library.Unsupported", ALLOWED_LABEL), "error");
         fileInput.value = "";
         return;
       }
       if (file.size <= 0 || file.size > MAX_BYTES) {
-        UI.toast("The file must be larger than 0 bytes and no more than 20 MB.", "error");
+        UI.toast(T("Library.FileSize"), "error");
         fileInput.value = "";
         return;
       }
@@ -235,9 +240,9 @@
     fileInput.addEventListener("change", () => setFile(fileInput.files && fileInput.files[0]));
 
     const form = UI.el("form", null, [
-      UI.field("Item name", nameInput, "Optional — we can use the file name."),
+      UI.field(T("Library.ItemName"), nameInput, T("Library.OptionalName")),
       UI.el("div", { class: "field" }, [
-        UI.el("label", { text: "File" }),
+        UI.el("label", { text: T("Library.File") }),
         zone,
         fileInput,
         progressWrap
@@ -245,21 +250,21 @@
     ]);
 
     UI.modal({
-      title: "Add to library",
+      title: T("Library.AddToLibrary"),
       body: form,
       actions: [
-        { label: "Cancel", className: "btn-ghost" },
+        { label: T("Common.Cancel"), className: "btn-ghost" },
         {
-          label: "Upload item",
+          label: T("Library.UploadTitle"),
           className: "btn-primary",
           onClick: async ({ button, close }) => {
             if (!selectedFile) {
-              UI.showFieldError(zone, "Choose a file to upload.");
+              UI.showFieldError(zone, T("Library.ChooseFile"));
               return false;
             }
             const name = nameInput.value.trim() || withoutExtension(selectedFile.name);
             if (name.length > 150) {
-              UI.showFieldError(nameInput, "Use 150 characters or fewer.");
+              UI.showFieldError(nameInput, T("Library.NameTooLong"));
               return false;
             }
 
@@ -267,22 +272,22 @@
             formData.append("name", name);
             formData.append("file", selectedFile, selectedFile.name);
 
-            UI.setLoading(button, true, "Uploading…");
+            UI.setLoading(button, true, T("Library.Uploading"));
             progressWrap.hidden = false;
             progressBar.style.width = "0";
-            progressText.textContent = "Uploading… 0%";
+            progressText.textContent = T("Library.UploadingPct", 0);
 
             try {
               const created = await Api.upload("/library", formData, (percent) => {
                 progressBar.style.width = percent + "%";
                 const bar = progressBar.parentElement;
                 if (bar) bar.setAttribute("aria-valuenow", String(percent));
-                progressText.textContent = percent < 100 ? "Uploading… " + percent + "%" : "Finishing up…";
+                progressText.textContent = percent < 100 ? T("Library.UploadingPct", percent) : T("Library.Finishing");
               });
               items.unshift(created);
               render();
               close();
-              UI.toast("Added to your library.", "success");
+              UI.toast(T("Library.Added"), "success");
               return false;
             } catch (error) {
               progressWrap.hidden = true;
@@ -298,9 +303,9 @@
 
   async function summarizeLibrary() {
     if (!aiButton || !aiOut) return;
-    UI.setLoading(aiButton, true, "Reading…");
+    UI.setLoading(aiButton, true, T("Library.Reading"));
     UI.clear(aiOut);
-    aiOut.appendChild(UI.loadingBlock("Reading your library…"));
+    aiOut.appendChild(UI.loadingBlock(T("Library.ReadingLibrary")));
     try {
       const result = await Api.post("/ai/library/summarize", {
         items: items.map((item) => ({
@@ -312,7 +317,7 @@
       });
       UI.clear(aiOut);
       aiOut.appendChild(UI.el("div", { class: "ai-report" }, [
-        UI.el("span", { class: "ai-report-label", text: "Your library report" }),
+        UI.el("span", { class: "ai-report-label", text: T("Library.Report") }),
         UI.el("p", { text: result.text })
       ]));
     } catch (error) {
@@ -327,7 +332,7 @@
     loading.hidden = false;
     errorBox.hidden = true;
     grid.hidden = true;
-    summary.textContent = "Loading your library…";
+    summary.textContent = T("Library.Loading");
     try {
       items = await Api.get("/library");
       items.sort((a, b) => new Date(b.uploadedAt) - new Date(a.uploadedAt) || b.itemId - a.itemId);
@@ -339,7 +344,7 @@
       errorBox.hidden = false;
       UI.clear(errorBox);
       errorBox.appendChild(UI.errorBlock(error.message, load));
-      summary.textContent = "Your library could not be loaded.";
+      summary.textContent = T("Library.CouldNotLoad");
     }
   }
 

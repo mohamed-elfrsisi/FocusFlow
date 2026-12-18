@@ -2,6 +2,10 @@
 (function () {
   "use strict";
 
+  function t(key) {
+    return window.FocusFlowI18n ? window.FocusFlowI18n.t(key) : key;
+  }
+
   function currentTheme() {
     try { return localStorage.getItem("ff_admin_theme") === "dark" ? "dark" : "light"; } catch { return "light"; }
   }
@@ -23,7 +27,7 @@
       btn.setAttribute("aria-pressed", String(active));
     });
     const themeLabel = document.getElementById("admin-theme-label");
-    if (themeLabel) themeLabel.textContent = theme === "light" ? "Dark" : "Light";
+    if (themeLabel) themeLabel.textContent = theme === "light" ? t("Admin.Common.Dark") : t("Admin.Common.Light");
   }
 
   function applyTheme(theme) {
@@ -33,9 +37,11 @@
   }
 
   function applyLang(lang) {
-    try { localStorage.setItem("ff_lang", lang === "ar" ? "ar" : "en"); } catch {}
-    if (window.FocusFlowI18n) window.FocusFlowI18n.applyLang(lang === "ar" ? "ar" : "en");
-    sync();
+    const safe = lang === "ar" ? "ar" : "en";
+    try { localStorage.setItem("ff_lang", safe); } catch {}
+    // Server-rendered text comes from the ff_lang cookie, so a reload is required.
+    if (window.FocusFlowI18n) window.FocusFlowI18n.applyLang(safe);
+    location.reload();
   }
 
   document.querySelectorAll("#admin-theme-toggle, [data-admin-theme-toggle]").forEach((btn) => {

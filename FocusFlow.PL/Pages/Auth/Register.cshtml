@@ -1,17 +1,17 @@
 @page "/register"
 @model FocusFlow.PL.Pages.Auth.RegisterModel
 @{
-    ViewData["Title"] = Localizer["Create account"].Value;
+    ViewData["Title"] = L["Auth.Register.PageTitle"].Value;
     ViewData["AuthAlt"] = "login";
-    ViewData["OAuthVerb"] = Localizer["Sign up with"].Value;
+    ViewData["OAuthVerb"] = L["Auth.SignUpWith"].Value;
 }
 
 <div>
 @if (Model.Registered)
 {
   <section class="sl-state" aria-live="polite">
-    <h1 class="sl-h1">@Localizer["Check your email"]</h1>
-    <p class="sl-sub">@Localizer["We sent a verification link to"] <strong>@Model.RegisteredEmail</strong>@Localizer[". Open it to activate your account."]</p>
+    <h1 class="sl-h1">@L["Auth.Register.CheckEmail"]</h1>
+    <p class="sl-sub">@L["Auth.Register.SentPrefix"] <strong>@Model.RegisteredEmail</strong>@L["Auth.Register.SentSuffix"]</p>
 
     @if (!string.IsNullOrEmpty(Model.Notice))
     {
@@ -22,17 +22,17 @@
       <div class="sl-alert error" role="alert">@Model.ErrorMessage</div>
     }
 
-    <form method="post" asp-page-handler="resend" data-loading-text="@Localizer["Sending…"]" class="sl-form">
+    <form method="post" asp-page-handler="resend" data-loading-text="@L["Common.Sending"]" class="sl-form">
       <input type="hidden" name="email" value="@Model.RegisteredEmail" />
-      <button class="sl-btn secondary" type="submit">@Localizer["Resend verification email"]</button>
+      <button class="sl-btn secondary" type="submit">@L["Auth.Login.ResendVerification"]</button>
     </form>
-    <p class="sl-note"><a href="/login">@Localizer["Back to sign in"]</a></p>
+    <p class="sl-note"><a href="/login">@L["Auth.Register.BackToSignIn"]</a></p>
   </section>
 }
 else
 {
-  <h1 class="sl-h1">@Localizer["Create your account"]</h1>
-  <p class="sl-sub">@Localizer["Study together. Stay focused."]</p>
+  <h1 class="sl-h1">@L["Auth.Register.Title"]</h1>
+  <p class="sl-sub">@L["Auth.Tagline"]</p>
 
   @if (!string.IsNullOrEmpty(Model.ErrorMessage))
   {
@@ -41,40 +41,40 @@ else
 
   <partial name="_OAuthButtons" />
 
-  <form method="post" class="sl-form" data-loading-text="@Localizer["Creating account…"]">
+  <form method="post" class="sl-form" data-loading-text="@L["Auth.Register.Creating"]">
     <div asp-validation-summary="ModelOnly" class="sl-error" role="alert"></div>
 
     <div class="sl-field">
-      <label asp-for="Input.FullName">@Localizer["Full name"]</label>
-      <input asp-for="Input.FullName" class="sl-input" autocomplete="name" placeholder="@Localizer["Your name"]" maxlength="100" data-autofocus />
+      <label asp-for="Input.FullName">@L["Auth.Register.FullName"]</label>
+      <input asp-for="Input.FullName" class="sl-input" autocomplete="name" placeholder="@L["Auth.Register.NamePlaceholder"]" maxlength="100" data-autofocus />
       <span asp-validation-for="Input.FullName" class="sl-error"></span>
     </div>
 
     <div class="sl-field">
-      <label asp-for="Input.Email">@Localizer["Email address"]</label>
+      <label asp-for="Input.Email">@L["Auth.Email"]</label>
       <input asp-for="Input.Email" class="sl-input" type="email" autocomplete="email" placeholder="name@example.com" />
       <span asp-validation-for="Input.Email" class="sl-error"></span>
     </div>
 
     <div class="sl-field">
-      <label asp-for="Input.Password">@Localizer["Password"]</label>
+      <label asp-for="Input.Password">@L["Auth.Password"]</label>
       <div class="input-wrap">
-        <input asp-for="Input.Password" class="sl-input" type="password" autocomplete="new-password" placeholder="@Localizer["At least 8 characters"]" data-password-input />
-        <button type="button" class="reveal" data-toggle-password aria-pressed="false" aria-label="@Localizer["Show password"]">@Localizer["Show"]</button>
+        <input asp-for="Input.Password" class="sl-input" type="password" autocomplete="new-password" placeholder="@L["Auth.Register.AtLeast8"]" data-password-input />
+        <button type="button" class="reveal" data-toggle-password aria-pressed="false" aria-label="@L["Auth.ShowPassword"]">@L["Auth.Show"]</button>
       </div>
       <span asp-validation-for="Input.Password" class="sl-error"></span>
     </div>
 
     <div class="sl-field">
-      <label asp-for="Input.ConfirmPassword">@Localizer["Confirm password"]</label>
-      <input asp-for="Input.ConfirmPassword" class="sl-input" type="password" autocomplete="new-password" placeholder="@Localizer["Repeat your password"]" />
+      <label asp-for="Input.ConfirmPassword">@L["Auth.Register.ConfirmPassword"]</label>
+      <input asp-for="Input.ConfirmPassword" class="sl-input" type="password" autocomplete="new-password" placeholder="@L["Auth.Register.RepeatPassword"]" />
       <span asp-validation-for="Input.ConfirmPassword" class="sl-error"></span>
     </div>
 
-    <button class="sl-btn" type="submit">@Localizer["Create account"]</button>
+    <button class="sl-btn" type="submit">@L["Auth.Register.Submit"]</button>
   </form>
 
-  <p class="sl-note">@Localizer["Already using Focus Flow?"] <a href="/login">@Localizer["Sign in"]</a></p>
+  <p class="sl-note">@L["Auth.AlreadyHere"] <a href="/login">@L["Auth.SignIn"]</a></p>
 }
 </div>
 

@@ -2,6 +2,11 @@
 (function () {
   "use strict";
 
+  /** Translate a UI key; extra arguments fill {0}, {1}, ... in the string. */
+  function T(key) {
+    return window.FocusFlowI18n ? window.FocusFlowI18n.t.apply(null, arguments) : key;
+  }
+
   const loading = document.getElementById("profile-loading");
   const errorBox = document.getElementById("profile-error");
   const content = document.getElementById("profile-content");
@@ -130,8 +135,8 @@
   const copyIdButton = document.getElementById("copy-user-id");
   const copyLinkButton = document.getElementById("copy-friend-link");
   const addFriendButton = document.getElementById("add-friend-open");
-  if (copyIdButton) copyIdButton.addEventListener("click", () => window.App.copyText(profile.userId, "Your ID is copied."));
-  if (copyLinkButton) copyLinkButton.addEventListener("click", () => window.App.copyText(window.App.friendLink(profile.userId), "Friend link copied."));
+  if (copyIdButton) copyIdButton.addEventListener("click", () => window.App.copyText(profile.userId, T("Shell.IdCopied")));
+  if (copyLinkButton) copyLinkButton.addEventListener("click", () => window.App.copyText(window.App.friendLink(profile.userId), T("Shell.FriendLinkCopied")));
   if (addFriendButton) addFriendButton.addEventListener("click", () => window.App.openAddPeople());
 
   profileForm.addEventListener("submit", async (event) => {
@@ -139,12 +144,12 @@
     UI.clearFieldErrors(profileForm);
     const fullName = fullNameInput.value.trim();
     if (fullName.length < 2 || fullName.length > 100) {
-      UI.showFieldError(fullNameInput, "Full name must be between 2 and 100 characters.");
+      UI.showFieldError(fullNameInput, T("Profile.NameInvalid"));
       fullNameInput.focus();
       return;
     }
 
-    UI.setLoading(saveProfileButton, true, "Saving…");
+    UI.setLoading(saveProfileButton, true, T("Common.Saving"));
     try {
       profile = await Api.put("/profile", {
         fullName,
@@ -154,7 +159,7 @@
       displayName.textContent = profile.fullName;
       notificationsInput.checked = Boolean(profile.emailNotificationsEnabled);
       if (window.App && App.refreshUser) App.refreshUser();
-      UI.toast("Profile updated.", "success");
+      UI.toast(T("Profile.Updated"), "success");
     } catch (error) {
       UI.toast(error.message, "error");
     } finally {
@@ -172,12 +177,12 @@
     const typeOk = file.type === "image/png" || file.type === "image/jpeg" ||
       (!file.type && [".png", ".jpg", ".jpeg"].includes(extension));
     if (!typeOk) {
-      UI.toast("Profile pictures must be PNG or JPG.", "error");
+      UI.toast(T("Profile.AvatarType"), "error");
       pictureInput.value = "";
       return;
     }
     if (file.size <= 0 || file.size > 2 * 1024 * 1024) {
-      UI.toast("Profile pictures must be no more than 2 MB.", "error");
+      UI.toast(T("Profile.AvatarSize"), "error");
       pictureInput.value = "";
       return;
     }
@@ -185,7 +190,7 @@
     const formData = new FormData();
     formData.append("file", file, file.name);
 
-    UI.setLoading(changePictureButton, true, "Uploading…");
+    UI.setLoading(changePictureButton, true, T("Library.Uploading"));
     try {
       profile = await Api.upload("/profile/picture", formData);
       avatarVersion = Date.now();
@@ -193,7 +198,7 @@
       renderAvatar();
       setStoredUser(profile);
       if (window.App && App.refreshUser) App.refreshUser();
-      UI.toast("Profile picture updated.", "success");
+      UI.toast(T("Profile.AvatarUpdated"), "success");
     } catch (error) {
       UI.toast(error.message, "error");
     } finally {
@@ -207,30 +212,30 @@
     UI.clearFieldErrors(passwordForm);
 
     if (!currentPassword.value) {
-      UI.showFieldError(currentPassword, "Enter your current password.");
+      UI.showFieldError(currentPassword, T("Profile.EnterCurrent"));
       currentPassword.focus();
       return;
     }
     if (newPassword.value.length < 8 || newPassword.value.length > 128 ||
       !/[A-Za-z]/.test(newPassword.value) || !/[0-9]/.test(newPassword.value)) {
-      UI.showFieldError(newPassword, "Use at least 8 characters with a letter and a number.");
+      UI.showFieldError(newPassword, T("Profile.PasswordRule"));
       newPassword.focus();
       return;
     }
     if (newPassword.value !== confirmPassword.value) {
-      UI.showFieldError(confirmPassword, "The new passwords do not match.");
+      UI.showFieldError(confirmPassword, T("Profile.PasswordMismatch"));
       confirmPassword.focus();
       return;
     }
 
-    UI.setLoading(changePasswordButton, true, "Updating…");
+    UI.setLoading(changePasswordButton, true, T("Profile.Updating"));
     try {
       const response = await Api.post("/auth/change-password", {
         currentPassword: currentPassword.value,
         newPassword: newPassword.value
       });
       passwordForm.reset();
-      UI.toast((response && response.message) || "Password changed.", "success");
+      UI.toast((response && response.message) || T("Profile.PasswordChanged"), "success");
     } catch (error) {
       const field = error.details && error.details.field;
       if (field === "currentPassword") UI.showFieldError(currentPassword, error.message);
@@ -251,37 +256,37 @@
       spellcheck: "false"
     });
     const warning = UI.el("div", { class: "alert alert-error", role: "alert" }, [
-      UI.el("strong", { text: "This is permanent. " }),
-      document.createTextNode("Your tasks, library, teams and focus history will be deleted.")
+      UI.el("strong", { text: T("Profile.Permanent") }),
+      document.createTextNode(T("Profile.DeleteHint"))
     ]);
     const deleteForm = UI.el("form", null, [
       warning,
       UI.el("div", { class: "mt-4" }, [
         UI.field("Password", password),
-        UI.field("Type DELETE to confirm", confirmation)
+        UI.field(T("Profile.TypeDelete"), confirmation)
       ])
     ]);
 
     UI.modal({
-      title: "Delete your account?",
+      title: T("Profile.DeleteTitle"),
       body: deleteForm,
       actions: [
         { label: "Cancel", className: "btn-ghost" },
         {
-          label: "Delete account",
+          label: T("Profile.DeleteAction"),
           className: "btn-danger",
           onClick: async ({ button, close }) => {
             UI.clearFieldErrors(deleteForm);
             if (!password.value) {
-              UI.showFieldError(password, "Enter your password.");
+              UI.showFieldError(password, T("Profile.EnterPassword"));
               return false;
             }
             if (confirmation.value.trim() !== "DELETE") {
-              UI.showFieldError(confirmation, "Type DELETE in capital letters.");
+              UI.showFieldError(confirmation, T("Profile.DeleteMismatch"));
               return false;
             }
 
-            UI.setLoading(button, true, "Deleting…");
+            UI.setLoading(button, true, T("Profile.Deleting"));
             try {
               await Api.del("/profile", { body: { password: password.value } });
               Api.clearSession();

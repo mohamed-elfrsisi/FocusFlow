@@ -5,6 +5,11 @@
 (function () {
   "use strict";
 
+  /** Translate a UI key; extra arguments fill {0}, {1}, ... in the string. */
+  function T(key) {
+    return window.FocusFlowI18n ? window.FocusFlowI18n.t.apply(null, arguments) : key;
+  }
+
   var gsap = window.gsap;
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var page = document.body.dataset.page || "login";
@@ -102,58 +107,32 @@
   /* ------------------------------------------------------------------ */
   /* 2) Bemo                                                             */
   /* ------------------------------------------------------------------ */
-  var lang = (document.documentElement.lang || "en").slice(0, 2);
-  var TEXT = {
-    ar: {
-      helloLogin: ["أهلاً! أنا بيمو 👋", "وحشتنا! سجّل دخولك"],
-      helloRegister: ["أهلاً! أنا بيمو 👋", "يلا نعمل حساب جديد ✨"],
-      focusEmail: "اكتب إيميلك 📧",
-      typing: ["ماشي.. كمّل ✍️", "أنا بتابع 👀", "تمام تمام.."],
-      emailOk: "إيميل حلو 👌",
-      emailBad: "الإيميل شكله ناقص.. راجعه 🤔",
-      focusName: "اسمك إيه؟ 😊",
-      nameOk: "اسم جميل! 😍",
-      focusPass: "مش هبص.. أوعدك 🙈",
-      passLogin: "سرّك في بير 🤐",
-      passWeak: "ضعيفة شوية 😬",
-      passFair: "كويسة.. زوّد رموز وأرقام",
-      passStrong: "قوية جداً 💪",
-      peek: "طيب هبص بسرعة 👀",
-      focusConfirm: "اكتبها تاني للتأكيد 🔁",
-      mismatch: "مش متطابقتين 😅",
-      match: "تمام كده 🎉",
-      submit: "يلا بينا! 🚀",
-      error: "فيه مشكلة.. راجع بياناتك 😟",
-      sleep: "zzz...",
-      wake: "آه؟ رجعت! 😄",
-      tickle: ["هههه دغدغة! 😆", "كفاية! 🤭", "أنا بيمو 💜"]
-    },
-    en: {
-      helloLogin: ["Hi! I'm Bemo 👋", "Welcome back! Sign in"],
-      helloRegister: ["Hi! I'm Bemo 👋", "Let's create your account ✨"],
-      focusEmail: "Type your email 📧",
-      typing: ["Go on ✍️", "I'm watching 👀", "Nice, keep going.."],
-      emailOk: "Nice email 👌",
-      emailBad: "That email looks incomplete 🤔",
-      focusName: "What's your name? 😊",
-      nameOk: "Lovely name! 😍",
-      focusPass: "I won't look, promise 🙈",
-      passLogin: "Your secret is safe 🤐",
-      passWeak: "A bit weak 😬",
-      passFair: "Okay, add symbols & numbers",
-      passStrong: "Super strong 💪",
-      peek: "Just a quick peek 👀",
-      focusConfirm: "Type it again to confirm 🔁",
-      mismatch: "They don't match 😅",
-      match: "Perfect match 🎉",
-      submit: "Let's go! 🚀",
-      error: "Something's off.. check it 😟",
-      sleep: "zzz...",
-      wake: "Oh? You're back! 😄",
-      tickle: ["Hehe, tickles! 😆", "Stop it! 🤭", "I'm Bemo 💜"]
-    }
+  // Bemo's lines come from the shared key set, so they follow the same tone as the rest of the UI.
+  var M = {
+    helloLogin: [T("Bemo.Hi"), T("Bemo.WelcomeBack")],
+    helloRegister: [T("Bemo.Hi"), T("Bemo.CreateAccount")],
+    focusEmail: T("Bemo.TypeEmail"),
+    typing: [T("Bemo.GoOn"), T("Bemo.Watching"), T("Bemo.KeepGoing")],
+    emailOk: T("Bemo.NiceEmail"),
+    emailBad: T("Bemo.EmailIncomplete"),
+    focusName: T("Bemo.YourName"),
+    nameOk: T("Bemo.LovelyName"),
+    focusPass: T("Bemo.WontLook"),
+    passLogin: T("Bemo.SecretSafe"),
+    passWeak: T("Bemo.Weak"),
+    passFair: T("Bemo.AddSymbols"),
+    passStrong: T("Bemo.Strong"),
+    peek: T("Bemo.QuickPeek"),
+    focusConfirm: T("Bemo.TypeAgain"),
+    mismatch: T("Bemo.NoMatch"),
+    match: T("Bemo.PerfectMatch"),
+    submit: T("Bemo.LetsGo"),
+    error: T("Bemo.SomethingOff"),
+    sleep: "zzz...",
+    wake: T("Bemo.YoureBack"),
+    tickle: [T("Bemo.Tickles"), T("Bemo.StopIt"), T("Bemo.IAmBemo")]
   };
-  var M = TEXT[lang] || TEXT.en;
+
   var pick = function (arr) { return arr[Math.floor(Math.random() * arr.length)]; };
   var dur = function (n) { return reduce ? 0 : n; };
 

@@ -1,6 +1,11 @@
 /* Authenticated shell: Slack-style workspace rail + sidebar, notifications, session banner, TeamHub connection. */
 (function () {
   "use strict";
+  /** Translate a UI key; extra arguments fill {0}, {1}, ... in the string. */
+  function T(key) {
+    return window.FocusFlowI18n ? window.FocusFlowI18n.t.apply(null, arguments) : key;
+  }
+
 
   const page = document.body.dataset.page || "";
   const authMode = document.body.dataset.auth || "required";
@@ -131,7 +136,7 @@
   async function copyText(text, okMessage) {
     try {
       await navigator.clipboard.writeText(text);
-      UI.toast(okMessage || "Copied.", "success");
+      UI.toast(okMessage || T("Common.Copied"), "success");
     } catch {
       // Clipboard API can be unavailable on plain http; fall back to a temporary textarea.
       const area = UI.el("textarea", { style: "position:fixed;opacity:0;pointer-events:none", "aria-hidden": "true" });
@@ -141,7 +146,7 @@
       let ok = false;
       try { ok = document.execCommand("copy"); } catch {}
       area.remove();
-      UI.toast(ok ? (okMessage || "Copied.") : "Copy is not available here.", ok ? "success" : "error");
+      UI.toast(ok ? (okMessage || T("Common.Copied")) : T("Common.CopyUnavailable"), ok ? "success" : "error");
     }
   }
   function readJson(storage, key, fallback) {
@@ -233,20 +238,20 @@
 
   /** One dialog for both directions: send a request by id/nickname, or share my own id and link. */
   function openAddPeople(prefill) {
-    const input = UI.el("input", { class: "input", type: "text", maxlength: "450", placeholder: "Paste a user ID, friend link or @nickname", "aria-label": "User ID or nickname", value: prefill || "" });
-    const send = UI.el("button", { class: "btn btn-primary", type: "submit", text: "Send request" });
+    const input = UI.el("input", { class: "input", type: "text", maxlength: "450", placeholder: T("People.IdentifierPlaceholder"), "aria-label": T("People.IdentifierLabel"), value: prefill || "" });
+    const send = UI.el("button", { class: "btn btn-primary", type: "submit", text: T("People.SendRequest") });
     const form = UI.el("form", { class: "ff-addform" }, [input, send]);
     const status = UI.el("p", { class: "small muted ff-addform-status", "aria-live": "polite" });
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       const identifier = identifierFrom(input.value);
-      if (!identifier) { UI.showFieldError(input, "Enter a user ID or nickname."); return; }
-      if (identifier === myId()) { UI.showFieldError(input, "That is your own ID."); return; }
-      UI.setLoading(send, true, "Sending…");
+      if (!identifier) { UI.showFieldError(input, T("People.EnterIdentifier")); return; }
+      if (identifier === myId()) { UI.showFieldError(input, T("People.OwnId")); return; }
+      UI.setLoading(send, true, T("Common.Sending"));
       try {
         const result = await sendFriendRequest(identifier);
-        status.textContent = "Request sent to " + (result && result.name ? result.name : "that user") + ".";
-        UI.toast("Friend request sent" + (result && result.name ? " to " + result.name : "") + ".", "success");
+        status.textContent = result && result.name ? T("People.RequestSentTo", result.name) : T("People.RequestSentToThatUser");
+        UI.toast(result && result.name ? T("People.FriendRequestSentTo", result.name) : T("People.FriendRequestSentDot"), "success");
         input.value = "";
       } catch (error) {
         UI.toast(error.message, "error");
@@ -256,25 +261,25 @@
     });
 
     const mine = UI.el("div", { class: "ff-myid" }, [
-      UI.el("div", { class: "ff-myid-label", text: "Your ID" }),
-      UI.el("code", { class: "ff-myid-code", text: myId() || "Loading…" }),
+      UI.el("div", { class: "ff-myid-label", text: T("People.YourId") }),
+      UI.el("code", { class: "ff-myid-code", text: myId() || T("Common.Loading") }),
       UI.el("div", { class: "ff-myid-actions" }, [
-        UI.el("button", { class: "btn btn-sm", type: "button", text: "Copy ID", onclick: () => copyText(myId(), "ID copied.") }),
-        UI.el("button", { class: "btn btn-sm btn-primary", type: "button", text: "Copy friend link", onclick: () => copyText(friendLink(), "Friend link copied. Anyone who opens it can add you in one tap.") })
+        UI.el("button", { class: "btn btn-sm", type: "button", text: T("People.CopyId"), onclick: () => copyText(myId(), T("People.IdCopied")) }),
+        UI.el("button", { class: "btn btn-sm btn-primary", type: "button", text: T("People.CopyFriendLink"), onclick: () => copyText(friendLink(), T("People.FriendLinkCopiedLong")) })
       ]),
-      UI.el("p", { class: "small muted", text: "Share your ID or link. When someone opens the link they can send you a request in one tap." })
+      UI.el("p", { class: "small muted", text: T("People.ShareHint") })
     ]);
     const body = UI.el("div", { class: "ff-add-people" }, [
-      UI.el("h3", { class: "ff-add-title", text: "Send a friend request" }),
-      UI.el("p", { class: "small muted", text: "Paste the other person's user ID (or @nickname). They get a notification and can accept right away." }),
+      UI.el("h3", { class: "ff-add-title", text: T("People.SendFriendRequestTitle") }),
+      UI.el("p", { class: "small muted", text: T("People.PasteOtherHint") }),
       form, status,
       UI.el("hr", { class: "ff-hr" }),
       mine
     ]);
-    UI.modal({ title: "Add people", body, size: "lg", actions: [{ label: "Done", className: "btn-ghost" }] });
+    UI.modal({ title: T("People.AddTitle"), body, size: "lg", actions: [{ label: T("Common.Done"), className: "btn-ghost" }] });
     window.setTimeout(() => input.focus(), 30);
     Api.get("/friends/nickname").then((n) => {
-      if (n && n.nickname) mine.insertBefore(UI.el("div", { class: "ff-myid-nick", text: "Nickname: @" + n.nickname }), mine.children[2]);
+      if (n && n.nickname) mine.insertBefore(UI.el("div", { class: "ff-myid-nick", text: T("People.Nickname", n.nickname) }), mine.children[2]);
     }).catch(() => {});
   }
 
@@ -288,27 +293,27 @@
       url.searchParams.delete("add");
       history.replaceState(null, "", url);
     };
-    if (target === myId()) { UI.toast("That friend link is your own.", "info"); clean(); return; }
+    if (target === myId()) { UI.toast(T("People.OwnFriendLink"), "info"); clean(); return; }
     const body = UI.el("div", { class: "state-panel" }, [
       UI.el("div", { class: "state-icon", "aria-hidden": "true", text: "+" }),
-      UI.el("h2", { text: "Add this person?" }),
-      UI.el("p", { text: "Someone shared their Focus Flow friend link with you." }),
+      UI.el("h2", { text: T("People.AddThisPerson") }),
+      UI.el("p", { text: T("People.SharedLinkHint") }),
       UI.el("code", { class: "ff-myid-code", text: target })
     ]);
     UI.modal({
-      title: "Friend request",
+      title: T("People.FriendRequest"),
       body,
       onClose: clean,
       actions: [
-        { label: "Not now", className: "btn-ghost" },
+        { label: T("People.NotNow"), className: "btn-ghost" },
         {
-          label: "Send friend request",
+          label: T("People.SendFriendRequestTitle"),
           className: "btn-primary",
           onClick: async ({ button }) => {
-            UI.setLoading(button, true, "Sending…");
+            UI.setLoading(button, true, T("Common.Sending"));
             try {
               const result = await sendFriendRequest(target);
-              UI.toast("Friend request sent" + (result && result.name ? " to " + result.name : "") + ".", "success");
+              UI.toast(result && result.name ? T("People.FriendRequestSentTo", result.name) : T("People.FriendRequestSentDot"), "success");
             } catch (error) {
               UI.toast(error.message, "error");
               UI.setLoading(button, false);
@@ -322,25 +327,25 @@
 
   /* ------------------------------------------------------------- quick task */
   function openQuickTask() {
-    const title = UI.el("input", { class: "input", type: "text", maxlength: "200", placeholder: "What needs doing?" });
-    const priority = UI.el("select", { class: "select" }, ["High", "Medium", "Low"].map((p) => UI.el("option", { value: p, text: p, selected: p === "Medium" })));
+    const title = UI.el("input", { class: "input", type: "text", maxlength: "200", placeholder: T("Tasks.WhatNeedsFocus") });
+    const priority = UI.el("select", { class: "select" }, ["High", "Medium", "Low"].map((p) => UI.el("option", { value: p, text: T("Common.Priority." + p), selected: p === "Medium" })));
     const due = UI.el("input", { class: "input", type: "date", value: UI.todayDate() });
-    const form = UI.el("form", null, [UI.field("Task", title), UI.el("div", { class: "ff-grid-2" }, [UI.field("Priority", priority), UI.field("Due", due)])]);
+    const form = UI.el("form", null, [UI.field(T("Tasks.FieldTask"), title), UI.el("div", { class: "ff-grid-2" }, [UI.field(T("Tasks.Priority"), priority), UI.field(T("Tasks.FieldDue"), due)])]);
     form.addEventListener("submit", (event) => event.preventDefault());
     UI.modal({
-      title: "New task",
+      title: T("Nav.NewTask"),
       body: form,
       actions: [
-        { label: "Cancel", className: "btn-ghost" },
+        { label: T("Common.Cancel"), className: "btn-ghost" },
         {
-          label: "Add task",
+          label: T("Tasks.AddTask"),
           className: "btn-primary",
           onClick: async ({ button }) => {
-            if (!title.value.trim()) { UI.showFieldError(title, "Give the task a title."); return false; }
-            UI.setLoading(button, true, "Adding…");
+            if (!title.value.trim()) { UI.showFieldError(title, T("Tasks.GiveTitle")); return false; }
+            UI.setLoading(button, true, T("Common.Adding"));
             try {
               await Api.post("/tasks", { title: title.value.trim(), priority: priority.value, dueDate: due.value || UI.todayDate() });
-              UI.toast("Task added.", "success");
+              UI.toast(T("Tasks.TaskAdded"), "success");
               window.dispatchEvent(new Event("ff:tasks-changed"));
             } catch (error) {
               UI.toast(error.message, "error");
@@ -358,23 +363,23 @@
   function openQuickSwitcher(extraItems) {
     if (document.querySelector(".ff-qs")) return;
     const items = (Array.isArray(extraItems) ? extraItems : []).concat([
-      { label: "Dashboard", hint: "Page", href: "/dashboard", icon: "home" },
-      { label: "Tasks", hint: "Page", href: "/tasks", icon: "tasks" },
-      { label: "Start focus session", hint: "Page", href: "/focus", icon: "focus" },
-      { label: "Teams", hint: "Page", href: "/teams", icon: "teams" },
-      { label: "Friends & messages", hint: "Page", href: "/friends", icon: "dm" },
-      { label: "Library", hint: "Page", href: "/library", icon: "library" },
-      { label: "Profile", hint: "Page", href: "/profile", icon: "profile" },
-      { label: "Add people by ID", hint: "Action", icon: "userPlus", run: () => openAddPeople() },
-      { label: "New task", hint: "Action", icon: "plus", run: openQuickTask }
+      { label: T("Nav.Dashboard"), hint: T("Nav.Page"), href: "/dashboard", icon: "home" },
+      { label: T("Nav.Tasks"), hint: T("Nav.Page"), href: "/tasks", icon: "tasks" },
+      { label: T("Nav.StartFocusSession"), hint: T("Nav.Page"), href: "/focus", icon: "focus" },
+      { label: T("Nav.Teams"), hint: T("Nav.Page"), href: "/teams", icon: "teams" },
+      { label: T("Nav.FriendsAndMessages"), hint: T("Nav.Page"), href: "/friends", icon: "dm" },
+      { label: T("Nav.Library"), hint: T("Nav.Page"), href: "/library", icon: "library" },
+      { label: T("Nav.Profile"), hint: T("Nav.Page"), href: "/profile", icon: "profile" },
+      { label: T("Nav.AddPeopleById"), hint: T("Nav.Action"), icon: "userPlus", run: () => openAddPeople() },
+      { label: T("Nav.NewTask"), hint: T("Nav.Action"), icon: "plus", run: openQuickTask }
     ]);
-    if (isAdminUser(currentUser)) items.push({ label: "Admin console", hint: "Page", href: "/admin", icon: "admin" });
-    navData.teams.forEach((team) => items.push({ label: team.name, hint: "Team", href: "/teams?teamId=" + team.teamId, icon: "hash" }));
-    navData.friends.forEach((friend) => items.push({ label: friend.name, hint: "Message", href: "/friends?dm=" + encodeURIComponent(friend.userId) + "&name=" + encodeURIComponent(friend.name), icon: "dm" }));
+    if (isAdminUser(currentUser)) items.push({ label: T("Nav.AdminConsole"), hint: T("Nav.Page"), href: "/admin", icon: "admin" });
+    navData.teams.forEach((team) => items.push({ label: team.name, hint: T("Nav.Team"), href: "/teams?teamId=" + team.teamId, icon: "hash" }));
+    navData.friends.forEach((friend) => items.push({ label: friend.name, hint: T("Nav.Message"), href: "/friends?dm=" + encodeURIComponent(friend.userId) + "&name=" + encodeURIComponent(friend.name), icon: "dm" }));
 
-    const input = UI.el("input", { class: "ff-qs-input", type: "search", placeholder: "Jump to a team, person or page…", "aria-label": "Quick switcher", autocomplete: "off" });
+    const input = UI.el("input", { class: "ff-qs-input", type: "search", placeholder: T("Shell.JumpTo"), "aria-label": T("Shell.QuickSwitcher"), autocomplete: "off" });
     const list = UI.el("div", { class: "ff-qs-list", role: "listbox" });
-    const box = UI.el("div", { class: "ff-qs-box", role: "dialog", "aria-label": "Quick switcher" }, [
+    const box = UI.el("div", { class: "ff-qs-box", role: "dialog", "aria-label": T("Shell.QuickSwitcher") }, [
       UI.el("div", { class: "ff-qs-head" }, [icon("search"), input, UI.el("kbd", { text: "Esc" })]), list
     ]);
     const overlay = UI.el("div", { class: "ff-qs" }, box);
@@ -390,7 +395,7 @@
       shown = items.filter((item) => !term || item.label.toLowerCase().includes(term)).slice(0, 12);
       active = Math.min(active, Math.max(0, shown.length - 1));
       UI.clear(list);
-      if (!shown.length) { list.appendChild(UI.el("div", { class: "ff-qs-empty", text: "No matches. Try a team name or a friend." })); return; }
+      if (!shown.length) { list.appendChild(UI.el("div", { class: "ff-qs-empty", text: T("Shell.NoMatches") })); return; }
       shown.forEach((item, index) => {
         const row = UI.el("button", { class: "ff-qs-row" + (index === active ? " active" : ""), type: "button", role: "option" }, [
           UI.el("span", { class: "ff-qs-icon" }, icon(item.icon)),
@@ -426,20 +431,20 @@
 
   /* ------------------------------------------------------------------ nav */
   const RAIL = [
-    { page: "dashboard", href: "/dashboard", label: "Home", icon: "home" },
-    { page: "tasks", href: "/tasks", label: "Tasks", icon: "tasks" },
-    { page: "teams", href: "/teams", label: "Teams", icon: "teams" },
-    { page: "friends", href: "/friends", label: "DMs", icon: "dm" },
-    { page: "library", href: "/library", label: "Library", icon: "library" },
-    { page: "focus", href: "/focus", label: "Focus", icon: "focus" }
+    { page: "dashboard", href: "/dashboard", label: T("Nav.Home"), icon: "home" },
+    { page: "tasks", href: "/tasks", label: T("Nav.Tasks"), icon: "tasks" },
+    { page: "teams", href: "/teams", label: T("Nav.Teams"), icon: "teams" },
+    { page: "friends", href: "/friends", label: T("Nav.DMs"), icon: "dm" },
+    { page: "library", href: "/library", label: T("Nav.Library"), icon: "library" },
+    { page: "focus", href: "/focus", label: T("Nav.Focus"), icon: "focus" }
   ];
 
   const MOBILE_TABS = [
-    { page: "dashboard", href: "/dashboard", label: "Home", icon: "home" },
-    { page: "teams", href: "/teams", label: "Teams", icon: "teams" },
-    { page: "friends", href: "/friends", label: "DMs", icon: "dm" },
-    { page: "focus", href: "/focus", label: "Focus", icon: "focus" },
-    { page: "profile", href: "/profile", label: "You", icon: "profile" }
+    { page: "dashboard", href: "/dashboard", label: T("Nav.Home"), icon: "home" },
+    { page: "teams", href: "/teams", label: T("Nav.Teams"), icon: "teams" },
+    { page: "friends", href: "/friends", label: T("Nav.DMs"), icon: "dm" },
+    { page: "focus", href: "/focus", label: T("Nav.Focus"), icon: "focus" },
+    { page: "profile", href: "/profile", label: T("Nav.You"), icon: "profile" }
   ];
 
   let notifications = [];
@@ -476,7 +481,7 @@
       UI.el("span", { class: "ff-side-ico" }, opts.node || (opts.icon ? icon(opts.icon) : null)),
       UI.el("span", { class: "ff-side-label", text: opts.label }),
       opts.badge ? UI.el("span", { class: "ff-side-badge", text: String(opts.badge) }) : null,
-      opts.live ? UI.el("span", { class: "ff-live-pip", title: "Session running" }) : null
+      opts.live ? UI.el("span", { class: "ff-live-pip", title: T("Shell.SessionRunning") }) : null
     ]);
     if (opts.onClick) node.addEventListener("click", (event) => { event.preventDefault(); opts.onClick(event); });
     return node;
@@ -512,9 +517,9 @@
         active: page === "teams" && currentTeam === team.teamId
       }));
     });
-    if (!navData.teams.length) host.appendChild(UI.el("p", { class: "ff-side-empty", text: "No teams yet. Study is better together." }));
-    host.appendChild(sideItem({ label: "Create a team", icon: "plus", className: "ff-add", href: "/teams?action=create" }));
-    host.appendChild(sideItem({ label: "Join a team", icon: "search", className: "ff-add", href: "/teams?action=join" }));
+    if (!navData.teams.length) host.appendChild(UI.el("p", { class: "ff-side-empty", text: T("Shell.NoTeams") }));
+    host.appendChild(sideItem({ label: T("Nav.CreateTeam"), icon: "plus", className: "ff-add", href: "/teams?action=create" }));
+    host.appendChild(sideItem({ label: T("Nav.JoinTeam"), icon: "search", className: "ff-add", href: "/teams?action=join" }));
   }
 
   function renderDmSection(host) {
@@ -531,11 +536,11 @@
       }));
     });
     if (navData.friends.length > friends.length) {
-      host.appendChild(sideItem({ href: "/friends", label: "All " + navData.friends.length + " friends", icon: "dm", className: "ff-add" }));
+      host.appendChild(sideItem({ href: "/friends", label: T("Shell.AllFriends", navData.friends.length), icon: "dm", className: "ff-add" }));
     }
-    if (!navData.friends.length) host.appendChild(UI.el("p", { class: "ff-side-empty", text: "Add a friend by ID to start chatting." }));
+    if (!navData.friends.length) host.appendChild(UI.el("p", { class: "ff-side-empty", text: T("Shell.AddFriendToChat") }));
     host.appendChild(sideItem({
-      label: "Add friend by ID",
+      label: T("Shell.AddFriendById"),
       icon: "userPlus",
       className: "ff-add",
       badge: navData.requests || 0,
@@ -547,19 +552,19 @@
     const host = document.getElementById("ff-me");
     if (!host) return;
     UI.clear(host);
-    const user = currentUser || Api.getUser() || { name: "You" };
-    const name = user.fullName || user.name || "You";
+    const user = currentUser || Api.getUser() || { name: T("Shell.You") };
+    const name = user.fullName || user.name || T("Shell.You");
     host.appendChild(UI.el("span", { class: "ff-me-avatar" }, [UI.avatarElement(user, "avatar-sm"), UI.el("span", { class: "ff-presence on" })]));
     host.appendChild(UI.el("span", { class: "ff-me-copy" }, [
       UI.el("strong", { text: name }),
-      UI.el("small", { text: "Active" })
+      UI.el("small", { text: T("Shell.Active") })
     ]));
     const id = myId();
     if (id) {
-      const idButton = UI.el("button", { class: "ff-me-id", type: "button", title: "Copy my user ID. Share it so people can add you.", "aria-label": "Copy my user ID" }, [
+      const idButton = UI.el("button", { class: "ff-me-id", type: "button", title: T("Shell.CopyMyIdHint"), "aria-label": T("Shell.CopyMyId") }, [
         UI.el("code", { text: shortId(id) }), icon("copy")
       ]);
-      idButton.addEventListener("click", () => copyText(id, "Your ID is copied."));
+      idButton.addEventListener("click", () => copyText(id, T("Shell.IdCopied")));
       host.appendChild(idButton);
     }
   }
@@ -568,26 +573,26 @@
     const isDark = document.body.classList.contains("user-dark");
     const lang = localStorage.getItem("ff_lang") === "ar" ? "ar" : "en";
     popover(anchor, [
-      { label: "Profile & preferences", icon: "profile", href: "/profile" },
-      { label: isDark ? "Switch to light mode" : "Switch to dark mode", icon: isDark ? "sun" : "moon", onClick: toggleTheme },
-      { label: lang === "ar" ? "Switch to English" : "العربية", icon: "globe", onClick: () => window.FocusFlowI18n && window.FocusFlowI18n.toggleLang() },
+      { label: T("Shell.ProfilePreferences"), icon: "profile", href: "/profile" },
+      { label: isDark ? T("Shell.SwitchToLight") : T("Shell.SwitchToDark"), icon: isDark ? "sun" : "moon", onClick: toggleTheme },
+      { label: lang === "ar" ? T("Shell.SwitchToEnglish") : "العربية", icon: "globe", onClick: () => window.FocusFlowI18n && window.FocusFlowI18n.toggleLang() },
       "-",
-      { label: "Copy my user ID", icon: "copy", hint: shortId(myId()), onClick: () => copyText(myId(), "Your ID is copied.") },
-      { label: "Copy my friend link", icon: "link", onClick: () => copyText(friendLink(), "Friend link copied.") },
+      { label: T("Shell.CopyMyId"), icon: "copy", hint: shortId(myId()), onClick: () => copyText(myId(), T("Shell.IdCopied")) },
+      { label: T("Shell.CopyFriendLink"), icon: "link", onClick: () => copyText(friendLink(), T("Shell.FriendLinkCopied")) },
       "-",
-      { label: "Log out", icon: "logout", danger: true, onClick: logoutUser }
+      { label: T("Shell.LogOut"), icon: "logout", danger: true, onClick: logoutUser }
     ], { title: "Focus Flow" });
   }
 
   function composeMenu(anchor) {
     popover(anchor, [
-      { label: "New task", icon: "tasks", onClick: openQuickTask },
-      { label: "Start a focus session", icon: "focus", href: "/focus" },
+      { label: T("Nav.NewTask"), icon: "tasks", onClick: openQuickTask },
+      { label: T("Nav.StartFocusSession"), icon: "focus", href: "/focus" },
       "-",
-      { label: "Add friend by ID", icon: "userPlus", onClick: () => openAddPeople() },
-      { label: "Create a team", icon: "plus", href: "/teams?action=create" },
-      { label: "Join a team", icon: "search", href: "/teams?action=join" }
-    ], { title: "Create", align: "right" });
+      { label: T("Shell.AddFriendById"), icon: "userPlus", onClick: () => openAddPeople() },
+      { label: T("Nav.CreateTeam"), icon: "plus", href: "/teams?action=create" },
+      { label: T("Nav.JoinTeam"), icon: "search", href: "/teams?action=join" }
+    ], { title: T("Shell.Create"), align: "right" });
   }
 
   function toggleTheme() {
@@ -598,33 +603,33 @@
   }
 
   function buildSidebar() {
-    const side = UI.el("aside", { class: "ff-sidebar", id: "ff-sidebar", "aria-label": "Workspace sidebar" });
+    const side = UI.el("aside", { class: "ff-sidebar", id: "ff-sidebar", "aria-label": T("Nav.WorkspaceSidebar") });
 
     const wsButton = UI.el("button", { class: "ff-ws-btn", type: "button", "aria-haspopup": "menu" }, [
       UI.el("span", { class: "ff-ws-name", text: "Focus Flow" }),
       UI.el("span", { class: "ff-ws-caret" }, icon("caret"))
     ]);
     wsButton.addEventListener("click", (event) => { event.stopPropagation(); workspaceMenu(wsButton); });
-    const compose = UI.el("button", { class: "ff-compose", type: "button", title: "Create", "aria-label": "Create" }, icon("compose"));
+    const compose = UI.el("button", { class: "ff-compose", type: "button", title: T("Shell.Create"), "aria-label": T("Shell.Create") }, icon("compose"));
     compose.addEventListener("click", (event) => { event.stopPropagation(); composeMenu(compose); });
     side.appendChild(UI.el("div", { class: "ff-side-head" }, [wsButton, compose]));
 
     const search = UI.el("button", { class: "ff-search", type: "button" }, [
-      icon("search"), UI.el("span", { text: "Search Focus Flow" }), UI.el("kbd", { text: "Ctrl K" })
+      icon("search"), UI.el("span", { text: T("Shell.Search") }), UI.el("kbd", { text: "Ctrl K" })
     ]);
     search.addEventListener("click", () => openQuickSwitcher());
     side.appendChild(UI.el("div", { class: "ff-search-wrap" }, search));
 
     const scroll = UI.el("div", { class: "ff-side-scroll" });
     scroll.appendChild(UI.el("div", { class: "ff-side-group" }, [
-      sideItem({ href: "/dashboard", label: "Dashboard", icon: "home", active: page === "dashboard" }),
-      sideItem({ href: "/tasks", label: "My tasks", icon: "tasks", active: page === "tasks" }),
-      sideItem({ href: "/focus", label: "Focus sessions", icon: "focus", active: page === "focus" }),
-      sideItem({ href: "/library", label: "Library", icon: "library", active: page === "library" }),
-      sideItem({ href: "/friends", label: "Friends & requests", icon: "dm", active: page === "friends", badge: navData.requests || 0 })
+      sideItem({ href: "/dashboard", label: T("Nav.Dashboard"), icon: "home", active: page === "dashboard" }),
+      sideItem({ href: "/tasks", label: T("Nav.MyTasks"), icon: "tasks", active: page === "tasks" }),
+      sideItem({ href: "/focus", label: T("Nav.FocusSessions"), icon: "focus", active: page === "focus" }),
+      sideItem({ href: "/library", label: T("Nav.Library"), icon: "library", active: page === "library" }),
+      sideItem({ href: "/friends", label: T("Nav.Friends"), icon: "dm", active: page === "friends", badge: navData.requests || 0 })
     ]));
-    scroll.appendChild(section("teams", "Teams", renderTeamsSection));
-    scroll.appendChild(section("dms", "Direct messages", renderDmSection));
+    scroll.appendChild(section("teams", T("Nav.Teams"), renderTeamsSection));
+    scroll.appendChild(section("dms", T("Nav.DirectMessages"), renderDmSection));
     scroll.appendChild(UI.el("div", { id: "ff-manage-slot" }));
     side.appendChild(scroll);
 
@@ -633,18 +638,18 @@
   }
 
   function buildRail() {
-    const rail = UI.el("nav", { class: "ff-rail", "aria-label": "Main navigation" });
+    const rail = UI.el("nav", { class: "ff-rail", "aria-label": T("Nav.MainNavigation") });
     const main = UI.el("div", { class: "ff-rail-main" });
     RAIL.forEach((item) => main.appendChild(railItem(item)));
     rail.appendChild(main);
 
     const foot = UI.el("div", { class: "ff-rail-foot" });
-    const langBtn = UI.el("button", { class: "ff-rail-btn", type: "button", "data-ff-lang-toggle": "true", title: "Switch language" });
+    const langBtn = UI.el("button", { class: "ff-rail-btn", type: "button", "data-ff-lang-toggle": "true", title: T("Shell.SwitchLanguage") });
     langBtn.appendChild(icon("globe"));
     langBtn.appendChild(UI.el("span", { class: "ff-rail-btn-text", "data-lang-label": "true", text: (localStorage.getItem("ff_lang") === "ar" ? "EN" : "AR") }));
     langBtn.addEventListener("click", () => { if (window.FocusFlowI18n) window.FocusFlowI18n.toggleLang(); });
 
-    const themeBtn = UI.el("button", { class: "ff-rail-btn", type: "button", title: "Toggle Light / Dark mode", "aria-label": "Toggle theme" });
+    const themeBtn = UI.el("button", { class: "ff-rail-btn", type: "button", title: T("Shell.ToggleTheme"), "aria-label": T("Shell.ToggleThemeShort") });
     renderThemeIcon = () => {
       UI.clear(themeBtn);
       themeBtn.appendChild(icon(document.body.classList.contains("user-dark") ? "sun" : "moon"));
@@ -652,7 +657,7 @@
     renderThemeIcon();
     themeBtn.addEventListener("click", toggleTheme);
 
-    const bell = UI.el("button", { class: "ff-rail-btn", type: "button", id: "notif-toggle", "aria-label": "Notifications", "aria-expanded": "false", title: "Activity" });
+    const bell = UI.el("button", { class: "ff-rail-btn", type: "button", id: "notif-toggle", "aria-label": T("Shell.Notifications"), "aria-expanded": "false", title: T("Shell.Activity") });
     bell.appendChild(icon("bell"));
     bell.appendChild(UI.el("span", { class: "nav-badge", id: "notif-badge", hidden: true }));
     bell.addEventListener("click", (event) => { event.stopPropagation(); toggleNotifications(); });
@@ -660,8 +665,8 @@
     foot.appendChild(bell);
     foot.appendChild(themeBtn);
     foot.appendChild(langBtn);
-    const avatarButton = UI.el("button", { class: "ff-rail-avatar", type: "button", id: "nav-avatar", "aria-label": "Open profile", title: "Profile" });
-    avatarButton.appendChild(UI.avatarElement(currentUser || { name: "You" }, ""));
+    const avatarButton = UI.el("button", { class: "ff-rail-avatar", type: "button", id: "nav-avatar", "aria-label": T("Nav.OpenProfile"), title: T("Nav.Profile") });
+    avatarButton.appendChild(UI.avatarElement(currentUser || { name: T("Shell.You") }, ""));
     avatarButton.appendChild(UI.el("span", { class: "ff-presence on" }));
     avatarButton.addEventListener("click", () => { location.href = "/profile"; });
     foot.appendChild(avatarButton);
@@ -670,7 +675,7 @@
   }
 
   function buildTabbar() {
-    const bar = UI.el("nav", { class: "m-tabbar", "aria-label": "Main" });
+    const bar = UI.el("nav", { class: "m-tabbar", "aria-label": T("Nav.Main") });
     MOBILE_TABS.forEach((tab) => {
       const active = page === tab.page || (tab.page === "teams" && page === "session-room");
       const link = UI.el("a", {
@@ -692,7 +697,7 @@
       bar.appendChild(link);
     });
     document.body.appendChild(bar);
-    const top = UI.el("button", { class: "ff-topbell", type: "button", id: "top-bell", "aria-label": "Notifications" });
+    const top = UI.el("button", { class: "ff-topbell", type: "button", id: "top-bell", "aria-label": T("Shell.Notifications") });
     top.appendChild(icon("bell"));
     top.appendChild(UI.el("span", { class: "nav-badge", id: "top-notif-badge", hidden: true }));
     top.addEventListener("click", (event) => {
@@ -718,23 +723,23 @@
     // Mobile: branded slim top bar with a menu button; the sidebar becomes a drawer.
     if (!railOnly) {
       const pageTitles = {
-        dashboard: "Home",
-        tasks: "My tasks",
-        teams: "Teams",
-        friends: "Messages",
-        library: "Library",
-        focus: "Focus",
-        profile: "Profile",
-        "session-room": "Session",
-        "team-room": "Team room"
+        dashboard: T("Nav.Home"),
+        tasks: T("Nav.MyTasks"),
+        teams: T("Nav.Teams"),
+        friends: T("Nav.Messages"),
+        library: T("Nav.Library"),
+        focus: T("Nav.Focus"),
+        profile: T("Nav.Profile"),
+        "session-room": T("Nav.Session"),
+        "team-room": T("Nav.TeamRoom")
       };
       const bar = UI.el("div", { class: "ff-mobilebar" }, [
-        UI.el("button", { class: "ff-mobile-menu", type: "button", id: "nav-toggle", "aria-label": "Open menu", "aria-expanded": "false" }, icon("menu")),
-        UI.el("a", { class: "ff-mobile-brand", href: "/dashboard", "aria-label": "Focus Flow — " + (pageTitles[page] || "Home") }, [
+        UI.el("button", { class: "ff-mobile-menu", type: "button", id: "nav-toggle", "aria-label": T("Nav.OpenMenu"), "aria-expanded": "false" }, icon("menu")),
+        UI.el("a", { class: "ff-mobile-brand", href: "/dashboard", "aria-label": "Focus Flow — " + (pageTitles[page] || T("Nav.Home")) }, [
           UI.el("img", { src: "/favicon-512x512.png", width: "26", height: "26", alt: "" }),
           UI.el("span", { text: pageTitles[page] || "Focus Flow" })
         ]),
-        UI.el("button", { class: "ff-mobile-search", type: "button", "aria-label": "Search" }, icon("search"))
+        UI.el("button", { class: "ff-mobile-search", type: "button", "aria-label": T("Shell.SearchShort") }, icon("search"))
       ]);
       bar.querySelector(".ff-mobile-search").addEventListener("click", () => openQuickSwitcher());
       nav.insertAdjacentElement("afterend", bar);
@@ -773,13 +778,13 @@
     if (!isAdminUser(currentUser)) return;
     const foot = document.querySelector(".ff-rail-foot");
     if (foot && !foot.querySelector(".ff-rail-admin")) {
-      const link = UI.el("a", { class: "ff-rail-btn ff-rail-admin", href: "/admin", title: "Open admin console", "aria-label": "Open admin console", id: "nav-admin-quick" }, icon("admin"));
+      const link = UI.el("a", { class: "ff-rail-btn ff-rail-admin", href: "/admin", title: T("Nav.OpenAdmin"), "aria-label": T("Nav.OpenAdmin"), id: "nav-admin-quick" }, icon("admin"));
       foot.insertBefore(link, foot.firstChild);
     }
     const slot = document.getElementById("ff-manage-slot");
     if (slot && !slot.children.length) {
-      slot.appendChild(UI.el("div", { class: "ff-side-label-row", text: "Manage" }));
-      slot.appendChild(sideItem({ href: "/admin", label: "Admin console", icon: "admin", className: "ff-admin" }));
+      slot.appendChild(UI.el("div", { class: "ff-side-label-row", text: T("Nav.Manage") }));
+      slot.appendChild(sideItem({ href: "/admin", label: T("Nav.AdminConsole"), icon: "admin", className: "ff-admin" }));
     }
   }
 
@@ -821,17 +826,17 @@
   /* --------------------------------------------------------- notifications */
   function ensureNotifPanel() {
     if (notifPanel) return notifPanel;
-    notifPanel = UI.el("div", { class: "notif-panel", role: "dialog", "aria-label": "Notifications" });
-    const back = UI.el("button", { class: "m-notif-back", type: "button", "aria-label": "Close activity" }, icon("caret"));
+    notifPanel = UI.el("div", { class: "notif-panel", role: "dialog", "aria-label": T("Shell.Notifications") });
+    const back = UI.el("button", { class: "m-notif-back", type: "button", "aria-label": T("Shell.CloseActivity") }, icon("caret"));
     back.addEventListener("click", () => {
       if (window.MobileNav && window.MobileNav.closeActivity) window.MobileNav.closeActivity();
       else closeNotifications();
     });
     const head = UI.el("div", { class: "notif-head" }, [
       back,
-      UI.el("h3", { text: "Activity" }),
+      UI.el("h3", { text: T("Shell.Activity") }),
       (() => {
-        const mark = UI.el("button", { class: "btn btn-ghost btn-sm", type: "button", text: "Mark all as read" });
+        const mark = UI.el("button", { class: "btn btn-ghost btn-sm", type: "button", text: T("Shell.MarkAllRead") });
         mark.addEventListener("click", async () => {
           try {
             await Api.post("/notifications/read-all");
@@ -886,7 +891,7 @@
     if (!list) return;
     UI.clear(list);
     if (!notifications.length) {
-      list.appendChild(UI.el("div", { class: "notif-empty", text: "You have no notifications yet." }));
+      list.appendChild(UI.el("div", { class: "notif-empty", text: T("Shell.NoNotifications") }));
       return;
     }
     notifications.forEach((notification) => {
@@ -971,12 +976,16 @@
     if (railOnly) return;
     if (page === "session-room" && String(UI.getParam("sessionId")) === String(payload.sessionId)) return;
     const container = bannerContainer();
+    const starter = payload.startedByName || T("Shell.Someone");
+    const bannerText = payload.teamName
+      ? T("Shell.SessionStartedIn", starter, payload.teamName)
+      : T("Shell.SessionStarted", starter);
     const banner = UI.el("div", { class: "session-banner", role: "status" }, [
-      UI.el("span", { text: (payload.startedByName || "Someone") + " started a session" + (payload.teamName ? " in " + payload.teamName : "") + "." }),
-      UI.el("a", { href: "/session-room?sessionId=" + payload.sessionId, text: "Enter session" })
+      UI.el("span", { text: bannerText }),
+      UI.el("a", { href: "/session-room?sessionId=" + payload.sessionId, text: T("Shell.EnterSession") })
     ]);
     if (dismissible) {
-      const dismiss = UI.el("button", { type: "button", text: "Dismiss", "aria-label": "Dismiss session banner" });
+      const dismiss = UI.el("button", { type: "button", text: T("Shell.Dismiss"), "aria-label": T("Shell.DismissBanner") });
       dismiss.addEventListener("click", () => {
         bannerSessions.delete(payload.sessionId);
         banner.remove();
@@ -996,7 +1005,7 @@
           teamId: team.teamId,
           teamName: team.name,
           sessionId: team.activeSessionId,
-          startedByName: "A teammate"
+          startedByName: T("Shell.Ateammate")
         }, true);
       });
     } catch {
@@ -1028,7 +1037,7 @@
     });
     teamConnection.on("MemberJoined", () => { /* team room handles this */ });
     teamConnection.on("JoinRequestReceived", (request) => {
-      if (request) UI.toast((request.name || "Someone") + " requested to join your team.", "info");
+      if (request) UI.toast(T("Shell.JoinRequestToast", request.name || T("Shell.Someone")), "info");
     });
     teamConnection.onreconnecting(() => {
       const bar = document.getElementById("reconnect-bar");

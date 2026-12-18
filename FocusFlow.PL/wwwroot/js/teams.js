@@ -2,6 +2,11 @@
 (function () {
   "use strict";
 
+  /** Translate a UI key; extra arguments fill {0}, {1}, ... in the string. */
+  function T(key) {
+    return window.FocusFlowI18n ? window.FocusFlowI18n.t.apply(null, arguments) : key;
+  }
+
   const PENDING_KEY = "ff_pending_teams";
   let teams = [];
   let pending = readPending();
@@ -17,20 +22,20 @@
     savePending();
     window.dispatchEvent(new Event("ff:pending-teams"));
   }
-  function memberWord(count) { return count + " " + (count === 1 ? "member" : "members"); }
+  function memberWord(count) { return count === 1 ? T("Teams.MemberOne") : T("Teams.MemberWord", count); }
 
   function renderMobileTeams() {
     const host = document.getElementById("m-teams-list");
     if (!host) return;
     UI.clear(host);
     if (!teams.length) {
-      const create = UI.el("button", { class: "btn btn-primary", type: "button", text: "Create a team" });
+      const create = UI.el("button", { class: "btn btn-primary", type: "button", text: T("Teams.CreateTitle") });
       create.addEventListener("click", openCreateDialog);
-      const join = UI.el("button", { class: "btn", type: "button", text: "Join a team" });
+      const join = UI.el("button", { class: "btn", type: "button", text: T("Teams.JoinTitle") });
       join.addEventListener("click", openJoinDialog);
       host.appendChild(UI.el("div", { class: "m-teams-empty" }, [
-        UI.el("strong", { text: "No teams yet" }),
-        UI.el("p", { text: "Create your first study space, or join one with an invite." }),
+        UI.el("strong", { text: T("Teams.NoTeams") }),
+        UI.el("p", { text: T("Teams.NoTeamsHint") }),
         UI.el("div", { class: "m-teams-empty-actions" }, [create, join])
       ]));
       return;
@@ -38,27 +43,27 @@
     teams.forEach((team) => {
       const sub = [memberWord(team.memberCount)];
       if (team.role) sub.push(team.role);
-      if (team.hasActiveSession) sub.push("Focus live");
+      if (team.hasActiveSession) sub.push(T("Teams.FocusLive"));
       host.appendChild(UI.el("a", { class: "m-row", href: "/teams?teamId=" + team.teamId }, [
         UI.el("span", { class: "m-row-ico", "aria-hidden": "true", text: "#" }),
         UI.el("div", { class: "m-row-main" }, [
           UI.el("div", { class: "m-row-title", text: team.name }),
           UI.el("div", { class: "m-row-sub", text: sub.join(" · ") })
         ]),
-        team.hasActiveSession ? UI.el("span", { class: "ff-live-pip", title: "Focus session live" }) : null,
+        team.hasActiveSession ? UI.el("span", { class: "ff-live-pip", title: T("Teams.SessionLive") }) : null,
         UI.el("span", { class: "m-row-meta", "aria-hidden": "true", text: "›" })
       ]));
     });
     Object.entries(pending)
       .filter(([id]) => !teams.some((team) => String(team.teamId) === String(id)))
       .forEach(([id, name]) => {
-        const dismiss = UI.el("button", { class: "btn btn-ghost btn-sm", type: "button", text: "Dismiss" });
+        const dismiss = UI.el("button", { class: "btn btn-ghost btn-sm", type: "button", text: T("Teams.Dismiss") });
         dismiss.addEventListener("click", () => clearPending(Number(id)));
         host.appendChild(UI.el("div", { class: "m-row" }, [
           UI.el("span", { class: "m-row-ico", "aria-hidden": "true", text: "⏳" }),
           UI.el("div", { class: "m-row-main" }, [
-            UI.el("div", { class: "m-row-title", text: name || "Team " + id }),
-            UI.el("div", { class: "m-row-sub", text: "Request sent · waiting for the owner" })
+            UI.el("div", { class: "m-row-title", text: name || T("Teams.TeamLabel") + " " + id }),
+            UI.el("div", { class: "m-row-sub", text: T("Teams.RequestWaiting") })
           ]),
           dismiss
         ]));
@@ -75,7 +80,7 @@
   bindMobileActions();
 
   function openCreateDialog() {
-    const name = UI.el("input", { class: "input", type: "text", maxlength: "80", placeholder: "e.g. Calculus Crew" });
+    const name = UI.el("input", { class: "input", type: "text", maxlength: "80", placeholder: T("Teams.NamePlaceholder") });
     let mode = "Pomodoro";
     const cards = [];
     function modeCard(value, icon, title, description) {
@@ -92,27 +97,27 @@
       return card;
     }
     const body = UI.el("form", null, [
-      UI.field("Team name", name, "3–80 characters. Team names are unique."),
-      UI.el("div", { class: "label mb-2", text: "Study mode" }),
+      UI.field(T("Teams.NameLabel"), name, T("Teams.NameHint")),
+      UI.el("div", { class: "label mb-2", text: T("Teams.StudyMode") }),
       UI.el("div", { class: "mode-options" }, [
-        modeCard("Pomodoro", "◷", "Pomodoro", "Focus and break cycles for the team."),
-        modeCard("Normal", "◔", "Normal", "A simple shared clock.")
+        modeCard("Pomodoro", "◷", T("Tasks.ModePomodoro"), T("Teams.PomodoroHint")),
+        modeCard("Normal", "◔", T("Tasks.ModeNormal"), T("Teams.NormalHint"))
       ])
     ]);
     UI.modal({
-      title: "Create a team",
+      title: T("Teams.CreateTitle"),
       body,
       actions: [
-        { label: "Cancel", className: "btn-ghost" },
+        { label: T("Common.Cancel"), className: "btn-ghost" },
         {
-          label: "Create team",
+          label: T("Teams.CreateAction"),
           className: "btn-primary",
           onClick: async ({ button }) => {
             if (name.value.trim().length < 3) {
-              UI.showFieldError(name, "Use at least 3 characters.");
+              UI.showFieldError(name, T("Teams.MinNameChars"));
               return false;
             }
-            UI.setLoading(button, true, "Creating…");
+            UI.setLoading(button, true, T("Teams.Creating"));
             try {
               const team = await Api.post("/teams", { teamName: name.value.trim(), studyMode: mode });
               location.href = "/teams?teamId=" + team.teamId;
@@ -129,24 +134,24 @@
 
   function openJoinDialog() {
     let tab = "search";
-    const searchInput = UI.el("input", { class: "input", type: "search", placeholder: "Search by team name", "aria-label": "Team name" });
-    const searchButton = UI.el("button", { class: "btn btn-primary", type: "button", text: "Search" });
+    const searchInput = UI.el("input", { class: "input", type: "search", placeholder: T("Teams.SearchPlaceholder"), "aria-label": T("Teams.NameLabel") });
+    const searchButton = UI.el("button", { class: "btn btn-primary", type: "button", text: T("Teams.Search") });
     const results = UI.el("div", { class: "mt-4", "aria-live": "polite" });
     const searchPanel = UI.el("div", { class: "tab-panel" }, [
       UI.el("div", { class: "team-search" }, [searchInput, searchButton]),
       results
     ]);
 
-    const inviteInput = UI.el("input", { class: "input", type: "text", placeholder: "Paste an invite link or token" });
-    const inviteButton = UI.el("button", { class: "btn btn-primary", type: "button", text: "Join team" });
+    const inviteInput = UI.el("input", { class: "input", type: "text", placeholder: T("Teams.InvitePlaceholder") });
+    const inviteButton = UI.el("button", { class: "btn btn-primary", type: "button", text: T("Teams.JoinAction") });
     const invitePanel = UI.el("div", { class: "tab-panel" }, [
-      UI.el("p", { class: "small muted mb-4", text: "Open teams add you immediately. Closed teams send a request to the owner." }),
+      UI.el("p", { class: "small muted mb-4", text: T("Teams.JoinHint") }),
       UI.el("div", { class: "team-search" }, [inviteInput, inviteButton])
     ]);
     invitePanel.hidden = true;
 
-    const tabSearch = UI.el("button", { class: "tab active", type: "button", text: "Search by name" });
-    const tabInvite = UI.el("button", { class: "tab", type: "button", text: "Use invite link" });
+    const tabSearch = UI.el("button", { class: "tab active", type: "button", text: T("Teams.SearchByName") });
+    const tabInvite = UI.el("button", { class: "tab", type: "button", text: T("Teams.UseInvite") });
     function selectTab(value) {
       tab = value;
       tabSearch.classList.toggle("active", value === "search");
@@ -166,15 +171,15 @@
     async function search() {
       const term = searchInput.value.trim();
       if (!term) {
-        UI.showFieldError(searchInput, "Enter a team name.");
+        UI.showFieldError(searchInput, T("Teams.EnterName"));
         return;
       }
-      UI.setLoading(searchButton, true, "Searching…");
+      UI.setLoading(searchButton, true, T("Teams.Searching"));
       UI.clear(results);
       try {
         const found = await Api.get("/teams/search?name=" + encodeURIComponent(term));
         if (!found.length) {
-          results.appendChild(UI.emptyState("⌕", "Team not found", "Check the spelling or ask the owner for an invite link."));
+          results.appendChild(UI.emptyState("⌕", T("Teams.NotFound"), T("Teams.NotFoundHint")));
         } else {
           found.forEach((team) => {
             const isMember = teams.some((t) => t.teamId === team.teamId);
@@ -182,17 +187,17 @@
             const button = UI.el("button", {
               class: "btn btn-sm " + (isPending ? "" : "btn-primary"),
               type: "button",
-              text: isMember ? "Member" : (pending[team.teamId] ? "Request sent" : "Request to join"),
+              text: isMember ? T("Teams.MemberLabel") : (pending[team.teamId] ? T("Teams.RequestSent") : T("Teams.RequestToJoin")),
               disabled: Boolean(isPending)
             });
             button.addEventListener("click", async () => {
-              UI.setLoading(button, true, "Sending…");
+              UI.setLoading(button, true, T("Common.Sending"));
               try {
                 await Api.post("/teams/" + team.teamId + "/join-request");
                 markPending(team.teamId, team.teamName);
-                button.textContent = "Request sent";
+                button.textContent = T("Teams.RequestSent");
                 button.disabled = true;
-                UI.toast("Request sent. The owner will review it.", "success");
+                UI.toast(T("Teams.RequestSentHint"), "success");
               } catch (error) {
                 UI.toast(error.message, "error");
                 UI.setLoading(button, false);
@@ -226,13 +231,13 @@
     inviteButton.addEventListener("click", async () => {
       const token = extractToken(inviteInput.value);
       if (!token) {
-        UI.showFieldError(inviteInput, "Paste a valid invite link or token.");
+        UI.showFieldError(inviteInput, T("Teams.InvalidInvite"));
         return;
       }
       await joinByToken(token, inviteButton);
     });
 
-    UI.modal({ title: "Join a team", body, size: "lg" });
+    UI.modal({ title: T("Teams.JoinTitle"), body, size: "lg" });
   }
 
   function extractToken(value) {
@@ -247,14 +252,14 @@
   }
 
   async function joinByToken(token, button) {
-    if (button) UI.setLoading(button, true, "Joining…");
+    if (button) UI.setLoading(button, true, T("Teams.Joining"));
     try {
       const result = await Api.post("/teams/invite/" + encodeURIComponent(token) + "/join");
       if (result.status === "joined") {
         location.href = "/teams?teamId=" + result.teamId;
         return;
       }
-      let name = "Team " + result.teamId;
+      let name = T("Teams.TeamLabel") + " " + result.teamId;
       try {
         const preview = await Api.get("/teams/invite/" + encodeURIComponent(token), { allowUnauthorized: true });
         name = preview.teamName;
@@ -262,7 +267,7 @@
         /* ignore */
       }
       markPending(result.teamId, name);
-      UI.toast("Request sent. The owner will review it.", "success");
+      UI.toast(T("Teams.RequestSentHint"), "success");
       if (button) UI.setLoading(button, false);
       const dialog = document.querySelector(".modal-backdrop");
       if (dialog) dialog.remove();
@@ -279,15 +284,15 @@
       const body = UI.el("div", { class: "state-panel" }, [
         UI.el("div", { class: "state-icon", "aria-hidden": "true", text: "◎" }),
         UI.el("h2", { text: preview.teamName }),
-        UI.el("p", { text: preview.accessMode === "Open" ? "This team is open. Join and start studying together." : "This team is closed. Your request will be sent to the owner." })
+        UI.el("p", { text: preview.accessMode === "Open" ? T("Teams.OpenHint") : T("Teams.ClosedHint") })
       ]);
       UI.modal({
-        title: "Team invite",
+        title: T("Teams.InviteTitle"),
         body,
         actions: [
-          { label: "Not now", className: "btn-ghost" },
+          { label: T("Teams.NotNow"), className: "btn-ghost" },
           {
-            label: preview.accessMode === "Open" ? "Join team" : "Request to join",
+            label: preview.accessMode === "Open" ? T("Teams.JoinAction") : T("Teams.RequestToJoin"),
             className: "btn-primary",
             onClick: async ({ button }) => {
               await joinByToken(token, button);
@@ -320,9 +325,9 @@
       href: "/teams?teamId=" + team.teamId
     }));
     items.push("-");
-    items.push({ label: "Create a team", icon: "plus", onClick: openCreateDialog });
-    items.push({ label: "Join a team", icon: "search", onClick: openJoinDialog });
-    window.App.popover(anchor, items, { title: "Switch team" });
+    items.push({ label: T("Teams.CreateTitle"), icon: "plus", onClick: openCreateDialog });
+    items.push({ label: T("Teams.JoinTitle"), icon: "search", onClick: openJoinDialog });
+    window.App.popover(anchor, items, { title: T("Teams.SwitchTeam") });
   }
 
   window.TeamsUi = {

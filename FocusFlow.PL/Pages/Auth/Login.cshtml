@@ -1,12 +1,12 @@
 @page "/login"
 @model FocusFlow.PL.Pages.Auth.LoginModel
 @{
-    ViewData["Title"] = Localizer["Sign in"].Value;
+    ViewData["Title"] = L["Auth.SignIn"].Value;
 }
 
 <div>
-  <h1 class="sl-h1">@Localizer["Sign in to Focus Flow"]</h1>
-  <p class="sl-sub">@Localizer["Sign in to continue"]</p>
+  <h1 class="sl-h1">@L["Auth.Login.Title"]</h1>
+  <p class="sl-sub">@L["Auth.Login.Subtitle"]</p>
 
   @if (!string.IsNullOrEmpty(Model.Notice))
   {
@@ -19,36 +19,36 @@
 
   <partial name="_OAuthButtons" />
 
-  <form method="post" class="auth-form sl-form" data-loading-text="@Localizer["Signing in…"]">
+  <form method="post" class="auth-form sl-form" data-loading-text="@L["Auth.Login.SigningIn"]">
     <input type="hidden" name="next" value="@Model.ReturnUrl" />
     <div asp-validation-summary="ModelOnly" class="sl-error" role="alert"></div>
 
     <div class="sl-field">
-      <label asp-for="Input.Email">@Localizer["Email address"]</label>
+      <label asp-for="Input.Email">@L["Auth.Email"]</label>
       <input asp-for="Input.Email" class="sl-input" type="email" autocomplete="email" placeholder="name@example.com" data-autofocus />
       <span asp-validation-for="Input.Email" class="sl-error"></span>
     </div>
 
     <div class="sl-field">
       <div class="sl-label-row">
-        <label asp-for="Input.Password">@Localizer["Password"]</label>
-        <a href="/forgot-password">@Localizer["Forgot password?"]</a>
+        <label asp-for="Input.Password">@L["Auth.Password"]</label>
+        <a href="/forgot-password">@L["Auth.Login.ForgotLink"]</a>
       </div>
       <div class="input-wrap">
-        <input asp-for="Input.Password" class="sl-input" type="password" autocomplete="current-password" placeholder="@Localizer["Your password"]" />
-        <button type="button" class="reveal" data-toggle-password aria-pressed="false" aria-label="@Localizer["Show password"]">@Localizer["Show"]</button>
+        <input asp-for="Input.Password" class="sl-input" type="password" autocomplete="current-password" placeholder="@L["Auth.PasswordPlaceholder"]" />
+        <button type="button" class="reveal" data-toggle-password aria-pressed="false" aria-label="@L["Auth.ShowPassword"]">@L["Auth.Show"]</button>
       </div>
       <span asp-validation-for="Input.Password" class="sl-error"></span>
     </div>
 
-    <button class="sl-btn" type="submit">@Localizer["Sign In With Email"]</button>
+    <button class="sl-btn" type="submit">@L["Auth.Login.Submit"]</button>
 
     @if (Model.ShowResend)
     {
-      <button class="sl-btn secondary" type="submit" asp-page-handler="resend" formnovalidate>@Localizer["Resend verification email"]</button>
+      <button class="sl-btn secondary" type="submit" asp-page-handler="resend" formnovalidate>@L["Auth.Login.ResendVerification"]</button>
     }
   </form>
 
-  <p class="sl-note">@Localizer["New to Focus Flow?"] <a href="/register">@Localizer["Create an account"]</a></p>
+  <p class="sl-note">@L["Auth.NewHere"] <a href="/register">@L["Auth.CreateAccount"]</a></p>
 </div>
 

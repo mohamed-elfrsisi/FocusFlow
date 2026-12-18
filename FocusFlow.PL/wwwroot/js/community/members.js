@@ -1,6 +1,11 @@
 /* Right panel: team members split into online/offline, with owner moderation actions. */
 (function () {
   "use strict";
+
+  /** Translate a UI key; extra arguments fill {0}, {1}, ... in the string. */
+  function T(key) {
+    return window.FocusFlowI18n ? window.FocusFlowI18n.t.apply(null, arguments) : key;
+  }
   const C = window.Community;
   const expanded = new Set();
 
@@ -12,22 +17,22 @@
 
   function friendControl(member) {
     const status = C.friendStatus ? C.friendStatus(member.userId) : "none";
-    if (status === "friend") return UI.el("span", { class: "ws-friend-tag", title: "You are friends", text: "Friend ✓" });
-    if (status === "pending-out") return UI.el("span", { class: "ws-friend-tag pending", title: "Request sent", text: "Pending" });
+    if (status === "friend") return UI.el("span", { class: "ws-friend-tag", title: T("Members.YouAreFriends"), text: T("Members.Friend") });
+    if (status === "pending-out") return UI.el("span", { class: "ws-friend-tag pending", title: T("Members.RequestSent"), text: T("Members.Pending") });
     if (status === "pending-in") {
-      const accept = UI.el("button", { type: "button", class: "ws-mini-btn primary", title: "They asked to be your friend", text: "Accept" });
+      const accept = UI.el("button", { type: "button", class: "ws-mini-btn primary", title: T("Members.TheyAsked"), text: T("Friends.Accept") });
       accept.addEventListener("click", async (event) => {
         event.stopPropagation();
-        await action(Api.post("/friends/" + C.friendshipIdFor(member.userId) + "/accept"), "You are now friends.");
+        await action(Api.post("/friends/" + C.friendshipIdFor(member.userId) + "/accept"), T("Members.NowFriends"));
         if (C.refreshFriends) C.refreshFriends();
       });
       return accept;
     }
-    const add = UI.el("button", { type: "button", class: "ws-mini-btn", title: "Send " + member.name + " a friend request", "aria-label": "Add " + member.name + " as a friend", text: "＋ Add" });
+    const add = UI.el("button", { type: "button", class: "ws-mini-btn", title: "Send " + member.name + " a friend request", "aria-label": "Add " + member.name + " as a friend", text: T("Members.Add") });
     add.addEventListener("click", async (event) => {
       event.stopPropagation();
       add.disabled = true;
-      await action(window.App.sendFriendRequest(member.userId), "Friend request sent to " + member.name + ".");
+      await action(window.App.sendFriendRequest(member.userId), T("Members.RequestSentTo", member.name));
       if (C.refreshFriends) C.refreshFriends();
     });
     return add;
@@ -42,14 +47,14 @@
       UI.el("div", { class: "cm-member-main", role: "button", tabindex: "0" }, [
         UI.el("span", { class: "cm-avatar-wrap" }, [
           UI.avatarElement({ userId: member.userId, name: member.name, avatarUrl: member.avatarUrl }, "avatar-sm"),
-          UI.el("span", { class: "cm-status-dot" + (member.isOnline ? " on" : ""), title: member.isOnline ? "Online" : "Offline" })
+          UI.el("span", { class: "cm-status-dot" + (member.isOnline ? " on" : ""), title: member.isOnline ? T("Members.Online") : T("Members.Offline") })
         ]),
         UI.el("div", { class: "cm-member-text" }, [
           UI.el("div", { class: "cm-member-name" }, [
             UI.el("span", { class: "cm-member-label", text: member.name + (you ? " (you)" : "") }),
-            member.role === "Owner" ? UI.el("span", { class: "badge badge-primary", text: "Owner" }) : null,
-            member.voiceChannelId ? UI.el("span", { title: "In a voice channel", text: "🎙" }) : null,
-            isMuted(member) ? UI.el("span", { title: "Muted by spam protection or the owner", text: "🔇" }) : null
+            member.role === T("Members.Owner") ? UI.el("span", { class: "badge badge-primary", text: T("Members.Owner") }) : null,
+            member.voiceChannelId ? UI.el("span", { title: T("Members.InVoice"), text: "🎙" }) : null,
+            isMuted(member) ? UI.el("span", { title: T("Members.MutedBy"), text: "🔇" }) : null
           ]),
           member.nickname ? UI.el("div", { class: "cm-member-nick small muted", text: "@" + member.nickname }) : null
         ]),
@@ -68,24 +73,24 @@
       const copy = (text, ok) => window.App.copyText(text, ok);
       const details = UI.el("div", { class: "ws-member-details" }, [
         UI.el("div", { class: "ws-member-id" }, [
-          UI.el("span", { class: "small muted", text: "User ID" }),
+          UI.el("span", { class: "small muted", text: T("Members.UserId") }),
           UI.el("code", { text: member.userId, title: member.userId })
         ]),
         UI.el("div", { class: "cm-member-actions" }, (() => {
           const buttons = [];
-          const copyId = UI.el("button", { type: "button", class: "btn btn-sm", text: "Copy ID" });
-          copyId.addEventListener("click", () => copy(member.userId, "ID copied."));
-          const copyLink = UI.el("button", { type: "button", class: "btn btn-sm", text: "Copy friend link" });
-          copyLink.addEventListener("click", () => copy(window.App.friendLink(member.userId), "Friend link copied."));
+          const copyId = UI.el("button", { type: "button", class: "btn btn-sm", text: T("Members.CopyId") });
+          copyId.addEventListener("click", () => copy(member.userId, T("Members.IdCopied")));
+          const copyLink = UI.el("button", { type: "button", class: "btn btn-sm", text: T("Members.CopyLink") });
+          copyLink.addEventListener("click", () => copy(window.App.friendLink(member.userId), T("Members.LinkCopied")));
           buttons.push(copyId, copyLink);
-          if (C.state.isOwner && member.role !== "Owner") {
+          if (C.state.isOwner && member.role !== T("Members.Owner")) {
             if (isMuted(member)) {
-              const unmute = UI.el("button", { type: "button", class: "btn btn-sm", text: "Unmute" });
-              unmute.addEventListener("click", () => action(Api.post(C.teamPath("/members/" + encodeURIComponent(member.userId) + "/unmute")), "Member unmuted."));
+              const unmute = UI.el("button", { type: "button", class: "btn btn-sm", text: T("Members.Unmute") });
+              unmute.addEventListener("click", () => action(Api.post(C.teamPath("/members/" + encodeURIComponent(member.userId) + "/unmute")), T("Members.Unmuted")));
               buttons.push(unmute);
             } else {
-              const mute = UI.el("button", { type: "button", class: "btn btn-sm btn-ghost", text: "Mute 10 min" });
-              mute.addEventListener("click", () => action(Api.post(C.teamPath("/members/" + encodeURIComponent(member.userId) + "/mute"), { minutes: 10 }), "Member muted for 10 minutes."));
+              const mute = UI.el("button", { type: "button", class: "btn btn-sm btn-ghost", text: T("Members.Mute10") });
+              mute.addEventListener("click", () => action(Api.post(C.teamPath("/members/" + encodeURIComponent(member.userId) + "/mute"), { minutes: 10 }), T("Members.Muted10")));
               buttons.push(mute);
             }
           }
@@ -130,7 +135,7 @@
     if (teamId !== C.state.teamId) return;
     const member = C.state.members.find((m) => m.userId === userId);
     if (member) { member.mutedUntil = mutedUntil; C.renderMembers(); }
-    if (C.isMe(userId) && mutedUntil) UI.toast("You have been muted in this team.", "error");
+    if (C.isMe(userId) && mutedUntil) UI.toast(T("Members.YouWereMuted"), "error");
   });
   C.on("VoiceStateChanged", () => {
     C.state.members.forEach((member) => {

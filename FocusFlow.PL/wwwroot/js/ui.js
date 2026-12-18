@@ -2,6 +2,16 @@
 (function () {
   "use strict";
 
+  /** Translate a UI key; extra arguments fill {0}, {1}, ... in the string. */
+  function T(key) {
+    return window.FocusFlowI18n ? window.FocusFlowI18n.t.apply(null, arguments) : key;
+  }
+
+  /** Locale for dates and numbers: the document language, so Arabic pages format in Arabic. */
+  function locale() {
+    return document.documentElement.lang || undefined;
+  }
+
   const avatarCache = new Map();
 
   function $(selector, root) {
@@ -65,10 +75,10 @@
     if (loading) {
       button.dataset.originalText = button.textContent;
       button.disabled = true;
-      button.replaceChildren(el("span", { class: "spinner spinner-light" }), el("span", { text: label || "Please wait…" }));
+      button.replaceChildren(el("span", { class: "spinner spinner-light" }), el("span", { text: label || T("Common.PleaseWait") }));
     } else {
       button.disabled = false;
-      button.textContent = button.dataset.originalText || label || "Done";
+      button.textContent = button.dataset.originalText || label || T("Common.Done");
     }
   }
 
@@ -78,9 +88,9 @@
       class: "modal " + (options.size === "lg" ? "modal-lg" : ""),
       role: "dialog",
       "aria-modal": "true",
-      "aria-label": options.title || "Dialog"
+      "aria-label": options.title || T("Common.Dialog")
     });
-    const closeButton = el("button", { class: "modal-close", type: "button", "aria-label": "Close dialog" }, "×");
+    const closeButton = el("button", { class: "modal-close", type: "button", "aria-label": T("Common.CloseDialog") }, "×");
     const header = el("div", { class: "modal-header" }, [
       el("h2", { text: options.title || "" }),
       closeButton
@@ -151,12 +161,12 @@
     return new Promise((resolve) => {
       let settled = false;
       const controller = modal({
-        title: options.title || "Are you sure?",
+        title: options.title || T("Common.AreYouSure"),
         body: el("p", { class: "muted", text: options.message || "" }),
         actions: [
-          { label: options.cancelLabel || "Cancel", className: "btn-ghost", onClick: () => { settled = true; resolve(false); } },
+          { label: options.cancelLabel || T("Common.Cancel"), className: "btn-ghost", onClick: () => { settled = true; resolve(false); } },
           {
-            label: options.confirmLabel || "Confirm",
+            label: options.confirmLabel || T("Common.Confirm"),
             className: options.danger === false ? "btn-primary" : "btn-danger",
             onClick: () => { settled = true; resolve(true); }
           }
@@ -173,28 +183,28 @@
       ? new Date(value + "T00:00:00")
       : new Date(value);
     if (Number.isNaN(date.getTime())) return "";
-    return date.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+    return date.toLocaleDateString(locale(), { month: "short", day: "numeric" });
   }
 
   function formatDateLong(value) {
     if (!value) return "";
     const date = new Date(value);
     if (Number.isNaN(date.getTime())) return "";
-    return date.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+    return date.toLocaleDateString(locale(), { weekday: "short", month: "short", day: "numeric" });
   }
 
   function formatDateTime(value) {
     if (!value) return "";
     const date = new Date(value);
     if (Number.isNaN(date.getTime())) return "";
-    return date.toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+    return date.toLocaleString(locale(), { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
   }
 
   function formatTime(value) {
     if (!value) return "";
     const date = new Date(value);
     if (Number.isNaN(date.getTime())) return "";
-    return date.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+    return date.toLocaleTimeString(locale(), { hour: "numeric", minute: "2-digit" });
   }
 
   function relativeTime(value) {
@@ -203,12 +213,12 @@
     const diff = Date.now() - date.getTime();
     if (Number.isNaN(diff)) return "";
     const minutes = Math.round(diff / 60000);
-    if (minutes < 1) return "just now";
-    if (minutes < 60) return minutes + "m ago";
+    if (minutes < 1) return T("Common.JustNow");
+    if (minutes < 60) return T("Common.MinutesAgo", minutes);
     const hours = Math.round(minutes / 60);
-    if (hours < 24) return hours + "h ago";
+    if (hours < 24) return T("Common.HoursAgo", hours);
     const days = Math.round(hours / 24);
-    if (days < 7) return days + "d ago";
+    if (days < 7) return T("Common.DaysAgo", days);
     return formatDate(value);
   }
 
@@ -271,9 +281,9 @@
 
   function rankBadge(rank) {
     const badge = el("span", { class: "rank-badge rank-" + (rank <= 3 ? rank : "plain"), text: String(rank) });
-    if (rank === 1) badge.title = "Gold";
-    if (rank === 2) badge.title = "Silver";
-    if (rank === 3) badge.title = "Bronze";
+    if (rank === 1) badge.title = T("Common.Medal.Gold");
+    if (rank === 2) badge.title = T("Common.Medal.Silver");
+    if (rank === 3) badge.title = T("Common.Medal.Bronze");
     return badge;
   }
 
@@ -283,13 +293,13 @@
 
   function priorityChip(priority) {
     const value = String(priority || "Medium");
-    return el("span", { class: "priority " + priorityClass(value), text: value });
+    return el("span", { class: "priority " + priorityClass(value), text: T("Common.Priority." + value) });
   }
 
   function emptyState(icon, title, text, action) {
     const wrap = el("div", { class: "empty" }, [
       el("div", { class: "empty-icon", "aria-hidden": "true", text: icon || "○" }),
-      el("h3", { text: title || "Nothing here yet" }),
+      el("h3", { text: title || T("Common.NothingHere") }),
       text ? el("p", { text }) : null
     ]);
     if (action) {
@@ -303,18 +313,18 @@
   function loadingBlock(text) {
     return el("div", { class: "loading-center" }, [
       el("span", { class: "spinner", "aria-hidden": "true" }),
-      el("span", { text: text || "Loading…" })
+      el("span", { text: text || T("Common.Loading") })
     ]);
   }
 
   function errorBlock(message, retry) {
     const wrap = el("div", { class: "empty" }, [
       el("div", { class: "empty-icon", "aria-hidden": "true", text: "!" }),
-      el("h3", { text: "Could not load this" }),
-      el("p", { text: message || "Please try again." })
+      el("h3", { text: T("Common.CouldNotLoad") }),
+      el("p", { text: message || T("Common.PleaseTryAgain") })
     ]);
     if (retry) {
-      const button = el("button", { class: "btn btn-sm", type: "button", text: "Try again" });
+      const button = el("button", { class: "btn btn-sm", type: "button", text: T("Common.TryAgain") });
       button.addEventListener("click", retry);
       wrap.appendChild(button);
     }

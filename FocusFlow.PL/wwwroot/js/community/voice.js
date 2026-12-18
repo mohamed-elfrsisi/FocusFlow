@@ -1,6 +1,11 @@
 /* Voice channels and screen sharing over WebRTC (full mesh). The hub only relays signaling messages. */
 (function () {
   "use strict";
+
+  /** Translate a UI key; extra arguments fill {0}, {1}, ... in the string. */
+  function T(key) {
+    return window.FocusFlowI18n ? window.FocusFlowI18n.t.apply(null, arguments) : key;
+  }
   const C = window.Community;
   const peers = new Map();         // remote connectionId -> peer
   const voice = (C.voice = { channelId: null, selfId: null, muted: false, sharing: false, localStream: null, screenStream: null });
@@ -90,20 +95,20 @@
     if (voice.channelId === channel.channelId) return;
     if (voice.channelId) await voice.leave(true);
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof RTCPeerConnection === "undefined") {
-      UI.toast("Voice chat is not supported in this browser.", "error");
+      UI.toast(T("Voice.NoSupport"), "error");
       return;
     }
     try {
       voice.localStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
     } catch {
-      UI.toast("Microphone access was denied. Allow it in your browser to join voice.", "error");
+      UI.toast(T("Voice.NoMic"), "error");
       return;
     }
     const result = await C.hub.invoke("JoinVoice", C.state.teamId, channel.channelId);
     if (!result.ok) {
       voice.localStream.getTracks().forEach((t) => t.stop());
       voice.localStream = null;
-      UI.toast(result.error || "Could not join voice.", "error");
+      UI.toast(result.error || T("Voice.CouldNotJoin"), "error");
       return;
     }
     voice.channelId = channel.channelId;
@@ -152,7 +157,7 @@
     if (!voice.channelId) return;
     if (voice.sharing) { stopScreen(false); return; }
     if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
-      UI.toast("Screen sharing is not supported in this browser.", "error");
+      UI.toast(T("Voice.NoScreenShare"), "error");
       return;
     }
     try {
@@ -167,7 +172,7 @@
   };
 
   C.on("Reconnected", () => {
-    if (voice.channelId) { voice.leave(true); UI.toast("Voice was disconnected. Rejoin the channel to talk.", "error"); }
+    if (voice.channelId) { voice.leave(true); UI.toast(T("Voice.Disconnected"), "error"); }
   });
   window.addEventListener("beforeunload", () => { if (voice.channelId) C.hub.invoke("LeaveVoice"); });
 
@@ -217,11 +222,11 @@
       stage.hidden = !voice.channelId;
       if (!voice.channelId) { UI.clear(stage); videos.clear(); return; }
       const channel = C.channel(voice.channelId);
-      const mute = UI.el("button", { type: "button", class: "btn btn-sm" + (voice.muted ? " btn-danger" : ""), text: voice.muted ? "🔇 Unmute" : "🎙 Mute" });
+      const mute = UI.el("button", { type: "button", class: "btn btn-sm" + (voice.muted ? " btn-danger" : ""), text: voice.muted ? T("Voice.Unmute") : T("Voice.Mute") });
       mute.addEventListener("click", voice.toggleMute);
-      const share = UI.el("button", { type: "button", class: "btn btn-sm" + (voice.sharing ? " btn-primary" : ""), text: voice.sharing ? "Stop sharing" : "🖥 Share screen" });
+      const share = UI.el("button", { type: "button", class: "btn btn-sm" + (voice.sharing ? " btn-primary" : ""), text: voice.sharing ? T("Voice.StopShare") : T("Voice.ShareScreen") });
       share.addEventListener("click", voice.toggleScreen);
-      const leave = UI.el("button", { type: "button", class: "btn btn-sm btn-danger", text: "Leave" });
+      const leave = UI.el("button", { type: "button", class: "btn btn-sm btn-danger", text: T("Voice.Leave") });
       leave.addEventListener("click", () => voice.leave());
       dock.append(UI.el("div", { class: "cm-dock-title" }, [UI.el("span", { class: "cm-live-dot" }), UI.el("span", { text: "Voice connected · " + (channel ? channel.name : "") })]), UI.el("div", { class: "cm-dock-actions" }, [mute, share, leave]));
       renderStage();
@@ -234,8 +239,8 @@
       stage.prepend(UI.el("div", { class: "cm-tiles" }, people.map((p) => UI.el("div", { class: "cm-tile" }, [
         UI.avatarElement({ userId: p.userId, name: p.name }, "avatar-sm"),
         UI.el("span", { text: p.name + (C.isMe(p.userId) ? " (you)" : "") }),
-        p.isSharingScreen ? UI.el("span", { title: "Sharing screen", text: "🖥" }) : null,
-        p.isMuted ? UI.el("span", { title: "Muted", text: "🔇" }) : null
+        p.isSharingScreen ? UI.el("span", { title: T("Voice.SharingScreen"), text: "🖥" }) : null,
+        p.isMuted ? UI.el("span", { title: T("Voice.Muted"), text: "🔇" }) : null
       ]))));
     }
 
@@ -256,7 +261,7 @@
       const label = (C.state.members.find((m) => m.userId === userId) || {}).name || "Someone";
       const full = UI.el("button", { type: "button", class: "btn btn-sm btn-ghost", text: "⛶" });
       full.addEventListener("click", () => video.requestFullscreen && video.requestFullscreen());
-      const tile = UI.el("div", { class: "cm-screen" }, [video, UI.el("div", { class: "cm-screen-bar" }, [UI.el("span", { text: (local ? "Your screen" : label + "’s screen") }), full])]);
+      const tile = UI.el("div", { class: "cm-screen" }, [video, UI.el("div", { class: "cm-screen-bar" }, [UI.el("span", { text: (local ? T("Voice.YourScreen") : label + "’s screen") }), full])]);
       videos.set(connectionId, tile);
       stage.appendChild(tile);
     });

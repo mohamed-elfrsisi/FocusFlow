@@ -12,238 +12,1679 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="Dashboard" xml:space="preserve"><value>لوحة التحكم</value></data>
-  <data name="Hello there" xml:space="preserve"><value>مرحباً</value></data>
-  <data name="Start focus" xml:space="preserve"><value>ابدأ التركيز</value></data>
-  <data name="New task" xml:space="preserve"><value>مهمة جديدة</value></data>
-  <data name="Add friend by ID" xml:space="preserve"><value>إضافة صديق بالمعرّف</value></data>
-  <data name="Up next" xml:space="preserve"><value>التالي</value></data>
-  <data name="Overdue first, then by due date and priority" xml:space="preserve"><value>المتأخرة أولاً، ثم حسب تاريخ الاستحقاق والأولوية</value></data>
-  <data name="All tasks" xml:space="preserve"><value>كل المهام</value></data>
-  <data name="Add a task for today and press Enter" xml:space="preserve"><value>أضف مهمة لليوم واضغط Enter</value></data>
-  <data name="Add" xml:space="preserve"><value>إضافة</value></data>
-  <data name="Your coach" xml:space="preserve"><value>مدربك</value></data>
-  <data name="Your status, what to do next, and a short report about you." xml:space="preserve"><value>حالتك، وما تفعله بعد ذلك، وتقرير قصير عنك.</value></data>
-  <data name="Get my report" xml:space="preserve"><value>احصل على تقريري</value></data>
-  <data name="Explain my numbers" xml:space="preserve"><value>اشرح أرقامي</value></data>
-  <data name="Minutes available" xml:space="preserve"><value>الدقائق المتاحة</value></data>
-  <data name="Plan my day" xml:space="preserve"><value>خطط يومي</value></data>
-  <data name="More insights" xml:space="preserve"><value>مزيد من الإحصاءات</value></data>
-  <data name="This week, activity, teams, people, task mix" xml:space="preserve"><value>هذا الأسبوع، النشاط، الفرق، الأشخاص، مزيج المهام</value></data>
-  <data name="This week" xml:space="preserve"><value>هذا الأسبوع</value></data>
-  <data name="Tasks finished per day" xml:space="preserve"><value>المهام المنجزة يومياً</value></data>
-  <data name="Edit goals" xml:space="preserve"><value>تعديل الأهداف</value></data>
-  <data name="Last 12 weeks" xml:space="preserve"><value>آخر 12 أسبوعاً</value></data>
-  <data name="Every square is a day. Darker means more tasks finished." xml:space="preserve"><value>كل مربع يمثل يوماً. الأغمق يعني مهاماً أكثر تم إنجازها.</value></data>
-  <data name="Less" xml:space="preserve"><value>أقل</value></data>
-  <data name="More" xml:space="preserve"><value>أكثر</value></data>
-  <data name="My teams" xml:space="preserve"><value>فرقي</value></data>
-  <data name="Your rank and live sessions" xml:space="preserve"><value>ترتيبك والجلسات المباشرة</value></data>
-  <data name="Open" xml:space="preserve"><value>فتح</value></data>
-  <data name="People" xml:space="preserve"><value>الأشخاص</value></data>
-  <data name="Friends and requests" xml:space="preserve"><value>الأصدقاء والطلبات</value></data>
-  <data name="Friends" xml:space="preserve"><value>الأصدقاء</value></data>
-  <data name="Open tasks by priority" xml:space="preserve"><value>المهام المفتوحة حسب الأولوية</value></data>
-  <data name="Library" xml:space="preserve"><value>المكتبة</value></data>
-  <data name="Tasks" xml:space="preserve"><value>المهام</value></data>
-  <data name="Plan the day, then give it your full attention." xml:space="preserve"><value>خطط يومك، ثم امنحه تركيزك الكامل.</value></data>
-  <data name="Summarize &amp; suggest" xml:space="preserve"><value>لخّص واقترح</value></data>
-  <data name="What needs your focus?" xml:space="preserve"><value>ما الذي يحتاج تركيزك؟</value></data>
-  <data name="Priority" xml:space="preserve"><value>الأولوية</value></data>
-  <data name="Category" xml:space="preserve"><value>الفئة</value></data>
-  <data name="Due date" xml:space="preserve"><value>تاريخ الاستحقاق</value></data>
-  <data name="Add task" xml:space="preserve"><value>إضافة مهمة</value></data>
-  <data name="Eisenhower matrix" xml:space="preserve"><value>مصفوفة أيزنهاور</value></data>
-  <data name="List" xml:space="preserve"><value>قائمة</value></data>
-  <data name="Today" xml:space="preserve"><value>اليوم</value></data>
-  <data name="Upcoming" xml:space="preserve"><value>قادمة</value></data>
-  <data name="Done" xml:space="preserve"><value>منجزة</value></data>
-  <data name="All" xml:space="preserve"><value>الكل</value></data>
-  <data name="Do first" xml:space="preserve"><value>افعلها أولاً</value></data>
-  <data name="Important · Urgent" xml:space="preserve"><value>مهم · عاجل</value></data>
-  <data name="Schedule" xml:space="preserve"><value>جدولها</value></data>
-  <data name="Important · Not urgent" xml:space="preserve"><value>مهم · غير عاجل</value></data>
-  <data name="Delegate" xml:space="preserve"><value>فوّضها</value></data>
-  <data name="Not important · Urgent" xml:space="preserve"><value>غير مهم · عاجل</value></data>
-  <data name="Eliminate" xml:space="preserve"><value>احذفها</value></data>
-  <data name="Not important · Not urgent" xml:space="preserve"><value>غير مهم · غير عاجل</value></data>
-  <data name="Focus session" xml:space="preserve"><value>جلسة تركيز</value></data>
-  <data name="Opening your session…" xml:space="preserve"><value>جارٍ فتح جلستك…</value></data>
-  <data name="Focus" xml:space="preserve"><value>تركيز</value></data>
-  <data name="Pause" xml:space="preserve"><value>إيقاف مؤقت</value></data>
-  <data name="Skip break" xml:space="preserve"><value>تخطي الاستراحة</value></data>
-  <data name="End session" xml:space="preserve"><value>إنهاء الجلسة</value></data>
-  <data name="Your focus box" xml:space="preserve"><value>صندوق تركيزك</value></data>
-  <data name="Solo" xml:space="preserve"><value>فردي</value></data>
-  <data name="Add a task to this session" xml:space="preserve"><value>أضف مهمة إلى هذه الجلسة</value></data>
-  <data name="Back to tasks" xml:space="preserve"><value>عودة إلى المهام</value></data>
-  <data name="Refresh" xml:space="preserve"><value>تحديث</value></data>
-  <data name="Sign in" xml:space="preserve"><value>تسجيل الدخول</value></data>
-  <data name="Study together · Stay focused" xml:space="preserve"><value>ادرسوا معاً · ابقوا مركزين</value></data>
-  <data name="Sign in to Focus Flow" xml:space="preserve"><value>تسجيل الدخول إلى Focus Flow</value></data>
-  <data name="Sign in to continue" xml:space="preserve"><value>سجّل الدخول للمتابعة</value></data>
-  <data name="Use the" xml:space="preserve"><value>استخدم</value></data>
-  <data name="email address you signed up with" xml:space="preserve"><value>عنوان البريد الذي سجلت به</value></data>
-  <data name=", or continue with your account below." xml:space="preserve"><value>، أو تابع بحسابك أدناه.</value></data>
-  <data name="Email address" xml:space="preserve"><value>البريد الإلكتروني</value></data>
-  <data name="Password" xml:space="preserve"><value>كلمة المرور</value></data>
-  <data name="Forgot password?" xml:space="preserve"><value>نسيت كلمة المرور؟</value></data>
-  <data name="Your password" xml:space="preserve"><value>كلمة المرور</value></data>
-  <data name="Show password" xml:space="preserve"><value>إظهار كلمة المرور</value></data>
-  <data name="Show" xml:space="preserve"><value>إظهار</value></data>
-  <data name="Sign In With Email" xml:space="preserve"><value>تسجيل الدخول بالبريد الإلكتروني</value></data>
-  <data name="Signing in…" xml:space="preserve"><value>جارٍ تسجيل الدخول…</value></data>
-  <data name="Resend verification email" xml:space="preserve"><value>إعادة إرسال بريد التحقق</value></data>
-  <data name="New to Focus Flow?" xml:space="preserve"><value>جديد على Focus Flow؟</value></data>
-  <data name="Create an account" xml:space="preserve"><value>إنشاء حساب</value></data>
-  <data name="Create account" xml:space="preserve"><value>إنشاء حساب</value></data>
-  <data name="Sign up with" xml:space="preserve"><value>التسجيل باستخدام</value></data>
-  <data name="Check your email" xml:space="preserve"><value>تحقق من بريدك الإلكتروني</value></data>
-  <data name="We sent a verification link to" xml:space="preserve"><value>أرسلنا رابط تحقق إلى</value></data>
-  <data name=". Open it to activate your account." xml:space="preserve"><value>. افتحه لتفعيل حسابك.</value></data>
-  <data name="Sending…" xml:space="preserve"><value>جارٍ الإرسال…</value></data>
-  <data name="Back to sign in" xml:space="preserve"><value>العودة لتسجيل الدخول</value></data>
-  <data name="Create your account" xml:space="preserve"><value>أنشئ حسابك</value></data>
-  <data name="A calmer way to plan, focus and" xml:space="preserve"><value>طريقة أهدأ للتخطيط والتركيز و</value></data>
-  <data name="study together" xml:space="preserve"><value>الدراسة معاً</value></data>
-  <data name="Creating account…" xml:space="preserve"><value>جارٍ إنشاء الحساب…</value></data>
-  <data name="Full name" xml:space="preserve"><value>الاسم الكامل</value></data>
-  <data name="Your name" xml:space="preserve"><value>اسمك</value></data>
-  <data name="At least 8 characters" xml:space="preserve"><value>8 أحرف على الأقل</value></data>
-  <data name="8+ characters with a letter and a number." xml:space="preserve"><value>8 أحرف أو أكثر مع حرف ورقم.</value></data>
-  <data name="Confirm password" xml:space="preserve"><value>تأكيد كلمة المرور</value></data>
-  <data name="Repeat your password" xml:space="preserve"><value>أعد كتابة كلمة المرور</value></data>
-  <data name="Already using Focus Flow?" xml:space="preserve"><value>تستخدم Focus Flow بالفعل؟</value></data>
-  <data name="Forgot password" xml:space="preserve"><value>نسيت كلمة المرور</value></data>
-  <data name="Check your inbox" xml:space="preserve"><value>تحقق من بريدك الوارد</value></data>
-  <data name="If" xml:space="preserve"><value>إذا كان</value></data>
-  <data name="is registered, a reset link is on its way. The link expires after one hour." xml:space="preserve"><value>مسجلاً، فرابط إعادة التعيين في طريقه. ينتهي الرابط بعد ساعة.</value></data>
-  <data name="Reset your password" xml:space="preserve"><value>أعد تعيين كلمة المرور</value></data>
-  <data name="Enter the email address you signed up with and we'll send you a reset link." xml:space="preserve"><value>أدخل البريد الذي سجلت به وسنرسل لك رابط إعادة تعيين.</value></data>
-  <data name="Send Reset Link" xml:space="preserve"><value>إرسال رابط إعادة التعيين</value></data>
-  <data name="Remembered it?" xml:space="preserve"><value>تذكرتها؟</value></data>
-  <data name="Reset password" xml:space="preserve"><value>إعادة تعيين كلمة المرور</value></data>
-  <data name="Password updated" xml:space="preserve"><value>تم تحديث كلمة المرور</value></data>
-  <data name="You can now sign in with your new password." xml:space="preserve"><value>يمكنك الآن تسجيل الدخول بكلمة المرور الجديدة.</value></data>
-  <data name="This reset link is incomplete" xml:space="preserve"><value>رابط إعادة التعيين غير مكتمل</value></data>
-  <data name="Request a fresh link and try again." xml:space="preserve"><value>اطلب رابطاً جديداً وحاول مرة أخرى.</value></data>
-  <data name="Request a New Link" xml:space="preserve"><value>طلب رابط جديد</value></data>
-  <data name="Choose a new password" xml:space="preserve"><value>اختر كلمة مرور جديدة</value></data>
-  <data name="Make it strong and different from your old one." xml:space="preserve"><value>اجعلها قوية ومختلفة عن القديمة.</value></data>
-  <data name="New password" xml:space="preserve"><value>كلمة المرور الجديدة</value></data>
-  <data name="Confirm new password" xml:space="preserve"><value>تأكيد كلمة المرور الجديدة</value></data>
-  <data name="Repeat the new password" xml:space="preserve"><value>أعد كتابة كلمة المرور الجديدة</value></data>
-  <data name="Save New Password" xml:space="preserve"><value>حفظ كلمة المرور الجديدة</value></data>
-  <data name="Saving…" xml:space="preserve"><value>جارٍ الحفظ…</value></data>
-  <data name="Verify email" xml:space="preserve"><value>تحقق من البريد</value></data>
-  <data name="Email verified" xml:space="preserve"><value>تم التحقق من البريد</value></data>
-  <data name="Your account is ready. Sign in and start your first focus session." xml:space="preserve"><value>حسابك جاهز. سجل الدخول وابدأ أول جلسة تركيز.</value></data>
-  <data name="Continue to Sign In" xml:space="preserve"><value>المتابعة لتسجيل الدخول</value></data>
-  <data name="Confirm your email" xml:space="preserve"><value>أكد بريدك الإلكتروني</value></data>
-  <data name="Click the button below to finish verifying this address. The link can only be used once." xml:space="preserve"><value>اضغط الزر أدناه لإكمال التحقق من هذا العنوان. يمكن استخدام الرابط مرة واحدة فقط.</value></data>
-  <data name="This link is invalid or expired" xml:space="preserve"><value>هذا الرابط غير صالح أو منتهٍ</value></data>
-  <data name="Verification links can only be used once and expire after 24 hours." xml:space="preserve"><value>روابط التحقق تُستخدم مرة واحدة وتنتهي بعد 24 ساعة.</value></data>
-  <data name="Send a New Link" xml:space="preserve"><value>إرسال رابط جديد</value></data>
-  <data name="Keep your notes, slides and references in one calm place." xml:space="preserve"><value>احفظ ملاحظاتك وشرائحك ومراجعك في مكان هادئ واحد.</value></data>
-  <data name="Add item" xml:space="preserve"><value>إضافة عنصر</value></data>
-  <data name="Loading your library…" xml:space="preserve"><value>جارٍ تحميل مكتبتك…</value></data>
-  <data name="Get study report" xml:space="preserve"><value>احصل على تقرير الدراسة</value></data>
-  <data name="Opening your library…" xml:space="preserve"><value>جارٍ فتح مكتبتك…</value></data>
-  <data name="Friends &amp; messages" xml:space="preserve"><value>الأصدقاء والرسائل</value></data>
-  <data name="Add people by nickname or user id and chat privately." xml:space="preserve"><value>أضف أشخاصاً بالاسم أو المعرّف وتحدث معهم بشكل خاص.</value></data>
-  <data name="Profile" xml:space="preserve"><value>الملف الشخصي</value></data>
-  <data name="Your account, your pace." xml:space="preserve"><value>حسابك، وتيرتك.</value></data>
-  <data name="Admin console" xml:space="preserve"><value>لوحة الإدارة</value></data>
-  <data name="Log out" xml:space="preserve"><value>تسجيل الخروج</value></data>
-  <data name="Loading your profile…" xml:space="preserve"><value>جارٍ تحميل ملفك…</value></data>
-  <data name="Change picture" xml:space="preserve"><value>تغيير الصورة</value></data>
-  <data name="PNG or JPG, up to 2 MB." xml:space="preserve"><value>PNG أو JPG، حتى 2 ميغابايت.</value></data>
-  <data name="Your ID" xml:space="preserve"><value>معرّفك</value></data>
-  <data name="Share your ID or friend link. Anyone who has it can send you a friend request in one tap." xml:space="preserve"><value>شارك معرّفك أو رابط الصداقة. من يملكه يمكنه إرسال طلب صداقة بنقرة واحدة.</value></data>
-  <data name="Copy ID" xml:space="preserve"><value>نسخ المعرّف</value></data>
-  <data name="Copy friend link" xml:space="preserve"><value>نسخ رابط الصداقة</value></data>
-  <data name="Add a friend by ID" xml:space="preserve"><value>إضافة صديق بالمعرّف</value></data>
-  <data name="Account details" xml:space="preserve"><value>تفاصيل الحساب</value></data>
-  <data name="Email" xml:space="preserve"><value>البريد الإلكتروني</value></data>
-  <data name="Email changes are not available yet." xml:space="preserve"><value>تغيير البريد غير متاح بعد.</value></data>
-  <data name="Email notifications" xml:space="preserve"><value>إشعارات البريد</value></data>
-  <data name="Save changes" xml:space="preserve"><value>حفظ التغييرات</value></data>
-  <data name="Preferences" xml:space="preserve"><value>التفضيلات</value></data>
-  <data name="Appearance and language, saved on this device." xml:space="preserve"><value>المظهر واللغة، محفوظان على هذا الجهاز.</value></data>
-  <data name="Personal" xml:space="preserve"><value>شخصي</value></data>
-  <data name="Appearance" xml:space="preserve"><value>المظهر</value></data>
-  <data name="Choose the workspace light or dark look." xml:space="preserve"><value>اختر مظهر مساحة العمل الفاتح أو الداكن.</value></data>
-  <data name="Light" xml:space="preserve"><value>فاتح</value></data>
-  <data name="Dark" xml:space="preserve"><value>داكن</value></data>
-  <data name="Language" xml:space="preserve"><value>اللغة</value></data>
-  <data name="Switch the whole workspace between English and Arabic." xml:space="preserve"><value>بدّل مساحة العمل بالكامل بين الإنجليزية والعربية.</value></data>
-  <data name="English" xml:space="preserve"><value>الإنجليزية</value></data>
-  <data name="Change password" xml:space="preserve"><value>تغيير كلمة المرور</value></data>
-  <data name="Current password" xml:space="preserve"><value>كلمة المرور الحالية</value></data>
-  <data name="At least 8 characters with a letter and a number." xml:space="preserve"><value>8 أحرف على الأقل مع حرف ورقم.</value></data>
-  <data name="Update password" xml:space="preserve"><value>تحديث كلمة المرور</value></data>
-  <data name="Danger zone" xml:space="preserve"><value>منطقة الخطر</value></data>
-  <data name="Deleting your account removes your tasks, library, teams and focus history. This cannot be undone." xml:space="preserve"><value>حذف حسابك يزيل مهامك ومكتبتك وفرقك وسجل التركيز. لا يمكن التراجع عن ذلك.</value></data>
-  <data name="Delete account" xml:space="preserve"><value>حذف الحساب</value></data>
-  <data name="Session room" xml:space="preserve"><value>غرفة الجلسة</value></data>
-  <data name="Reconnecting… your timer keeps running on the server." xml:space="preserve"><value>جارٍ إعادة الاتصال… مؤقتك يستمر على الخادم.</value></data>
-  <data name="Joining the session…" xml:space="preserve"><value>جارٍ الانضمام إلى الجلسة…</value></data>
-  <data name="← Back to team" xml:space="preserve"><value>← العودة إلى الفريق</value></data>
-  <data name="Hide chat" xml:space="preserve"><value>إخفاء الدردشة</value></data>
-  <data name="Pomodoro" xml:space="preserve"><value>بومودورو</value></data>
-  <data name="Focus boxes" xml:space="preserve"><value>صناديق التركيز</value></data>
-  <data name="Shared team box" xml:space="preserve"><value>صندوق الفريق المشترك</value></data>
-  <data name="Everyone can add, tick and edit these tasks." xml:space="preserve"><value>يمكن للجميع إضافة هذه المهام وتحديدها وتعديلها.</value></data>
-  <data name="Add a shared task" xml:space="preserve"><value>إضافة مهمة مشتركة</value></data>
-  <data name="Shared task title" xml:space="preserve"><value>عنوان المهمة المشتركة</value></data>
-  <data name="Leave session" xml:space="preserve"><value>مغادرة الجلسة</value></data>
-  <data name="Close session" xml:space="preserve"><value>إنهاء الجلسة</value></data>
-  <data name="Session chat" xml:space="preserve"><value>دردشة الجلسة</value></data>
-  <data name="Live" xml:space="preserve"><value>مباشر</value></data>
-  <data name="Write a message…" xml:space="preserve"><value>اكتب رسالة…</value></data>
-  <data name="Message" xml:space="preserve"><value>رسالة</value></data>
-  <data name="Send" xml:space="preserve"><value>إرسال</value></data>
-  <data name="Team room" xml:space="preserve"><value>غرفة الفريق</value></data>
-  <data name="Opening the team room…" xml:space="preserve"><value>جارٍ فتح غرفة الفريق…</value></data>
-  <data name="← All teams" xml:space="preserve"><value>← كل الفرق</value></data>
-  <data name="Team" xml:space="preserve"><value>الفريق</value></data>
-  <data name="Enter Session" xml:space="preserve"><value>دخول الجلسة</value></data>
-  <data name="Start Session" xml:space="preserve"><value>بدء الجلسة</value></data>
-  <data name="Leave Team" xml:space="preserve"><value>مغادرة الفريق</value></data>
-  <data name="Members" xml:space="preserve"><value>الأعضاء</value></data>
-  <data name="Chat" xml:space="preserve"><value>الدردشة</value></data>
-  <data name="Shared tasks" xml:space="preserve"><value>المهام المشتركة</value></data>
-  <data name="Members &amp; leaderboard" xml:space="preserve"><value>الأعضاء ولوحة الصدارة</value></data>
-  <data name="Community" xml:space="preserve"><value>المجتمع</value></data>
-  <data name="Text channels, threads, voice rooms, screen sharing, friends and private messages for this team." xml:space="preserve"><value>قنوات نصية ومحادثات فرعية وغرف صوتية ومشاركة شاشة وأصدقاء ورسائل خاصة لهذا الفريق.</value></data>
-  <data name="Open team chat" xml:space="preserve"><value>فتح دردشة الفريق</value></data>
-  <data name="Teams" xml:space="preserve"><value>الفرق</value></data>
-  <data name="Opening your workspace…" xml:space="preserve"><value>جارٍ فتح مساحة عملك…</value></data>
-  <data name="Your study workspace" xml:space="preserve"><value>مساحة عمل دراستك</value></data>
-  <data name="Teams work like Slack workspaces: channels for chat, voice huddles, threads, direct messages and shared focus sessions." xml:space="preserve"><value>تعمل الفرق مثل مساحات Slack: قنوات للدردشة ومكالمات صوتية ومحادثات فرعية ورسائل مباشرة وجلسات تركيز مشتركة.</value></data>
-  <data name="Create a team" xml:space="preserve"><value>إنشاء فريق</value></data>
-  <data name="Join a team" xml:space="preserve"><value>الانضمام إلى فريق</value></data>
-  <data name="Team menu" xml:space="preserve"><value>قائمة الفريق</value></data>
-  <data name="Create" xml:space="preserve"><value>إنشاء</value></data>
-  <data name="Search this team" xml:space="preserve"><value>ابحث في هذا الفريق</value></data>
-  <data name="Spam protection" xml:space="preserve"><value>الحماية من الرسائل المزعجة</value></data>
-  <data name="Direct messages" xml:space="preserve"><value>الرسائل المباشرة</value></data>
-  <data name="Messages" xml:space="preserve"><value>الرسائل</value></data>
-  <data name="Show channels" xml:space="preserve"><value>إظهار القنوات</value></data>
-  <data name="Show members" xml:space="preserve"><value>إظهار الأعضاء</value></data>
-  <data name="Threads" xml:space="preserve"><value>المحادثات الفرعية</value></data>
-  <data name="AI recap" xml:space="preserve"><value>ملخص AI</value></data>
-  <data name="My report" xml:space="preserve"><value>تقريري</value></data>
-  <data name="Huddle" xml:space="preserve"><value>مكالمة صوتية</value></data>
-  <data name="Thread" xml:space="preserve"><value>محادثة</value></data>
-  <data name="Archive" xml:space="preserve"><value>أرشفة</value></data>
-  <data name="Close thread" xml:space="preserve"><value>إغلاق المحادثة</value></data>
-  <data name="High" xml:space="preserve"><value>عالية</value></data>
-  <data name="Medium" xml:space="preserve"><value>متوسطة</value></data>
-  <data name="Low" xml:space="preserve"><value>منخفضة</value></data>
-  <data name="AI recap of this channel" xml:space="preserve"><value>ملخص AI لهذه القناة</value></data>
-  <data name="AI report on your own messages" xml:space="preserve"><value>تقرير AI عن رسائلك</value></data>
-  <data name="Sign in with" xml:space="preserve"><value>تسجيل الدخول باستخدام</value></data>
-  <data name="OR" xml:space="preserve"><value>أو</value></data>
-  <data name="Study together. Stay focused." xml:space="preserve"><value>ادرسوا معاً. ابقوا مركزين.</value></data>
+  <!-- i18n batch1 - Arabic -->
+  <data name="Common.Cancel" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="Common.Done" xml:space="preserve"><value>تم</value></data>
+  <data name="Common.Delete" xml:space="preserve"><value>حذف</value></data>
+  <data name="Common.Edit" xml:space="preserve"><value>تعديل</value></data>
+  <data name="Common.Copied" xml:space="preserve"><value>تم النسخ.</value></data>
+  <data name="Common.Loading" xml:space="preserve"><value>جارٍ التحميل…</value></data>
+  <data name="Common.TryAgain" xml:space="preserve"><value>إعادة المحاولة</value></data>
+  <data name="Common.PleaseTryAgain" xml:space="preserve"><value>يرجى المحاولة مرة أخرى.</value></data>
+  <data name="Common.Sending" xml:space="preserve"><value>جارٍ الإرسال…</value></data>
+  <data name="Common.Saving" xml:space="preserve"><value>جارٍ الحفظ…</value></data>
+  <data name="Common.Adding" xml:space="preserve"><value>جارٍ الإضافة…</value></data>
+  <data name="Common.PleaseWait" xml:space="preserve"><value>يرجى الانتظار…</value></data>
+  <data name="Common.Confirm" xml:space="preserve"><value>تأكيد</value></data>
+  <data name="Common.AreYouSure" xml:space="preserve"><value>هل أنت متأكد؟</value></data>
+  <data name="Common.NothingHere" xml:space="preserve"><value>لا شيء هنا بعد</value></data>
+  <data name="Common.CouldNotLoad" xml:space="preserve"><value>تعذر تحميل هذا</value></data>
+  <data name="Common.CopyUnavailable" xml:space="preserve"><value>النسخ غير متاح هنا.</value></data>
+  <data name="Common.Priority.High" xml:space="preserve"><value>عالية</value></data>
+  <data name="Common.Priority.Medium" xml:space="preserve"><value>متوسطة</value></data>
+  <data name="Common.Priority.Low" xml:space="preserve"><value>منخفضة</value></data>
+  <data name="Nav.Home" xml:space="preserve"><value>الرئيسية</value></data>
+  <data name="Nav.Dashboard" xml:space="preserve"><value>لوحة التحكم</value></data>
+  <data name="Nav.Tasks" xml:space="preserve"><value>المهام</value></data>
+  <data name="Nav.MyTasks" xml:space="preserve"><value>مهامي</value></data>
+  <data name="Nav.Teams" xml:space="preserve"><value>الفرق</value></data>
+  <data name="Nav.Focus" xml:space="preserve"><value>التركيز</value></data>
+  <data name="Nav.FocusSessions" xml:space="preserve"><value>جلسات التركيز</value></data>
+  <data name="Nav.Friends" xml:space="preserve"><value>الأصدقاء والطلبات</value></data>
+  <data name="Nav.DMs" xml:space="preserve"><value>الرسائل</value></data>
+  <data name="Nav.Messages" xml:space="preserve"><value>الرسائل</value></data>
+  <data name="Nav.Library" xml:space="preserve"><value>المكتبة</value></data>
+  <data name="Nav.Profile" xml:space="preserve"><value>الملف الشخصي</value></data>
+  <data name="Nav.AdminConsole" xml:space="preserve"><value>لوحة الإدارة</value></data>
+  <data name="Nav.You" xml:space="preserve"><value>أنت</value></data>
+  <data name="Nav.Session" xml:space="preserve"><value>الجلسة</value></data>
+  <data name="Nav.TeamRoom" xml:space="preserve"><value>غرفة الفريق</value></data>
+  <data name="Nav.Page" xml:space="preserve"><value>صفحة</value></data>
+  <data name="Nav.Action" xml:space="preserve"><value>إجراء</value></data>
+  <data name="Nav.Team" xml:space="preserve"><value>فريق</value></data>
+  <data name="Nav.Message" xml:space="preserve"><value>رسالة</value></data>
+  <data name="Nav.StartFocusSession" xml:space="preserve"><value>ابدأ جلسة تركيز</value></data>
+  <data name="Nav.FriendsAndMessages" xml:space="preserve"><value>الأصدقاء والرسائل</value></data>
+  <data name="Nav.AddPeopleById" xml:space="preserve"><value>إضافة أشخاص بالمعرّف</value></data>
+  <data name="Nav.NewTask" xml:space="preserve"><value>مهمة جديدة</value></data>
+  <data name="Nav.Main" xml:space="preserve"><value>الرئيسي</value></data>
+  <data name="Nav.MainNavigation" xml:space="preserve"><value>التنقل الرئيسي</value></data>
+  <data name="Nav.WorkspaceSidebar" xml:space="preserve"><value>شريط مساحة العمل الجانبي</value></data>
+  <data name="Nav.OpenMenu" xml:space="preserve"><value>فتح القائمة</value></data>
+  <data name="Nav.OpenProfile" xml:space="preserve"><value>فتح الملف الشخصي</value></data>
+  <data name="Nav.OpenAdmin" xml:space="preserve"><value>فتح لوحة الإدارة</value></data>
+  <data name="Nav.Manage" xml:space="preserve"><value>الإدارة</value></data>
+  <data name="Nav.DirectMessages" xml:space="preserve"><value>الرسائل المباشرة</value></data>
+  <data name="Nav.CreateTeam" xml:space="preserve"><value>إنشاء فريق</value></data>
+  <data name="Nav.JoinTeam" xml:space="preserve"><value>الانضمام إلى فريق</value></data>
+  <data name="Shell.Search" xml:space="preserve"><value>ابحث في Focus Flow</value></data>
+  <data name="Shell.SearchShort" xml:space="preserve"><value>بحث</value></data>
+  <data name="Shell.QuickSwitcher" xml:space="preserve"><value>التبديل السريع</value></data>
+  <data name="Shell.JumpTo" xml:space="preserve"><value>انتقل إلى فريق أو شخص أو صفحة…</value></data>
+  <data name="Shell.NoMatches" xml:space="preserve"><value>لا نتائج. جرّب اسم فريق أو صديقاً.</value></data>
+  <data name="Shell.Activity" xml:space="preserve"><value>النشاط</value></data>
+  <data name="Shell.Notifications" xml:space="preserve"><value>الإشعارات</value></data>
+  <data name="Shell.MarkAllRead" xml:space="preserve"><value>تحديد الكل كمقروء</value></data>
+  <data name="Shell.NoNotifications" xml:space="preserve"><value>ليس لديك إشعارات بعد.</value></data>
+  <data name="Shell.CloseActivity" xml:space="preserve"><value>إغلاق النشاط</value></data>
+  <data name="Shell.ProfilePreferences" xml:space="preserve"><value>الملف الشخصي والتفضيلات</value></data>
+  <data name="Shell.SwitchToLight" xml:space="preserve"><value>التبديل إلى الوضع الفاتح</value></data>
+  <data name="Shell.SwitchToDark" xml:space="preserve"><value>التبديل إلى الوضع الداكن</value></data>
+  <data name="Shell.SwitchToEnglish" xml:space="preserve"><value>التبديل إلى الإنجليزية</value></data>
+  <data name="Shell.SwitchLanguage" xml:space="preserve"><value>تبديل اللغة</value></data>
+  <data name="Shell.ToggleTheme" xml:space="preserve"><value>تبديل الوضع الفاتح / الداكن</value></data>
+  <data name="Shell.ToggleThemeShort" xml:space="preserve"><value>تبديل المظهر</value></data>
+  <data name="Shell.CopyMyId" xml:space="preserve"><value>نسخ معرّف حسابي</value></data>
+  <data name="Shell.CopyMyIdHint" xml:space="preserve"><value>انسخ معرّف حسابي. شاركه ليتمكن الآخرون من إضافتك.</value></data>
+  <data name="Shell.CopyFriendLink" xml:space="preserve"><value>نسخ رابط الصداقة الخاص بي</value></data>
+  <data name="Shell.IdCopied" xml:space="preserve"><value>تم نسخ معرّفك.</value></data>
+  <data name="Shell.FriendLinkCopied" xml:space="preserve"><value>تم نسخ رابط الصداقة.</value></data>
+  <data name="Shell.LogOut" xml:space="preserve"><value>تسجيل الخروج</value></data>
+  <data name="Shell.Create" xml:space="preserve"><value>إنشاء</value></data>
+  <data name="Shell.Active" xml:space="preserve"><value>نشط</value></data>
+  <data name="Shell.You" xml:space="preserve"><value>أنت</value></data>
+  <data name="Shell.SessionRunning" xml:space="preserve"><value>جلسة جارية</value></data>
+  <data name="Shell.SessionStarted" xml:space="preserve"><value>بدأ {0} جلسة</value></data>
+  <data name="Shell.SessionStartedIn" xml:space="preserve"><value>بدأ {0} جلسة في {1}.</value></data>
+  <data name="Shell.Someone" xml:space="preserve"><value>أحدهم</value></data>
+  <data name="Shell.Ateammate" xml:space="preserve"><value>زميل</value></data>
+  <data name="Shell.EnterSession" xml:space="preserve"><value>الدخول إلى الجلسة</value></data>
+  <data name="Shell.Dismiss" xml:space="preserve"><value>إغلاق</value></data>
+  <data name="Shell.DismissBanner" xml:space="preserve"><value>إغلاق شريط الجلسة</value></data>
+  <data name="Shell.NoTeams" xml:space="preserve"><value>لا فرق بعد. الدراسة أفضل معاً.</value></data>
+  <data name="Shell.AllFriends" xml:space="preserve"><value>كل الأصدقاء ({0})</value></data>
+  <data name="Shell.AddFriendToChat" xml:space="preserve"><value>أضف صديقاً بالمعرّف لتبدأ الدردشة.</value></data>
+  <data name="Shell.AddFriendById" xml:space="preserve"><value>إضافة صديق بالمعرّف</value></data>
+  <data name="Shell.JoinRequestToast" xml:space="preserve"><value>{0} طلب الانضمام إلى فريقك.</value></data>
+  <data name="People.AddTitle" xml:space="preserve"><value>إضافة أشخاص</value></data>
+  <data name="People.SendRequest" xml:space="preserve"><value>إرسال الطلب</value></data>
+  <data name="People.IdentifierPlaceholder" xml:space="preserve"><value>ألصق معرّف مستخدم أو رابط صداقة أو @لقب</value></data>
+  <data name="People.IdentifierLabel" xml:space="preserve"><value>معرّف المستخدم أو اللقب</value></data>
+  <data name="People.EnterIdentifier" xml:space="preserve"><value>أدخل معرّف مستخدم أو لقباً.</value></data>
+  <data name="People.OwnId" xml:space="preserve"><value>هذا معرّفك أنت.</value></data>
+  <data name="People.RequestSentTo" xml:space="preserve"><value>تم إرسال الطلب إلى {0}.</value></data>
+  <data name="People.RequestSentToThatUser" xml:space="preserve"><value>تم إرسال الطلب إلى ذلك المستخدم.</value></data>
+  <data name="People.FriendRequestSentTo" xml:space="preserve"><value>تم إرسال طلب الصداقة إلى {0}.</value></data>
+  <data name="People.FriendRequestSentDot" xml:space="preserve"><value>تم إرسال طلب الصداقة.</value></data>
+  <data name="People.YourId" xml:space="preserve"><value>معرّفك</value></data>
+  <data name="People.CopyId" xml:space="preserve"><value>نسخ المعرّف</value></data>
+  <data name="People.IdCopied" xml:space="preserve"><value>تم نسخ المعرّف.</value></data>
+  <data name="People.CopyFriendLink" xml:space="preserve"><value>نسخ رابط الصداقة</value></data>
+  <data name="People.FriendLinkCopiedLong" xml:space="preserve"><value>تم نسخ رابط الصداقة. أي شخص يفتحه يمكنه إضافتك بضغطة واحدة.</value></data>
+  <data name="People.ShareHint" xml:space="preserve"><value>شارك معرّفك أو رابطك. عندما يفتح أحدهم الرابط يمكنه إرسال طلب صداقة بضغطة واحدة.</value></data>
+  <data name="People.SendFriendRequestTitle" xml:space="preserve"><value>أرسل طلب صداقة</value></data>
+  <data name="People.PasteOtherHint" xml:space="preserve"><value>ألصق معرّف الطرف الآخر (أو @لقبه). سيصله إشعار ويمكنه القبول فوراً.</value></data>
+  <data name="People.Nickname" xml:space="preserve"><value>اللقب: @{0}</value></data>
+  <data name="People.OwnFriendLink" xml:space="preserve"><value>رابط الصداقة هذا خاص بك.</value></data>
+  <data name="People.AddThisPerson" xml:space="preserve"><value>إضافة هذا الشخص؟</value></data>
+  <data name="People.SharedLinkHint" xml:space="preserve"><value>شارك أحدهم رابط صداقته في Focus Flow معك.</value></data>
+  <data name="People.FriendRequest" xml:space="preserve"><value>طلب صداقة</value></data>
+  <data name="People.NotNow" xml:space="preserve"><value>ليس الآن</value></data>
+  <data name="Tasks.PageTitle" xml:space="preserve"><value>المهام</value></data>
+  <data name="Tasks.Subtitle" xml:space="preserve"><value>خطط ليومك، ثم امنحه تركيزك الكامل.</value></data>
+  <data name="Tasks.SummarizeSuggest" xml:space="preserve"><value>تلخيص واقتراح</value></data>
+  <data name="Tasks.StartFocus" xml:space="preserve"><value>ابدأ التركيز</value></data>
+  <data name="Tasks.NewTask" xml:space="preserve"><value>مهمة جديدة</value></data>
+  <data name="Tasks.AddTask" xml:space="preserve"><value>إضافة مهمة</value></data>
+  <data name="Tasks.TitleLabel" xml:space="preserve"><value>العنوان</value></data>
+  <data name="Tasks.WhatNeedsFocus" xml:space="preserve"><value>ما الذي يحتاج تركيزك؟</value></data>
+  <data name="Tasks.Priority" xml:space="preserve"><value>الأولوية</value></data>
+  <data name="Tasks.DueDate" xml:space="preserve"><value>تاريخ الاستحقاق</value></data>
+  <data name="Tasks.Matrix" xml:space="preserve"><value>مصفوفة أيزنهاور</value></data>
+  <data name="Tasks.List" xml:space="preserve"><value>قائمة</value></data>
+  <data name="Tasks.Today" xml:space="preserve"><value>اليوم</value></data>
+  <data name="Tasks.Upcoming" xml:space="preserve"><value>القادمة</value></data>
+  <data name="Tasks.Done" xml:space="preserve"><value>منجزة</value></data>
+  <data name="Tasks.All" xml:space="preserve"><value>الكل</value></data>
+  <data name="Tasks.DoFirst" xml:space="preserve"><value>افعلها أولاً</value></data>
+  <data name="Tasks.Schedule" xml:space="preserve"><value>جدولها</value></data>
+  <data name="Tasks.Delegate" xml:space="preserve"><value>فوّضها</value></data>
+  <data name="Tasks.Eliminate" xml:space="preserve"><value>احذفها</value></data>
+  <data name="Tasks.EnterTitle" xml:space="preserve"><value>أدخل عنوان المهمة.</value></data>
+  <data name="Tasks.ChooseDueDate" xml:space="preserve"><value>اختر تاريخ استحقاق.</value></data>
+  <data name="Tasks.GiveTitle" xml:space="preserve"><value>أعطِ المهمة عنواناً.</value></data>
+  <data name="Tasks.TaskAdded" xml:space="preserve"><value>تمت إضافة المهمة.</value></data>
+  <data name="Tasks.DeleteTitle" xml:space="preserve"><value>حذف المهمة؟</value></data>
+  <data name="Tasks.DeleteConfirm" xml:space="preserve"><value>سيتم حذف “{0}”. لا يمكن التراجع عن هذا الإجراء.</value></data>
+  <data name="Tasks.DeleteAction" xml:space="preserve"><value>حذف المهمة</value></data>
+  <data name="Tasks.BreakDown" xml:space="preserve"><value>تقسيم</value></data>
+  <data name="Tasks.BreakDownTitle" xml:space="preserve"><value>تقسيم المهمة</value></data>
+  <data name="Tasks.BreakingDown" xml:space="preserve"><value>جارٍ التقسيم…</value></data>
+  <data name="Tasks.AddSelected" xml:space="preserve"><value>إضافة المحدد</value></data>
+  <data name="Tasks.NothingToAdd" xml:space="preserve"><value>لا شيء لإضافته. أغلق هذه النافذة أو حاول مرة أخرى.</value></data>
+  <data name="Tasks.SelectOneSubtask" xml:space="preserve"><value>اختر مهمة فرعية واحدة على الأقل.</value></data>
+  <data name="Tasks.AddManually" xml:space="preserve"><value>إضافة مهام يدوياً</value></data>
+  <data name="Tasks.Summarizing" xml:space="preserve"><value>جارٍ التلخيص…</value></data>
+  <data name="Tasks.Thinking" xml:space="preserve"><value>جارٍ التفكير…</value></data>
+  <data name="Tasks.MinutesRange" xml:space="preserve"><value>يجب أن تكون الدقائق بين 1 و180.</value></data>
+  <data name="Tasks.Starting" xml:space="preserve"><value>جارٍ البدء…</value></data>
+  <data name="Tasks.AddBeforeSession" xml:space="preserve"><value>أضف مهمة مفتوحة قبل بدء جلسة تركيز.</value></data>
+  <data name="Tasks.StartSessionTitle" xml:space="preserve"><value>ابدأ جلسة تركيز</value></data>
+  <data name="Tasks.ModePomodoro" xml:space="preserve"><value>مؤقت بومودورو</value></data>
+  <data name="Tasks.ModePomodoroDesc" xml:space="preserve"><value>دورات تركيز وراحة للحفاظ على طاقتك.</value></data>
+  <data name="Tasks.ModeNormal" xml:space="preserve"><value>ساعة عادية</value></data>
+  <data name="Tasks.ModeNormalDesc" xml:space="preserve"><value>مؤقت تصاعدي بسيط بلا فترات راحة.</value></data>
+  <data name="Tasks.FocusBoxHint" xml:space="preserve"><value>{0} ستكون جاهزة في صندوق التركيز. المهام المستحقة اليوم أو قبله تُضاف تلقائياً.</value></data>
+  <data name="Dash.PageTitle" xml:space="preserve"><value>لوحة التحكم</value></data>
+  <data name="Dash.HelloThere" xml:space="preserve"><value>مرحباً</value></data>
+  <data name="Dash.LoadingDay" xml:space="preserve"><value>جارٍ تحميل يومك…</value></data>
+  <data name="Dash.StartFocus" xml:space="preserve"><value>ابدأ التركيز</value></data>
+  <data name="Dash.NewTask" xml:space="preserve"><value>مهمة جديدة</value></data>
+  <data name="Dash.AddFriendById" xml:space="preserve"><value>إضافة صديق بالمعرّف</value></data>
+  <data name="Dash.NumbersAria" xml:space="preserve"><value>أرقامك</value></data>
+  <data name="Dash.UpNext" xml:space="preserve"><value>التالي</value></data>
+  <data name="Dash.UpNextSub" xml:space="preserve"><value>المتأخرة أولاً، ثم حسب تاريخ الاستحقاق والأولوية</value></data>
+  <data name="Dash.AllTasks" xml:space="preserve"><value>كل المهام</value></data>
+  <data name="Dash.QuickAddPlaceholder" xml:space="preserve"><value>أضف مهمة لليوم واضغط Enter</value></data>
+  <data name="Dash.Add" xml:space="preserve"><value>إضافة</value></data>
+  <data name="Dash.Coach" xml:space="preserve"><value>مدربك</value></data>
+  <data name="Dash.CoachSub" xml:space="preserve"><value>حالتك، وما تفعله بعد ذلك، وتقرير قصير عنك.</value></data>
+  <data name="Dash.GetReport" xml:space="preserve"><value>احصل على تقريري</value></data>
+  <data name="Dash.ExplainNumbers" xml:space="preserve"><value>فسّر أرقامي</value></data>
+  <data name="Dash.MinutesAvailable" xml:space="preserve"><value>الدقائق المتاحة</value></data>
+  <data name="Dash.PlanDay" xml:space="preserve"><value>خطط يومي</value></data>
+  <data name="Dash.MoreInsights" xml:space="preserve"><value>ملاحظات إضافية</value></data>
+  <data name="Dash.MoreHint" xml:space="preserve"><value>هذا الأسبوع، النشاط، الفرق، الأشخاص، مزيج المهام</value></data>
+  <data name="Dash.ThisWeek" xml:space="preserve"><value>هذا الأسبوع</value></data>
+  <data name="Dash.TasksFinishedPerDay" xml:space="preserve"><value>المهام المنجزة يومياً</value></data>
+  <data name="Dash.EditGoals" xml:space="preserve"><value>تعديل الأهداف</value></data>
+  <data name="Dash.WeekEmpty" xml:space="preserve"><value>لا مهام منجزة هذا الأسبوع بعد. البداية الصغيرة تُحتسب.</value></data>
+  <data name="Dash.Last12Weeks" xml:space="preserve"><value>آخر 12 أسبوعاً</value></data>
+  <data name="Dash.HeatmapSub" xml:space="preserve"><value>كل مربع يوم. الأغمق يعني مهام أكثر إنجازاً.</value></data>
+  <data name="Dash.Less" xml:space="preserve"><value>أقل</value></data>
+  <data name="Dash.More" xml:space="preserve"><value>أكثر</value></data>
+  <data name="Dash.MyTeams" xml:space="preserve"><value>فرقي</value></data>
+  <data name="Dash.MyTeamsSub" xml:space="preserve"><value>ترتيبك والجلسات المباشرة</value></data>
+  <data name="Dash.Open" xml:space="preserve"><value>فتح</value></data>
+  <data name="Dash.People" xml:space="preserve"><value>الأشخاص</value></data>
+  <data name="Dash.PeopleSub" xml:space="preserve"><value>الأصدقاء والطلبات</value></data>
+  <data name="Dash.Friends" xml:space="preserve"><value>الأصدقاء</value></data>
+  <data name="Dash.OpenByPriority" xml:space="preserve"><value>المهام المفتوحة حسب الأولوية</value></data>
+  <data name="Dash.Library" xml:space="preserve"><value>المكتبة</value></data>
+  <data name="Dash.EverythingDone" xml:space="preserve"><value>كل شيء منجز</value></data>
+  <data name="Dash.EverythingDoneSub" xml:space="preserve"><value>أضف شيئاً صغيراً لتحافظ على تتابعك.</value></data>
+  <data name="Dash.EmptyHint" xml:space="preserve"><value>اكتب مهمة أعلاه، أو افتح لوحة المهام لتخطط أسبوعك.</value></data>
+  <data name="Dash.NoGoal" xml:space="preserve"><value>لم يُحدد هدف</value></data>
+  <data name="Dash.SummaryOverdue" xml:space="preserve"><value>المهام المتأخرة: {0}، والمستحقة اليوم: {1}. ابدأ بالأقدم.</value></data>
+  <data name="Dash.SummaryLeft" xml:space="preserve"><value>المتبقي اليوم: {0} · المنجز: {1}.</value></data>
+  <data name="Dash.SummaryLeftOnly" xml:space="preserve"><value>المتبقي اليوم: {0}.</value></data>
+  <data name="Dash.SummaryPlanned" xml:space="preserve"><value>لا شيء مستحق اليوم. المهام القادمة: {0}.</value></data>
+  <data name="Dash.DueTodayCount" xml:space="preserve"><value>المستحق اليوم: {0}</value></data>
+  <data name="Dash.NothingDueToday" xml:space="preserve"><value>لا شيء مستحق اليوم</value></data>
+  <data name="Dash.PersonalBest" xml:space="preserve"><value>أفضل رقم لك</value></data>
+  <data name="Dash.FinishTaskToday" xml:space="preserve"><value>أنجز مهمة اليوم</value></data>
+  <data name="Dash.DailyGoal" xml:space="preserve"><value>الهدف اليومي · {0}%</value></data>
+  <data name="Dash.Step.FinishToGoal" xml:space="preserve"><value>أنجز {0} للوصول إلى هدف اليوم</value></data>
+  <data name="Dash.Step.DailyGoalDetail" xml:space="preserve"><value>الهدف اليومي {0} من {1}</value></data>
+  <data name="Dash.Step.ClearOldest" xml:space="preserve"><value>أنجز أقدم مهمة متأخرة</value></data>
+  <data name="Dash.Step.FinishDueToday" xml:space="preserve"><value>أنجز ما يستحق اليوم</value></data>
+  <data name="Dash.Step.PickOne" xml:space="preserve"><value>اختر مهمة واحدة وابدأ فترة تركيز</value></data>
+  <data name="Dash.Step.AllCaughtUp" xml:space="preserve"><value>أنجزت كل شيء</value></data>
+  <data name="Dash.Step.AllCaughtUpDetail" xml:space="preserve"><value>أضف مهمة صغيرة أو استمتع براحة مستحقة.</value></data>
+  <data name="Dash.DoThisNext" xml:space="preserve"><value>افعل هذا تالياً</value></data>
+  <data name="Dash.PlanATask" xml:space="preserve"><value>خطط مهمة</value></data>
+  <data name="Dash.Building" xml:space="preserve"><value>جارٍ الإنشاء…</value></data>
+  <data name="Dash.GoingWell" xml:space="preserve"><value>يسير بشكل جيد</value></data>
+  <data name="Dash.WhatNext" xml:space="preserve"><value>ما الخطوة التالية</value></data>
+  <data name="Dash.OpenFocus" xml:space="preserve"><value>فتح التركيز</value></data>
+  <data name="Dash.NoTeamsSub" xml:space="preserve"><value>غرف الدراسة والدردشة ولوحة الصدارة في انتظارك.</value></data>
+  <data name="Dash.CreateOrJoinTeam" xml:space="preserve"><value>أنشئ فريقاً أو انضم إلى فريق</value></data>
+  <data name="Dash.JoinLive" xml:space="preserve"><value>انضم إلى الجلسة</value></data>
+  <data name="Dash.Rank" xml:space="preserve"><value>المركز #{0} من {1} · {2} منجزة</value></data>
+  <data name="Dash.NoFriendsYet" xml:space="preserve"><value>لا أصدقاء بعد</value></data>
+  <data name="Dash.FriendsOnline" xml:space="preserve"><value>{0} · {1} متصل</value></data>
+  <data name="Dash.ReviewArrow" xml:space="preserve"><value>· مراجعة ←</value></data>
+  <data name="Dash.AndMore" xml:space="preserve"><value> والمزيد</value></data>
+  <data name="Dash.CouldNotLoad" xml:space="preserve"><value>تعذر تحميل لوحة التحكم.</value></data>
+  <data name="Dash.GoalRange" xml:space="preserve"><value>أدخل رقماً بين 1 و1000.</value></data>
+  <data name="Dash.Insights.Finished" xml:space="preserve"><value>المنجز (12 أسبوعاً)</value></data>
+  <data name="Dash.Insights.ActiveDays" xml:space="preserve"><value>الأيام النشطة</value></data>
+  <data name="Dash.Insights.AvgPerDay" xml:space="preserve"><value>المتوسط لكل يوم نشاط</value></data>
+  <data name="Dash.Insights.BestWeekday" xml:space="preserve"><value>أفضل يوم في الأسبوع</value></data>
+  <data name="Dash.Insights.LongestStreak" xml:space="preserve"><value>أطول تتابع</value></data>
+  <data name="Dash.Weekday.Sun" xml:space="preserve"><value>الأحد</value></data>
+  <data name="Dash.Weekday.Mon" xml:space="preserve"><value>الاثنين</value></data>
+  <data name="Dash.Weekday.Tue" xml:space="preserve"><value>الثلاثاء</value></data>
+  <data name="Dash.Weekday.Wed" xml:space="preserve"><value>الأربعاء</value></data>
+  <data name="Dash.Weekday.Thu" xml:space="preserve"><value>الخميس</value></data>
+  <data name="Dash.Weekday.Fri" xml:space="preserve"><value>الجمعة</value></data>
+  <data name="Dash.Weekday.Sat" xml:space="preserve"><value>السبت</value></data>
+  <data name="Dash.Members" xml:space="preserve"><value>{0} أعضاء</value></data>
+  <data name="Dash.MemberOne" xml:space="preserve"><value>عضو واحد</value></data>
+  <data name="Dash.TasksCount" xml:space="preserve"><value>{0} مهام</value></data>
+  <data name="Dash.TaskOne" xml:space="preserve"><value>مهمة واحدة</value></data>
+  <data name="Dash.OverdueDays" xml:space="preserve"><value>متأخرة {0} يوم</value></data>
+  <data name="Dash.FriendsCount" xml:space="preserve"><value>{0} أصدقاء</value></data>
+  <data name="Dash.FriendOne" xml:space="preserve"><value>صديق واحد</value></data>
+  <data name="Dash.FriendRequestsCount" xml:space="preserve"><value>{0} طلبات صداقة</value></data>
+  <data name="Dash.FriendRequestOne" xml:space="preserve"><value>طلب صداقة واحد</value></data>
+  <data name="Auth.SignIn" xml:space="preserve"><value>تسجيل الدخول</value></data>
+  <data name="Auth.CreateAccount" xml:space="preserve"><value>إنشاء حساب</value></data>
+  <data name="Auth.NewHere" xml:space="preserve"><value>جديد في Focus Flow؟</value></data>
+  <data name="Auth.AlreadyHere" xml:space="preserve"><value>تستخدم Focus Flow بالفعل؟</value></data>
+  <data name="Auth.Tagline" xml:space="preserve"><value>ادرسوا معاً. ابقوا مركّزين.</value></data>
+  <data name="Auth.Or" xml:space="preserve"><value>أو</value></data>
+  <data name="Auth.SignInWith" xml:space="preserve"><value>تسجيل الدخول عبر</value></data>
+  <data name="Auth.SignUpWith" xml:space="preserve"><value>إنشاء حساب عبر</value></data>
+  <data name="Auth.Email" xml:space="preserve"><value>البريد الإلكتروني</value></data>
+  <data name="Auth.Password" xml:space="preserve"><value>كلمة المرور</value></data>
+  <data name="Auth.PasswordPlaceholder" xml:space="preserve"><value>كلمة المرور</value></data>
+  <data name="Auth.Show" xml:space="preserve"><value>إظهار</value></data>
+  <data name="Auth.ShowPassword" xml:space="preserve"><value>إظهار كلمة المرور</value></data>
+  <data name="Auth.Login.Title" xml:space="preserve"><value>سجّل الدخول إلى Focus Flow</value></data>
+  <data name="Auth.Login.Subtitle" xml:space="preserve"><value>سجّل الدخول للمتابعة</value></data>
+  <data name="Auth.Login.ForgotLink" xml:space="preserve"><value>نسيت كلمة المرور؟</value></data>
+  <data name="Auth.Login.Submit" xml:space="preserve"><value>تسجيل الدخول بالبريد</value></data>
+  <data name="Auth.Login.SigningIn" xml:space="preserve"><value>جارٍ تسجيل الدخول…</value></data>
+  <data name="Auth.Login.ResendVerification" xml:space="preserve"><value>إعادة إرسال رسالة التحقق</value></data>
+  <data name="Auth.Register.PageTitle" xml:space="preserve"><value>إنشاء حساب</value></data>
+  <data name="Auth.Register.Title" xml:space="preserve"><value>أنشئ حسابك</value></data>
+  <data name="Auth.Register.FullName" xml:space="preserve"><value>الاسم الكامل</value></data>
+  <data name="Auth.Register.NamePlaceholder" xml:space="preserve"><value>اسمك</value></data>
+  <data name="Auth.Register.ConfirmPassword" xml:space="preserve"><value>تأكيد كلمة المرور</value></data>
+  <data name="Auth.Register.RepeatPassword" xml:space="preserve"><value>أعد إدخال كلمة المرور</value></data>
+  <data name="Auth.Register.AtLeast8" xml:space="preserve"><value>8 أحرف على الأقل</value></data>
+  <data name="Auth.Register.Submit" xml:space="preserve"><value>إنشاء حساب</value></data>
+  <data name="Auth.Register.Creating" xml:space="preserve"><value>جارٍ إنشاء الحساب…</value></data>
+  <data name="Auth.Register.CheckEmail" xml:space="preserve"><value>تحقق من بريدك</value></data>
+  <data name="Auth.Register.SentPrefix" xml:space="preserve"><value>أرسلنا رابط تحقق إلى</value></data>
+  <data name="Auth.Register.SentSuffix" xml:space="preserve"><value>. افتحه لتفعيل حسابك.</value></data>
+  <data name="Auth.Register.BackToSignIn" xml:space="preserve"><value>العودة لتسجيل الدخول</value></data>
+  <data name="Auth.Forgot.PageTitle" xml:space="preserve"><value>نسيت كلمة المرور</value></data>
+  <data name="Auth.Forgot.Heading" xml:space="preserve"><value>إعادة تعيين كلمة المرور</value></data>
+  <data name="Auth.Forgot.Subtitle" xml:space="preserve"><value>أدخل البريد الذي سجلت به وسنرسل لك رابط إعادة التعيين.</value></data>
+  <data name="Auth.Forgot.Submit" xml:space="preserve"><value>إرسال رابط إعادة التعيين</value></data>
+  <data name="Auth.Forgot.CheckInbox" xml:space="preserve"><value>تحقق من صندوق الوارد</value></data>
+  <data name="Auth.Forgot.SentIf" xml:space="preserve"><value>إذا كان</value></data>
+  <data name="Auth.Forgot.SentSuffix" xml:space="preserve"><value>مسجلاً، فسيصل رابط إعادة تعيين. تنتهي صلاحية الرابط بعد ساعة.</value></data>
+  <data name="Auth.Forgot.Remembered" xml:space="preserve"><value>تذكرتها؟</value></data>
+  <data name="Auth.Reset.PageTitle" xml:space="preserve"><value>إعادة تعيين كلمة المرور</value></data>
+  <data name="Auth.Reset.Heading" xml:space="preserve"><value>اختر كلمة مرور جديدة</value></data>
+  <data name="Auth.Reset.Subtitle" xml:space="preserve"><value>اجعلها قوية ومختلفة عن القديمة.</value></data>
+  <data name="Auth.Reset.NewPassword" xml:space="preserve"><value>كلمة المرور الجديدة</value></data>
+  <data name="Auth.Reset.ConfirmPassword" xml:space="preserve"><value>تأكيد كلمة المرور الجديدة</value></data>
+  <data name="Auth.Reset.RepeatNew" xml:space="preserve"><value>أعد إدخال كلمة المرور الجديدة</value></data>
+  <data name="Auth.Reset.Hint" xml:space="preserve"><value>8 أحرف أو أكثر مع حرف ورقم.</value></data>
+  <data name="Auth.Reset.Submit" xml:space="preserve"><value>حفظ كلمة المرور الجديدة</value></data>
+  <data name="Auth.Reset.Updated" xml:space="preserve"><value>تم تحديث كلمة المرور</value></data>
+  <data name="Auth.Reset.UpdatedBody" xml:space="preserve"><value>يمكنك الآن تسجيل الدخول بكلمة المرور الجديدة.</value></data>
+  <data name="Auth.Reset.Incomplete" xml:space="preserve"><value>رابط إعادة التعيين غير مكتمل</value></data>
+  <data name="Auth.Reset.IncompleteBody" xml:space="preserve"><value>اطلب رابطاً جديداً وحاول مرة أخرى.</value></data>
+  <data name="Auth.Reset.RequestNew" xml:space="preserve"><value>طلب رابط جديد</value></data>
+  <data name="Auth.Verify.PageTitle" xml:space="preserve"><value>توثيق البريد الإلكتروني</value></data>
+  <data name="Auth.Verify.Verified" xml:space="preserve"><value>تم توثيق البريد</value></data>
+  <data name="Auth.Verify.VerifiedBody" xml:space="preserve"><value>حسابك جاهز. سجّل الدخول وابدأ أول جلسة تركيز.</value></data>
+  <data name="Auth.Verify.Continue" xml:space="preserve"><value>المتابعة لتسجيل الدخول</value></data>
+  <data name="Auth.Verify.Confirm" xml:space="preserve"><value>أكّد بريدك الإلكتروني</value></data>
+  <data name="Auth.Verify.ConfirmBody" xml:space="preserve"><value>اضغط الزر أدناه لإكمال توثيق هذا العنوان. يمكن استخدام الرابط مرة واحدة فقط.</value></data>
+  <data name="Auth.Verify.Submit" xml:space="preserve"><value>توثيق البريد</value></data>
+  <data name="Auth.Verify.Invalid" xml:space="preserve"><value>هذا الرابط غير صالح أو منتهي الصلاحية</value></data>
+  <data name="Auth.Verify.InvalidBody" xml:space="preserve"><value>يمكن استخدام روابط التحقق مرة واحدة فقط وتنتهي صلاحيتها بعد 24 ساعة.</value></data>
+  <data name="Auth.Verify.SendNew" xml:space="preserve"><value>إرسال رابط جديد</value></data>
+  <data name="Auth.Callback.SigningIn" xml:space="preserve"><value>جارٍ تسجيل الدخول</value></data>
+  <data name="Bemo.Hi" xml:space="preserve"><value>مرحباً! أنا بيمو 👋</value></data>
+  <data name="Bemo.WelcomeBack" xml:space="preserve"><value>مرحباً بعودتك! سجّل الدخول</value></data>
+  <data name="Bemo.CreateAccount" xml:space="preserve"><value>لننشئ حسابك ✨</value></data>
+  <data name="Bemo.TypeEmail" xml:space="preserve"><value>اكتب بريدك الإلكتروني 📧</value></data>
+  <data name="Bemo.GoOn" xml:space="preserve"><value>تابع ✍️</value></data>
+  <data name="Bemo.Watching" xml:space="preserve"><value>أنا أراقب 👀</value></data>
+  <data name="Bemo.KeepGoing" xml:space="preserve"><value>جيد، تابع..</value></data>
+  <data name="Bemo.NiceEmail" xml:space="preserve"><value>بريد جيد 👌</value></data>
+  <data name="Bemo.EmailIncomplete" xml:space="preserve"><value>يبدو البريد غير مكتمل 🤔</value></data>
+  <data name="Bemo.YourName" xml:space="preserve"><value>ما اسمك؟ 😊</value></data>
+  <data name="Bemo.LovelyName" xml:space="preserve"><value>اسم جميل! 😍</value></data>
+  <data name="Bemo.WontLook" xml:space="preserve"><value>لن أنظر، أعدك 🙈</value></data>
+  <data name="Bemo.SecretSafe" xml:space="preserve"><value>سرّك في أمان 🤐</value></data>
+  <data name="Bemo.Weak" xml:space="preserve"><value>ضعيفة قليلاً 😬</value></data>
+  <data name="Bemo.AddSymbols" xml:space="preserve"><value>حسناً، أضف رموزاً وأرقاماً</value></data>
+  <data name="Bemo.Strong" xml:space="preserve"><value>قوية جداً 💪</value></data>
+  <data name="Bemo.QuickPeek" xml:space="preserve"><value>نظرة سريعة فقط 👀</value></data>
+  <data name="Bemo.TypeAgain" xml:space="preserve"><value>اكتبها مرة أخرى للتأكيد 🔁</value></data>
+  <data name="Bemo.NoMatch" xml:space="preserve"><value>غير متطابقتين 😅</value></data>
+  <data name="Bemo.PerfectMatch" xml:space="preserve"><value>تطابق تام 🎉</value></data>
+  <data name="Bemo.LetsGo" xml:space="preserve"><value>هيا بنا! 🚀</value></data>
+  <data name="Bemo.SomethingOff" xml:space="preserve"><value>هناك خطأ.. تحقق منه 😟</value></data>
+  <data name="Bemo.YoureBack" xml:space="preserve"><value>أوه؟ لقد عدت! 😄</value></data>
+  <data name="Bemo.Tickles" xml:space="preserve"><value>ههه، هذا يدغدغ! 😆</value></data>
+  <data name="Bemo.StopIt" xml:space="preserve"><value>توقف! 🤭</value></data>
+  <data name="Bemo.IAmBemo" xml:space="preserve"><value>أنا بيمو 💜</value></data>
+
+  <!-- i18n batch1b - Arabic -->
+  <data name="Common.Dialog" xml:space="preserve"><value>نافذة</value></data>
+  <data name="Common.CloseDialog" xml:space="preserve"><value>إغلاق النافذة</value></data>
+  <data name="Common.JustNow" xml:space="preserve"><value>الآن</value></data>
+  <data name="Common.MinutesAgo" xml:space="preserve"><value>قبل {0} دقيقة</value></data>
+  <data name="Common.HoursAgo" xml:space="preserve"><value>قبل {0} ساعة</value></data>
+  <data name="Common.DaysAgo" xml:space="preserve"><value>قبل {0} يوم</value></data>
+  <data name="Common.Medal.Gold" xml:space="preserve"><value>ذهبي</value></data>
+  <data name="Common.Medal.Silver" xml:space="preserve"><value>فضي</value></data>
+  <data name="Common.Medal.Bronze" xml:space="preserve"><value>برونزي</value></data>
+  <data name="Tasks.FieldTask" xml:space="preserve"><value>المهمة</value></data>
+  <data name="Tasks.FieldDue" xml:space="preserve"><value>الاستحقاق</value></data>
+
+  <!-- i18n batch1c - Arabic -->
+  <data name="Dash.FirstTask" xml:space="preserve"><value>أضف أول مهمة لتبدأ يومك.</value></data>
+  <data name="Dash.SummaryAllDone" xml:space="preserve"><value>أنجزت كل شيء. استمتع، أو خطط لشيء صغير.</value></data>
+  <data name="Dash.Kpi.Today" xml:space="preserve"><value>اليوم</value></data>
+  <data name="Dash.Kpi.OpenTasks" xml:space="preserve"><value>المهام المفتوحة</value></data>
+  <data name="Dash.Kpi.Overdue" xml:space="preserve"><value>متأخرة</value></data>
+  <data name="Dash.Kpi.Streak" xml:space="preserve"><value>أيام متتالية</value></data>
+  <data name="Dash.Kpi.ThisWeek" xml:space="preserve"><value>هذا الأسبوع</value></data>
+  <data name="Dash.Kpi.OnTime" xml:space="preserve"><value>نسبة الالتزام بالموعد</value></data>
+  <data name="Dash.SetDailyGoal" xml:space="preserve"><value>حدد هدفاً يومياً</value></data>
+  <data name="Dash.NeedsAttention" xml:space="preserve"><value>تحتاج إلى انتباهك</value></data>
+  <data name="Dash.AllCaughtUp" xml:space="preserve"><value>كل شيء منجز</value></data>
+  <data name="Dash.SameAsBefore" xml:space="preserve"><value>مثل الأيام السبعة السابقة</value></data>
+  <data name="Dash.TrendVs7" xml:space="preserve"><value>{0} مقارنة بالأيام السبعة السابقة</value></data>
+  <data name="Dash.NoTasksDue14" xml:space="preserve"><value>لا مهام مستحقة خلال 14 يوماً</value></data>
+  <data name="Dash.OfTasksDue14" xml:space="preserve"><value>من المهام المستحقة خلال 14 يوماً</value></data>
+  <data name="Dash.MarkDone" xml:space="preserve"><value>تحديد {0} كمنجزة</value></data>
+  <data name="Dash.NoTasksYet" xml:space="preserve"><value>لا مهام بعد</value></data>
+  <data name="Dash.ViewAllOpen" xml:space="preserve"><value>عرض كل المهام المفتوحة ({0}) ←</value></data>
+  <data name="Dash.RingOfTasks" xml:space="preserve"><value>{0} من {1} مهام</value></data>
+  <data name="Dash.NoTeams" xml:space="preserve"><value>لا فرق بعد</value></data>
+  <data name="Dash.Greeting.Late" xml:space="preserve"><value>سهرة عمل</value></data>
+  <data name="Dash.Greeting.Morning" xml:space="preserve"><value>صباح الخير</value></data>
+  <data name="Dash.Greeting.Afternoon" xml:space="preserve"><value>مساء الخير</value></data>
+  <data name="Dash.Greeting.Evening" xml:space="preserve"><value>مساء الخير</value></data>
+  <data name="Dash.OpenTasksCount" xml:space="preserve"><value>{0} مهام مفتوحة</value></data>
+  <data name="Dash.OpenTaskOne" xml:space="preserve"><value>مهمة مفتوحة واحدة</value></data>
+  <data name="Dash.BestStreakDays" xml:space="preserve"><value>الأفضل: {0} أيام</value></data>
+  <data name="Dash.DailyTarget" xml:space="preserve"><value>الهدف اليومي</value></data>
+  <data name="Dash.DailyTargetHint" xml:space="preserve"><value>المهام التي تريد إنجازها اليوم.</value></data>
+  <data name="Dash.WeeklyTarget" xml:space="preserve"><value>الهدف الأسبوعي</value></data>
+  <data name="Dash.WeeklyTargetHint" xml:space="preserve"><value>المهام التي تريد إنجازها هذا الأسبوع.</value></data>
+  <data name="Dash.SaveGoals" xml:space="preserve"><value>حفظ الأهداف</value></data>
+  <data name="Dash.GoalsUpdated" xml:space="preserve"><value>تم تحديث الأهداف.</value></data>
+  <data name="Dash.Thinking" xml:space="preserve"><value>جارٍ التفكير...</value></data>
+  <data name="Dash.BlockMinutes" xml:space="preserve"><value>{0} دقيقة</value></data>
+
+  <!-- i18n batch1d - Arabic -->
+  <data name="Dash.DayOne" xml:space="preserve"><value>يوم واحد</value></data>
+  <data name="Dash.DaysCount" xml:space="preserve"><value>{0} أيام</value></data>
+  <data name="Dash.NothingOpen" xml:space="preserve"><value>لا شيء مفتوح الآن</value></data>
+  <data name="Dash.Tomorrow" xml:space="preserve"><value>غدًا</value></data>
+  <data name="Tasks.Category" xml:space="preserve"><value>التصنيف</value></data>
+  <data name="Tasks.EditTask" xml:space="preserve"><value>تعديل المهمة</value></data>
+  <data name="Tasks.SaveChanges" xml:space="preserve"><value>حفظ التغييرات</value></data>
+  <data name="Tasks.TaskUpdated" xml:space="preserve"><value>تم تحديث المهمة.</value></data>
+  <data name="Tasks.TaskDeleted" xml:space="preserve"><value>تم حذف المهمة.</value></data>
+  <data name="Tasks.AddATask" xml:space="preserve"><value>إضافة مهمة</value></data>
+  <data name="Tasks.NothingHere" xml:space="preserve"><value>لا شيء هنا.</value></data>
+  <data name="Tasks.NothingLeftToPlan" xml:space="preserve"><value>لا شيء متبقٍ للتخطيط</value></data>
+  <data name="Tasks.NothingLeftHint" xml:space="preserve"><value>أضف مهمة أعلاه وستظهر في الربع المناسب.</value></data>
+  <data name="Tasks.Empty.Today.Body" xml:space="preserve"><value>أضف مهمة أعلاه أو استمتع بمساحة من الراحة.</value></data>
+  <data name="Tasks.Empty.Upcoming.Title" xml:space="preserve"><value>لا مهام قادمة</value></data>
+  <data name="Tasks.Empty.Upcoming.Body" xml:space="preserve"><value>ستظهر خططك المستقبلية هنا.</value></data>
+  <data name="Tasks.Empty.Done.Title" xml:space="preserve"><value>لا شيء منجز بعد</value></data>
+  <data name="Tasks.Empty.Done.Body" xml:space="preserve"><value>أنجز مهمة وستظهر هنا.</value></data>
+  <data name="Tasks.Empty.All.Body" xml:space="preserve"><value>أضف أول مهمة أعلاه للبدء.</value></data>
+  <data name="Tasks.TasksAdded" xml:space="preserve"><value>تمت إضافة {0} مهام.</value></data>
+  <data name="Tasks.OneTaskAdded" xml:space="preserve"><value>تمت إضافة مهمة واحدة.</value></data>
+  <data name="Tasks.MarkNotDone" xml:space="preserve"><value>تحديد {0} كغير منجزة</value></data>
+  <data name="Tasks.DueOn" xml:space="preserve"><value>الاستحقاق {0}</value></data>
+  <data name="Tasks.BreakDownAria" xml:space="preserve"><value>تقسيم {0}</value></data>
+  <data name="Tasks.EditAria" xml:space="preserve"><value>تعديل {0}</value></data>
+  <data name="Tasks.DeleteAria" xml:space="preserve"><value>حذف {0}</value></data>
+  <data name="Tasks.LoadingTasks" xml:space="preserve"><value>جارٍ تحميل المهام…</value></data>
+  <data name="Tasks.FocusMinutesLabel" xml:space="preserve"><value>دقائق التركيز</value></data>
+  <data name="Tasks.BreakMinutesLabel" xml:space="preserve"><value>دقائق الراحة</value></data>
+  <data name="Tasks.LongBreakLabel" xml:space="preserve"><value>الراحة الطويلة</value></data>
+  <data name="Auth.Password.TooShort" xml:space="preserve"><value>قصيرة جداً</value></data>
+  <data name="Auth.Password.Weak" xml:space="preserve"><value>ضعيفة</value></data>
+  <data name="Auth.Password.Fair" xml:space="preserve"><value>مقبولة</value></data>
+  <data name="Auth.Password.Good" xml:space="preserve"><value>جيدة</value></data>
+  <data name="Auth.Password.Strong" xml:space="preserve"><value>قوية</value></data>
+
+  <!-- i18n batch1e - Arabic -->
+  <data name="Auth.Hide" xml:space="preserve"><value>إخفاء</value></data>
+  <data name="Auth.HidePassword" xml:space="preserve"><value>إخفاء كلمة المرور</value></data>
+
+  <!-- restored: still referenced by pages that are not converted yet -->
+  <!-- i18n batch2 - Arabic -->
+  <data name="Teams.CreateTitle" xml:space="preserve"><value>إنشاء فريق</value></data>
+  <data name="Teams.JoinTitle" xml:space="preserve"><value>الانضمام إلى فريق</value></data>
+  <data name="Teams.NoTeams" xml:space="preserve"><value>لا فرق بعد</value></data>
+  <data name="Teams.NoTeamsHint" xml:space="preserve"><value>أنشئ مساحة دراستك الأولى، أو انضم بواسطة دعوة.</value></data>
+  <data name="Teams.FocusLive" xml:space="preserve"><value>تركيز مباشر</value></data>
+  <data name="Teams.SessionLive" xml:space="preserve"><value>جلسة تركيز مباشرة</value></data>
+  <data name="Teams.Dismiss" xml:space="preserve"><value>إغلاق</value></data>
+  <data name="Teams.TeamLabel" xml:space="preserve"><value>فريق</value></data>
+  <data name="Teams.RequestWaiting" xml:space="preserve"><value>تم إرسال الطلب · في انتظار المالك</value></data>
+  <data name="Teams.NamePlaceholder" xml:space="preserve"><value>مثال: فريق التفاضل</value></data>
+  <data name="Teams.NameLabel" xml:space="preserve"><value>اسم الفريق</value></data>
+  <data name="Teams.NameHint" xml:space="preserve"><value>من 3 إلى 80 حرفاً. أسماء الفرق فريدة.</value></data>
+  <data name="Teams.StudyMode" xml:space="preserve"><value>وضع الدراسة</value></data>
+  <data name="Teams.PomodoroHint" xml:space="preserve"><value>دورات تركيز وراحة للفريق.</value></data>
+  <data name="Teams.NormalHint" xml:space="preserve"><value>ساعة مشتركة بسيطة.</value></data>
+  <data name="Teams.CreateAction" xml:space="preserve"><value>إنشاء فريق</value></data>
+  <data name="Teams.MinNameChars" xml:space="preserve"><value>استخدم 3 أحرف على الأقل.</value></data>
+  <data name="Teams.Creating" xml:space="preserve"><value>جارٍ الإنشاء…</value></data>
+  <data name="Teams.SearchPlaceholder" xml:space="preserve"><value>ابحث باسم الفريق</value></data>
+  <data name="Teams.Search" xml:space="preserve"><value>بحث</value></data>
+  <data name="Teams.InvitePlaceholder" xml:space="preserve"><value>ألصق رابط دعوة أو رمزاً</value></data>
+  <data name="Teams.JoinAction" xml:space="preserve"><value>الانضمام إلى الفريق</value></data>
+  <data name="Teams.JoinHint" xml:space="preserve"><value>الفرق المفتوحة تضيفك فوراً. الفرق المغلقة ترسل طلباً إلى المالك.</value></data>
+  <data name="Teams.SearchByName" xml:space="preserve"><value>البحث بالاسم</value></data>
+  <data name="Teams.UseInvite" xml:space="preserve"><value>استخدام رابط الدعوة</value></data>
+  <data name="Teams.EnterName" xml:space="preserve"><value>أدخل اسم الفريق.</value></data>
+  <data name="Teams.Searching" xml:space="preserve"><value>جارٍ البحث…</value></data>
+  <data name="Teams.NotFound" xml:space="preserve"><value>الفريق غير موجود</value></data>
+  <data name="Teams.NotFoundHint" xml:space="preserve"><value>تحقق من الإملاء أو اطلب رابط دعوة من المالك.</value></data>
+  <data name="Teams.MemberLabel" xml:space="preserve"><value>عضو</value></data>
+  <data name="Teams.RequestSent" xml:space="preserve"><value>تم إرسال الطلب</value></data>
+  <data name="Teams.RequestToJoin" xml:space="preserve"><value>طلب الانضمام</value></data>
+  <data name="Teams.RequestSentHint" xml:space="preserve"><value>تم إرسال الطلب. سيراجعه المالك.</value></data>
+  <data name="Teams.InvalidInvite" xml:space="preserve"><value>ألصق رابط دعوة أو رمزاً صالحاً.</value></data>
+  <data name="Teams.Joining" xml:space="preserve"><value>جارٍ الانضمام…</value></data>
+  <data name="Teams.OpenHint" xml:space="preserve"><value>هذا الفريق مفتوح. انضم وابدأ الدراسة معاً.</value></data>
+  <data name="Teams.ClosedHint" xml:space="preserve"><value>هذا الفريق مغلق. سيُرسل طلبك إلى المالك.</value></data>
+  <data name="Teams.InviteTitle" xml:space="preserve"><value>دعوة فريق</value></data>
+  <data name="Teams.NotNow" xml:space="preserve"><value>ليس الآن</value></data>
+  <data name="Teams.SwitchTeam" xml:space="preserve"><value>تبديل الفريق</value></data>
+  <data name="Teams.MemberWord" xml:space="preserve"><value>{0} أعضاء</value></data>
+  <data name="Teams.MemberOne" xml:space="preserve"><value>عضو واحد</value></data>
+  <data name="Teams.Members" xml:space="preserve"><value>الأعضاء</value></data>
+  <data name="Library.AllowedTypes" xml:space="preserve"><value>PDF أو DOCX أو PPTX أو XLSX أو TXT أو PNG أو JPG أو JPEG</value></data>
+  <data name="Library.Empty" xml:space="preserve"><value>مكتبتك فارغة.</value></data>
+  <data name="Library.EmptyTitle" xml:space="preserve"><value>مكتبتك فارغة</value></data>
+  <data name="Library.EmptyHint" xml:space="preserve"><value>ارفع ملاحظاتك أو شرائحك أو مراجعك وستجدها هنا.</value></data>
+  <data name="Library.AddItem" xml:space="preserve"><value>إضافة عنصر</value></data>
+  <data name="Library.Download" xml:space="preserve"><value>تنزيل</value></data>
+  <data name="Library.Rename" xml:space="preserve"><value>إعادة تسمية</value></data>
+  <data name="Library.RenameTitle" xml:space="preserve"><value>إعادة تسمية العنصر</value></data>
+  <data name="Library.ItemName" xml:space="preserve"><value>اسم العنصر</value></data>
+  <data name="Library.SaveName" xml:space="preserve"><value>حفظ الاسم</value></data>
+  <data name="Library.EnterName" xml:space="preserve"><value>أدخل اسم العنصر.</value></data>
+  <data name="Library.Saving" xml:space="preserve"><value>جارٍ الحفظ…</value></data>
+  <data name="Library.Renamed" xml:space="preserve"><value>تمت إعادة تسمية العنصر.</value></data>
+  <data name="Library.DeleteTitle" xml:space="preserve"><value>حذف هذا العنصر؟</value></data>
+  <data name="Library.DeleteConfirm" xml:space="preserve"><value>سيُحذف “{0}” من مكتبتك. لا يمكن التراجع عن هذا الإجراء.</value></data>
+  <data name="Library.DeleteItem" xml:space="preserve"><value>حذف العنصر</value></data>
+  <data name="Library.Deleted" xml:space="preserve"><value>تم حذف العنصر.</value></data>
+  <data name="Library.NamePlaceholder" xml:space="preserve"><value>مثال: ملاحظات محاضرة الأسبوع الرابع</value></data>
+  <data name="Library.Preparing" xml:space="preserve"><value>جارٍ تحضير الرفع…</value></data>
+  <data name="Library.UploadProgress" xml:space="preserve"><value>تقدم الرفع</value></data>
+  <data name="Library.DropHere" xml:space="preserve"><value>اختر ملفاً أو أفلته هنا</value></data>
+  <data name="Library.ClickToChoose" xml:space="preserve"><value>اضغط لاختيار ملف</value></data>
+  <data name="Library.Unsupported" xml:space="preserve"><value>نوع الملف هذا غير مدعوم. استخدم {0}.</value></data>
+  <data name="Library.FileSize" xml:space="preserve"><value>يجب أن يكون حجم الملف أكبر من 0 بايت وألا يتجاوز 20 ميغابايت.</value></data>
+  <data name="Library.OptionalName" xml:space="preserve"><value>اختياري — يمكن استخدام اسم الملف.</value></data>
+  <data name="Library.File" xml:space="preserve"><value>الملف</value></data>
+  <data name="Library.AddToLibrary" xml:space="preserve"><value>إضافة إلى المكتبة</value></data>
+  <data name="Library.UploadTitle" xml:space="preserve"><value>رفع عنصر</value></data>
+  <data name="Library.ChooseFile" xml:space="preserve"><value>اختر ملفاً لرفعه.</value></data>
+  <data name="Library.NameTooLong" xml:space="preserve"><value>استخدم 150 حرفاً أو أقل.</value></data>
+  <data name="Library.Uploading" xml:space="preserve"><value>جارٍ الرفع…</value></data>
+  <data name="Library.UploadingPct" xml:space="preserve"><value>جارٍ الرفع… {0}%</value></data>
+  <data name="Library.Finishing" xml:space="preserve"><value>جارٍ الإنهاء…</value></data>
+  <data name="Library.Added" xml:space="preserve"><value>تمت الإضافة إلى مكتبتك.</value></data>
+  <data name="Library.Reading" xml:space="preserve"><value>جارٍ القراءة…</value></data>
+  <data name="Library.ReadingLibrary" xml:space="preserve"><value>جارٍ قراءة مكتبتك…</value></data>
+  <data name="Library.Report" xml:space="preserve"><value>تقرير مكتبتك</value></data>
+  <data name="Library.Loading" xml:space="preserve"><value>جارٍ تحميل مكتبتك…</value></data>
+  <data name="Library.CouldNotLoad" xml:space="preserve"><value>تعذر تحميل مكتبتك.</value></data>
+  <data name="Attach.ChooseFile" xml:space="preserve"><value>اختر ملفاً لإرفاقه.</value></data>
+  <data name="Attach.Size" xml:space="preserve"><value>يجب ألا يتجاوز حجم الملفات 20 ميغابايت.</value></data>
+  <data name="Attach.Attach" xml:space="preserve"><value>إرفاق صورة أو صوت أو ملف</value></data>
+  <data name="Attach.Record" xml:space="preserve"><value>تسجيل رسالة صوتية</value></data>
+  <data name="Attach.Remove" xml:space="preserve"><value>إزالة المرفق</value></data>
+  <data name="Attach.Stop" xml:space="preserve"><value>إيقاف التسجيل</value></data>
+  <data name="Attach.NoVoice" xml:space="preserve"><value>تسجيل الصوت غير مدعوم في هذا المتصفح.</value></data>
+  <data name="Attach.NoMic" xml:space="preserve"><value>تم رفض الوصول إلى الميكروفون أو أنه غير متاح.</value></data>
+  <data name="Attach.Attachment" xml:space="preserve"><value>مرفق</value></data>
+  <data name="Chat.LoadOlder" xml:space="preserve"><value>تحميل رسائل أقدم</value></data>
+  <data name="Chat.Placeholder" xml:space="preserve"><value>اكتب رسالة…</value></data>
+  <data name="Chat.Message" xml:space="preserve"><value>الرسالة</value></data>
+  <data name="Chat.Emoji" xml:space="preserve"><value>إدراج رمز تعبيري</value></data>
+  <data name="Chat.Send" xml:space="preserve"><value>إرسال</value></data>
+  <data name="Chat.AddReaction" xml:space="preserve"><value>إضافة تفاعل</value></data>
+  <data name="Chat.EditMessage" xml:space="preserve"><value>تعديل الرسالة</value></data>
+  <data name="Chat.DeleteMessage" xml:space="preserve"><value>حذف الرسالة</value></data>
+  <data name="Chat.DeleteTitle" xml:space="preserve"><value>حذف الرسالة؟</value></data>
+  <data name="Chat.DeleteConfirm" xml:space="preserve"><value>سيؤدي هذا إلى حذف الرسالة للجميع في الفريق.</value></data>
+  <data name="Chat.Save" xml:space="preserve"><value>حفظ</value></data>
+  <data name="Chat.Deleted" xml:space="preserve"><value>تم حذف هذه الرسالة.</value></data>
+  <data name="Chat.NoReplies" xml:space="preserve"><value>لا ردود بعد.</value></data>
+  <data name="Chat.ChannelStart" xml:space="preserve"><value>هذه بداية القناة. ألقِ تحية!</value></data>
+  <data name="Chat.ThreadArchived" xml:space="preserve"><value>تمت أرشفة المحادثة.</value></data>
+  <data name="Chat.ReplyInThread" xml:space="preserve"><value>الرد في المحادثة الفرعية…</value></data>
+  <data name="Chat.NoThreads" xml:space="preserve"><value>لا محادثات فرعية في هذه القناة بعد. استخدم 💬 على رسالة لبدء واحدة.</value></data>
+  <data name="Report.Title" xml:space="preserve"><value>الإبلاغ عن الرسالة</value></data>
+  <data name="Report.Spam" xml:space="preserve"><value>تكرار مزعج</value></data>
+  <data name="Report.Harassment" xml:space="preserve"><value>تحرش أو إساءة</value></data>
+  <data name="Report.HateSpeech" xml:space="preserve"><value>خطاب كراهية</value></data>
+  <data name="Report.Inappropriate" xml:space="preserve"><value>محتوى غير لائق</value></data>
+  <data name="Report.Impersonation" xml:space="preserve"><value>انتحال شخصية</value></data>
+  <data name="Report.Cheating" xml:space="preserve"><value>غش</value></data>
+  <data name="Report.Other" xml:space="preserve"><value>أخرى</value></data>
+  <data name="Report.WhatHappened" xml:space="preserve"><value>ماذا حدث؟ (اختياري)</value></data>
+  <data name="Report.Reason" xml:space="preserve"><value>السبب</value></data>
+  <data name="Report.Details" xml:space="preserve"><value>التفاصيل</value></data>
+  <data name="Report.Submit" xml:space="preserve"><value>إرسال البلاغ</value></data>
+  <data name="Report.Thanks" xml:space="preserve"><value>تم إرسال البلاغ. شكراً لك.</value></data>
+  <data name="Report.Error" xml:space="preserve"><value>حدث خطأ ما.</value></data>
+  <data name="Report.ChooseEmoji" xml:space="preserve"><value>اختر رمزاً تعبيرياً</value></data>
+  <data name="Dm.Unknown" xml:space="preserve"><value>غير معروف</value></data>
+  <data name="Dm.ShowFewer" xml:space="preserve"><value>عرض أقل</value></data>
+  <data name="Dm.ShowAll" xml:space="preserve"><value>عرض الكل ({0})</value></data>
+  <data name="Dm.Nobody" xml:space="preserve"><value>لا أحد لمراسلته بعد. ادعُ زملاءك أو أضف صديقاً بالمعرّف.</value></data>
+  <data name="Dm.Blocked" xml:space="preserve"><value>محظور</value></data>
+  <data name="Dm.Unblock" xml:space="preserve"><value>إلغاء الحظر</value></data>
+  <data name="Dm.Unblocked" xml:space="preserve"><value>تم إلغاء حظر {0}.</value></data>
+  <data name="Dm.You" xml:space="preserve"><value>أنت</value></data>
+  <data name="Dm.Seen" xml:space="preserve"><value>· تمت القراءة</value></data>
+  <data name="Dm.BlockUser" xml:space="preserve"><value>حظر المستخدم</value></data>
+  <data name="Dm.BlockConfirm" xml:space="preserve"><value>حظر {0} من مراسلتك مباشرة؟ يمكنك التراجع لاحقاً.</value></data>
+  <data name="Dm.BlockOnly" xml:space="preserve"><value>حظر فقط</value></data>
+  <data name="Dm.BlockedToast" xml:space="preserve"><value>تم حظر {0}.</value></data>
+  <data name="Dm.BlockAndReport" xml:space="preserve"><value>حظر وإبلاغ</value></data>
+  <data name="Dm.DeleteTitle" xml:space="preserve"><value>حذف الرسالة؟</value></data>
+  <data name="Dm.DeleteConfirm" xml:space="preserve"><value>سيؤدي هذا إلى حذف الرسالة من المحادثة.</value></data>
+  <data name="Dm.FriendRequestSentTo" xml:space="preserve"><value>تم إرسال طلب الصداقة إلى {0}.</value></data>
+  <data name="Dm.RequestSent" xml:space="preserve"><value>تم إرسال الطلب</value></data>
+  <data name="Dm.IsFriend" xml:space="preserve"><value>صديق ✓</value></data>
+  <data name="Dm.WantsFriends" xml:space="preserve"><value>يريد أن تكونا صديقين</value></data>
+  <data name="Dm.RequestPending" xml:space="preserve"><value>الطلب معلق</value></data>
+  <data name="Dm.CopyId" xml:space="preserve"><value>نسخ المعرّف</value></data>
+  <data name="Dm.IdCopied" xml:space="preserve"><value>تم نسخ المعرّف.</value></data>
+  <data name="Dm.StartOfConversation" xml:space="preserve"><value>هذه بداية رسائلك المباشرة مع {0}.</value></data>
+  <data name="Dm.MessagePlaceholder" xml:space="preserve"><value>راسل {0}</value></data>
+  <data name="Dm.DirectMessage" xml:space="preserve"><value>رسالة مباشرة</value></data>
+  <data name="Dm.OnlineNow" xml:space="preserve"><value>متصل الآن</value></data>
+  <data name="Dm.NewMessageFrom" xml:space="preserve"><value>رسالة جديدة من {0}</value></data>
+  <data name="Dm.Title" xml:space="preserve"><value>@ {0}</value></data>
+  <data name="Friends.Change" xml:space="preserve"><value>تغيير</value></data>
+  <data name="Friends.Nickname" xml:space="preserve"><value>اللقب</value></data>
+  <data name="Friends.NicknameHint" xml:space="preserve"><value>من 3 إلى 32 حرفاً: حروف وأرقام ونقاط وشرطات سفلية. يمكن لأصدقائك إضافتك به.</value></data>
+  <data name="Friends.YourNickname" xml:space="preserve"><value>لقبك</value></data>
+  <data name="Friends.IdCopied" xml:space="preserve"><value>تم نسخ معرّفك.</value></data>
+  <data name="Friends.LinkCopied" xml:space="preserve"><value>تم نسخ رابط الصداقة. بضغطة واحدة يمكنهم إضافتك.</value></data>
+  <data name="Friends.ShareId" xml:space="preserve"><value>شارك هذا المعرّف ليتمكن الآخرون من إضافتك</value></data>
+  <data name="Friends.IdLabel" xml:space="preserve"><value>المعرّف:</value></data>
+  <data name="Friends.AddBy" xml:space="preserve"><value>الإضافة باللقب أو معرّف المستخدم</value></data>
+  <data name="Friends.NicknameOrId" xml:space="preserve"><value>اللقب أو معرّف المستخدم</value></data>
+  <data name="Friends.RequestSent" xml:space="preserve"><value>تم إرسال طلب الصداقة.</value></data>
+  <data name="Friends.NoFriends" xml:space="preserve"><value>لا أصدقاء بعد. أضف شخصاً بلقبه أو معرّفه.</value></data>
+  <data name="Friends.Remove" xml:space="preserve"><value>إزالة</value></data>
+  <data name="Friends.RemoveTitle" xml:space="preserve"><value>إزالة الصديق؟</value></data>
+  <data name="Friends.Decline" xml:space="preserve"><value>رفض</value></data>
+  <data name="Friends.Sent" xml:space="preserve"><value>مُرسل</value></data>
+  <data name="Friends.NoConversations" xml:space="preserve"><value>لا محادثات بعد. راسل صديقاً أو زميلاً.</value></data>
+  <data name="Friends.PrivateMessage" xml:space="preserve"><value>رسالة خاصة</value></data>
+  <data name="Friends.Back" xml:space="preserve"><value>→ رجوع</value></data>
+  <data name="Friends.SayHello" xml:space="preserve"><value>ألقِ تحية على {0}</value></data>
+  <data name="Friends.FriendsCount" xml:space="preserve"><value>الأصدقاء ({0})</value></data>
+  <data name="Friends.Requests" xml:space="preserve"><value>الطلبات</value></data>
+  <data name="Friends.Messages" xml:space="preserve"><value>الرسائل</value></data>
+  <data name="Friends.Accept" xml:space="preserve"><value>قبول</value></data>
+  <data name="Friends.Message" xml:space="preserve"><value>مراسلة</value></data>
+  <data name="TeamHome.NoMembers" xml:space="preserve"><value>لا أعضاء للعرض بعد.</value></data>
+  <data name="TeamHome.Member" xml:space="preserve"><value>عضو</value></data>
+  <data name="TeamHome.AllDone" xml:space="preserve"><value>كل شيء منجز. عمل رائع!</value></data>
+  <data name="TeamHome.NoSharedTasks" xml:space="preserve"><value>لا مهام مشتركة بعد. أضف أول شيء ينجزه الفريق.</value></data>
+  <data name="TeamHome.AddSharedTask" xml:space="preserve"><value>إضافة مهمة مشتركة</value></data>
+  <data name="TeamHome.SharedTaskTitle" xml:space="preserve"><value>عنوان المهمة المشتركة</value></data>
+  <data name="TeamHome.OpenBoard" xml:space="preserve"><value>فتح لوحة المهام كاملة ←</value></data>
+  <data name="TeamHome.SharedTasks" xml:space="preserve"><value>المهام المشتركة</value></data>
+  <data name="TeamHome.Loading" xml:space="preserve"><value>جارٍ تحميل صفحة الفريق…</value></data>
+  <data name="TeamHome.Title" xml:space="preserve"><value>🏠 صفحة الفريق</value></data>
+  <data name="TeamHome.Subtitle" xml:space="preserve"><value>نظرة عامة على فريقك</value></data>
+  <data name="TeamHome.Settings" xml:space="preserve"><value>إعدادات الفريق</value></data>
+  <data name="TeamHome.SessionLive" xml:space="preserve"><value>جلسة تركيز مباشرة الآن</value></data>
+  <data name="TeamHome.Someone" xml:space="preserve"><value>أحدهم</value></data>
+  <data name="TeamHome.InviteHint" xml:space="preserve"><value>أي شخص لديه هذا الرابط يمكنه الانضمام (أو طلب الانضمام).</value></data>
+  <data name="TeamHome.CopyInvite" xml:space="preserve"><value>نسخ رابط الدعوة</value></data>
+  <data name="TeamHome.InviteCopied" xml:space="preserve"><value>تم نسخ رابط الدعوة.</value></data>
+  <data name="TeamHome.AddFriend" xml:space="preserve"><value>إضافة صديق بالمعرّف</value></data>
+  <data name="TeamHome.JoinRequests" xml:space="preserve"><value>طلبات الانضمام في انتظار المراجعة: {0} ←</value></data>
+  <data name="TeamHome.Leaderboard" xml:space="preserve"><value>لوحة الصدارة</value></data>
+  <data name="TeamHome.InviteAndPeople" xml:space="preserve"><value>الدعوة والأشخاص</value></data>
+  <data name="TeamHome.LastSession" xml:space="preserve"><value>الجلسة الأخيرة</value></data>
+  <data name="Community.Members" xml:space="preserve"><value>الأعضاء</value></data>
+  <data name="Community.Text" xml:space="preserve"><value>نصية</value></data>
+  <data name="Community.CreateChannelFirst" xml:space="preserve"><value>أنشئ قناة أولاً.</value></data>
+  <data name="Community.LoadingThreads" xml:space="preserve"><value>جارٍ تحميل المحادثات…</value></data>
+  <data name="Community.Threads" xml:space="preserve"><value>المحادثات الفرعية</value></data>
+  <data name="Community.OpenTextFirst" xml:space="preserve"><value>افتح قناة نصية أولاً.</value></data>
+  <data name="Community.Reading" xml:space="preserve"><value>جارٍ قراءة هذه القناة…</value></data>
+  <data name="Community.AiRecap" xml:space="preserve"><value>ملخص الذكاء الاصطناعي</value></data>
+  <data name="Community.TalkingAbout" xml:space="preserve"><value>ما يتحدث عنه الفريق</value></data>
+  <data name="Community.FocusIdea" xml:space="preserve"><value>فكرة تركيز</value></data>
+  <data name="Community.CheckingMessages" xml:space="preserve"><value>جارٍ فحص رسائلك…</value></data>
+  <data name="Community.MyReport" xml:space="preserve"><value>تقرير رسائلي</value></data>
+  <data name="Community.NothingToReview" xml:space="preserve"><value>لم ترسل شيئاً في هذه القناة بعد. لا شيء لمراجعته.</value></data>
+  <data name="Community.SpamDetected" xml:space="preserve"><value>تم رصد نمط تكرار مزعج</value></data>
+  <data name="Community.LooksNormal" xml:space="preserve"><value>يبدو طبيعياً</value></data>
+  <data name="Community.HowToImprove" xml:space="preserve"><value>كيف تتحسن</value></data>
+  <data name="Community.MessageHash" xml:space="preserve"><value>الرسالة #</value></data>
+  <data name="Community.AddTopic" xml:space="preserve"><value>أضف موضوعاً ليعرف الناس الغرض من هذه القناة.</value></data>
+  <data name="Community.TeamHome" xml:space="preserve"><value>صفحة الفريق</value></data>
+  <data name="Community.JoinLive" xml:space="preserve"><value>انضم إلى الجلسة المباشرة</value></data>
+  <data name="Community.StartFocus" xml:space="preserve"><value>ابدأ جلسة تركيز</value></data>
+  <data name="Community.SharedTasksSettings" xml:space="preserve"><value>المهام المشتركة والإعدادات</value></data>
+  <data name="Community.Library" xml:space="preserve"><value>المكتبة</value></data>
+  <data name="Community.Voice" xml:space="preserve"><value>صوتية</value></data>
+  <data name="Community.Huddle" xml:space="preserve"><value>مكالمة صوتية</value></data>
+  <data name="Community.Channel" xml:space="preserve"><value>القناة</value></data>
+  <data name="Community.MessageTeammate" xml:space="preserve"><value>مراسلة زميل</value></data>
+  <data name="Community.TeamSettingsRequests" xml:space="preserve"><value>إعدادات الفريق والطلبات</value></data>
+  <data name="Community.TeamRoomMembers" xml:space="preserve"><value>غرفة الفريق والأعضاء</value></data>
+  <data name="Community.NewChannel" xml:space="preserve"><value>قناة جديدة</value></data>
+  <data name="Community.LeaveHuddle" xml:space="preserve"><value>🎧 مغادرة المكالمة</value></data>
+  <data name="Community.HuddleLabel" xml:space="preserve"><value>🎧 مكالمة صوتية</value></data>
+  <data name="Community.LiveUnavailable" xml:space="preserve"><value>التحديثات الحية غير متاحة. أعد تحميل الصفحة للمحاولة.</value></data>
+  <data name="Community.BackToChannels" xml:space="preserve"><value>العودة إلى القنوات</value></data>
+  <data name="Community.Team" xml:space="preserve"><value>فريق</value></data>
+  <data name="Community.NewTask" xml:space="preserve"><value>مهمة جديدة</value></data>
+  <data name="Community.AddFriend" xml:space="preserve"><value>إضافة صديق بالمعرّف</value></data>
+  <data name="Community.CreateTeam" xml:space="preserve"><value>إنشاء فريق</value></data>
+  <data name="Community.JoinTeam" xml:space="preserve"><value>الانضمام إلى فريق</value></data>
+  <data name="Members.YouAreFriends" xml:space="preserve"><value>أنتما صديقان</value></data>
+  <data name="Members.Friend" xml:space="preserve"><value>صديق ✓</value></data>
+  <data name="Members.RequestSent" xml:space="preserve"><value>تم إرسال الطلب</value></data>
+  <data name="Members.Pending" xml:space="preserve"><value>قيد الانتظار</value></data>
+  <data name="Members.TheyAsked" xml:space="preserve"><value>طلبوا أن يكونوا أصدقاءك</value></data>
+  <data name="Members.NowFriends" xml:space="preserve"><value>أنتما صديقان الآن.</value></data>
+  <data name="Members.Add" xml:space="preserve"><value>＋ إضافة</value></data>
+  <data name="Members.RequestSentTo" xml:space="preserve"><value>تم إرسال طلب صداقة إلى {0}</value></data>
+  <data name="Members.Online" xml:space="preserve"><value>متصل</value></data>
+  <data name="Members.Offline" xml:space="preserve"><value>غير متصل</value></data>
+  <data name="Members.Owner" xml:space="preserve"><value>المالك</value></data>
+  <data name="Members.InVoice" xml:space="preserve"><value>في قناة صوتية</value></data>
+  <data name="Members.MutedBy" xml:space="preserve"><value>مكتوم بواسطة حماية التكرار أو المالك</value></data>
+  <data name="Members.UserId" xml:space="preserve"><value>معرّف المستخدم</value></data>
+  <data name="Members.CopyId" xml:space="preserve"><value>نسخ المعرّف</value></data>
+  <data name="Members.IdCopied" xml:space="preserve"><value>تم نسخ المعرّف.</value></data>
+  <data name="Members.CopyLink" xml:space="preserve"><value>نسخ رابط الصداقة</value></data>
+  <data name="Members.LinkCopied" xml:space="preserve"><value>تم نسخ رابط الصداقة.</value></data>
+  <data name="Members.Unmute" xml:space="preserve"><value>إلغاء الكتم</value></data>
+  <data name="Members.Unmuted" xml:space="preserve"><value>تم إلغاء كتم العضو.</value></data>
+  <data name="Members.Mute10" xml:space="preserve"><value>كتم 10 دقائق</value></data>
+  <data name="Members.Muted10" xml:space="preserve"><value>تم كتم العضو لمدة 10 دقائق.</value></data>
+  <data name="Members.YouWereMuted" xml:space="preserve"><value>تم كتمك في هذا الفريق.</value></data>
+  <data name="Channel.AboutPlaceholder" xml:space="preserve"><value>ما موضوع هذه القناة؟</value></data>
+  <data name="Channel.NoCategory" xml:space="preserve"><value>بدون تصنيف</value></data>
+  <data name="Channel.Name" xml:space="preserve"><value>الاسم</value></data>
+  <data name="Channel.Category" xml:space="preserve"><value>التصنيف</value></data>
+  <data name="Channel.Topic" xml:space="preserve"><value>الموضوع (اختياري)</value></data>
+  <data name="Channel.CreateTitle" xml:space="preserve"><value>إنشاء قناة</value></data>
+  <data name="Channel.EnterName" xml:space="preserve"><value>أدخل اسماً.</value></data>
+  <data name="Channel.Creating" xml:space="preserve"><value>جارٍ الإنشاء…</value></data>
+  <data name="Channel.EditTitle" xml:space="preserve"><value>تعديل القناة</value></data>
+  <data name="Channel.Saving" xml:space="preserve"><value>جارٍ الحفظ…</value></data>
+  <data name="Channel.DeleteTitle" xml:space="preserve"><value>حذف القناة؟</value></data>
+  <data name="Channel.DeleteConfirm" xml:space="preserve"><value>سيُحذف “{0}” وكل رسائله.</value></data>
+  <data name="Channel.DeleteAction" xml:space="preserve"><value>حذف القناة</value></data>
+  <data name="Channel.CategoryName" xml:space="preserve"><value>اسم التصنيف</value></data>
+  <data name="Channel.RenameCategory" xml:space="preserve"><value>إعادة تسمية التصنيف</value></data>
+  <data name="Channel.CreateCategory" xml:space="preserve"><value>إنشاء تصنيف</value></data>
+  <data name="Channel.DeleteCategoryTitle" xml:space="preserve"><value>حذف التصنيف؟</value></data>
+  <data name="Channel.DeleteCategoryConfirm" xml:space="preserve"><value>القنوات داخل “{0}” تبقى وتُنقل خارج التصنيف.</value></data>
+  <data name="Channel.DeleteCategory" xml:space="preserve"><value>حذف التصنيف</value></data>
+  <data name="Channel.SharingScreen" xml:space="preserve"><value>مشاركة الشاشة</value></data>
+  <data name="Channel.Muted" xml:space="preserve"><value>مكتوم</value></data>
+  <data name="Channel.AddChannel" xml:space="preserve"><value>إضافة قناة</value></data>
+  <data name="Channel.RenameSection" xml:space="preserve"><value>إعادة تسمية القسم</value></data>
+  <data name="Channel.DeleteSection" xml:space="preserve"><value>حذف القسم</value></data>
+  <data name="Channel.Channels" xml:space="preserve"><value>القنوات</value></data>
+  <data name="Channel.AddSection" xml:space="preserve"><value>إضافة قسم</value></data>
+  <data name="Voice.NoSupport" xml:space="preserve"><value>الدردشة الصوتية غير مدعومة في هذا المتصفح.</value></data>
+  <data name="Voice.NoMic" xml:space="preserve"><value>تم رفض الوصول إلى الميكروفون. اسمح به في متصفحك للانضمام إلى الصوت.</value></data>
+  <data name="Voice.CouldNotJoin" xml:space="preserve"><value>تعذر الانضمام إلى الصوت.</value></data>
+  <data name="Voice.NoScreenShare" xml:space="preserve"><value>مشاركة الشاشة غير مدعومة في هذا المتصفح.</value></data>
+  <data name="Voice.Disconnected" xml:space="preserve"><value>تم قطع الاتصال الصوتي. أعد الانضمام إلى القناة للتحدث.</value></data>
+  <data name="Voice.Unmute" xml:space="preserve"><value>🔇 إلغاء الكتم</value></data>
+  <data name="Voice.Mute" xml:space="preserve"><value>🎙 كتم</value></data>
+  <data name="Voice.StopShare" xml:space="preserve"><value>إيقاف المشاركة</value></data>
+  <data name="Voice.ShareScreen" xml:space="preserve"><value>🖥 مشاركة الشاشة</value></data>
+  <data name="Voice.Leave" xml:space="preserve"><value>مغادرة</value></data>
+  <data name="Voice.SharingScreen" xml:space="preserve"><value>مشاركة الشاشة</value></data>
+  <data name="Voice.Muted" xml:space="preserve"><value>مكتوم</value></data>
+  <data name="Voice.YourScreen" xml:space="preserve"><value>شاشتك</value></data>
+
+  <!-- i18n batch2b - Arabic -->
+  <data name="Library.Summary" xml:space="preserve"><value>{0} · {1} مخزّن</value></data>
+  <data name="Library.ItemOne" xml:space="preserve"><value>عنصر واحد</value></data>
+  <data name="Library.ItemsCount" xml:space="preserve"><value>{0} عناصر</value></data>
+  <data name="Library.OrDrag" xml:space="preserve"><value> أو اسحبه وأفلته هنا</value></data>
+  <data name="Library.AllowedAndLimit" xml:space="preserve"><value>{0} · حتى 20 ميغابايت</value></data>
+  <data name="Chat.TypingOneSuffix" xml:space="preserve"><value> يكتب…</value></data>
+  <data name="Chat.TypingManySuffix" xml:space="preserve"><value> يكتبون…</value></data>
+  <data name="Chat.AndOthers" xml:space="preserve"><value> وآخرون</value></data>
+  <data name="Common.Create" xml:space="preserve"><value>إنشاء</value></data>
+  <data name="Common.Save" xml:space="preserve"><value>حفظ</value></data>
+  <data name="Dm.AddFriendById" xml:space="preserve"><value>إضافة صديق بالمعرّف</value></data>
+
+  <!-- i18n batch2c - Arabic -->
+  <data name="Common.Add" xml:space="preserve"><value>إضافة</value></data>
+  <data name="Common.Close" xml:space="preserve"><value>إغلاق</value></data>
+  <data name="Friends.NoPending" xml:space="preserve"><value>لا طلبات معلقة.</value></data>
+  <data name="Friends.RemoveSuffix" xml:space="preserve"><value> ستتم إزالته من أصدقائك.</value></data>
+
+  <!-- i18n batch2d - Arabic -->
+  <data name="Chat.MessageActions" xml:space="preserve"><value>إجراءات الرسالة</value></data>
+  <data name="Chat.MoreActions" xml:space="preserve"><value>إجراءات إضافية</value></data>
+  <data name="Chat.ReplyInThreadShort" xml:space="preserve"><value>الرد في المحادثة الفرعية</value></data>
+  <data name="Chat.CopyText" xml:space="preserve"><value>نسخ النص</value></data>
+  <data name="Chat.MessageCopied" xml:space="preserve"><value>تم نسخ الرسالة.</value></data>
+
+  <!-- i18n batch2e - Arabic -->
+  <data name="Chat.Edited" xml:space="preserve"><value>(معدّلة)</value></data>
+
+  <!-- i18n batch3a - Arabic -->
+  <data name="Focus.LongBreak" xml:space="preserve"><value>راحة طويلة</value></data>
+  <data name="Focus.BreakOver" xml:space="preserve"><value>انتهت الراحة. عودة إلى التركيز.</value></data>
+  <data name="Focus.LongBreakTime" xml:space="preserve"><value>حان وقت راحة طويلة.</value></data>
+  <data name="Focus.BreakTime" xml:space="preserve"><value>حان وقت الراحة.</value></data>
+  <data name="Focus.NormalClock" xml:space="preserve"><value>ساعة عادية</value></data>
+  <data name="Focus.PausedCountsUp" xml:space="preserve"><value>متوقف · يحسب تصاعدياً</value></data>
+  <data name="Focus.CountingUp" xml:space="preserve"><value>يحسب تصاعدياً · خذ وقتك</value></data>
+  <data name="Focus.Paused" xml:space="preserve"><value>متوقف</value></data>
+  <data name="Focus.PomodoroDot" xml:space="preserve"><value>بومودورو ·</value></data>
+  <data name="Focus.Resume" xml:space="preserve"><value>استئناف</value></data>
+  <data name="Focus.Pause" xml:space="preserve"><value>إيقاف مؤقت</value></data>
+  <data name="Focus.BoxEmpty" xml:space="preserve"><value>صندوقك فارغ</value></data>
+  <data name="Focus.BoxEmptyHint" xml:space="preserve"><value>أضف مهمة أدناه لتبدأ الإنجاز.</value></data>
+  <data name="Focus.TaskRemoved" xml:space="preserve"><value>تمت إزالة المهمة من هذه الجلسة.</value></data>
+  <data name="Focus.AllDone" xml:space="preserve"><value>كل شيء منجز. عمل رائع.</value></data>
+  <data name="Focus.Cleared" xml:space="preserve"><value>أنجزت كل ما في صندوقك</value></data>
+  <data name="Focus.ClearedHint" xml:space="preserve"><value>أضف المزيد، أو أنهِ الجلسة، أو خذ فوزك وعُد.</value></data>
+  <data name="Focus.AddMore" xml:space="preserve"><value>إضافة مهام</value></data>
+  <data name="Focus.BackToDashboard" xml:space="preserve"><value>العودة للوحة التحكم</value></data>
+  <data name="Focus.Finish" xml:space="preserve"><value>إنهاء الجلسة</value></data>
+  <data name="Focus.Finishing" xml:space="preserve"><value>جارٍ الإنهاء…</value></data>
+  <data name="Focus.Complete" xml:space="preserve"><value>اكتملت الجلسة</value></data>
+  <data name="Focus.CompletedHint" xml:space="preserve"><value>المهام المنجزة في هذه الجلسة.</value></data>
+  <data name="Focus.OpenTasks" xml:space="preserve"><value>مهام مفتوحة</value></data>
+  <data name="Focus.EndTitle" xml:space="preserve"><value>إنهاء هذه الجلسة؟</value></data>
+  <data name="Focus.EndConfirm" xml:space="preserve"><value>سيتم حفظ مهامك المنجزة وتحديث الأهداف. لا يمكن التراجع عن هذا الإجراء.</value></data>
+  <data name="Focus.EndAction" xml:space="preserve"><value>إنهاء الجلسة</value></data>
+  <data name="Focus.Ended" xml:space="preserve"><value>انتهت هذه الجلسة</value></data>
+  <data name="Focus.EndedHint" xml:space="preserve"><value>ابدأ جلسة تركيز جديدة من صفحة المهام.</value></data>
+  <data name="Focus.GoToTasks" xml:space="preserve"><value>الذهاب إلى المهام</value></data>
+  <data name="Focus.BreakSkipped" xml:space="preserve"><value>تم تخطي الراحة. عودة إلى التركيز.</value></data>
+  <data name="Focus.LinkIncomplete" xml:space="preserve"><value>رابط الجلسة غير مكتمل.</value></data>
+  <data name="Profile.Updated" xml:space="preserve"><value>تم تحديث الملف الشخصي.</value></data>
+  <data name="Profile.NameInvalid" xml:space="preserve"><value>يجب أن يكون الاسم بين 2 و100 حرف.</value></data>
+  <data name="Profile.AvatarType" xml:space="preserve"><value>يجب أن تكون صورة الملف بصيغة PNG أو JPG.</value></data>
+  <data name="Profile.AvatarSize" xml:space="preserve"><value>يجب ألا تتجاوز صورة الملف 2 ميغابايت.</value></data>
+  <data name="Profile.AvatarUpdated" xml:space="preserve"><value>تم تحديث صورة الملف.</value></data>
+  <data name="Profile.EnterCurrent" xml:space="preserve"><value>أدخل كلمة المرور الحالية.</value></data>
+  <data name="Profile.PasswordRule" xml:space="preserve"><value>استخدم 8 أحرف على الأقل مع حرف ورقم.</value></data>
+  <data name="Profile.PasswordMismatch" xml:space="preserve"><value>كلمتا المرور الجديدتان غير متطابقتين.</value></data>
+  <data name="Profile.Updating" xml:space="preserve"><value>جارٍ التحديث…</value></data>
+  <data name="Profile.PasswordChanged" xml:space="preserve"><value>تم تغيير كلمة المرور.</value></data>
+  <data name="Profile.Permanent" xml:space="preserve"><value>هذا إجراء دائم.</value></data>
+  <data name="Profile.DeleteHint" xml:space="preserve"><value>سيتم حذف مهامك ومكتبتك وفرقك وسجل تركيزك.</value></data>
+  <data name="Profile.TypeDelete" xml:space="preserve"><value>اكتب DELETE للتأكيد</value></data>
+  <data name="Profile.DeleteTitle" xml:space="preserve"><value>حذف حسابك؟</value></data>
+  <data name="Profile.DeleteAction" xml:space="preserve"><value>حذف الحساب</value></data>
+  <data name="Profile.EnterPassword" xml:space="preserve"><value>أدخل كلمة المرور.</value></data>
+  <data name="Profile.DeleteMismatch" xml:space="preserve"><value>اكتب DELETE بأحرف كبيرة.</value></data>
+  <data name="Profile.Deleting" xml:space="preserve"><value>جارٍ الحذف…</value></data>
+  <data name="Spam.TooMany" xml:space="preserve"><value>رسائل كثيرة جداً</value></data>
+  <data name="Spam.Repeated" xml:space="preserve"><value>رسالة مكررة</value></data>
+  <data name="Spam.Links" xml:space="preserve"><value>روابط كثيرة جداً</value></data>
+  <data name="Spam.Caps" xml:space="preserve"><value>أحرف كبيرة بالكامل</value></data>
+  <data name="Spam.Chars" xml:space="preserve"><value>أحرف مكررة</value></data>
+  <data name="Spam.Loading" xml:space="preserve"><value>جارٍ تحميل سجل التكرار…</value></data>
+  <data name="Spam.Title" xml:space="preserve"><value>الحماية من التكرار المزعج</value></data>
+  <data name="Spam.MutedMembers" xml:space="preserve"><value>الأعضاء المكتومون ({0})</value></data>
+  <data name="Spam.Nobody" xml:space="preserve"><value>لا أحد مكتوم حالياً.</value></data>
+  <data name="Spam.Unmute" xml:space="preserve"><value>إلغاء الكتم</value></data>
+  <data name="Spam.Recent" xml:space="preserve"><value>أحداث حديثة</value></data>
+  <data name="Spam.None" xml:space="preserve"><value>لم يُرصد أي تكرار مزعج.</value></data>
+  <data name="TR.Owner" xml:space="preserve"><value>المالك</value></data>
+  <data name="TR.EnterSession" xml:space="preserve"><value>الدخول إلى الجلسة</value></data>
+  <data name="TR.OwnerControls" xml:space="preserve"><value>تحكم المالك</value></data>
+  <data name="TR.InviteLink" xml:space="preserve"><value>رابط الدعوة</value></data>
+  <data name="TR.CopyLink" xml:space="preserve"><value>نسخ الرابط</value></data>
+  <data name="TR.InviteCopied" xml:space="preserve"><value>تم نسخ رابط الدعوة.</value></data>
+  <data name="TR.Access" xml:space="preserve"><value>الوصول</value></data>
+  <data name="TR.OpenHint" xml:space="preserve"><value>أي شخص لديه رابط الدعوة يمكنه الانضمام فوراً.</value></data>
+  <data name="TR.ClosedHint" xml:space="preserve"><value>من لديه الرابط يرسل طلباً توافق عليه.</value></data>
+  <data name="TR.Pending" xml:space="preserve"><value>طلبات معلقة</value></data>
+  <data name="TR.NoPending" xml:space="preserve"><value>لا طلبات معلقة.</value></data>
+  <data name="TR.Accept" xml:space="preserve"><value>قبول</value></data>
+  <data name="TR.Reject" xml:space="preserve"><value>رفض</value></data>
+  <data name="TR.ViaInvite" xml:space="preserve"><value>عبر رابط الدعوة</value></data>
+  <data name="TR.ViaSearch" xml:space="preserve"><value>عبر البحث</value></data>
+  <data name="TR.Joined" xml:space="preserve"><value>انضم {0} إلى الفريق.</value></data>
+  <data name="TR.Rejected" xml:space="preserve"><value>تم رفض الطلب.</value></data>
+  <data name="TR.NoShared" xml:space="preserve"><value>لا مهام مشتركة</value></data>
+  <data name="TR.NoSharedHint" xml:space="preserve"><value>أضف أول ما ينجزه الفريق معاً.</value></data>
+  <data name="TR.EditShared" xml:space="preserve"><value>تعديل المهمة المشتركة</value></data>
+  <data name="TR.SharedUpdated" xml:space="preserve"><value>تم تحديث المهمة المشتركة.</value></data>
+  <data name="TR.SharedDeleted" xml:space="preserve"><value>تم حذف المهمة المشتركة.</value></data>
+  <data name="TR.LinkIncomplete" xml:space="preserve"><value>رابط الفريق غير مكتمل.</value></data>
+  <data name="TR.OwnerLeave" xml:space="preserve"><value>أنت المالك. ستنتقل الملكية إلى أقدم عضو متبقٍ، أو سيُحذف الفريق إن لم يبقَ أحد.</value></data>
+  <data name="TR.MemberLeave" xml:space="preserve"><value>لن ترى بعد الآن دردشة هذا الفريق وجلساته ومهامه المشتركة.</value></data>
+
+  <!-- i18n batch3b - Arabic -->
+  <data name="Focus.RemoveAria" xml:space="preserve"><value>إزالة {0} من الجلسة</value></data>
+  <data name="Focus.YouSuffix" xml:space="preserve"><value> (أنت)</value></data>
+
+  <!-- i18n batch3c - Arabic -->
+  <data name="TR.WaitingJoinMany" xml:space="preserve"><value>{0} أشخاص ينتظرون الانضمام إلى فريقك.</value></data>
+  <data name="TR.WaitingJoinOne" xml:space="preserve"><value>شخص واحد ينتظر الانضمام إلى فريقك.</value></data>
+  <data name="TR.ReviewRequests" xml:space="preserve"><value>مراجعة الطلبات</value></data>
+  <data name="TR.PendingCount" xml:space="preserve"><value>طلبات معلقة ({0})</value></data>
+  <data name="TR.LeaveTitle" xml:space="preserve"><value>مغادرة هذا الفريق؟</value></data>
+  <data name="TR.LeaveAction" xml:space="preserve"><value>مغادرة الفريق</value></data>
+  <data name="TR.LastWinnerFull" xml:space="preserve"><value>الفائز في الجلسة الأخيرة: {0} ({1})</value></data>
+  <data name="TR.AccessSetTo" xml:space="preserve"><value>تم ضبط الوصول على {0}.</value></data>
+
+  <!-- i18n batch3d - Arabic -->
+  <data name="SR.BackToTeam" xml:space="preserve"><value>→ العودة إلى الفريق</value></data>
+  <data name="SR.BackToTasks" xml:space="preserve"><value>→ العودة إلى المهام</value></data>
+  <data name="SR.Team" xml:space="preserve"><value>فريق</value></data>
+  <data name="SR.Solo" xml:space="preserve"><value>جلسة تركيز فردية</value></data>
+  <data name="SR.HostPrefix" xml:space="preserve"><value>المضيف:</value></data>
+  <data name="SR.Ended" xml:space="preserve"><value>انتهت هذه الجلسة</value></data>
+  <data name="SR.EndedHint" xml:space="preserve"><value>عُد إلى غرفة الفريق لرؤية لوحة الصدارة، أو ابدأ جلسة جديدة.</value></data>
+  <data name="SR.BackToRoom" xml:space="preserve"><value>العودة إلى غرفة الفريق</value></data>
+  <data name="SR.BoxEmpty" xml:space="preserve"><value>صندوقك فارغ. أضف مهمة أدناه.</value></data>
+  <data name="SR.NoTasks" xml:space="preserve"><value>لا مهام بعد.</value></data>
+  <data name="SR.AddToBox" xml:space="preserve"><value>أضف إلى صندوقك</value></data>
+  <data name="SR.AddTaskToBox" xml:space="preserve"><value>أضف مهمة إلى صندوقك</value></data>
+  <data name="SR.Priority" xml:space="preserve"><value>الأولوية</value></data>
+  <data name="SR.NoShared" xml:space="preserve"><value>لا مهام مشتركة بعد. أضف واحدة أدناه.</value></data>
+  <data name="SR.DeleteSharedTitle" xml:space="preserve"><value>حذف المهمة المشتركة؟</value></data>
+  <data name="SR.DeleteSharedConfirm" xml:space="preserve"><value>سيُحذف “{0}” للجميع.</value></data>
+  <data name="SR.NoMessages" xml:space="preserve"><value>لا رسائل بعد. ألقِ تحية.</value></data>
+  <data name="SR.Results" xml:space="preserve"><value>نتائج الجلسة</value></data>
+  <data name="SR.ResultsHint" xml:space="preserve"><value>المهام المنجزة في هذه الجلسة. تم تحديث لوحة صدارة الفريق.</value></data>
+  <data name="SR.Dashboard" xml:space="preserve"><value>لوحة التحكم</value></data>
+  <data name="SR.CloseTitle" xml:space="preserve"><value>إغلاق هذه الجلسة؟</value></data>
+  <data name="SR.CloseConfirm" xml:space="preserve"><value>سيتم حساب النتائج وتحديد المراكز وتحديث لوحة صدارة الفريق. لا يمكن التراجع.</value></data>
+  <data name="SR.CloseAction" xml:space="preserve"><value>إغلاق الجلسة</value></data>
+  <data name="SR.PausedDot" xml:space="preserve"><value>· متوقف</value></data>
+  <data name="SR.ServerSynced" xml:space="preserve"><value>· متزامن مع الخادم</value></data>
+  <data name="SR.NowHost" xml:space="preserve"><value>{0} أصبح المضيف الآن.</value></data>
+  <data name="SR.Participant" xml:space="preserve"><value>أحد المشاركين</value></data>
+  <data name="SR.CouldNotJoin" xml:space="preserve"><value>تعذر الانضمام إلى الغرفة المباشرة. يمكنك استخدام الصفحة.</value></data>
+  <data name="SR.LinkIncomplete" xml:space="preserve"><value>رابط الجلسة غير مكتمل.</value></data>
+  <data name="TR.ModeChip" xml:space="preserve"><value>{0} — الوضع</value></data>
+  <data name="TR.AccessChip" xml:space="preserve"><value>{0} — الوصول</value></data>
+
+  <!-- i18n batch3e - Arabic -->
+  <data name="SR.InRoom" xml:space="preserve"><value>{0} في الغرفة</value></data>
+
+  <!-- i18n batch3f - Arabic -->
+  <data name="SR.LeaveTitle" xml:space="preserve"><value>مغادرة هذه الجلسة؟</value></data>
+  <data name="SR.LeaveAction" xml:space="preserve"><value>مغادرة الجلسة</value></data>
+  <data name="SR.HideChat" xml:space="preserve"><value>إخفاء الدردشة</value></data>
+  <data name="SR.ShowChat" xml:space="preserve"><value>إظهار الدردشة</value></data>
+
+  <!-- i18n batch3g - Arabic -->
+  <data name="Admin.Nav.Overview" xml:space="preserve"><value>نظرة عامة</value></data>
+  <data name="Admin.Nav.Users" xml:space="preserve"><value>المستخدمون</value></data>
+  <data name="Admin.Nav.Teams" xml:space="preserve"><value>الفرق</value></data>
+  <data name="Admin.Nav.Reports" xml:space="preserve"><value>البلاغات</value></data>
+  <data name="Admin.Nav.Warnings" xml:space="preserve"><value>التحذيرات</value></data>
+  <data name="Admin.Nav.Restrictions" xml:space="preserve"><value>القيود</value></data>
+  <data name="Admin.Nav.Appeals" xml:space="preserve"><value>التظلمات</value></data>
+  <data name="Admin.Nav.Analytics" xml:space="preserve"><value>التحليلات</value></data>
+  <data name="Admin.Nav.Performance" xml:space="preserve"><value>الأداء</value></data>
+  <data name="Admin.Nav.ActivityLog" xml:space="preserve"><value>سجل النشاط</value></data>
+  <data name="Admin.Nav.SystemHealth" xml:space="preserve"><value>صحة النظام</value></data>
+  <data name="Admin.Nav.Settings" xml:space="preserve"><value>الإعدادات</value></data>
+  <data name="Admin.Nav.Operations" xml:space="preserve"><value>العمليات</value></data>
+  <data name="Admin.Nav.AccountManagement" xml:space="preserve"><value>إدارة الحسابات</value></data>
+  <data name="Admin.Nav.CommunityManagement" xml:space="preserve"><value>إدارة المجتمع</value></data>
+  <data name="Admin.Nav.TrustSafety" xml:space="preserve"><value>الثقة والأمان</value></data>
+  <data name="Admin.Nav.Intelligence" xml:space="preserve"><value>الذكاء والتحليلات</value></data>
+  <data name="Admin.Nav.System" xml:space="preserve"><value>النظام</value></data>
+  <data name="Admin.Common.Value" xml:space="preserve"><value>القيمة</value></data>
+  <data name="Admin.Common.NoData" xml:space="preserve"><value>لا بيانات</value></data>
+  <data name="Admin.Common.Previous" xml:space="preserve"><value>السابق</value></data>
+  <data name="Admin.Common.Next" xml:space="preserve"><value>التالي</value></data>
+  <data name="Admin.Common.Actions" xml:space="preserve"><value>الإجراءات</value></data>
+  <data name="Admin.Common.Manage" xml:space="preserve"><value>إدارة</value></data>
+  <data name="Admin.Common.Pending" xml:space="preserve"><value>معلّق</value></data>
+  <data name="Admin.Common.UnderReview" xml:space="preserve"><value>قيد المراجعة</value></data>
+  <data name="Admin.Common.Administrator" xml:space="preserve"><value>مسؤول</value></data>
+  <data name="Admin.Common.Admin" xml:space="preserve"><value>مسؤول</value></data>
+  <data name="Admin.Common.User" xml:space="preserve"><value>مستخدم</value></data>
+  <data name="Admin.Common.Verified" xml:space="preserve"><value>موثّق</value></data>
+  <data name="Admin.Common.NotVerified" xml:space="preserve"><value>غير موثّق</value></data>
+  <data name="Admin.Common.Create" xml:space="preserve"><value>إنشاء</value></data>
+  <data name="Admin.Common.LoadFailed" xml:space="preserve"><value>تعذر تحميل هذا القسم.</value></data>
+  <data name="Admin.Common.NoUsersMatch" xml:space="preserve"><value>لا مستخدمين مطابقين لهذه التصفية.</value></data>
+  <data name="Admin.Common.NoTeamsMatch" xml:space="preserve"><value>لا فرق مطابقة لهذه التصفية.</value></data>
+  <data name="Admin.Common.NoReportsMatch" xml:space="preserve"><value>لا بلاغات مطابقة لهذه التصفية.</value></data>
+  <data name="Admin.Common.NoActivity" xml:space="preserve"><value>لا نشاط إداري بعد.</value></data>
+  <data name="Admin.Kpi.ActiveMembers" xml:space="preserve"><value>أعضاء نشطون</value></data>
+  <data name="Admin.Kpi.Admins" xml:space="preserve"><value>المسؤولون</value></data>
+  <data name="Admin.Kpi.Suspended" xml:space="preserve"><value>موقوفون</value></data>
+  <data name="Admin.Kpi.Banned" xml:space="preserve"><value>محظورون</value></data>
+  <data name="Admin.Kpi.ActiveTeams" xml:space="preserve"><value>فرق نشطة</value></data>
+  <data name="Admin.Kpi.LiveSessions" xml:space="preserve"><value>جلسات مباشرة</value></data>
+  <data name="Admin.Kpi.PendingReports" xml:space="preserve"><value>بلاغات معلقة</value></data>
+  <data name="Admin.Kpi.LockedTeams" xml:space="preserve"><value>فرق مقفولة</value></data>
+  <data name="Admin.Kpi.QueueClear" xml:space="preserve"><value>الطابور فارغ</value></data>
+  <data name="Admin.Kpi.Active" xml:space="preserve"><value>نشط</value></data>
+  <data name="Admin.Kpi.Locked" xml:space="preserve"><value>مقفول</value></data>
+  <data name="Admin.Kpi.PercentActive" xml:space="preserve"><value>{0}% نشط</value></data>
+  <data name="Admin.Kpi.New30d" xml:space="preserve"><value>جديد (30 يوماً)</value></data>
+  <data name="Admin.Chart.Registrations" xml:space="preserve"><value>التسجيلات</value></data>
+  <data name="Admin.Chart.PlatformActivity" xml:space="preserve"><value>نشاط المنصة</value></data>
+  <data name="Admin.Chart.Visitors" xml:space="preserve"><value>الزوار</value></data>
+  <data name="Admin.Chart.Events" xml:space="preserve"><value>الأحداث</value></data>
+  <data name="Admin.Chart.NoTrend" xml:space="preserve"><value>لا عينات اتجاه بعد.</value></data>
+  <data name="Admin.Chart.NoCountryVisits" xml:space="preserve"><value>لا زيارات دول مسجلة بعد. تصفح الصفحات لتعبئة إحصاءات المواقع.</value></data>
+  <data name="Admin.Chart.NoFeatureUsage" xml:space="preserve"><value>لا بيانات استخدام ميزات بعد.</value></data>
+  <data name="Admin.Chart.NoHourlyShort" xml:space="preserve"><value>لا حركة ساعية مسجلة بعد.</value></data>
+  <data name="Admin.Chart.ChartOffline" xml:space="preserve"><value>مكتبة الرسوم تُحمّل أو غير متاحة.</value></data>
+  <data name="Admin.Chart.FlowchartOffline" xml:space="preserve"><value>مكتبة المخططات غير متاحة.</value></data>
+  <data name="Admin.Chart.FlowchartFailed" xml:space="preserve"><value>تعذر رسم المخطط.</value></data>
+  <data name="Admin.Common.ModerationClear" xml:space="preserve"><value>طابور المراجعة فارغ.</value></data>
+  <data name="Admin.Common.TrustQueueClear" xml:space="preserve"><value>طابور الثقة والأمان فارغ</value></data>
+  <data name="Admin.User.Promote" xml:space="preserve"><value>ترقية إلى مسؤول</value></data>
+  <data name="Admin.User.Demote" xml:space="preserve"><value>خفض إلى مستخدم</value></data>
+  <data name="Admin.User.Suspend" xml:space="preserve"><value>إيقاف الحساب</value></data>
+  <data name="Admin.User.Ban" xml:space="preserve"><value>حظر الحساب</value></data>
+  <data name="Admin.User.DeleteAnonymize" xml:space="preserve"><value>حذف / إخفاء الهوية</value></data>
+  <data name="Admin.User.Restore" xml:space="preserve"><value>استعادة الحساب</value></data>
+  <data name="Admin.User.OpenAnalytics" xml:space="preserve"><value>فتح تحليلات المستخدم</value></data>
+  <data name="Admin.User.RoleUpdated" xml:space="preserve"><value>تم تحديث الدور.</value></data>
+  <data name="Admin.User.SuspendReason" xml:space="preserve"><value>اشرح سبب الإيقاف</value></data>
+  <data name="Admin.User.BanReason" xml:space="preserve"><value>اشرح سبب الحظر. ستنتقل الفرق المملوكة تلقائياً.</value></data>
+  <data name="Admin.User.RestoreReason" xml:space="preserve"><value>لماذا تُستعاد هذا الحساب؟</value></data>
+  <data name="Admin.User.DeleteReason" xml:space="preserve"><value>مطلوب لسجل التدقيق</value></data>
+  <data name="Admin.User.DeleteHint" xml:space="preserve"><value>الحذف يخفي هوية الحساب ويحفظ أدلة الإشراف والبلاغات وسجل التدقيق.</value></data>
+  <data name="Admin.User.ReasonRequired" xml:space="preserve"><value>يرجى إدخال سبب.</value></data>
+  <data name="Admin.User.Suspended" xml:space="preserve"><value>تم إيقاف الحساب.</value></data>
+  <data name="Admin.User.Banned" xml:space="preserve"><value>تم حظر الحساب ونقل ملكية الفرق.</value></data>
+  <data name="Admin.User.Restored" xml:space="preserve"><value>تم استعادة الحساب.</value></data>
+  <data name="Admin.User.Anonymized" xml:space="preserve"><value>تم إخفاء هوية الحساب.</value></data>
+  <data name="Admin.User.NamePlaceholder" xml:space="preserve"><value>مثال: سارة أحمد</value></data>
+  <data name="Admin.User.EmailPlaceholder" xml:space="preserve"><value>name@example.com</value></data>
+  <data name="Admin.User.AtLeast8" xml:space="preserve"><value>8 أحرف على الأقل</value></data>
+  <data name="Admin.User.Created" xml:space="preserve"><value>تم إنشاء الحساب.</value></data>
+  <data name="Admin.Team.Messages" xml:space="preserve"><value>الرسائل</value></data>
+  <data name="Admin.Team.Study" xml:space="preserve"><value>الدراسة</value></data>
+  <data name="Admin.Team.Reports" xml:space="preserve"><value>البلاغات</value></data>
+  <data name="Admin.Team.Edit" xml:space="preserve"><value>تعديل الفريق</value></data>
+  <data name="Admin.Team.AddMember" xml:space="preserve"><value>إضافة عضو</value></data>
+  <data name="Admin.Team.Transfer" xml:space="preserve"><value>نقل الملكية</value></data>
+  <data name="Admin.Team.RemoveMember" xml:space="preserve"><value>إزالة عضو</value></data>
+  <data name="Admin.Team.Delete" xml:space="preserve"><value>حذف الفريق</value></data>
+  <data name="Admin.Team.NamePlaceholder" xml:space="preserve"><value>مثال: فريق الدراسة</value></data>
+  <data name="Admin.Team.OwnerIdPlaceholder" xml:space="preserve"><value>ألصق معرّف مستخدم نشط</value></data>
+  <data name="Admin.Team.CreateRequired" xml:space="preserve"><value>أدخل اسم الفريق (3 أحرف أو أكثر) ومعرّف المستخدم المالك.</value></data>
+  <data name="Admin.Team.CreatedToast" xml:space="preserve"><value>تم إنشاء الفريق.</value></data>
+  <data name="Admin.Team.NameAndReasonRequired" xml:space="preserve"><value>اسم الفريق والسبب مطلوبان.</value></data>
+  <data name="Admin.Team.Updated" xml:space="preserve"><value>تم تحديث الفريق.</value></data>
+  <data name="Admin.Team.IdAndReasonRequired" xml:space="preserve"><value>معرّف المستخدم والسبب مطلوبان.</value></data>
+  <data name="Admin.Team.MemberAdded" xml:space="preserve"><value>تمت إضافة العضو.</value></data>
+  <data name="Admin.Team.MemberRemoved" xml:space="preserve"><value>تمت إزالة العضو.</value></data>
+  <data name="Admin.Team.NoMembersToTransfer" xml:space="preserve"><value>لا أعضاء في هذا الفريق لنقل الملكية إليهم.</value></data>
+  <data name="Admin.Team.Transferred" xml:space="preserve"><value>تم نقل الملكية.</value></data>
+  <data name="Admin.Team.Deleted" xml:space="preserve"><value>تم حذف الفريق.</value></data>
+  <data name="Admin.Report.Warnings" xml:space="preserve"><value>تحذيرات المستخدم المُبلّغ عنه</value></data>
+  <data name="Admin.Report.ActionApplied" xml:space="preserve"><value>تم تنفيذ إجراء الإشراف.</value></data>
+  <data name="Admin.Report.WarningCancelled" xml:space="preserve"><value>تم إلغاء التحذير.</value></data>
+  <data name="Admin.Report.AppealDecided" xml:space="preserve"><value>تم البت في التظلم.</value></data>
+  <data name="Admin.Perf.ProbeDone" xml:space="preserve"><value>اكتمل الفحص: النتيجة {0}/100 ({1} مللي ثانية لقاعدة البيانات)</value></data>
+  <data name="Admin.Settings.Saved" xml:space="preserve"><value>تم حفظ إعدادات المنصة وتطبيقها.</value></data>
+  <data name="Admin.Settings.ThemeSwitched" xml:space="preserve"><value>تم تبديل المظهر إلى الوضع {0}.</value></data>
+  <data name="Admin.Audience.EnterUserId" xml:space="preserve"><value>أدخل معرّف مستخدم.</value></data>
+  <data name="Admin.Audience.EnterTeamId" xml:space="preserve"><value>أدخل معرّف فريق.</value></data>
+  <data name="Admin.Audience.UserLabel" xml:space="preserve"><value>المستخدم · {0}</value></data>
+  <data name="Admin.Audience.TeamLabel" xml:space="preserve"><value>الفريق · {0}</value></data>
+  <data name="Admin.Audience.ReportLabel" xml:space="preserve"><value>بلاغ #{0}</value></data>
+  <data name="Admin.Audience.AppealFrom" xml:space="preserve"><value>تظلم من {0}</value></data>
+  <data name="Admin.Audience.AddMemberTo" xml:space="preserve"><value>إضافة عضو إلى {0}</value></data>
+  <data name="Admin.Audience.RemoveMemberFrom" xml:space="preserve"><value>إزالة عضو من {0}</value></data>
+  <data name="Admin.Audience.CommunityActivation" xml:space="preserve"><value>تفعيل المجتمع: {0}%</value></data>
+  <data name="Admin.Audience.ActiveWarnings" xml:space="preserve"><value>{0} تحذيرات نشطة، {1} مصعّدة، و{2} طلبات تظلم معلقة.</value></data>
+
+  <!-- i18n batch3h - Arabic -->
+  <data name="Admin.Kpi.InQueue" xml:space="preserve"><value>{0} في الطابور</value></data>
+  <data name="Admin.Kpi.ReportsAwaiting" xml:space="preserve"><value>{0} بلاغات في انتظار المراجعة</value></data>
+  <data name="Admin.Audience.ActiveAccounts" xml:space="preserve"><value>{0} حسابات نشطة مع {1} تسجيلات جديدة في آخر 30 يوماً.</value></data>
+  <data name="Admin.Common.PageOf" xml:space="preserve"><value>صفحة {0} من {1} · الإجمالي {2}</value></data>
+  <data name="Admin.Report.CancelWarning" xml:space="preserve"><value>إلغاء التحذير #{0}</value></data>
+  <data name="Admin.Common.SubUsers" xml:space="preserve"><value>{0} نشط · {1} موقوف</value></data>
+  <data name="Admin.Common.SubReports" xml:space="preserve"><value>{0} مصعّد · {1} تظلمات</value></data>
+  <data name="Admin.Common.SubTasks" xml:space="preserve"><value>{0} مهام ({1} مفتوحة · {2} منجزة)</value></data>
+  <data name="Admin.Common.SubTeams" xml:space="preserve"><value>{0} نشطة · {1} مقفولة</value></data>
+  <data name="Admin.Common.SubAppeals" xml:space="preserve"><value>{0} تظلمات معلقة</value></data>
+
+  <!-- i18n batch3i - Arabic -->
+  <data name="Admin.Chart.Actions" xml:space="preserve"><value>الإجراءات</value></data>
+  <data name="Admin.Team.Teams" xml:space="preserve"><value>الفرق</value></data>
+  <data name="Admin.Report.Strikes" xml:space="preserve"><value>المخالفات</value></data>
+  <data name="Admin.User.CompletedTasks" xml:space="preserve"><value>مهام منجزة</value></data>
+  <data name="Admin.User.PendingTasks" xml:space="preserve"><value>مهام معلقة</value></data>
+  <data name="Admin.User.ActiveDays" xml:space="preserve"><value>أيام نشاط</value></data>
+  <data name="Admin.User.AuditHistory" xml:space="preserve"><value>سجل التدقيق</value></data>
+  <data name="Admin.Report.Related" xml:space="preserve"><value>بلاغات مرتبطة</value></data>
+  <data name="Admin.Perf.UptimeLine" xml:space="preserve"><value>زمن التشغيل {0} ساعة · {1} خيوط</value></data>
+
+  <!-- i18n batch3j - Arabic -->
+  <data name="Admin.User.Joined" xml:space="preserve"><value>تاريخ الانضمام</value></data>
+  <data name="Admin.User.LastLogin" xml:space="preserve"><value>آخر دخول</value></data>
+  <data name="Admin.User.LastActive" xml:space="preserve"><value>آخر نشاط</value></data>
+  <data name="Admin.User.EmailLabel" xml:space="preserve"><value>البريد الإلكتروني</value></data>
+
+  <!-- page keys - Arabic -->
+  <data name="Profile.Profile" xml:space="preserve"><value>الملف الشخصي</value></data>
+  <data name="Profile.AccountPace" xml:space="preserve"><value>حسابك، وتيرتك.</value></data>
+  <data name="Profile.AdminConsole" xml:space="preserve"><value>لوحة الإدارة</value></data>
+  <data name="Profile.LogOut" xml:space="preserve"><value>تسجيل الخروج</value></data>
+  <data name="Profile.LoadingProfile" xml:space="preserve"><value>جارٍ تحميل ملفك…</value></data>
+  <data name="Profile.ChangePicture" xml:space="preserve"><value>تغيير الصورة</value></data>
+  <data name="Profile.PNGJPGUp2MB" xml:space="preserve"><value>PNG أو JPG، حتى 2 ميغابايت.</value></data>
+  <data name="Profile.ID" xml:space="preserve"><value>معرّفك</value></data>
+  <data name="Profile.ShareIDFriendLinkAnyone" xml:space="preserve"><value>شارك معرّفك أو رابط الصداقة. من يملكه يمكنه إرسال طلب صداقة بنقرة واحدة.</value></data>
+  <data name="Profile.CopyID" xml:space="preserve"><value>نسخ المعرّف</value></data>
+  <data name="Profile.CopyFriendLink" xml:space="preserve"><value>نسخ رابط الصداقة</value></data>
+  <data name="Profile.AddFriendByID" xml:space="preserve"><value>إضافة صديق بالمعرّف</value></data>
+  <data name="Profile.AccountDetails" xml:space="preserve"><value>تفاصيل الحساب</value></data>
+  <data name="Profile.FullName" xml:space="preserve"><value>الاسم الكامل</value></data>
+  <data name="Profile.Email" xml:space="preserve"><value>البريد الإلكتروني</value></data>
+  <data name="Profile.EmailChangesNotAvailableYet" xml:space="preserve"><value>تغيير البريد غير متاح بعد.</value></data>
+  <data name="Profile.EmailNotifications" xml:space="preserve"><value>إشعارات البريد</value></data>
+  <data name="Profile.SaveChanges" xml:space="preserve"><value>حفظ التغييرات</value></data>
+  <data name="Profile.Preferences" xml:space="preserve"><value>التفضيلات</value></data>
+  <data name="Profile.AppearanceLanguageSavedDevice" xml:space="preserve"><value>المظهر واللغة، محفوظان على هذا الجهاز.</value></data>
+  <data name="Profile.Personal" xml:space="preserve"><value>شخصي</value></data>
+  <data name="Profile.Appearance" xml:space="preserve"><value>المظهر</value></data>
+  <data name="Profile.ChooseWorkspaceLightDarkLook" xml:space="preserve"><value>اختر مظهر مساحة العمل الفاتح أو الداكن.</value></data>
+  <data name="Profile.Light" xml:space="preserve"><value>فاتح</value></data>
+  <data name="Profile.Dark" xml:space="preserve"><value>داكن</value></data>
+  <data name="Profile.Language" xml:space="preserve"><value>اللغة</value></data>
+  <data name="Profile.SwitchWholeWorkspaceBetweenEnglish" xml:space="preserve"><value>بدّل مساحة العمل بالكامل بين الإنجليزية والعربية.</value></data>
+  <data name="Profile.English" xml:space="preserve"><value>الإنجليزية</value></data>
+  <data name="Profile.ChangePassword" xml:space="preserve"><value>تغيير كلمة المرور</value></data>
+  <data name="Profile.CurrentPassword" xml:space="preserve"><value>كلمة المرور الحالية</value></data>
+  <data name="Profile.NewPassword" xml:space="preserve"><value>كلمة المرور الجديدة</value></data>
+  <data name="Profile.AtLeast8CharactersLetter" xml:space="preserve"><value>8 أحرف على الأقل مع حرف ورقم.</value></data>
+  <data name="Profile.ConfirmNewPassword" xml:space="preserve"><value>تأكيد كلمة المرور الجديدة</value></data>
+  <data name="Profile.UpdatePassword" xml:space="preserve"><value>تحديث كلمة المرور</value></data>
+  <data name="Profile.DangerZone" xml:space="preserve"><value>منطقة الخطر</value></data>
+  <data name="Profile.DeletingAccountRemovesTasksLibrary" xml:space="preserve"><value>حذف حسابك يزيل مهامك ومكتبتك وفرقك وسجل التركيز. لا يمكن التراجع عن ذلك.</value></data>
+  <data name="Profile.DeleteAccount" xml:space="preserve"><value>حذف الحساب</value></data>
+  <data name="Teams.Teams" xml:space="preserve"><value>الفرق</value></data>
+  <data name="Teams.JoinTeam" xml:space="preserve"><value>الانضمام إلى فريق</value></data>
+  <data name="Teams.CreateTeam" xml:space="preserve"><value>إنشاء فريق</value></data>
+  <data name="Teams.OpeningWorkspace" xml:space="preserve"><value>جارٍ فتح مساحة عملك…</value></data>
+  <data name="Teams.StudyWorkspace" xml:space="preserve"><value>مساحة عمل دراستك</value></data>
+  <data name="Teams.TeamsWorkLikeSlackWorkspaces" xml:space="preserve"><value>تعمل الفرق مثل مساحات Slack: قنوات للدردشة ومكالمات صوتية ومحادثات فرعية ورسائل مباشرة وجلسات تركيز مشتركة.</value></data>
+  <data name="Teams.TeamMenu" xml:space="preserve"><value>قائمة الفريق</value></data>
+  <data name="Teams.Team" xml:space="preserve"><value>الفريق</value></data>
+  <data name="Teams.Create" xml:space="preserve"><value>إنشاء</value></data>
+  <data name="Teams.SearchTeam" xml:space="preserve"><value>ابحث في هذا الفريق</value></data>
+  <data name="Teams.SpamProtection" xml:space="preserve"><value>الحماية من الرسائل المزعجة</value></data>
+  <data name="Teams.DirectMessages" xml:space="preserve"><value>الرسائل المباشرة</value></data>
+  <data name="Teams.Messages" xml:space="preserve"><value>الرسائل</value></data>
+  <data name="Teams.ShowChannels" xml:space="preserve"><value>إظهار القنوات</value></data>
+  <data name="Teams.ShowMembers" xml:space="preserve"><value>إظهار الأعضاء</value></data>
+  <data name="Teams.Threads" xml:space="preserve"><value>المحادثات الفرعية</value></data>
+  <data name="Teams.AIRecapChannel" xml:space="preserve"><value>ملخص AI لهذه القناة</value></data>
+  <data name="Teams.AIRecap" xml:space="preserve"><value>ملخص AI</value></data>
+  <data name="Teams.AIReportOwnMessages" xml:space="preserve"><value>تقرير AI عن رسائلك</value></data>
+  <data name="Teams.MyReport" xml:space="preserve"><value>تقريري</value></data>
+  <data name="Teams.Huddle" xml:space="preserve"><value>مكالمة صوتية</value></data>
+  <data name="Teams.Thread" xml:space="preserve"><value>محادثة</value></data>
+  <data name="Teams.Friends" xml:space="preserve"><value>الأصدقاء</value></data>
+  <data name="Teams.Archive" xml:space="preserve"><value>أرشفة</value></data>
+  <data name="Teams.CloseThread" xml:space="preserve"><value>إغلاق المحادثة</value></data>
+  <data name="Friends.FriendsMessages" xml:space="preserve"><value>الأصدقاء والرسائل</value></data>
+  <data name="Friends.AddPeopleByNicknameUser" xml:space="preserve"><value>أضف أشخاصاً بالاسم أو المعرّف وتحدث معهم بشكل خاص.</value></data>
+  <data name="TeamRoom.TeamRoom" xml:space="preserve"><value>غرفة الفريق</value></data>
+  <data name="TeamRoom.OpeningTeamRoom" xml:space="preserve"><value>جارٍ فتح غرفة الفريق…</value></data>
+  <data name="TeamRoom.AllTeams" xml:space="preserve"><value>← كل الفرق</value></data>
+  <data name="TeamRoom.EnterSession" xml:space="preserve"><value>دخول الجلسة</value></data>
+  <data name="TeamRoom.StartSession" xml:space="preserve"><value>بدء الجلسة</value></data>
+  <data name="TeamRoom.LeaveTeam" xml:space="preserve"><value>مغادرة الفريق</value></data>
+  <data name="TeamRoom.Chat" xml:space="preserve"><value>الدردشة</value></data>
+  <data name="TeamRoom.SharedTasks" xml:space="preserve"><value>المهام المشتركة</value></data>
+  <data name="TeamRoom.MembersLeaderboard" xml:space="preserve"><value>الأعضاء ولوحة الصدارة</value></data>
+  <data name="TeamRoom.Community" xml:space="preserve"><value>المجتمع</value></data>
+  <data name="TeamRoom.Live" xml:space="preserve"><value>مباشر</value></data>
+  <data name="TeamRoom.TextChannelsThreadsVoiceRooms" xml:space="preserve"><value>قنوات نصية ومحادثات فرعية وغرف صوتية ومشاركة شاشة وأصدقاء ورسائل خاصة لهذا الفريق.</value></data>
+  <data name="TeamRoom.OpenTeamChat" xml:space="preserve"><value>فتح دردشة الفريق</value></data>
+  <data name="TeamRoom.AddSharedTask" xml:space="preserve"><value>إضافة مهمة مشتركة</value></data>
+  <data name="TeamRoom.SharedTaskTitle" xml:space="preserve"><value>عنوان المهمة المشتركة</value></data>
+  <data name="TeamRoom.Priority" xml:space="preserve"><value>الأولوية</value></data>
+  <data name="TeamRoom.High" xml:space="preserve"><value>عالية</value></data>
+  <data name="TeamRoom.Medium" xml:space="preserve"><value>متوسطة</value></data>
+  <data name="TeamRoom.Low" xml:space="preserve"><value>منخفضة</value></data>
+  <data name="TeamRoom.Add" xml:space="preserve"><value>إضافة</value></data>
+  <data name="SessionRoom.SessionRoom" xml:space="preserve"><value>غرفة الجلسة</value></data>
+  <data name="SessionRoom.ReconnectingTimerKeepsRunningServer" xml:space="preserve"><value>جارٍ إعادة الاتصال… مؤقتك يستمر على الخادم.</value></data>
+  <data name="SessionRoom.JoiningSession" xml:space="preserve"><value>جارٍ الانضمام إلى الجلسة…</value></data>
+  <data name="SessionRoom.BackTeam" xml:space="preserve"><value>← العودة إلى الفريق</value></data>
+  <data name="SessionRoom.FocusSession" xml:space="preserve"><value>جلسة تركيز</value></data>
+  <data name="SessionRoom.HideChat" xml:space="preserve"><value>إخفاء الدردشة</value></data>
+  <data name="SessionRoom.Focus" xml:space="preserve"><value>تركيز</value></data>
+  <data name="SessionRoom.Pomodoro" xml:space="preserve"><value>بومودورو</value></data>
+  <data name="SessionRoom.Pause" xml:space="preserve"><value>إيقاف مؤقت</value></data>
+  <data name="SessionRoom.SkipBreak" xml:space="preserve"><value>تخطي الاستراحة</value></data>
+  <data name="SessionRoom.FocusBoxes" xml:space="preserve"><value>صناديق التركيز</value></data>
+  <data name="SessionRoom.SharedTeamBox" xml:space="preserve"><value>صندوق الفريق المشترك</value></data>
+  <data name="SessionRoom.EveryoneCanAddTickEdit" xml:space="preserve"><value>يمكن للجميع إضافة هذه المهام وتحديدها وتعديلها.</value></data>
+  <data name="SessionRoom.LeaveSession" xml:space="preserve"><value>مغادرة الجلسة</value></data>
+  <data name="SessionRoom.CloseSession" xml:space="preserve"><value>إنهاء الجلسة</value></data>
+  <data name="SessionRoom.SessionChat" xml:space="preserve"><value>دردشة الجلسة</value></data>
+  <data name="SessionRoom.WriteMessage" xml:space="preserve"><value>اكتب رسالة…</value></data>
+  <data name="SessionRoom.Message" xml:space="preserve"><value>رسالة</value></data>
+  <data name="SessionRoom.Send" xml:space="preserve"><value>إرسال</value></data>
+  <data name="Library.Library" xml:space="preserve"><value>المكتبة</value></data>
+  <data name="Library.KeepNotesSlidesReferencesOne" xml:space="preserve"><value>احفظ ملاحظاتك وشرائحك ومراجعك في مكان هادئ واحد.</value></data>
+  <data name="Library.LoadingLibrary" xml:space="preserve"><value>جارٍ تحميل مكتبتك…</value></data>
+  <data name="Library.GetStudyReport" xml:space="preserve"><value>احصل على تقرير الدراسة</value></data>
+  <data name="Library.OpeningLibrary" xml:space="preserve"><value>جارٍ فتح مكتبتك…</value></data>
+  <data name="Focus.OpeningSession" xml:space="preserve"><value>جارٍ فتح جلستك…</value></data>
+  <data name="Focus.EndSession" xml:space="preserve"><value>إنهاء الجلسة</value></data>
+  <data name="Focus.FocusBox" xml:space="preserve"><value>صندوق تركيزك</value></data>
+  <data name="Focus.Solo" xml:space="preserve"><value>فردي</value></data>
+  <data name="Focus.AddTaskSession" xml:space="preserve"><value>أضف مهمة إلى هذه الجلسة</value></data>
+  <data name="Focus.NewTask" xml:space="preserve"><value>مهمة جديدة</value></data>
+  <data name="Focus.BackTasks" xml:space="preserve"><value>عودة إلى المهام</value></data>
+  <data name="Focus.Refresh" xml:space="preserve"><value>تحديث</value></data>
+  <!-- i18n batch3k - Arabic -->
+  <data name="Teams.StudySpaces" xml:space="preserve"><value>مساحات دراستك</value></data>
+  <data name="Teams.LoadingTeams" xml:space="preserve"><value>جارٍ تحميل الفرق…</value></data>
+  <data name="Teams.BackToTeams" xml:space="preserve"><value>العودة إلى الفرق</value></data>
+
+  <!-- i18n batch3l - Arabic -->
+  <data name="Admin.Nav.Workspace" xml:space="preserve"><value>مساحة العمل</value></data>
+  <data name="Admin.Nav.Audience" xml:space="preserve"><value>الجمهور</value></data>
+  <data name="Admin.Identity.Administrator" xml:space="preserve"><value>مسؤول</value></data>
+  <data name="Admin.Nav.BackToWorkspace" xml:space="preserve"><value>العودة لمساحة العمل</value></data>
+  <data name="Admin.Nav.BackToConsole" xml:space="preserve"><value>العودة إلى اللوحة</value></data>
+  <data name="Admin.Kpi.TotalUsers" xml:space="preserve"><value>إجمالي المستخدمين</value></data>
+  <data name="Admin.Kpi.StudyHours" xml:space="preserve"><value>ساعات الدراسة</value></data>
+  <data name="Admin.Kpi.ActiveSessions" xml:space="preserve"><value>الجلسات النشطة</value></data>
+  <data name="Admin.Kpi.LiveFocus" xml:space="preserve"><value>جلسات تركيز نشطة</value></data>
+  <data name="Admin.Kpi.ActiveWarnings" xml:space="preserve"><value>التحذيرات النشطة</value></data>
+  <data name="Admin.Kpi.Light" xml:space="preserve"><value>فاتح</value></data>
+  <data name="Admin.Audience.PageTitle" xml:space="preserve"><value>تحليلات الجمهور</value></data>
+  <data name="Admin.Audience.WhereOpened" xml:space="preserve"><value>أماكن فتح التطبيق حول العالم</value></data>
+  <data name="Admin.Audience.From" xml:space="preserve"><value>من</value></data>
+  <data name="Admin.Audience.ApplyRange" xml:space="preserve"><value>تطبيق النطاق</value></data>
+  <data name="Admin.Audience.PageVisits" xml:space="preserve"><value>زيارات الصفحات</value></data>
+  <data name="Admin.Audience.InRange" xml:space="preserve"><value>مسجلة في النطاق المحدد</value></data>
+  <data name="Admin.Audience.UniqueVisitors" xml:space="preserve"><value>الزوار الفريدون</value></data>
+  <data name="Admin.Audience.HashedIps" xml:space="preserve"><value>عناوين IP مميزة مشفرة</value></data>
+  <data name="Admin.Audience.CountriesReached" xml:space="preserve"><value>الدول التي تم الوصول منها</value></data>
+  <data name="Admin.Audience.ResolvedNames" xml:space="preserve"><value>أسماء الدول المحددة</value></data>
+
+  <!-- i18n batch3m - Arabic -->
+  <data name="Admin.Kpi.StatusDist" xml:space="preserve"><value>توزيع حالات المستخدمين ونمو آخر 30 يوماً.</value></data>
+  <data name="Admin.Kpi.ActiveRatio" xml:space="preserve"><value>نسبة الحسابات النشطة</value></data>
+  <data name="Admin.Kpi.SafetyHealth" xml:space="preserve"><value>مساحات الفرق والجلسات الحية وحمل الإشراف.</value></data>
+  <data name="Admin.Kpi.HealthyTeams" xml:space="preserve"><value>نسبة الفرق السليمة</value></data>
+  <data name="Admin.Kpi.QuickInsights" xml:space="preserve"><value>ملاحظات سريعة</value></data>
+  <data name="Admin.Kpi.SignalsHint" xml:space="preserve"><value>إشارات تشغيلية حيّة محسوبة من بيانات المنصة الفعلية.</value></data>
+  <data name="Admin.Kpi.DeepAnalytics" xml:space="preserve"><value>تحليلات متقدمة</value></data>
+  <data name="Admin.Audience.Intro2" xml:space="preserve"><value>زيارات حقيقية يتم تحديدها من عناوين IP العامة. العناوين المحلية تُجمع كشبكة محلية، وغير المحددة تبقى غير معروفة. لا يتم تلفيق أي بيانات جغرافية.</value></data>
+  <data name="Admin.Audience.LatestVisit" xml:space="preserve"><value>أحدث زيارة</value></data>
+  <data name="Admin.Audience.BrowserOpening" xml:space="preserve"><value>فتح صفحة من المتصفح</value></data>
+  <data name="Admin.Audience.Countries" xml:space="preserve"><value>الدول</value></data>
+  <data name="Focus.CycleLabel" xml:space="preserve"><value>بومودورو · دورة التركيز 1 من 4</value></data>
+  <data name="Focus.DoneCounter" xml:space="preserve"><value>0 من 0 منجزة</value></data>
+  <data name="Account.Suspended.Title" xml:space="preserve"><value>الحساب موقوف</value></data>
+  <data name="Account.Banned.Title" xml:space="preserve"><value>الحساب محظور</value></data>
+  <data name="Account.Suspended.Body" xml:space="preserve"><value>حسابك في Focus Flow موقوف. لا يمكنك استخدام Focus Flow حتى يعيد المسؤول تنشيطه.</value></data>
+  <data name="Account.Banned.Body" xml:space="preserve"><value>تم حظر حسابك في Focus Flow. لا يمكنك استخدام Focus Flow.</value></data>
+  <data name="Account.Reason" xml:space="preserve"><value>السبب</value></data>
+  <data name="Account.ScheduledToEndOn" xml:space="preserve"><value>من المقرر أن ينتهي في</value></data>
+  <data name="Account.MistakeEmailUs" xml:space="preserve"><value>إذا كنت تعتقد أن هذا خطأ، راسلنا على</value></data>
+  <data name="Account.MistakeContactAdmin" xml:space="preserve"><value>إذا كنت تعتقد أن هذا خطأ، تواصل مع مسؤول Focus Flow.</value></data>
+  <data name="TR.Open" xml:space="preserve"><value>مفتوح</value></data>
+  <data name="TR.Closed" xml:space="preserve"><value>مغلق</value></data>
+  <data name="Tasks.Hint.DoFirst" xml:space="preserve"><value>عاجلة ومهمة، أنجزها الآن.</value></data>
+  <data name="Tasks.Hint.Schedule" xml:space="preserve"><value>مهمة وغير عاجلة، حدّد لها وقتاً.</value></data>
+  <data name="Tasks.Hint.Delegate" xml:space="preserve"><value>عاجلة وغير مهمة، فوّضها لشخص آخر.</value></data>
+  <data name="Tasks.Hint.Eliminate" xml:space="preserve"><value>غير عاجلة وغير مهمة، تخلّص منها.</value></data>
+
+  <!-- i18n admin console batch (ar) -->
+  <data name="Admin.Shell.Nav" xml:space="preserve"><value>تنقل لوحة الإدارة</value></data>
+  <data name="Admin.Shell.CloseNav" xml:space="preserve"><value>إغلاق التنقل</value></data>
+  <data name="Admin.Shell.OpenNav" xml:space="preserve"><value>فتح التنقل</value></data>
+  <data name="Admin.Shell.SwitchLanguage" xml:space="preserve"><value>تبديل اللغة</value></data>
+  <data name="Admin.Shell.ToggleTheme" xml:space="preserve"><value>تبديل الوضع الفاتح/الداكن</value></data>
+  <data name="Admin.Shell.Refresh" xml:space="preserve"><value>تحديث البيانات</value></data>
+  <data name="Admin.Shell.QuickNav" xml:space="preserve"><value>تنقل سريع في لوحة الإدارة</value></data>
+  <data name="Admin.Shell.ConsoleTitle" xml:space="preserve"><value>لوحة الإدارة</value></data>
+  <data name="Admin.Common.When" xml:space="preserve"><value>الوقت</value></data>
+  <data name="Admin.Common.Action" xml:space="preserve"><value>الإجراء</value></data>
+  <data name="Admin.Common.Target" xml:space="preserve"><value>الهدف</value></data>
+  <data name="Admin.Common.Details" xml:space="preserve"><value>التفاصيل</value></data>
+  <data name="Admin.Common.Status" xml:space="preserve"><value>الحالة</value></data>
+  <data name="Admin.Common.Reason" xml:space="preserve"><value>السبب</value></data>
+  <data name="Admin.Common.Type" xml:space="preserve"><value>النوع</value></data>
+  <data name="Admin.Common.Role" xml:space="preserve"><value>الدور</value></data>
+  <data name="Admin.Common.Email" xml:space="preserve"><value>البريد الإلكتروني</value></data>
+  <data name="Admin.Common.Team" xml:space="preserve"><value>الفريق</value></data>
+  <data name="Admin.Common.Message" xml:space="preserve"><value>الرسالة</value></data>
+  <data name="Admin.Common.Members" xml:space="preserve"><value>الأعضاء</value></data>
+  <data name="Admin.Common.Messages" xml:space="preserve"><value>الرسائل</value></data>
+  <data name="Admin.Common.Teams" xml:space="preserve"><value>الفرق</value></data>
+  <data name="Admin.Common.Reports" xml:space="preserve"><value>البلاغات</value></data>
+  <data name="Admin.Common.Created" xml:space="preserve"><value>تاريخ الإنشاء</value></data>
+  <data name="Admin.Common.Owner" xml:space="preserve"><value>المالك</value></data>
+  <data name="Admin.Common.Active" xml:space="preserve"><value>نشط</value></data>
+  <data name="Admin.Common.Suspended" xml:space="preserve"><value>موقوف</value></data>
+  <data name="Admin.Common.Banned" xml:space="preserve"><value>محظور</value></data>
+  <data name="Admin.Common.Locked" xml:space="preserve"><value>مقفل</value></data>
+  <data name="Admin.Common.Ownerless" xml:space="preserve"><value>بلا مالك</value></data>
+  <data name="Admin.Common.AllRoles" xml:space="preserve"><value>كل الأدوار</value></data>
+  <data name="Admin.Common.AllStatuses" xml:space="preserve"><value>كل الحالات</value></data>
+  <data name="Admin.Common.Escalated" xml:space="preserve"><value>مُصعّد</value></data>
+  <data name="Admin.Common.Resolved" xml:space="preserve"><value>تم الحل</value></data>
+  <data name="Admin.Common.Dismissed" xml:space="preserve"><value>مُستبعَد</value></data>
+  <data name="Admin.Common.Approved" xml:space="preserve"><value>مقبول</value></data>
+  <data name="Admin.Common.Rejected" xml:space="preserve"><value>مرفوض</value></data>
+  <data name="Admin.Common.Expired" xml:space="preserve"><value>منتهي</value></data>
+  <data name="Admin.Common.Unknown" xml:space="preserve"><value>غير معروف</value></data>
+  <data name="Admin.Common.Live" xml:space="preserve"><value>مباشر</value></data>
+  <data name="Admin.Common.ViewAll" xml:space="preserve"><value>عرض الكل</value></data>
+  <data name="Admin.Common.AllTime" xml:space="preserve"><value>منذ البداية</value></data>
+  <data name="Admin.Common.Mode" xml:space="preserve"><value>الوضع</value></data>
+  <data name="Admin.Common.Method" xml:space="preserve"><value>الطريقة</value></data>
+  <data name="Admin.Common.Errors" xml:space="preserve"><value>الأخطاء</value></data>
+  <data name="Admin.Common.IssuedBy" xml:space="preserve"><value>صادر من</value></data>
+  <data name="Admin.Common.Issued" xml:space="preserve"><value>تاريخ الإصدار</value></data>
+  <data name="Admin.Common.Expires" xml:space="preserve"><value>ينتهي في</value></data>
+  <data name="Admin.Common.State" xml:space="preserve"><value>الوضع</value></data>
+  <data name="Admin.Common.Country" xml:space="preserve"><value>الدولة</value></data>
+  <data name="Admin.Common.City" xml:space="preserve"><value>المدينة</value></data>
+  <data name="Admin.Common.Page" xml:space="preserve"><value>الصفحة</value></data>
+  <data name="Admin.Common.Warning" xml:space="preserve"><value>تحذير</value></data>
+  <data name="Admin.Common.Strike" xml:space="preserve"><value>إنذار</value></data>
+  <data name="Admin.Common.StrikeSuffix" xml:space="preserve"><value>· إنذار</value></data>
+  <data name="Admin.Common.SaveChanges" xml:space="preserve"><value>حفظ التغييرات</value></data>
+  <data name="Admin.Common.Dark" xml:space="preserve"><value>داكن</value></data>
+  <data name="Admin.Common.Light" xml:space="preserve"><value>فاتح</value></data>
+  <data name="Admin.Common.JustNow" xml:space="preserve"><value>الآن</value></data>
+  <data name="Admin.Common.MinutesAgo" xml:space="preserve"><value>قبل {0} دقيقة</value></data>
+  <data name="Admin.Common.HoursAgo" xml:space="preserve"><value>قبل {0} ساعة</value></data>
+  <data name="Admin.Common.DaysAgo" xml:space="preserve"><value>قبل {0} يومًا</value></data>
+  <data name="Admin.Common.LoadingUsers" xml:space="preserve"><value>جارٍ تحميل المستخدمين…</value></data>
+  <data name="Admin.Common.LoadingTeams" xml:space="preserve"><value>جارٍ تحميل الفرق…</value></data>
+  <data name="Admin.Common.LoadingReports" xml:space="preserve"><value>جارٍ تحميل البلاغات…</value></data>
+  <data name="Admin.Common.LoadingWarnings" xml:space="preserve"><value>جارٍ تحميل التحذيرات…</value></data>
+  <data name="Admin.Common.LoadingRestrictions" xml:space="preserve"><value>جارٍ تحميل القيود…</value></data>
+  <data name="Admin.Common.LoadingAppeals" xml:space="preserve"><value>جارٍ تحميل الطعون…</value></data>
+  <data name="Admin.Common.LoadingActivity" xml:space="preserve"><value>جارٍ تحميل النشاط…</value></data>
+  <data name="Admin.Overview.AccountHealth" xml:space="preserve"><value>صحة الحسابات والمجتمع</value></data>
+  <data name="Admin.Overview.SafetyHealthTitle" xml:space="preserve"><value>صحة الفرق والسلامة</value></data>
+  <data name="Admin.Overview.ComputingInsights" xml:space="preserve"><value>جارٍ حساب المؤشرات…</value></data>
+  <data name="Admin.Overview.GrowthPulse" xml:space="preserve"><value>نبض النمو والنشاط</value></data>
+  <data name="Admin.Overview.GrowthPulseHint" xml:space="preserve"><value>التسجيلات مقابل نشاط المنصة خلال آخر 30 يومًا.</value></data>
+  <data name="Admin.Overview.Trend30d" xml:space="preserve"><value>اتجاه 30 يومًا</value></data>
+  <data name="Admin.Overview.TopCountries" xml:space="preserve"><value>أكثر 10 دول</value></data>
+  <data name="Admin.Overview.TopCountriesHint" xml:space="preserve"><value>الجمهور المسجل والزائر حسب الدولة.</value></data>
+  <data name="Admin.Overview.AudienceMap" xml:space="preserve"><value>خريطة الجمهور</value></data>
+  <data name="Admin.Overview.Features" xml:space="preserve"><value>استخدام الميزات والأجهزة</value></data>
+  <data name="Admin.Overview.FeaturesHint" xml:space="preserve"><value>استخدام ميزات المنصة وتوزيع أجهزة الزوار.</value></data>
+  <data name="Admin.Overview.Flow" xml:space="preserve"><value>مسار المنصة والسلامة</value></data>
+  <data name="Admin.Overview.FlowHint" xml:space="preserve"><value>رحلة المستخدم من التسجيل إلى التركيز والإشراف.</value></data>
+  <data name="Admin.Overview.Flowchart" xml:space="preserve"><value>مخطط انسيابي</value></data>
+  <data name="Admin.Overview.PeakHours" xml:space="preserve"><value>ساعات الذروة والحركة (24 ساعة بتوقيت UTC)</value></data>
+  <data name="Admin.Overview.PeakHoursHint" xml:space="preserve"><value>التوزيع الساعي للزيارات والجلسات والمهام والرسائل وعمليات الدخول.</value></data>
+  <data name="Admin.Overview.Analyzing" xml:space="preserve"><value>جارٍ التحليل…</value></data>
+  <data name="Admin.Overview.ModQueue" xml:space="preserve"><value>قائمة الإشراف</value></data>
+  <data name="Admin.Overview.ModQueueHint" xml:space="preserve"><value>بلاغات تنتظر قرارًا.</value></data>
+  <data name="Admin.Overview.OpenQueue" xml:space="preserve"><value>فتح القائمة</value></data>
+  <data name="Admin.Overview.Pulse" xml:space="preserve"><value>نبض المنصة</value></data>
+  <data name="Admin.Overview.PulseHint" xml:space="preserve"><value>إجماليات الحسابات والمجتمع الآن.</value></data>
+  <data name="Admin.Overview.RecentActivity" xml:space="preserve"><value>آخر نشاط إداري</value></data>
+  <data name="Admin.Overview.RecentActivityHint" xml:space="preserve"><value>سجل غير قابل للتعديل للإجراءات الإدارية.</value></data>
+  <data name="Admin.Kpi.ActiveUsers" xml:space="preserve"><value>المستخدمون النشطون</value></data>
+  <data name="Admin.Kpi.New30dLabel" xml:space="preserve"><value>جديد · 30 يومًا</value></data>
+  <data name="Admin.Kpi.TasksOpen" xml:space="preserve"><value>مهام مفتوحة</value></data>
+  <data name="Admin.Kpi.TasksDone" xml:space="preserve"><value>مهام مكتملة</value></data>
+  <data name="Admin.Kpi.TotalTasks" xml:space="preserve"><value>إجمالي المهام</value></data>
+  <data name="Admin.Kpi.RatioOf" xml:space="preserve"><value>{0} من {1} ({2}%)</value></data>
+  <data name="Admin.Kpi.LiveCount" xml:space="preserve"><value>{0} نشطة</value></data>
+  <data name="Admin.Kpi.NoTeamsYet" xml:space="preserve"><value>لا توجد فرق بعد</value></data>
+  <data name="Admin.Insight.HoursLogged" xml:space="preserve"><value>{0} مسجلة على مستوى المنصة</value></data>
+  <data name="Admin.Insight.TasksSummary" xml:space="preserve"><value>{0} مهمة ({1} مفتوحة، {2} مكتملة · {3} لكل مستخدم) و{4} رسالة في الفرق.</value></data>
+  <data name="Admin.Chart.Devices" xml:space="preserve"><value>الأجهزة</value></data>
+  <data name="Admin.Chart.DevicesHint" xml:space="preserve"><value>زيارات الصفحات حسب نوع الجهاز.</value></data>
+  <data name="Admin.Chart.Browsers" xml:space="preserve"><value>المتصفحات</value></data>
+  <data name="Admin.Chart.BrowsersHint" xml:space="preserve"><value>زيارات الصفحات حسب المتصفح.</value></data>
+  <data name="Admin.Chart.PeakLoad" xml:space="preserve"><value>ذروة التحميل عند {0} UTC ({1} حدثًا)</value></data>
+  <data name="Admin.Chart.NoHourlyTraffic" xml:space="preserve"><value>لا توجد حركة ساعية بعد</value></data>
+  <data name="Admin.Chart.NodeUsers" xml:space="preserve"><value>المستخدمون ({0})</value></data>
+  <data name="Admin.Chart.NodeTeams" xml:space="preserve"><value>الفرق ({0})</value></data>
+  <data name="Admin.Chart.NodeFocus" xml:space="preserve"><value>جلسات التركيز ({0} نشطة)</value></data>
+  <data name="Admin.Chart.NodeTasks" xml:space="preserve"><value>المهام ({0} إجمالًا · {1} مكتملة)</value></data>
+  <data name="Admin.Chart.NodeChat" xml:space="preserve"><value>الدردشة ({0})</value></data>
+  <data name="Admin.Chart.NodeReports" xml:space="preserve"><value>البلاغات ({0})</value></data>
+  <data name="Admin.Chart.NodeWarnings" xml:space="preserve"><value>التحذيرات ({0})</value></data>
+  <data name="Admin.Users.SearchPlaceholder" xml:space="preserve"><value>ابحث بالاسم أو البريد</value></data>
+  <data name="Admin.Users.SearchLabel" xml:space="preserve"><value>البحث في المستخدمين</value></data>
+  <data name="Admin.Users.FilterRole" xml:space="preserve"><value>تصفية حسب الدور</value></data>
+  <data name="Admin.Users.FilterStatus" xml:space="preserve"><value>تصفية حسب الحالة</value></data>
+  <data name="Admin.Users.SortLabel" xml:space="preserve"><value>ترتيب المستخدمين</value></data>
+  <data name="Admin.Users.SortNewest" xml:space="preserve"><value>الأحدث أولًا</value></data>
+  <data name="Admin.Users.SortOldest" xml:space="preserve"><value>الأقدم أولًا</value></data>
+  <data name="Admin.Users.SortName" xml:space="preserve"><value>الاسم أبجديًا</value></data>
+  <data name="Admin.Users.SortActive" xml:space="preserve"><value>الأكثر نشاطًا مؤخرًا</value></data>
+  <data name="Admin.Users.NewAccount" xml:space="preserve"><value>حساب جديد</value></data>
+  <data name="Admin.Users.PromoteConfirm" xml:space="preserve"><value>ترقية إلى مدير؟</value></data>
+  <data name="Admin.Users.DemoteConfirm" xml:space="preserve"><value>إزالة صلاحية المدير؟</value></data>
+  <data name="Admin.Users.RoleChangeMessage" xml:space="preserve"><value>سيصبح {0} ({1}) {2}</value></data>
+  <data name="Admin.Users.BecomesAdmin" xml:space="preserve"><value>مديرًا.</value></data>
+  <data name="Admin.Users.BecomesUser" xml:space="preserve"><value>مستخدمًا عاديًا.</value></data>
+  <data name="Admin.Users.PromoteAction" xml:space="preserve"><value>ترقية</value></data>
+  <data name="Admin.Users.DemoteAction" xml:space="preserve"><value>إلغاء الترقية</value></data>
+  <data name="Admin.Users.SuspendDays" xml:space="preserve"><value>عدد الأيام (اتركه فارغًا لغير محدد)</value></data>
+  <data name="Admin.Users.DeleteConfirm" xml:space="preserve"><value>حذف الحساب</value></data>
+  <data name="Admin.Users.FullName" xml:space="preserve"><value>الاسم الكامل</value></data>
+  <data name="Admin.Users.TempPassword" xml:space="preserve"><value>كلمة مرور مؤقتة</value></data>
+  <data name="Admin.Users.CreateAccount" xml:space="preserve"><value>إنشاء حساب</value></data>
+  <data name="Admin.Users.CreateInvalid" xml:space="preserve"><value>أكمل كل الحقول؛ كلمة المرور تحتاج 8 أحرف على الأقل.</value></data>
+  <data name="Admin.Users.TeamRow" xml:space="preserve"><value>{0} مهمة · انضم في {1}</value></data>
+  <data name="Admin.Teams.SearchPlaceholder" xml:space="preserve"><value>ابحث عن فريق أو مالك</value></data>
+  <data name="Admin.Teams.SearchLabel" xml:space="preserve"><value>البحث في الفرق</value></data>
+  <data name="Admin.Teams.FilterLabel" xml:space="preserve"><value>تصفية الفرق</value></data>
+  <data name="Admin.Teams.AllTeams" xml:space="preserve"><value>كل الفرق</value></data>
+  <data name="Admin.Teams.NewTeam" xml:space="preserve"><value>فريق جديد</value></data>
+  <data name="Admin.Team.Name" xml:space="preserve"><value>اسم الفريق</value></data>
+  <data name="Admin.Team.OwnerId" xml:space="preserve"><value>معرّف المستخدم المالك</value></data>
+  <data name="Admin.Team.StudyMode" xml:space="preserve"><value>نمط الدراسة</value></data>
+  <data name="Admin.Team.AccessMode" xml:space="preserve"><value>نمط الوصول</value></data>
+  <data name="Admin.Team.ModePomodoro" xml:space="preserve"><value>بومودورو</value></data>
+  <data name="Admin.Team.ModeNormal" xml:space="preserve"><value>عادي</value></data>
+  <data name="Admin.Team.ModeClosed" xml:space="preserve"><value>مغلق</value></data>
+  <data name="Admin.Team.ModeOpen" xml:space="preserve"><value>مفتوح</value></data>
+  <data name="Admin.Team.Create" xml:space="preserve"><value>إنشاء فريق</value></data>
+  <data name="Admin.Team.EditReasonPlaceholder" xml:space="preserve"><value>سبب تعديل إعدادات الفريق</value></data>
+  <data name="Admin.Team.UserId" xml:space="preserve"><value>معرّف المستخدم</value></data>
+  <data name="Admin.Team.AddReasonPlaceholder" xml:space="preserve"><value>لماذا يُضاف هذا المستخدم؟</value></data>
+  <data name="Admin.Team.Member" xml:space="preserve"><value>العضو</value></data>
+  <data name="Admin.Team.RemoveReasonPlaceholder" xml:space="preserve"><value>سبب إزالة هذا العضو</value></data>
+  <data name="Admin.Team.LockReasonPlaceholder" xml:space="preserve"><value>لماذا يُقفل هذا الفريق؟</value></data>
+  <data name="Admin.Team.UnlockReasonPlaceholder" xml:space="preserve"><value>لماذا يُفتح هذا الفريق؟</value></data>
+  <data name="Admin.Team.LockTitle" xml:space="preserve"><value>قفل {0}</value></data>
+  <data name="Admin.Team.UnlockTitle" xml:space="preserve"><value>فتح {0}</value></data>
+  <data name="Admin.Team.Lock" xml:space="preserve"><value>قفل الفريق</value></data>
+  <data name="Admin.Team.Unlock" xml:space="preserve"><value>فتح الفريق</value></data>
+  <data name="Admin.Team.LockedToast" xml:space="preserve"><value>تم قفل الفريق.</value></data>
+  <data name="Admin.Team.UnlockedToast" xml:space="preserve"><value>تم فتح الفريق.</value></data>
+  <data name="Admin.Team.NewOwner" xml:space="preserve"><value>المالك الجديد</value></data>
+  <data name="Admin.Team.TransferReasonPlaceholder" xml:space="preserve"><value>اشرح سبب نقل الملكية</value></data>
+  <data name="Admin.Team.TransferAction" xml:space="preserve"><value>نقل</value></data>
+  <data name="Admin.Team.DeleteHint" xml:space="preserve"><value>ستُحذف رسائل الفريق ومهامه. تحتفظ البلاغات بسجلها لكنها تفقد الإشارة إلى الفريق.</value></data>
+  <data name="Admin.Team.HeadMeta" xml:space="preserve"><value>{0} · {1} · المالك {2}</value></data>
+  <data name="Admin.Team.MemberTasks" xml:space="preserve"><value>{0} مهمة</value></data>
+  <data name="Admin.Reports.SearchPlaceholder" xml:space="preserve"><value>ابحث عن مُبلِّغ أو هدف أو فريق</value></data>
+  <data name="Admin.Reports.SearchLabel" xml:space="preserve"><value>البحث في البلاغات</value></data>
+  <data name="Admin.Reports.FilterStatus" xml:space="preserve"><value>تصفية حالة البلاغ</value></data>
+  <data name="Admin.Reports.AllReasons" xml:space="preserve"><value>كل الأسباب</value></data>
+  <data name="Admin.Reports.FilterReason" xml:space="preserve"><value>تصفية سبب البلاغ</value></data>
+  <data name="Admin.Reports.AllTargets" xml:space="preserve"><value>كل الأهداف</value></data>
+  <data name="Admin.Reports.FilterTarget" xml:space="preserve"><value>تصفية هدف البلاغ</value></data>
+  <data name="Admin.Reports.Report" xml:space="preserve"><value>البلاغ</value></data>
+  <data name="Admin.Reports.Reporter" xml:space="preserve"><value>المُبلِّغ</value></data>
+  <data name="Admin.Reports.Reported" xml:space="preserve"><value>المُبلَّغ عنه</value></data>
+  <data name="Admin.Reports.HeadTitle" xml:space="preserve"><value>بلاغ #{0} · {1}</value></data>
+  <data name="Admin.Reports.ReportedUser" xml:space="preserve"><value>المستخدم المُبلَّغ عنه</value></data>
+  <data name="Admin.Reports.ReportedStatus" xml:space="preserve"><value>حالة المُبلَّغ عنه</value></data>
+  <data name="Admin.Reports.Reviewed" xml:space="preserve"><value>تاريخ المراجعة</value></data>
+  <data name="Admin.Reports.Decision" xml:space="preserve"><value>القرار</value></data>
+  <data name="Admin.Reports.ReportedMessage" xml:space="preserve"><value>الرسالة المُبلَّغ عنها</value></data>
+  <data name="Admin.Reports.MessageContext" xml:space="preserve"><value>سياق الرسالة</value></data>
+  <data name="Admin.Reports.ReportedWarnings" xml:space="preserve"><value>تحذيرات المستخدم المُبلَّغ عنه</value></data>
+  <data name="Admin.Reports.Actions" xml:space="preserve"><value>إجراءات الإشراف</value></data>
+  <data name="Admin.Reports.ReasonPlaceholder" xml:space="preserve"><value>يُسجَّل في سجل التدقيق</value></data>
+  <data name="Admin.Reports.ViolationType" xml:space="preserve"><value>نوع المخالفة</value></data>
+  <data name="Admin.Reports.ConfirmAction" xml:space="preserve"><value>تأكيد: {0}</value></data>
+  <data name="Admin.Reports.ApplyAction" xml:space="preserve"><value>تنفيذ الإجراء</value></data>
+  <data name="Admin.Reports.NoWarnings" xml:space="preserve"><value>لا توجد تحذيرات.</value></data>
+  <data name="Admin.Reports.NoRestrictions" xml:space="preserve"><value>لا توجد قيود.</value></data>
+  <data name="Admin.Reports.NoAppeals" xml:space="preserve"><value>لا توجد طعون.</value></data>
+  <data name="Admin.Reports.NoVisits" xml:space="preserve"><value>لم تُسجَّل زيارات بعد.</value></data>
+  <data name="Admin.Reports.NoAudienceData" xml:space="preserve"><value>لا توجد بيانات إضافية عن الجمهور.</value></data>
+  <data name="Admin.Reports.Decide" xml:space="preserve"><value>اتخاذ قرار</value></data>
+  <data name="Admin.Mod.UnderReview" xml:space="preserve"><value>تحديد كقيد المراجعة</value></data>
+  <data name="Admin.Mod.Resolve" xml:space="preserve"><value>حل</value></data>
+  <data name="Admin.Mod.Dismiss" xml:space="preserve"><value>استبعاد</value></data>
+  <data name="Admin.Mod.Escalate" xml:space="preserve"><value>تصعيد</value></data>
+  <data name="Admin.Mod.IssueWarning" xml:space="preserve"><value>إصدار تحذير</value></data>
+  <data name="Admin.Mod.IssueStrike" xml:space="preserve"><value>إصدار إنذار</value></data>
+  <data name="Admin.Mod.SuspendUser" xml:space="preserve"><value>إيقاف المستخدم المُبلَّغ عنه</value></data>
+  <data name="Admin.Mod.BanUser" xml:space="preserve"><value>حظر المستخدم المُبلَّغ عنه</value></data>
+  <data name="Admin.Mod.DeleteMessage" xml:space="preserve"><value>حذف الرسالة المُبلَّغ عنها</value></data>
+  <data name="Admin.Mod.DeleteTeam" xml:space="preserve"><value>حذف الفريق</value></data>
+  <data name="Admin.Violation.Harassment" xml:space="preserve"><value>تحرش</value></data>
+  <data name="Admin.Violation.Spam" xml:space="preserve"><value>محتوى مزعج</value></data>
+  <data name="Admin.Violation.HateSpeech" xml:space="preserve"><value>خطاب كراهية</value></data>
+  <data name="Admin.Violation.Inappropriate" xml:space="preserve"><value>محتوى غير لائق</value></data>
+  <data name="Admin.Violation.Impersonation" xml:space="preserve"><value>انتحال شخصية</value></data>
+  <data name="Admin.Violation.Cheating" xml:space="preserve"><value>غش</value></data>
+  <data name="Admin.Violation.Other" xml:space="preserve"><value>أخرى</value></data>
+  <data name="Admin.Target.ChannelMessage" xml:space="preserve"><value>رسالة قناة</value></data>
+  <data name="Admin.Target.DirectMessage" xml:space="preserve"><value>رسالة خاصة</value></data>
+  <data name="Admin.Warnings.SearchPlaceholder" xml:space="preserve"><value>ابحث عن مستخدم أو بريد أو سبب</value></data>
+  <data name="Admin.Warnings.SearchLabel" xml:space="preserve"><value>البحث في التحذيرات</value></data>
+  <data name="Admin.Warnings.Violation" xml:space="preserve"><value>المخالفة</value></data>
+  <data name="Admin.Restrictions.SearchLabel" xml:space="preserve"><value>البحث في القيود</value></data>
+  <data name="Admin.Restrictions.Reference" xml:space="preserve"><value>المرجع</value></data>
+  <data name="Admin.Restrictions.Indefinite" xml:space="preserve"><value>غير محدد</value></data>
+  <data name="Admin.Appeals.FilterLabel" xml:space="preserve"><value>تصفية الطعون</value></data>
+  <data name="Admin.Appeals.AllAppeals" xml:space="preserve"><value>كل الطعون</value></data>
+  <data name="Admin.Appeals.ReviewedBy" xml:space="preserve"><value>راجعه</value></data>
+  <data name="Admin.Appeals.Decision" xml:space="preserve"><value>القرار</value></data>
+  <data name="Admin.Appeals.Approve" xml:space="preserve"><value>قبول · إلغاء العقوبة</value></data>
+  <data name="Admin.Appeals.Reject" xml:space="preserve"><value>رفض · الإبقاء على العقوبة</value></data>
+  <data name="Admin.Appeals.ReasonPlaceholder" xml:space="preserve"><value>اشرح سبب القرار</value></data>
+  <data name="Admin.Appeals.Submit" xml:space="preserve"><value>إرسال القرار</value></data>
+  <data name="Admin.Analytics.UserIdPlaceholder" xml:space="preserve"><value>معرّف المستخدم للتحليل المفصل</value></data>
+  <data name="Admin.Analytics.UserIdLabel" xml:space="preserve"><value>معرّف المستخدم</value></data>
+  <data name="Admin.Analytics.UserAnalytics" xml:space="preserve"><value>تحليلات المستخدم</value></data>
+  <data name="Admin.Analytics.TeamIdPlaceholder" xml:space="preserve"><value>معرّف الفريق</value></data>
+  <data name="Admin.Analytics.TeamIdLabel" xml:space="preserve"><value>معرّف الفريق</value></data>
+  <data name="Admin.Analytics.TeamAnalytics" xml:space="preserve"><value>تحليلات الفريق</value></data>
+  <data name="Admin.Analytics.ActiveUsers7d" xml:space="preserve"><value>المستخدمون النشطون · 7 أيام</value></data>
+  <data name="Admin.Analytics.ActiveUsersHint" xml:space="preserve"><value>آخر نشاط أو دخول</value></data>
+  <data name="Admin.Analytics.NewRegistrations" xml:space="preserve"><value>تسجيلات جديدة · 30 يومًا</value></data>
+  <data name="Admin.Analytics.NewRegistrationsHint" xml:space="preserve"><value>إنشاء الحساب</value></data>
+  <data name="Admin.Analytics.StudySessions" xml:space="preserve"><value>جلسات الدراسة</value></data>
+  <data name="Admin.Analytics.RegistrationsHint" xml:space="preserve"><value>حسابات جديدة خلال الفترة المحددة.</value></data>
+  <data name="Admin.Analytics.Activity" xml:space="preserve"><value>النشاط</value></data>
+  <data name="Admin.Analytics.ActivityHint" xml:space="preserve"><value>المهام والرسائل والجلسات وعمليات الدخول.</value></data>
+  <data name="Admin.Analytics.FeatureUsage" xml:space="preserve"><value>استخدام الميزات</value></data>
+  <data name="Admin.Analytics.FeatureUsageHint" xml:space="preserve"><value>الانتشار على مستوى المنصة.</value></data>
+  <data name="Admin.Analytics.AudienceInsights" xml:space="preserve"><value>رؤى الجمهور</value></data>
+  <data name="Admin.Analytics.AudienceHint" xml:space="preserve"><value>الجهاز والمتصفح والموقع الجغرافي.</value></data>
+  <data name="Admin.Analytics.OpenLocations" xml:space="preserve"><value>فتح المواقع</value></data>
+  <data name="Admin.Analytics.VisitorsByCountry" xml:space="preserve"><value>الزوار حسب الدولة</value></data>
+  <data name="Admin.Analytics.VisitorsByCountryHint" xml:space="preserve"><value>زوار مميزون (مشفّرون) خلال الفترة المحددة.</value></data>
+  <data name="Admin.Analytics.RecentLocations" xml:space="preserve"><value>أحدث مواقع الزوار</value></data>
+  <data name="Admin.Analytics.RecentLocationsHint" xml:space="preserve"><value>أحدث فتحات الصفحات المحددة الموقع.</value></data>
+  <data name="Admin.Analytics.FullTable" xml:space="preserve"><value>الجدول الكامل</value></data>
+  <data name="Admin.Analytics.LoadingVisits" xml:space="preserve"><value>جارٍ تحميل الزيارات…</value></data>
+  <data name="Admin.Analytics.Usage" xml:space="preserve"><value>الاستخدام</value></data>
+  <data name="Admin.Analytics.Visits" xml:space="preserve"><value>الزيارات</value></data>
+  <data name="Admin.Analytics.StudyMinutes" xml:space="preserve"><value>دقائق الدراسة</value></data>
+  <data name="Admin.Analytics.Completed" xml:space="preserve"><value>مكتمل</value></data>
+  <data name="Admin.Analytics.Study" xml:space="preserve"><value>الدراسة</value></data>
+  <data name="Admin.Analytics.Daily" xml:space="preserve"><value>يومي</value></data>
+  <data name="Admin.Analytics.Weekly" xml:space="preserve"><value>أسبوعي</value></data>
+  <data name="Admin.Analytics.Monthly" xml:space="preserve"><value>شهري</value></data>
+  <data name="Admin.Analytics.Completion" xml:space="preserve"><value>نسبة الإنجاز</value></data>
+  <data name="Admin.Analytics.Tasks" xml:space="preserve"><value>المهام</value></data>
+  <data name="Admin.Analytics.Growth7d" xml:space="preserve"><value>النمو · 7 أيام</value></data>
+  <data name="Admin.Analytics.UserPanel" xml:space="preserve"><value>مستخدم · {0}</value></data>
+  <data name="Admin.Analytics.TeamPanel" xml:space="preserve"><value>فريق · {0}</value></data>
+  <data name="Admin.Perf.Runtime" xml:space="preserve"><value>بيئة التشغيل</value></data>
+  <data name="Admin.Perf.RuntimeHint" xml:space="preserve"><value>مقاييس عملية التطبيق.</value></data>
+  <data name="Admin.Perf.Database" xml:space="preserve"><value>قاعدة البيانات</value></data>
+  <data name="Admin.Perf.DatabaseHint" xml:space="preserve"><value>التوفر وأدوات القياس.</value></data>
+  <data name="Admin.Perf.RequestsPerMin" xml:space="preserve"><value>الطلبات / دقيقة</value></data>
+  <data name="Admin.Perf.ProcessMemory" xml:space="preserve"><value>ذاكرة العملية</value></data>
+  <data name="Admin.Perf.Threads" xml:space="preserve"><value>الخيوط</value></data>
+  <data name="Admin.Perf.TotalRequests" xml:space="preserve"><value>إجمالي الطلبات</value></data>
+  <data name="Admin.Perf.SamplesRetained" xml:space="preserve"><value>العينات المحفوظة</value></data>
+  <data name="Admin.Perf.Infrastructure" xml:space="preserve"><value>البنية التحتية</value></data>
+  <data name="Admin.Perf.InfrastructureHint" xml:space="preserve"><value>حالة المضيف وأداة التصدير.</value></data>
+  <data name="Admin.Perf.CheckTitle" xml:space="preserve"><value>فحص السرعة والصحة المباشر</value></data>
+  <data name="Admin.Perf.CheckHint" xml:space="preserve"><value>شغّل فحصًا فوريًا يقيس زمن استجابة قاعدة البيانات وP95 للواجهة ومعدل الأخطاء.</value></data>
+  <data name="Admin.Perf.Ready" xml:space="preserve"><value>جاهز</value></data>
+  <data name="Admin.Perf.CheckMode" xml:space="preserve"><value>نمط الفحص</value></data>
+  <data name="Admin.Perf.ModeDesktop" xml:space="preserve"><value>سطح المكتب</value></data>
+  <data name="Admin.Perf.ModeMobile" xml:space="preserve"><value>الجوال</value></data>
+  <data name="Admin.Perf.ModeApi" xml:space="preserve"><value>فحص الواجهة</value></data>
+  <data name="Admin.Perf.AnalyzeNow" xml:space="preserve"><value>تحليل الآن</value></data>
+  <data name="Admin.Perf.PreviousChecks" xml:space="preserve"><value>نتائج الفحوص السابقة</value></data>
+  <data name="Admin.Perf.PreviousChecksHint" xml:space="preserve"><value>فحوص حقيقية محفوظة في الذاكرة لبيئة التشغيل هذه.</value></data>
+  <data name="Admin.Perf.NoChecks" xml:space="preserve"><value>اضغط «تحليل الآن» لتشغيل أول فحص.</value></data>
+  <data name="Admin.Perf.Score" xml:space="preserve"><value>الدرجة</value></data>
+  <data name="Admin.Perf.Db" xml:space="preserve"><value>قاعدة البيانات</value></data>
+  <data name="Admin.Perf.ApiP95" xml:space="preserve"><value>P95 للواجهة</value></data>
+  <data name="Admin.Perf.Uptime" xml:space="preserve"><value>زمن التشغيل</value></data>
+  <data name="Admin.Perf.Since" xml:space="preserve"><value>منذ {0}</value></data>
+  <data name="Admin.Perf.P50" xml:space="preserve"><value>زمن استجابة P50</value></data>
+  <data name="Admin.Perf.P50Hint" xml:space="preserve"><value>الوسيط</value></data>
+  <data name="Admin.Perf.P95" xml:space="preserve"><value>زمن استجابة P95</value></data>
+  <data name="Admin.Perf.P95Hint" xml:space="preserve"><value>الشريحة المئوية 95</value></data>
+  <data name="Admin.Perf.P99" xml:space="preserve"><value>زمن استجابة P99</value></data>
+  <data name="Admin.Perf.P99Hint" xml:space="preserve"><value>الشريحة المئوية 99</value></data>
+  <data name="Admin.Perf.ErrorRate" xml:space="preserve"><value>معدل الأخطاء</value></data>
+  <data name="Admin.Perf.ErrorRateHint" xml:space="preserve"><value>الاستجابات ≥ 400</value></data>
+  <data name="Admin.Perf.RequestVolume" xml:space="preserve"><value>حجم الطلبات</value></data>
+  <data name="Admin.Perf.RequestVolumeHint" xml:space="preserve"><value>آخر 30 دقيقة، لكل دقيقة.</value></data>
+  <data name="Admin.Perf.Checking" xml:space="preserve"><value>جارٍ الفحص</value></data>
+  <data name="Admin.Perf.Slowest" xml:space="preserve"><value>أبطأ نقاط النهاية</value></data>
+  <data name="Admin.Perf.SlowestHint" xml:space="preserve"><value>متوسط زمن الاستجابة.</value></data>
+  <data name="Admin.Perf.MostCalled" xml:space="preserve"><value>الأكثر استدعاءً</value></data>
+  <data name="Admin.Perf.MostCalledHint" xml:space="preserve"><value>الحركة حسب نقطة النهاية.</value></data>
+  <data name="Admin.Perf.Endpoint" xml:space="preserve"><value>نقطة النهاية</value></data>
+  <data name="Admin.Perf.Requests" xml:space="preserve"><value>الطلبات</value></data>
+  <data name="Admin.Perf.Avg" xml:space="preserve"><value>المتوسط</value></data>
+  <data name="Admin.Perf.P95Short" xml:space="preserve"><value>P95</value></data>
+  <data name="Admin.Perf.NoSamples" xml:space="preserve"><value>لا توجد عينات بعد.</value></data>
+  <data name="Admin.Perf.Healthy" xml:space="preserve"><value>سليم</value></data>
+  <data name="Admin.Perf.Degraded" xml:space="preserve"><value>متدهور</value></data>
+  <data name="Admin.Perf.Unreachable" xml:space="preserve"><value>غير متاح</value></data>
+  <data name="Admin.Perf.ScoreBadge" xml:space="preserve"><value>الدرجة {0}/100</value></data>
+  <data name="Admin.Perf.Overall" xml:space="preserve"><value>الإجمالي</value></data>
+  <data name="Admin.Perf.SuccessRate" xml:space="preserve"><value>نسبة النجاح</value></data>
+  <data name="Admin.Perf.DbSpeed" xml:space="preserve"><value>سرعة قاعدة البيانات</value></data>
+  <data name="Admin.Perf.Health" xml:space="preserve"><value>الصحة</value></data>
+  <data name="Admin.Perf.NoTraffic" xml:space="preserve"><value>لا توجد عينات طلبات بعد. تنقّل في اللوحة لتوليد حركة.</value></data>
+  <data name="Admin.Perf.RequestsCount" xml:space="preserve"><value>{0} طلب</value></data>
+  <data name="Admin.Perf.P95ErrLine" xml:space="preserve"><value>P95 {0} · أخطاء {1}</value></data>
+  <data name="Admin.Perf.RequestsLabel" xml:space="preserve"><value>الطلبات</value></data>
+  <data name="Admin.Health.AppTitle" xml:space="preserve"><value>صحة التطبيق</value></data>
+  <data name="Admin.Health.AppHint" xml:space="preserve"><value>فحص مباشر لقاعدة البيانات.</value></data>
+  <data name="Admin.Health.RunCheck" xml:space="preserve"><value>تشغيل الفحص</value></data>
+  <data name="Admin.Health.Checking" xml:space="preserve"><value>جارٍ الفحص…</value></data>
+  <data name="Admin.Health.RunningDiagnostics" xml:space="preserve"><value>جارٍ تشغيل التشخيص.</value></data>
+  <data name="Admin.Health.ServiceMap" xml:space="preserve"><value>خريطة الخدمات</value></data>
+  <data name="Admin.Health.ServiceMapHint" xml:space="preserve"><value>المكوّنات التي تستخدمها لوحة الإدارة.</value></data>
+  <data name="Admin.Health.PerfTitle" xml:space="preserve"><value>صحة الأداء</value></data>
+  <data name="Admin.Health.PerfHint" xml:space="preserve"><value>حالة بيئة التشغيل وتغطية القياس.</value></data>
+  <data name="Admin.Health.Operational" xml:space="preserve"><value>يعمل</value></data>
+  <data name="Admin.Health.Responding" xml:space="preserve"><value>التطبيق وقاعدة البيانات يستجيبان.</value></data>
+  <data name="Admin.Health.DependenciesDown" xml:space="preserve"><value>خدمة تابعة واحدة أو أكثر غير متاحة.</value></data>
+  <data name="Admin.Health.Status" xml:space="preserve"><value>الحالة</value></data>
+  <data name="Admin.Health.Application" xml:space="preserve"><value>التطبيق</value></data>
+  <data name="Admin.Health.Checked" xml:space="preserve"><value>وقت الفحص</value></data>
+  <data name="Admin.Health.Detail" xml:space="preserve"><value>التفصيل</value></data>
+  <data name="Admin.Health.NoIssues" xml:space="preserve"><value>لا توجد مشكلات.</value></data>
+  <data name="Admin.Health.AdminApi" xml:space="preserve"><value>واجهة الإدارة</value></data>
+  <data name="Admin.Health.RequestMetrics" xml:space="preserve"><value>مقاييس الطلبات</value></data>
+  <data name="Admin.Health.AuditTrail" xml:space="preserve"><value>سجل التدقيق</value></data>
+  <data name="Admin.Health.ModerationEngine" xml:space="preserve"><value>محرك الإشراف</value></data>
+  <data name="Admin.Health.CdnCharts" xml:space="preserve"><value>رسوم CDN</value></data>
+  <data name="Admin.Health.Geolocation" xml:space="preserve"><value>تحديد الموقع</value></data>
+  <data name="Admin.Health.Authenticated" xml:space="preserve"><value>موثّق</value></data>
+  <data name="Admin.Health.InProcess" xml:space="preserve"><value>داخل العملية</value></data>
+  <data name="Admin.Health.Persistent" xml:space="preserve"><value>دائم</value></data>
+  <data name="Admin.Health.AutomatedEscalation" xml:space="preserve"><value>تصعيد تلقائي</value></data>
+  <data name="Admin.Health.Optional" xml:space="preserve"><value>اختياري</value></data>
+  <data name="Admin.Health.Unavailable" xml:space="preserve"><value>غير متاح</value></data>
+  <data name="Admin.Settings.Appearance" xml:space="preserve"><value>مظهر اللوحة</value></data>
+  <data name="Admin.Settings.AppearanceHint" xml:space="preserve"><value>بدّل بين وضع Obsidian الداكن ووضع FocusFlow الفاتح (محفوظ في SQL Server).</value></data>
+  <data name="Admin.Settings.AccentPurple" xml:space="preserve"><value>بنفسجي باذنجاني (#611F69)</value></data>
+  <data name="Admin.Settings.AccentPurpleLabel" xml:space="preserve"><value>لون تمييز بنفسجي</value></data>
+  <data name="Admin.Settings.AccentAmber" xml:space="preserve"><value>ذهبي كهرماني (#ECB22E)</value></data>
+  <data name="Admin.Settings.AccentAmberLabel" xml:space="preserve"><value>لون تمييز كهرماني</value></data>
+  <data name="Admin.Settings.AccentSlate" xml:space="preserve"><value>أزرق حجري (#2F6F8F)</value></data>
+  <data name="Admin.Settings.AccentSlateLabel" xml:space="preserve"><value>لون تمييز حجري</value></data>
+  <data name="Admin.Settings.AccentMint" xml:space="preserve"><value>أخضر نعناعي (#2EB67D)</value></data>
+  <data name="Admin.Settings.AccentMintLabel" xml:space="preserve"><value>لون تمييز نعناعي</value></data>
+  <data name="Admin.Settings.Theme" xml:space="preserve"><value>نمط اللوحة</value></data>
+  <data name="Admin.Settings.ThemeGroup" xml:space="preserve"><value>نمط اللوحة</value></data>
+  <data name="Admin.Settings.Language" xml:space="preserve"><value>لغة اللوحة</value></data>
+  <data name="Admin.Settings.LanguageGroup" xml:space="preserve"><value>لغة اللوحة</value></data>
+  <data name="Admin.Settings.English" xml:space="preserve"><value>الإنجليزية</value></data>
+  <data name="Admin.Settings.ActiveTheme" xml:space="preserve"><value>النمط الحالي</value></data>
+  <data name="Admin.Settings.ThemeDarkName" xml:space="preserve"><value>Obsidian (داكن)</value></data>
+  <data name="Admin.Settings.ThemeLightName" xml:space="preserve"><value>FocusFlow (فاتح)</value></data>
+  <data name="Admin.Settings.Primary" xml:space="preserve"><value>اللون الأساسي</value></data>
+  <data name="Admin.Settings.Accent" xml:space="preserve"><value>لون التمييز</value></data>
+  <data name="Admin.Settings.Updated" xml:space="preserve"><value>آخر تحديث</value></data>
+  <data name="Admin.Settings.PlatformConfig" xml:space="preserve"><value>إعدادات المنصة</value></data>
+  <data name="Admin.Settings.PlatformConfigHint" xml:space="preserve"><value>إعدادات مباشرة محفوظة في SQL Server ومطبقة على كل المنصة.</value></data>
+  <data name="Admin.Settings.AdminTheme" xml:space="preserve"><value>نمط الإدارة</value></data>
+  <data name="Admin.Settings.WeekStarts" xml:space="preserve"><value>بداية الأسبوع</value></data>
+  <data name="Admin.Settings.MaxUpload" xml:space="preserve"><value>أقصى حجم للرفع (ميجابايت)</value></data>
+  <data name="Admin.Settings.FocusMinutes" xml:space="preserve"><value>التركيز (دقيقة)</value></data>
+  <data name="Admin.Settings.BreakMinutes" xml:space="preserve"><value>الراحة (دقيقة)</value></data>
+  <data name="Admin.Settings.LongBreakMinutes" xml:space="preserve"><value>الراحة الطويلة (دقيقة)</value></data>
+  <data name="Admin.Settings.BanThreshold" xml:space="preserve"><value>حد الحظر (عدد التحذيرات)</value></data>
+  <data name="Admin.Settings.AllowRegistration" xml:space="preserve"><value>السماح بتسجيل المستخدمين العامة (/register)</value></data>
+  <data name="Admin.Settings.MaintenanceMode" xml:space="preserve"><value>وضع الصيانة</value></data>
+  <data name="Admin.Settings.AuditReason" xml:space="preserve"><value>سبب التعديل (اختياري)</value></data>
+  <data name="Admin.Settings.AuditReasonPlaceholder" xml:space="preserve"><value>لماذا تغيّر هذه الإعدادات؟</value></data>
+  <data name="Admin.Settings.Save" xml:space="preserve"><value>حفظ الإعدادات</value></data>
+  <data name="Admin.Weekday.Saturday" xml:space="preserve"><value>السبت</value></data>
+  <data name="Admin.Weekday.Sunday" xml:space="preserve"><value>الأحد</value></data>
+  <data name="Admin.Weekday.Monday" xml:space="preserve"><value>الاثنين</value></data>
+  <data name="Admin.Audience.Title" xml:space="preserve"><value>الجمهور</value></data>
+  <data name="Admin.Audience.CountriesHint" xml:space="preserve"><value>الزوار والمستخدمون المسجلون حسب الدولة المحددة.</value></data>
+  <data name="Admin.Audience.EmptyCountries" xml:space="preserve"><value>لم تُحدَّد أي دولة بعد. افتح صفحة من متصفح أو شبكة أخرى ثم حدّث بعد انتهاء تحديد الموقع في الخلفية.</value></data>
+  <data name="Admin.Audience.CountriesCount" xml:space="preserve"><value>{0} دولة</value></data>
+  <data name="Admin.Audience.VisitorsCount" xml:space="preserve"><value>{0} زائر</value></data>
+  <data name="Admin.Audience.CountryRow" xml:space="preserve"><value>{0} زائر مسجّل الدخول · {1} تسجيل جديد</value></data>
+  <data name="Admin.Audience.NoDevices" xml:space="preserve"><value>لا توجد بيانات أجهزة بعد.</value></data>
+  <data name="Admin.Audience.NoBrowsers" xml:space="preserve"><value>لا توجد بيانات متصفحات بعد.</value></data>
+  <data name="Admin.Audience.RecentOpenings" xml:space="preserve"><value>أحدث فتحات الصفحات</value></data>
+  <data name="Admin.Audience.RecentOpeningsHint" xml:space="preserve"><value>أحدث الزيارات المتتبعة مع المدينة والجهاز المحددين.</value></data>
+  <data name="Admin.Audience.NewestFirst" xml:space="preserve"><value>الأحدث أولًا</value></data>
+  <data name="Admin.Audience.Device" xml:space="preserve"><value>الجهاز</value></data>
+  <data name="Admin.Audience.Browser" xml:space="preserve"><value>المتصفح</value></data>
+  <data name="Admin.Audience.User" xml:space="preserve"><value>المستخدم</value></data>
+  <data name="Admin.Audience.NoRecentVisits" xml:space="preserve"><value>لا توجد زيارات حديثة مسجلة.</value></data>
+  <data name="Admin.Audience.NoVisitsYet" xml:space="preserve"><value>لا زيارات بعد</value></data>
+  <data name="Admin.Audience.SignedIn" xml:space="preserve"><value>مسجّل الدخول</value></data>
+  <data name="Admin.Audience.Guest" xml:space="preserve"><value>زائر</value></data>
+  <data name="Admin.Common.To" xml:space="preserve"><value>إلى</value></data>
+  <data name="Admin.Audit.SearchPlaceholder" xml:space="preserve"><value>ابحث عن إجراء أو هدف أو مدير</value></data>
+  <data name="Admin.Audit.SearchLabel" xml:space="preserve"><value>البحث في سجل التدقيق</value></data>
+  <data name="Admin.Audit.FilterPlaceholder" xml:space="preserve"><value>تصفية بادئة الإجراء</value></data>
+  <data name="Admin.Audit.FilterLabel" xml:space="preserve"><value>تصفية الإجراء</value></data>
+  <data name="Admin.Audit.Filter" xml:space="preserve"><value>تصفية</value></data>
+  <data name="Admin.Restrictions.Ban" xml:space="preserve"><value>حظر</value></data>
+  <data name="Admin.Team.LockReasonLine" xml:space="preserve"><value>سبب القفل: {0}</value></data>
+  <data name="Admin.Report.CancelReasonPlaceholder" xml:space="preserve"><value>لماذا يُلغى هذا التحذير؟</value></data>
+  <data name="Admin.Report.CancelWarningAction" xml:space="preserve"><value>إلغاء التحذير</value></data>
+  <!-- i18n admin console batch 2 (ar) -->
+  <data name="Admin.Common.Joined" xml:space="preserve"><value>تاريخ الانضمام</value></data>
+  <data name="Admin.Health.Database" xml:space="preserve"><value>قاعدة البيانات</value></data>
+  <!-- i18n admin console batch 3 (ar) -->
+  <data name="Admin.Common.HoursShort" xml:space="preserve"><value>ساعة</value></data>
 </root>

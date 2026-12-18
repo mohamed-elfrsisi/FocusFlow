@@ -2,7 +2,7 @@
     var title = ViewData["Title"] as string ?? "Admin console";
 }
 <!doctype html>
-<html lang="en">
+<html lang="@CultureInfo.CurrentUICulture.TwoLetterISOLanguageName" dir="@(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar" ? "rtl" : "ltr")">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="/css/aubergine.css" asp-append-version="true">
   <link rel="stylesheet" href="/css/admin-bento.css" asp-append-version="true">
   <link rel="stylesheet" href="/css/polish.css" asp-append-version="true">
+  <link rel="stylesheet" href="/css/rtl.css" asp-append-version="true">
 </head>
 <body class="admin-body">
   <partial name="_AdminIconSprite" />
@@ -19,6 +20,7 @@
 
   <script src="/js/api.js" asp-append-version="true" defer></script>
   <script src="/js/ui.js" asp-append-version="true" defer></script>
+  <script src="/api/i18n/@CultureInfo.CurrentUICulture.TwoLetterISOLanguageName?js=1"></script>
   <script src="/js/i18n.js" asp-append-version="true" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/apexcharts@3.49.1/dist/apexcharts.min.js" defer></script>

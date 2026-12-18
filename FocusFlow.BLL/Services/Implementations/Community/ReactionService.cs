@@ -28,11 +28,15 @@ public class ReactionService : IReactionService
             throw new NotFoundException("Message not found.");
         }
 
-        var existing = message.Reactions.FirstOrDefault(r => r.UserId == userId && r.Emoji == emoji);
-        if (existing is not null)
+        var existing = message.Reactions.Where(r => r.UserId == userId && r.Emoji == emoji).ToList();
+        if (existing.Count > 0)
         {
-            _uow.MessageReactions.Remove(existing);
-            message.Reactions.Remove(existing);
+            // Remove every duplicate row, not just the first: a double submit used to leave two.
+            foreach (var reaction in existing)
+            {
+                _uow.MessageReactions.Remove(reaction);
+                message.Reactions.Remove(reaction);
+            }
         }
         else
         {

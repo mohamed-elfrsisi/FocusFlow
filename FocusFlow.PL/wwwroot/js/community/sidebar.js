@@ -1,16 +1,21 @@
 /* Left sidebar: category/channel tree, voice participants, and owner management dialogs. */
 (function () {
   "use strict";
+
+  /** Translate a UI key; extra arguments fill {0}, {1}, ... in the string. */
+  function T(key) {
+    return window.FocusFlowI18n ? window.FocusFlowI18n.t.apply(null, arguments) : key;
+  }
   const C = window.Community;
   const collapsed = new Set();
 
   function channelForm(existing, categories, defaults) {
     const name = UI.el("input", { class: "input", type: "text", maxlength: "60", value: existing ? existing.name : "", placeholder: "new-channel" });
-    const topic = UI.el("input", { class: "input", type: "text", maxlength: "250", value: existing && existing.topic ? existing.topic : "", placeholder: "What is this channel about?" });
-    const options = [UI.el("option", { value: "", text: "No category" })].concat(categories.map((category) =>
+    const topic = UI.el("input", { class: "input", type: "text", maxlength: "250", value: existing && existing.topic ? existing.topic : "", placeholder: T("Channel.AboutPlaceholder") });
+    const options = [UI.el("option", { value: "", text: T("Channel.NoCategory") })].concat(categories.map((category) =>
       UI.el("option", { value: String(category.categoryId), text: category.name, selected: (existing ? existing.categoryId : defaults.categoryId) === category.categoryId })));
     const category = UI.el("select", { class: "select" }, options);
-    const form = UI.el("form", null, [UI.field("Name", name), UI.field("Category", category), UI.field("Topic (optional)", topic)]);
+    const form = UI.el("form", null, [UI.field(T("Channel.Name"), name), UI.field(T("Channel.Category"), category), UI.field(T("Channel.Topic"), topic)]);
     form.addEventListener("submit", (event) => event.preventDefault());
     return { form, name, topic, category };
   }
@@ -18,12 +23,12 @@
   function createChannel(defaults) {
     const f = channelForm(null, C.state.layout.categories, defaults);
     UI.modal({
-      title: "Create channel", body: f.form,
-      actions: [{ label: "Cancel", className: "btn-ghost" }, {
-        label: "Create", className: "btn-primary",
+      title: T("Channel.CreateTitle"), body: f.form,
+      actions: [{ label: T("Common.Cancel"), className: "btn-ghost" }, {
+        label: T("Common.Create"), className: "btn-primary",
         onClick: async ({ button }) => {
-          if (!f.name.value.trim()) { UI.showFieldError(f.name, "Enter a name."); return false; }
-          UI.setLoading(button, true, "Creating…");
+          if (!f.name.value.trim()) { UI.showFieldError(f.name, T("Channel.EnterName")); return false; }
+          UI.setLoading(button, true, T("Channel.Creating"));
           try {
             await Api.post(C.teamPath("/channels"), {
               name: f.name.value, topic: f.topic.value || null,
@@ -38,11 +43,11 @@
   function editChannel(channel) {
     const f = channelForm(channel, C.state.layout.categories, {});
     UI.modal({
-      title: "Edit channel", body: f.form,
-      actions: [{ label: "Cancel", className: "btn-ghost" }, {
-        label: "Save", className: "btn-primary",
+      title: T("Channel.EditTitle"), body: f.form,
+      actions: [{ label: T("Common.Cancel"), className: "btn-ghost" }, {
+        label: T("Common.Save"), className: "btn-primary",
         onClick: async ({ button }) => {
-          UI.setLoading(button, true, "Saving…");
+          UI.setLoading(button, true, T("Channel.Saving"));
           try {
             await Api.patch(C.channelPath(channel.channelId), {
               name: f.name.value, topic: f.topic.value, categoryId: f.category.value ? Number(f.category.value) : null,
@@ -55,21 +60,21 @@
   }
 
   async function deleteChannel(channel) {
-    const ok = await UI.confirmDialog({ title: "Delete channel?", message: "“" + channel.name + "” and all of its messages will be removed.", confirmLabel: "Delete channel" });
+    const ok = await UI.confirmDialog({ title: T("Channel.DeleteTitle"), message: T("Channel.DeleteConfirm", channel.name), confirmLabel: T("Channel.DeleteAction") });
     if (!ok) return;
     try { await Api.del(C.channelPath(channel.channelId)); } catch (error) { C.fail(error); }
   }
 
   function categoryDialog(category) {
     const name = UI.el("input", { class: "input", type: "text", maxlength: "60", value: category ? category.name : "" });
-    const form = UI.el("form", null, [UI.field("Category name", name)]);
+    const form = UI.el("form", null, [UI.field(T("Channel.CategoryName"), name)]);
     form.addEventListener("submit", (event) => event.preventDefault());
     UI.modal({
-      title: category ? "Rename category" : "Create category", body: form,
-      actions: [{ label: "Cancel", className: "btn-ghost" }, {
+      title: category ? T("Channel.RenameCategory") : T("Channel.CreateCategory"), body: form,
+      actions: [{ label: T("Common.Cancel"), className: "btn-ghost" }, {
         label: category ? "Save" : "Create", className: "btn-primary",
         onClick: async ({ button }) => {
-          if (!name.value.trim()) { UI.showFieldError(name, "Enter a name."); return false; }
+          if (!name.value.trim()) { UI.showFieldError(name, T("Channel.EnterName")); return false; }
           UI.setLoading(button, true, "…");
           try {
             if (category) await Api.put(C.teamPath("/channels/categories/" + category.categoryId), { name: name.value });
@@ -81,7 +86,7 @@
   }
 
   async function deleteCategory(category) {
-    const ok = await UI.confirmDialog({ title: "Delete category?", message: "Channels inside “" + category.name + "” are kept and moved out of the category.", confirmLabel: "Delete category" });
+    const ok = await UI.confirmDialog({ title: T("Channel.DeleteCategoryTitle"), message: T("Channel.DeleteCategoryConfirm", category.name), confirmLabel: T("Channel.DeleteCategory") });
     if (!ok) return;
     try { await Api.del(C.teamPath("/channels/categories/" + category.categoryId)); } catch (error) { C.fail(error); }
   }
@@ -97,8 +102,8 @@
     if (!people.length) return null;
     return UI.el("ul", { class: "cm-voice-people" }, people.map((person) => UI.el("li", null, [
       UI.el("span", { class: "cm-voice-name", text: person.name + (C.isMe(person.userId) ? " (you)" : "") }),
-      person.isSharingScreen ? UI.el("span", { class: "cm-voice-flag", title: "Sharing screen", text: "🖥" }) : null,
-      person.isMuted ? UI.el("span", { class: "cm-voice-flag", title: "Muted", text: "🔇" }) : null
+      person.isSharingScreen ? UI.el("span", { class: "cm-voice-flag", title: T("Channel.SharingScreen"), text: "🖥" }) : null,
+      person.isMuted ? UI.el("span", { class: "cm-voice-flag", title: T("Channel.Muted"), text: "🔇" }) : null
     ])));
   }
 
@@ -113,8 +118,8 @@
       UI.el("span", { class: "ff-side-label cm-channel-name", text: channel.name }),
       unread ? UI.el("span", { class: "ff-side-badge cm-unread", text: unread > 99 ? "99+" : String(unread) }) : null,
       C.state.isOwner ? UI.el("span", { class: "cm-channel-tools" }, [
-        iconButton("Edit channel", "✎", () => editChannel(channel)),
-        iconButton("Delete channel", "🗑", () => deleteChannel(channel))
+        iconButton(T("Channel.EditTitle"), "✎", () => editChannel(channel)),
+        iconButton(T("Channel.DeleteAction"), "🗑", () => deleteChannel(channel))
       ]) : null
     ]);
     const activate = () => (isVoice ? C.voice.toggle(channel) : C.selectChannel(channel.channelId));
@@ -146,26 +151,26 @@
     layout.categories.forEach((category) => {
       const key = "c" + category.categoryId;
       const tools = C.state.isOwner ? UI.el("span", { class: "cm-category-tools" }, [
-          iconButton("Add channel", "+", () => createChannel({ categoryId: category.categoryId })),
+          iconButton(T("Channel.AddChannel"), "+", () => createChannel({ categoryId: category.categoryId })),
 
-        iconButton("Rename section", "✎", () => categoryDialog(category)),
-        iconButton("Delete section", "🗑", () => deleteCategory(category))
+        iconButton(T("Channel.RenameSection"), "✎", () => categoryDialog(category)),
+        iconButton(T("Channel.DeleteSection"), "🗑", () => deleteCategory(category))
       ]) : null;
       const section = UI.el("section", { class: "ff-side-section" }, [sectionHead(category.name, key, tools)]);
       if (!collapsed.has(key)) category.channels.forEach((channel) => section.appendChild(channelRow(channel)));
       host.appendChild(section);
     });
     if (layout.uncategorized.length) {
-      const section = UI.el("section", { class: "ff-side-section" }, [sectionHead("Channels", "uncat")]);
+      const section = UI.el("section", { class: "ff-side-section" }, [sectionHead(T("Channel.Channels"), "uncat")]);
       if (!collapsed.has("uncat")) layout.uncategorized.forEach((channel) => section.appendChild(channelRow(channel)));
       host.appendChild(section);
     }
     if (C.state.isOwner) {
       const add = UI.el("button", { type: "button", class: "ff-side-item ff-add" }, [
-        UI.el("span", { class: "ff-side-ico", text: "+" }), UI.el("span", { class: "ff-side-label", text: "Add channel" })]);
+        UI.el("span", { class: "ff-side-ico", text: "+" }), UI.el("span", { class: "ff-side-label", text: T("Channel.AddChannel") })]);
       add.addEventListener("click", () => createChannel({}));
       const addSection = UI.el("button", { type: "button", class: "ff-side-item ff-add" }, [
-        UI.el("span", { class: "ff-side-ico", text: "+" }), UI.el("span", { class: "ff-side-label", text: "Add section" })]);
+        UI.el("span", { class: "ff-side-ico", text: "+" }), UI.el("span", { class: "ff-side-label", text: T("Channel.AddSection") })]);
       addSection.addEventListener("click", () => categoryDialog(null));
       host.appendChild(UI.el("div", { class: "cm-owner-actions ws-owner-actions" }, [add, addSection]));
     }

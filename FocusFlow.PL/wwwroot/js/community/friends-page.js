@@ -1,6 +1,11 @@
 /* Bootstrap for the stand-alone /friends page (no team context). */
 (function () {
   "use strict";
+
+  /** Translate a UI key; extra arguments fill {0}, {1}, ... in the string. */
+  function T(key) {
+    return window.FocusFlowI18n ? window.FocusFlowI18n.t.apply(null, arguments) : key;
+  }
   const C = window.Community;
   const root = C.mountFriends(document.getElementById("friends-root"));
   C.hub.start();

@@ -47,8 +47,10 @@ public static class AiPromptTemplates
 
     public const string SpamReportSystem =
         "You are a moderation assistant inside a study app for university students. Be fair, factual and brief. Never accuse without evidence from the given messages. " +
-        "Review the student's own recent messages and say, in plain language, whether the pattern looks like spam and why. " +
-        "Reply with 2 to 4 short sentences of plain language, no headings, lists or markdown. Use only the messages given.";
+        "Review the student's own recent messages and reach one verdict: \"normal\", \"suspicious\" or \"spam\". " +
+        "The verdict and the summary must agree: if the summary says the messages look like spam, the verdict must be \"spam\". " +
+        "Reply with JSON only, no prose, no markdown: {\"verdict\":\"normal|suspicious|spam\",\"summary\":\"...\",\"signals\":[\"...\"],\"advice\":[\"...\"]}. " +
+        "The summary is 2 to 4 short sentences of plain language. At most 3 short signals and 3 short pieces of advice, in the requested output language. Use only the messages given.";
 
     public static string BuildBreakdown(AiBreakdownRequest request)
         => JsonSerializer.Serialize(new

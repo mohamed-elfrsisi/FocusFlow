@@ -2,6 +2,11 @@
 (function () {
   "use strict";
 
+  /** Translate a UI key; extra arguments fill {0}, {1}, ... in the string. */
+  function T(key) {
+    return window.FocusFlowI18n ? window.FocusFlowI18n.t.apply(null, arguments) : key;
+  }
+
   const teamId = Number(UI.getParam("teamId"));
   const loading = document.getElementById("room-loading");
   const errorBox = document.getElementById("room-error");
@@ -42,10 +47,10 @@
   function renderHeader() {
     nameEl.textContent = room.teamName;
     UI.clear(metaEl);
-    metaEl.appendChild(UI.el("span", { class: "chip", text: room.studyMode + " mode" }));
-    metaEl.appendChild(UI.el("span", { class: "chip", text: room.accessMode + " access" }));
-    metaEl.appendChild(UI.el("span", { class: "badge " + (room.role === "Owner" ? "badge-primary" : ""), text: room.role }));
-    metaEl.appendChild(UI.el("span", { class: "small muted", text: room.memberCount + (room.memberCount === 1 ? " member" : " members") }));
+    metaEl.appendChild(UI.el("span", { class: "chip", text: T("TR.ModeChip", room.studyMode) }));
+    metaEl.appendChild(UI.el("span", { class: "chip", text: T("TR.AccessChip", room.accessMode) }));
+    metaEl.appendChild(UI.el("span", { class: "badge " + (room.role === "Owner" ? "badge-primary" : ""), text: room.role === "Owner" ? T("TR.Owner") : room.role }));
+    metaEl.appendChild(UI.el("span", { class: "small muted", text: room.memberCount === 1 ? T("Teams.MemberOne") : T("Teams.MemberWord", room.memberCount) }));
     document.title = room.teamName + " — Focus Flow";
 
     if (room.activeSession) {
@@ -57,7 +62,7 @@
       activeBanner.append(
         UI.el("span", { text: room.activeSession.startedByName + " started a " + room.activeSession.timerMode.toLowerCase() + " session." }),
         (() => {
-          const link = UI.el("a", { class: "btn btn-sm btn-primary", href: "/session-room?sessionId=" + room.activeSession.sessionId, text: "Enter session" });
+          const link = UI.el("a", { class: "btn btn-sm btn-primary", href: "/session-room?sessionId=" + room.activeSession.sessionId, text: T("TR.EnterSession") });
           return link;
         })()
       );
@@ -75,7 +80,7 @@
       const name = UI.el("div", { class: "member-name" }, [
         UI.el("span", { text: member.name }),
         isYou(member.userId) ? UI.el("span", { class: "you-tag", text: "you" }) : null,
-        member.role === "Owner" ? UI.el("span", { class: "badge badge-primary", text: "Owner" }) : null
+        member.role === "Owner" ? UI.el("span", { class: "badge badge-primary", text: T("TR.Owner") }) : null
       ]);
       membersEl.appendChild(UI.el("div", { class: "member-row" }, [
         UI.avatarElement({ userId: member.userId, name: member.name, avatarUrl: member.avatarUrl }, "avatar-sm"),
@@ -93,7 +98,7 @@
       UI.clear(lastWinner);
       lastWinner.append(
         UI.el("span", { "aria-hidden": "true", text: "★" }),
-        UI.el("span", { text: "Last session winner: " + room.lastSessionWinner.name + " (" + room.lastSessionWinner.tasksCompleted + ")" })
+        UI.el("span", { text: T("TR.LastWinnerFull", room.lastSessionWinner.name, room.lastSessionWinner.tasksCompleted) })
       );
     } else {
       lastWinner.hidden = true;
@@ -104,31 +109,31 @@
     UI.clear(ownerPanel);
     if (!room.isOwner) return;
     const panel = UI.el("div", { class: "owner-panel" });
-    panel.appendChild(UI.el("h3", { text: "Owner controls" }));
+    panel.appendChild(UI.el("h3", { text: T("TR.OwnerControls") }));
 
     const linkRow = UI.el("div", { class: "invite-link-row" });
-    const linkInput = UI.el("input", { class: "input", type: "text", readonly: true, value: room.inviteLink || "", "aria-label": "Invite link" });
-    const copy = UI.el("button", { class: "btn btn-sm", type: "button", text: "Copy link" });
+    const linkInput = UI.el("input", { class: "input", type: "text", readonly: true, value: room.inviteLink || "", "aria-label": T("TR.InviteLink") });
+    const copy = UI.el("button", { class: "btn btn-sm", type: "button", text: T("TR.CopyLink") });
     copy.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(room.inviteLink || "");
-        UI.toast("Invite link copied.", "success");
+        UI.toast(T("TR.InviteCopied"), "success");
       } catch {
         linkInput.select();
         document.execCommand("copy");
-        UI.toast("Invite link copied.", "success");
+        UI.toast(T("TR.InviteCopied"), "success");
       }
     });
     linkRow.append(linkInput, copy);
     panel.appendChild(linkRow);
 
-    panel.appendChild(UI.el("div", { class: "section-label", text: "Access" }));
+    panel.appendChild(UI.el("div", { class: "section-label", text: T("TR.Access") }));
     const toggle = UI.el("div", { class: "access-toggle" });
     ["Open", "Closed"].forEach((mode) => {
       const option = UI.el("button", {
         class: "access-option" + (room.accessMode === mode ? " active" : ""),
         type: "button",
-        text: mode
+        text: T(mode === "Open" ? "TR.Open" : "TR.Closed")
       });
       option.addEventListener("click", async () => {
         if (room.accessMode === mode) return;
@@ -137,7 +142,7 @@
           room.accessMode = mode;
           renderHeader();
           renderOwnerPanel();
-          UI.toast("Access set to " + mode + ".", "success");
+          UI.toast(T("TR.AccessSetTo", mode), "success");
         } catch (error) {
           UI.toast(error.message, "error");
         }
@@ -145,21 +150,21 @@
       toggle.appendChild(option);
     });
     panel.appendChild(toggle);
-    panel.appendChild(UI.el("p", { class: "small muted", text: room.accessMode === "Open" ? "Anyone with the invite link can join immediately." : "People with the link send a request that you approve." }));
+    panel.appendChild(UI.el("p", { class: "small muted", text: room.accessMode === "Open" ? T("TR.OpenHint") : T("TR.ClosedHint") }));
 
-    panel.appendChild(UI.el("div", { class: "section-label", text: "Pending requests" + (requests.length ? " (" + requests.length + ")" : "") }));
+    panel.appendChild(UI.el("div", { class: "section-label", text: requests.length ? T("TR.PendingCount", requests.length) : T("TR.Pending") }));
     if (!requests.length) {
-      panel.appendChild(UI.el("p", { class: "small muted", text: "No pending requests." }));
+      panel.appendChild(UI.el("p", { class: "small muted", text: T("TR.NoPending") }));
     } else {
       requests.forEach((request) => {
-        const accept = UI.el("button", { class: "btn btn-sm btn-primary", type: "button", text: "Accept" });
+        const accept = UI.el("button", { class: "btn btn-sm btn-primary", type: "button", text: T("TR.Accept") });
         accept.addEventListener("click", () => decideRequest(request, true, accept));
-        const reject = UI.el("button", { class: "btn btn-sm btn-ghost", type: "button", text: "Reject" });
+        const reject = UI.el("button", { class: "btn btn-sm btn-ghost", type: "button", text: T("TR.Reject") });
         reject.addEventListener("click", () => decideRequest(request, false, reject));
         panel.appendChild(UI.el("div", { class: "request-row" }, [
           UI.el("div", { class: "request-main" }, [
             UI.el("div", { class: "request-name", text: request.name }),
-            UI.el("div", { class: "small muted", text: request.source === "Link" ? "Via invite link" : "Via search" })
+            UI.el("div", { class: "small muted", text: request.source === "Link" ? T("TR.ViaInvite") : T("TR.ViaSearch") })
           ]),
           UI.el("div", { class: "request-actions" }, [accept, reject])
         ]));
@@ -174,10 +179,10 @@
     try {
       if (accept) {
         await Api.post("/teams/" + teamId + "/requests/" + request.invitationId + "/accept");
-        UI.toast(request.name + " joined the team.", "success");
+        UI.toast(T("TR.Joined", request.name), "success");
       } else {
         await Api.post("/teams/" + teamId + "/requests/" + request.invitationId + "/reject");
-        UI.toast("Request rejected.", "success");
+        UI.toast(T("TR.Rejected"), "success");
       }
       await Promise.all([loadRoom(false), loadRequests()]);
     } catch (error) {
@@ -191,7 +196,7 @@
     const tasks = sharedTasks || [];
     sharedCount.textContent = String(tasks.length);
     if (!tasks.length) {
-      sharedTasksEl.appendChild(UI.emptyState("▤", "No shared tasks", "Add the first thing the team should finish together."));
+      sharedTasksEl.appendChild(UI.emptyState("▤", T("TR.NoShared"), T("TR.NoSharedHint")));
       return;
     }
     const groups = UI.groupTasks(tasks);
@@ -200,7 +205,7 @@
       if (!items.length) return;
       sharedTasksEl.appendChild(UI.el("div", { class: "mini-priority " + priority.toLowerCase(), text: priority + " (" + items.length + ")" }));
       items.forEach((task) => {
-        const checkbox = UI.el("input", { type: "checkbox", checked: task.isDone, "aria-label": "Mark " + task.title + " done" });
+        const checkbox = UI.el("input", { type: "checkbox", checked: task.isDone, "aria-label": T("Dash.MarkDone", task.title) });
         checkbox.addEventListener("change", async () => {
           checkbox.disabled = true;
           try {
@@ -213,9 +218,9 @@
             UI.toast(error.message, "error");
           }
         });
-        const edit = UI.el("button", { class: "btn btn-ghost btn-sm", type: "button", text: "Edit", "aria-label": "Edit " + task.title });
+        const edit = UI.el("button", { class: "btn btn-ghost btn-sm", type: "button", text: T("Common.Edit"), "aria-label": T("Tasks.EditAria", task.title) });
         edit.addEventListener("click", () => editSharedTask(task));
-        const remove = UI.el("button", { class: "btn btn-ghost btn-sm", type: "button", text: "×", "aria-label": "Delete " + task.title });
+        const remove = UI.el("button", { class: "btn btn-ghost btn-sm", type: "button", text: "×", "aria-label": T("Tasks.DeleteAria", task.title) });
         remove.addEventListener("click", () => deleteSharedTask(task));
         sharedTasksEl.appendChild(UI.el("label", { class: "mini-task" + (task.isDone ? " done" : "") }, [
           checkbox,
@@ -232,7 +237,7 @@
       UI.el("option", { value, text: value, selected: value === task.priority })
     ));
     UI.modal({
-      title: "Edit shared task",
+      title: T("TR.EditShared"),
       body: UI.el("form", null, [UI.field("Title", title), UI.field("Priority", priority)]),
       actions: [
         { label: "Cancel", className: "btn-ghost" },
@@ -241,7 +246,7 @@
           className: "btn-primary",
           onClick: async ({ button }) => {
             if (!title.value.trim()) {
-              UI.showFieldError(title, "Enter a title.");
+              UI.showFieldError(title, T("Tasks.EnterTitle"));
               return false;
             }
             UI.setLoading(button, true, "Saving…");
@@ -251,7 +256,7 @@
                 priority: priority.value
               });
               await loadRoom(false);
-              UI.toast("Shared task updated.", "success");
+              UI.toast(T("TR.SharedUpdated"), "success");
             } catch (error) {
               UI.toast(error.message, "error");
               UI.setLoading(button, false);
@@ -273,7 +278,7 @@
     try {
       await Api.del("/teams/" + teamId + "/tasks/" + task.teamTaskId);
       await loadRoom(false);
-      UI.toast("Shared task deleted.", "success");
+      UI.toast(T("TR.SharedDeleted"), "success");
     } catch (error) {
       UI.toast(error.message, "error");
     }
@@ -288,9 +293,9 @@
         requestBanner.hidden = false;
         UI.clear(requestBanner);
         requestBanner.append(
-          UI.el("span", { text: requests.length + (requests.length === 1 ? " person is" : " people are") + " waiting to join your team." }),
+          UI.el("span", { text: requests.length === 1 ? T("TR.WaitingJoinOne") : T("TR.WaitingJoinMany", requests.length) }),
           (() => {
-            const button = UI.el("button", { class: "btn btn-sm", type: "button", text: "Review requests" });
+            const button = UI.el("button", { class: "btn btn-sm", type: "button", text: T("TR.ReviewRequests") });
             button.addEventListener("click", () => ownerPanel.scrollIntoView({ behavior: "smooth", block: "center" }));
             return button;
           })()
@@ -408,11 +413,11 @@
   leaveButton.addEventListener("click", async () => {
     const isOwner = room && room.role === "Owner";
     const ok = await UI.confirmDialog({
-      title: "Leave this team?",
+      title: T("TR.LeaveTitle"),
       message: isOwner
-        ? "You are the owner. Ownership will pass to the earliest remaining member, or the team will be deleted if nobody else is left."
-        : "You will stop seeing this team's chat, sessions and shared tasks.",
-      confirmLabel: "Leave team"
+        ? T("TR.OwnerLeave")
+        : T("TR.MemberLeave"),
+      confirmLabel: T("TR.LeaveAction")
     });
     if (!ok) return;
     try {
@@ -426,7 +431,7 @@
   if (!teamId || Number.isNaN(teamId)) {
     loading.hidden = true;
     errorBox.hidden = false;
-    errorBox.appendChild(UI.errorBlock("This team link is incomplete.", () => location.href = "/teams"));
+    errorBox.appendChild(UI.errorBlock(T("TR.LinkIncomplete"), () => location.href = "/teams"));
   } else {
     connectHub();
     loadRoom(true);

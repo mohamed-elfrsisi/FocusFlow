@@ -9,14 +9,14 @@ public static class CommunityMapper
         => reactions
             .GroupBy(r => r.Emoji)
             .OrderBy(g => g.Min(r => r.ReactionId))
-            .Select(g => new ReactionDto(g.Key, g.Select(r => r.UserId).ToList()))
+            .Select(g => new ReactionDto(g.Key, g.Select(r => r.UserId).Distinct().ToList()))
             .ToList();
 
     public static IReadOnlyList<ReactionDto> ToReactions(IEnumerable<DirectMessageReaction> reactions)
         => reactions
             .GroupBy(r => r.Emoji)
             .OrderBy(g => g.Min(r => r.ReactionId))
-            .Select(g => new ReactionDto(g.Key, g.Select(r => r.UserId).ToList()))
+            .Select(g => new ReactionDto(g.Key, g.Select(r => r.UserId).Distinct().ToList()))
             .ToList();
 
     public static ChannelMessageDto ToDto(ChannelMessage message, ChannelThread? startedThread = null, int replyCount = 0)

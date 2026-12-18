@@ -1,6 +1,11 @@
 /* SignalR connection to /hubs/community. Turns server pushes into Community events. */
 (function () {
   "use strict";
+
+  /** Translate a UI key; extra arguments fill {0}, {1}, ... in the string. */
+  function T(key) {
+    return window.FocusFlowI18n ? window.FocusFlowI18n.t.apply(null, arguments) : key;
+  }
   const C = window.Community;
   const EVENTS = ["LayoutChanged", "MessageCreated", "MessageUpdated", "MessageDeleted", "ReactionsChanged", "ThreadChanged",
     "MemberMuteChanged", "FriendsChanged", "DirectMessageReceived", "DirectMessageUpdated", "DirectMessagesRead", "DirectMessagesChanged",

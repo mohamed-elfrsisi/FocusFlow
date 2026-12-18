@@ -2,23 +2,28 @@
 (function () {
   "use strict";
 
+  /** Translate a UI key; extra arguments fill {0}, {1}, ... in the string. */
+  function T(key) {
+    return window.FocusFlowI18n ? window.FocusFlowI18n.t.apply(null, arguments) : key;
+  }
+
   const $ = (selector, root) => (root || document).querySelector(selector);
   const $$ = (selector, root) => Array.from((root || document).querySelectorAll(selector));
   const NF = new Intl.NumberFormat();
 
   const titles = {
-    overview: ["Overview", "Operations"],
-    users: ["Users", "Account management"],
-    teams: ["Teams", "Community management"],
-    reports: ["Reports", "Trust & safety"],
-    warnings: ["Warnings", "Trust & safety"],
-    restrictions: ["Restrictions", "Trust & safety"],
-    appeals: ["Appeals", "Trust & safety"],
-    analytics: ["Analytics", "Intelligence"],
-    performance: ["Performance", "Intelligence"],
-    audit: ["Activity log", "Intelligence"],
-    health: ["System health", "System"],
-    settings: ["Settings", "System"]
+    overview: [T("Admin.Nav.Overview"), T("Admin.Nav.Operations")],
+    users: [T("Admin.Nav.Users"), T("Admin.Nav.AccountManagement")],
+    teams: [T("Admin.Nav.Teams"), T("Admin.Nav.CommunityManagement")],
+    reports: [T("Admin.Nav.Reports"), T("Admin.Nav.TrustSafety")],
+    warnings: [T("Admin.Nav.Warnings"), T("Admin.Nav.TrustSafety")],
+    restrictions: [T("Admin.Nav.Restrictions"), T("Admin.Nav.TrustSafety")],
+    appeals: [T("Admin.Nav.Appeals"), T("Admin.Nav.TrustSafety")],
+    analytics: [T("Admin.Nav.Analytics"), T("Admin.Nav.Intelligence")],
+    performance: [T("Admin.Nav.Performance"), T("Admin.Nav.Intelligence")],
+    audit: [T("Admin.Nav.ActivityLog"), T("Admin.Nav.Intelligence")],
+    health: [T("Admin.Nav.SystemHealth"), T("Admin.Nav.System")],
+    settings: [T("Admin.Nav.Settings"), T("Admin.Nav.System")]
   };
 
   const state = {
@@ -55,7 +60,7 @@
   function fmtHours(value) {
     if (value === null || value === undefined) return "—";
     const n = Number(value);
-    return (n >= 100 ? n.toFixed(0) : n.toFixed(1)) + "h";
+    return (n >= 100 ? n.toFixed(0) : n.toFixed(1)) + T("Admin.Common.HoursShort");
   }
 
   function fmtMs(value) {
@@ -85,10 +90,10 @@
     const d = new Date(value);
     if (Number.isNaN(d.getTime())) return "—";
     const sec = Math.round((Date.now() - d.getTime()) / 1000);
-    if (sec < 60) return "just now";
-    if (sec < 3600) return Math.floor(sec / 60) + "m ago";
-    if (sec < 86400) return Math.floor(sec / 3600) + "h ago";
-    if (sec < 604800) return Math.floor(sec / 86400) + "d ago";
+    if (sec < 60) return T("Admin.Common.JustNow");
+    if (sec < 3600) return T("Admin.Common.MinutesAgo", Math.floor(sec / 60));
+    if (sec < 86400) return T("Admin.Common.HoursAgo", Math.floor(sec / 3600));
+    if (sec < 604800) return T("Admin.Common.DaysAgo", Math.floor(sec / 86400));
     return fmtDate(value);
   }
 
@@ -111,10 +116,54 @@
     return "info";
   }
 
+  const STATUS_KEYS = {
+    Active: "Admin.Common.Active",
+    Suspended: "Admin.Common.Suspended",
+    Banned: "Admin.Common.Banned",
+    Locked: "Admin.Common.Locked",
+    Ownerless: "Admin.Common.Ownerless",
+    Pending: "Admin.Common.Pending",
+    Escalated: "Admin.Common.Escalated",
+    Resolved: "Admin.Common.Resolved",
+    Dismissed: "Admin.Common.Dismissed",
+    Approved: "Admin.Common.Approved",
+    Rejected: "Admin.Common.Rejected",
+    Expired: "Admin.Common.Expired",
+    Ban: "Admin.Restrictions.Ban",
+    Warning: "Admin.Common.Warning",
+    Strike: "Admin.Common.Strike",
+    Message: "Admin.Common.Message",
+    Team: "Admin.Common.Team",
+    ChannelMessage: "Admin.Target.ChannelMessage",
+    DirectMessage: "Admin.Target.DirectMessage",
+    User: "Admin.Common.User",
+    Harassment: "Admin.Violation.Harassment",
+    Spam: "Admin.Violation.Spam",
+    HateSpeech: "Admin.Violation.HateSpeech",
+    InappropriateContent: "Admin.Violation.Inappropriate",
+    Impersonation: "Admin.Violation.Impersonation",
+    Cheating: "Admin.Violation.Cheating",
+    Other: "Admin.Violation.Other"
+  };
+
   function statusLabel(value) {
     const s = String(value || "");
-    if (s === "UnderReview") return "Under review";
+    if (s === "UnderReview") return T("Admin.Common.UnderReview");
+    if (STATUS_KEYS[s]) return T(STATUS_KEYS[s]);
     return s.replace(/([a-z])([A-Z])/g, "$1 $2");
+  }
+
+  const ROLE_KEYS = { Admin: "Admin.Common.Admin", User: "Admin.Common.User", Owner: "Admin.Common.Owner", Member: "Admin.Team.Member" };
+  const MODE_KEYS = { Pomodoro: "Admin.Team.ModePomodoro", Normal: "Admin.Team.ModeNormal", Closed: "Admin.Team.ModeClosed", Open: "Admin.Team.ModeOpen" };
+
+  function roleLabel(value) {
+    const key = ROLE_KEYS[String(value || "")];
+    return key ? T(key) : value;
+  }
+
+  function modeLabel(value) {
+    const key = MODE_KEYS[String(value || "")];
+    return key ? T(key) : value;
   }
 
   function cell(main, sub) {
@@ -144,13 +193,13 @@
     UI.clear(host);
     if (!data || !data.total) return;
     host.appendChild(UI.el("span", {
-      text: "Page " + data.page + " of " + Math.max(1, data.totalPages) + " · " + fmtNum(data.total) + " total"
+      text: T("Admin.Common.PageOf", data.page, Math.max(1, data.totalPages), fmtNum(data.total))
     }));
     const actions = UI.el("div", { class: "admin-pager-actions" });
-    const prev = UI.el("button", { class: "admin-page-btn", type: "button", text: "Previous" });
+    const prev = UI.el("button", { class: "admin-page-btn", type: "button", text: T("Admin.Common.Previous") });
     prev.disabled = data.page <= 1;
     prev.addEventListener("click", () => onPage(data.page - 1));
-    const next = UI.el("button", { class: "admin-page-btn", type: "button", text: "Next" });
+    const next = UI.el("button", { class: "admin-page-btn", type: "button", text: T("Admin.Common.Next") });
     next.disabled = data.page >= data.totalPages;
     next.addEventListener("click", () => onPage(data.page + 1));
     actions.append(prev, next);
@@ -167,7 +216,7 @@
   }
 
   function setAdminIdentity(user) {
-    const name = user.fullName || user.name || "Administrator";
+    const name = user.fullName || user.name || T("Admin.Common.Administrator");
     $("#admin-name").textContent = name;
     $("#admin-email").textContent = user.email || "—";
     $("#admin-avatar").textContent = name.trim().charAt(0).toUpperCase() || "A";
@@ -212,7 +261,7 @@
     let dataset;
     if (type === "bar") {
       dataset = {
-        label: (options && options.label) || "Value",
+        label: (options && options.label) || T("Admin.Common.Value"),
         data: values,
         backgroundColor: options && options.colors ? options.colors : fill,
         borderColor: options && options.colors ? options.colors : color,
@@ -223,7 +272,7 @@
       };
     } else {
       dataset = {
-        label: (options && options.label) || "Value",
+        label: (options && options.label) || T("Admin.Common.Value"),
         data: values,
         borderColor: color,
         backgroundColor: fill,
@@ -278,7 +327,7 @@
     }
     const total = (segments || []).reduce((acc, s) => acc + (s.value || 0), 0);
     const hasData = total > 0;
-    const labels = hasData ? segments.map((s) => s.label) : ["No data"];
+    const labels = hasData ? segments.map((s) => s.label) : [T("Admin.Common.NoData")];
     const values = hasData ? segments.map((s) => s.value) : [1];
     const colors = hasData ? segments.map((s) => s.color) : ["rgba(255,255,255,0.08)"];
 
@@ -362,7 +411,7 @@
     if (work && typeof work.catch === "function") {
       work.catch((error) => {
         if (error && error.status === 401) return;
-        showError(error.message || "Could not load this section.");
+        showError(error.message || T("Admin.Common.LoadFailed"));
       });
     }
   }
@@ -409,11 +458,11 @@
     });
 
     const sub = {
-      users: fmtNum(overview.activeUsers) + " active · " + fmtNum(overview.suspendedUsers) + " suspended",
-      reports: fmtNum(overview.escalatedReports) + " escalated · " + fmtNum(overview.pendingAppeals) + " appeals",
-      tasks: fmtNum(overview.totalTasks || 0) + " tasks (" + fmtNum(overview.pendingTasks || 0) + " open · " + fmtNum(overview.totalTasksCompleted || 0) + " done)",
-      teams: fmtNum(overview.activeTeams) + " active · " + fmtNum(overview.lockedTeams) + " locked",
-      appeals: fmtNum(overview.pendingAppeals) + " pending appeals"
+      users: T("Admin.Common.SubUsers", fmtNum(overview.activeUsers), fmtNum(overview.suspendedUsers)),
+      reports: T("Admin.Common.SubReports", fmtNum(overview.escalatedReports), fmtNum(overview.pendingAppeals)),
+      tasks: T("Admin.Common.SubTasks", fmtNum(overview.totalTasks || 0), fmtNum(overview.pendingTasks || 0), fmtNum(overview.totalTasksCompleted || 0)),
+      teams: T("Admin.Common.SubTeams", fmtNum(overview.activeTeams), fmtNum(overview.lockedTeams)),
+      appeals: T("Admin.Common.SubAppeals", fmtNum(overview.pendingAppeals))
     };
     Object.entries(sub).forEach(([key, text]) => {
       const node = $('#overview-stats [data-sub="' + key + '"]');
@@ -430,15 +479,15 @@
     const list = $("#overview-reports");
     UI.clear(list);
     if (!reports.items.length) {
-      list.appendChild(UI.el("div", { class: "admin-empty", text: "The moderation queue is clear." }));
+      list.appendChild(UI.el("div", { class: "admin-empty", text: T("Admin.Common.ModerationClear") }));
     } else {
       reports.items.forEach((report) => {
         const row = UI.el("div", { class: "admin-list-row" });
         row.style.cursor = "pointer";
-        row.appendChild(tag(report.targetType, "info"));
+        row.appendChild(tag(statusLabel(report.targetType), "info"));
         const main = UI.el("div", { class: "admin-list-main" }, [
-          UI.el("strong", { text: report.reason + " · " + report.targetType }),
-          UI.el("small", { text: (report.reportedUserName || report.reporterName || "Unknown") + " · " + fmtAgo(report.createdAt) })
+          UI.el("strong", { text: statusLabel(report.reason) + " · " + statusLabel(report.targetType) }),
+          UI.el("small", { text: (report.reportedUserName || report.reporterName || T("Admin.Common.Unknown")) + " · " + fmtAgo(report.createdAt) })
         ]);
         row.appendChild(main);
         row.appendChild(tag(statusLabel(report.status), statusTone(report.status)));
@@ -481,10 +530,10 @@
   function renderOverviewHealth(ov) {
     const regularActive = Math.max(0, (ov.activeUsers || 0) - (ov.adminUsers || 0));
     const userSegments = [
-      { label: "Active members", value: regularActive, color: "#4ADE9A" },
-      { label: "Admins", value: ov.adminUsers || 0, color: "#8B7CFF" },
-      { label: "Suspended", value: ov.suspendedUsers || 0, color: "#F7B955" },
-      { label: "Banned", value: ov.bannedUsers || 0, color: "#FF6B6B" }
+      { label: T("Admin.Kpi.ActiveMembers"), value: regularActive, color: "#4ADE9A" },
+      { label: T("Admin.Kpi.Admins"), value: ov.adminUsers || 0, color: "#8B7CFF" },
+      { label: T("Admin.Kpi.Suspended"), value: ov.suspendedUsers || 0, color: "#F7B955" },
+      { label: T("Admin.Kpi.Banned"), value: ov.bannedUsers || 0, color: "#FF6B6B" }
     ];
     drawDonut("#chart-overview-users", userSegments);
     const totalUsers = Math.max(0, ov.totalUsers || 0);
@@ -492,28 +541,28 @@
     const usersCenter = $("#ov-users-center");
     if (usersCenter) usersCenter.textContent = fmtNum(totalUsers);
     const usersSub = $("#ov-users-center-sub");
-    if (usersSub) usersSub.textContent = activePct + "% active";
+    if (usersSub) usersSub.textContent = T("Admin.Kpi.PercentActive", activePct);
     const usersBadge = $("#ov-users-badge");
     if (usersBadge) {
-      usersBadge.textContent = "+" + fmtNum(ov.newUsersLast30Days || 0) + " new (30d)";
+      usersBadge.textContent = "+" + fmtNum(ov.newUsersLast30Days || 0) + " " + T("Admin.Kpi.New30d");
       usersBadge.className = "admin-badge-pill " + (activePct >= 80 ? "ok" : "warn");
     }
     renderBreakdown($("#ov-users-breakdown"), userSegments, totalUsers);
     renderKpiTiles($("#ov-users-tiles"), [
-      { label: "Active", value: ov.activeUsers || 0, tone: "ok" },
-      { label: "Suspended", value: ov.suspendedUsers || 0, tone: "warn" },
-      { label: "Banned", value: ov.bannedUsers || 0, tone: "danger" }
+      { label: T("Admin.Kpi.Active"), value: ov.activeUsers || 0, tone: "ok" },
+      { label: T("Admin.Kpi.Suspended"), value: ov.suspendedUsers || 0, tone: "warn" },
+      { label: T("Admin.Kpi.Banned"), value: ov.bannedUsers || 0, tone: "danger" }
     ]);
     const usersBar = $("#ov-users-bar");
     if (usersBar) usersBar.style.width = Math.min(100, activePct) + "%";
     const usersBarLabel = $("#ov-users-bar-label");
-    if (usersBarLabel) usersBarLabel.textContent = fmtNum(ov.activeUsers || 0) + " of " + fmtNum(totalUsers) + " (" + activePct + "%)";
+    if (usersBarLabel) usersBarLabel.textContent = T("Admin.Kpi.RatioOf", fmtNum(ov.activeUsers || 0), fmtNum(totalUsers), activePct);
 
     const safetySegments = [
-      { label: "Active teams", value: ov.activeTeams || 0, color: "#4ADE9A" },
-      { label: "Live sessions", value: ov.activeSessions || 0, color: "#5CC8FF" },
-      { label: "Pending reports", value: ov.pendingReports || 0, color: "#F7B955" },
-      { label: "Locked teams", value: ov.lockedTeams || 0, color: "#FF6B6B" }
+      { label: T("Admin.Kpi.ActiveTeams"), value: ov.activeTeams || 0, color: "#4ADE9A" },
+      { label: T("Admin.Kpi.LiveSessions"), value: ov.activeSessions || 0, color: "#5CC8FF" },
+      { label: T("Admin.Kpi.PendingReports"), value: ov.pendingReports || 0, color: "#F7B955" },
+      { label: T("Admin.Kpi.LockedTeams"), value: ov.lockedTeams || 0, color: "#FF6B6B" }
     ];
     drawDonut("#chart-overview-safety", safetySegments);
     const totalTeams = Math.max(0, ov.totalTeams || 0);
@@ -521,24 +570,24 @@
     const safetyCenter = $("#ov-safety-center");
     if (safetyCenter) safetyCenter.textContent = fmtNum(totalTeams);
     const safetySub = $("#ov-safety-center-sub");
-    if (safetySub) safetySub.textContent = fmtNum(ov.activeSessions || 0) + " live";
+    if (safetySub) safetySub.textContent = T("Admin.Kpi.LiveCount", fmtNum(ov.activeSessions || 0));
     const safetyBadge = $("#ov-safety-badge");
     if (safetyBadge) {
       const queueLoad = (ov.pendingReports || 0) + (ov.pendingAppeals || 0);
-      safetyBadge.textContent = queueLoad === 0 ? "Queue clear" : fmtNum(queueLoad) + " in queue";
+      safetyBadge.textContent = queueLoad === 0 ? T("Admin.Kpi.QueueClear") : T("Admin.Kpi.InQueue", fmtNum(queueLoad));
       safetyBadge.className = "admin-badge-pill " + (queueLoad === 0 ? "ok" : "warn");
     }
     const safetyTotal = safetySegments.reduce((a, s) => a + s.value, 0);
     renderBreakdown($("#ov-safety-breakdown"), safetySegments, safetyTotal);
     renderKpiTiles($("#ov-safety-tiles"), [
-      { label: "Active teams", value: ov.activeTeams || 0, tone: "ok" },
-      { label: "Warnings", value: ov.activeWarnings || 0, tone: "warn" },
-      { label: "Locked", value: ov.lockedTeams || 0, tone: "danger" }
+      { label: T("Admin.Kpi.ActiveTeams"), value: ov.activeTeams || 0, tone: "ok" },
+      { label: T("Admin.Nav.Warnings"), value: ov.activeWarnings || 0, tone: "warn" },
+      { label: T("Admin.Kpi.Locked"), value: ov.lockedTeams || 0, tone: "danger" }
     ]);
     const safetyBar = $("#ov-safety-bar");
     if (safetyBar) safetyBar.style.width = Math.min(100, healthyTeamsPct) + "%";
     const safetyBarLabel = $("#ov-safety-bar-label");
-    if (safetyBarLabel) safetyBarLabel.textContent = totalTeams > 0 ? fmtNum(ov.activeTeams || 0) + " of " + fmtNum(totalTeams) + " (" + healthyTeamsPct + "%)" : "No teams created yet";
+    if (safetyBarLabel) safetyBarLabel.textContent = totalTeams > 0 ? T("Admin.Kpi.RatioOf", fmtNum(ov.activeTeams || 0), fmtNum(totalTeams), healthyTeamsPct) : T("Admin.Kpi.NoTeamsYet");
 
     const insightsBox = $("#overview-insights");
     if (insightsBox) {
@@ -547,18 +596,18 @@
       const insights = [
         {
           color: "#4ADE9A",
-          title: "Community activation: " + activePct + "%",
-          body: fmtNum(ov.activeUsers || 0) + " active accounts with " + fmtNum(ov.newUsersLast30Days || 0) + " new signups in the last 30 days."
+          title: T("Admin.Audience.CommunityActivation", activePct),
+          body: T("Admin.Audience.ActiveAccounts", fmtNum(ov.activeUsers || 0), fmtNum(ov.newUsersLast30Days || 0))
         },
         {
           color: (ov.pendingReports || 0) > 0 ? "#F7B955" : "#5CC8FF",
-          title: (ov.pendingReports || 0) > 0 ? fmtNum(ov.pendingReports) + " reports awaiting review" : "Trust & safety queue is clear",
-          body: fmtNum(ov.activeWarnings || 0) + " active warnings, " + fmtNum(ov.escalatedReports || 0) + " escalated, and " + fmtNum(ov.pendingAppeals || 0) + " pending appeals."
+          title: (ov.pendingReports || 0) > 0 ? T("Admin.Kpi.ReportsAwaiting", fmtNum(ov.pendingReports)) : T("Admin.Common.TrustQueueClear"),
+          body: T("Admin.Audience.ActiveWarnings", fmtNum(ov.activeWarnings || 0), fmtNum(ov.escalatedReports || 0), fmtNum(ov.pendingAppeals || 0))
         },
         {
           color: "#8B7CFF",
-          title: fmtHours(ov.totalStudyHours || 0) + " logged across platform",
-          body: fmtNum(ov.totalTasks || 0) + " tasks (" + fmtNum(ov.pendingTasks || 0) + " open, " + fmtNum(ov.totalTasksCompleted || 0) + " done · " + tasksPerUser + " done/user) and " + fmtNum(ov.totalMessages || 0) + " team messages."
+          title: T("Admin.Insight.HoursLogged", fmtHours(ov.totalStudyHours || 0)),
+          body: T("Admin.Insight.TasksSummary", fmtNum(ov.totalTasks || 0), fmtNum(ov.pendingTasks || 0), fmtNum(ov.totalTasksCompleted || 0), tasksPerUser, fmtNum(ov.totalMessages || 0))
         }
       ];
       insights.forEach((item) => {
@@ -589,7 +638,7 @@
     }
     UI.clear(host);
     if (typeof ApexCharts === "undefined") {
-      host.appendChild(UI.el("div", { class: "admin-empty", text: "Chart library loading or offline." }));
+      host.appendChild(UI.el("div", { class: "admin-empty", text: T("Admin.Chart.ChartOffline") }));
       return;
     }
     const light = isLightMode();
@@ -622,8 +671,8 @@
         theme: { mode: "dark" },
         colors: ["#7C3085", "#ECB22E"],
         series: [
-          { name: "Registrations", data: trendLabels.map((l) => regMap.get(l) || 0) },
-          { name: "Platform activity", data: trendLabels.map((l) => actMap.get(l) || 0) }
+          { name: T("Admin.Chart.Registrations"), data: trendLabels.map((l) => regMap.get(l) || 0) },
+          { name: T("Admin.Chart.PlatformActivity"), data: trendLabels.map((l) => actMap.get(l) || 0) }
         ],
         dataLabels: { enabled: false },
         stroke: { curve: "smooth", width: 2.5 },
@@ -636,7 +685,7 @@
       });
     } else {
       const host = $("#apex-overview-trend");
-      if (host) { UI.clear(host); host.appendChild(UI.el("div", { class: "admin-empty", text: "No trend samples yet." })); }
+      if (host) { UI.clear(host); host.appendChild(UI.el("div", { class: "admin-empty", text: T("Admin.Chart.NoTrend") })); }
     }
 
     const countries = (audienceData && audienceData.countries ? audienceData.countries : []).slice(0, 10);
@@ -646,7 +695,7 @@
         theme: { mode: "dark" },
         plotOptions: { bar: { horizontal: true, borderRadius: 6, barHeight: "62%", distributed: true } },
         colors: ["#4ADE9A", "#5CC8FF", "#8B7CFF", "#F7B955", "#6C63FF", "#34D399", "#38BDF8", "#A78BFA", "#FBBF24", "#FB7185"],
-        series: [{ name: "Visitors", data: countries.map((c) => c.visitors) }],
+        series: [{ name: T("Admin.Chart.Visitors"), data: countries.map((c) => c.visitors) }],
         dataLabels: { enabled: true, style: { colors: ["#F3F3FA"], fontSize: "11px" }, formatter: (val) => fmtNum(val) },
         grid: { borderColor: "rgba(255,255,255,0.06)", xaxis: { lines: { show: true } }, yaxis: { lines: { show: false } } },
         xaxis: { categories: countries.map((c) => (c.countryCode && c.countryCode !== "??" ? c.countryCode + " · " : "") + c.country), labels: { style: { colors: "#9292AC", fontSize: "11px" } } },
@@ -656,7 +705,7 @@
       });
     } else {
       const host = $("#apex-overview-countries");
-      if (host) { UI.clear(host); host.appendChild(UI.el("div", { class: "admin-empty", text: "No country visits recorded yet. Browse pages to populate GeoIP stats." })); }
+      if (host) { UI.clear(host); host.appendChild(UI.el("div", { class: "admin-empty", text: T("Admin.Chart.NoCountryVisits") })); }
     }
 
     const features = (globalData && globalData.featureUsage) || [];
@@ -666,7 +715,7 @@
         theme: { mode: "dark" },
         plotOptions: { bar: { borderRadius: 7, columnWidth: "48%", distributed: true } },
         colors: ["#6C63FF", "#4ADE9A", "#5CC8FF", "#F7B955", "#8B7CFF", "#FB7185"],
-        series: [{ name: "Actions", data: features.map((f) => f.count) }],
+        series: [{ name: T("Admin.Chart.Actions"), data: features.map((f) => f.count) }],
         dataLabels: { enabled: true, style: { colors: ["#F3F3FA"], fontSize: "11px" } },
         grid: { borderColor: "rgba(255,255,255,0.06)", strokeDashArray: 4 },
         xaxis: { categories: features.map((f) => f.feature), labels: { style: { colors: "#9292AC", fontSize: "11px" } }, axisBorder: { show: false } },
@@ -676,7 +725,7 @@
       });
     } else {
       const host = $("#apex-overview-features");
-      if (host) { UI.clear(host); host.appendChild(UI.el("div", { class: "admin-empty", text: "No feature usage data yet." })); }
+      if (host) { UI.clear(host); host.appendChild(UI.el("div", { class: "admin-empty", text: T("Admin.Chart.NoFeatureUsage") })); }
     }
 
     renderOverviewFlowchart(ov);
@@ -688,7 +737,10 @@
     const peakHours = (globalData && globalData.peakHours) || [];
     const peakBadge = $("#ov-peak-badge");
     if (peakBadge) {
-      peakBadge.textContent = (globalData && globalData.peakHourSummary) || "No hourly traffic yet";
+      const busiest = peakHours.reduce((best, point) => (!best || (point.value || 0) > (best.value || 0) ? point : best), null);
+      peakBadge.textContent = busiest && (busiest.value || 0) > 0
+        ? T("Admin.Chart.PeakLoad", busiest.label, fmtNum(busiest.value))
+        : T("Admin.Chart.NoHourlyTraffic");
     }
     if (peakHours.length) {
       const maxVal = Math.max(...peakHours.map((p) => p.value || 0));
@@ -697,7 +749,7 @@
         theme: { mode: "dark" },
         plotOptions: { bar: { borderRadius: 4, columnWidth: "60%", distributed: true } },
         colors: peakHours.map((p) => (p.value === maxVal && maxVal > 0 ? "#F7B955" : "#6C63FF")),
-        series: [{ name: "Events", data: peakHours.map((p) => p.value) }],
+        series: [{ name: T("Admin.Chart.Events"), data: peakHours.map((p) => p.value) }],
         dataLabels: { enabled: false },
         grid: { borderColor: "rgba(255,255,255,0.06)", strokeDashArray: 4 },
         xaxis: { categories: peakHours.map((p) => p.label.slice(0, 2)), labels: { style: { colors: "#9292AC", fontSize: "10.5px" } }, axisBorder: { show: false } },
@@ -711,29 +763,29 @@
       });
     } else {
       const host = $("#apex-overview-peakhours");
-      if (host) { UI.clear(host); host.appendChild(UI.el("div", { class: "admin-empty", text: "No hourly traffic recorded yet." })); }
+      if (host) { UI.clear(host); host.appendChild(UI.el("div", { class: "admin-empty", text: T("Admin.Chart.NoHourlyShort") })); }
     }
   }
 
   function renderOverviewRuntimeStrip(perf) {
     if (!perf) return;
     const dbEl = $("#ov-db-latency");
-    if (dbEl) dbEl.textContent = perf.healthHealthy ? fmtMs(perf.dbLatencyMs || 0) : "Unreachable";
+    if (dbEl) dbEl.textContent = perf.healthHealthy ? fmtMs(perf.dbLatencyMs || 0) : T("Admin.Perf.Unreachable");
     const rpmEl = $("#ov-rpm");
     if (rpmEl) rpmEl.textContent = (perf.requestsPerMinute || 0).toFixed(2);
     const p95Sub = $("#ov-p95-sub");
-    if (p95Sub) p95Sub.textContent = "P95 " + fmtMs(perf.p95Ms || 0) + " · " + fmtPct(perf.errorRate || 0) + " err";
+    if (p95Sub) p95Sub.textContent = T("Admin.Perf.P95ErrLine", fmtMs(perf.p95Ms || 0), fmtPct(perf.errorRate || 0));
     const memEl = $("#ov-mem");
     if (memEl) memEl.textContent = fmtBytes(perf.processMemoryBytes || 0);
     const upSub = $("#ov-uptime-sub");
-    if (upSub) upSub.textContent = "Uptime " + (perf.uptimeHours || 0).toFixed(2) + "h · " + fmtNum(perf.threadCount || 0) + " threads";
+    if (upSub) upSub.textContent = T("Admin.Perf.UptimeLine", (perf.uptimeHours || 0).toFixed(2), fmtNum(perf.threadCount || 0));
   }
 
   async function renderOverviewFlowchart(ov) {
     const host = $("#overview-flowchart");
     if (!host) return;
     if (typeof mermaid === "undefined") {
-      host.textContent = "Flowchart library offline.";
+      host.textContent = T("Admin.Chart.FlowchartOffline");
       return;
     }
     try {
@@ -755,19 +807,19 @@
       });
       const graph = [
         "flowchart LR",
-        "  A[\"Users (" + fmtNum(ov.totalUsers || 0) + ")\"] --> B[\"Teams (" + fmtNum(ov.totalTeams || 0) + ")\"]",
-        "  A --> C[\"Focus Sessions (" + fmtNum(ov.activeSessions || 0) + " live)\"]",
+        "  A[\"" + T("Admin.Chart.NodeUsers", fmtNum(ov.totalUsers || 0)) + "\"] --> B[\"" + T("Admin.Chart.NodeTeams", fmtNum(ov.totalTeams || 0)) + "\"]",
+        "  A --> C[\"" + T("Admin.Chart.NodeFocus", fmtNum(ov.activeSessions || 0)) + "\"]",
         "  B --> C",
-        "  C --> D[\"Tasks (" + fmtNum(ov.totalTasks || 0) + " total · " + fmtNum(ov.totalTasksCompleted || 0) + " done)\"]",
-        "  B --> E[\"Chat (" + fmtNum(ov.totalMessages || 0) + ")\"]",
-        "  E --> F[\"Reports (" + fmtNum(ov.pendingReports || 0) + ")\"]",
-        "  F --> G[\"Warnings (" + fmtNum(ov.activeWarnings || 0) + ")\"]"
+        "  C --> D[\"" + T("Admin.Chart.NodeTasks", fmtNum(ov.totalTasks || 0), fmtNum(ov.totalTasksCompleted || 0)) + "\"]",
+        "  B --> E[\"" + T("Admin.Chart.NodeChat", fmtNum(ov.totalMessages || 0)) + "\"]",
+        "  E --> F[\"" + T("Admin.Chart.NodeReports", fmtNum(ov.pendingReports || 0)) + "\"]",
+        "  F --> G[\"" + T("Admin.Chart.NodeWarnings", fmtNum(ov.activeWarnings || 0)) + "\"]"
       ].join("\n");
       const id = "ff-flow-" + Date.now();
       const result = await mermaid.render(id, graph);
       host.innerHTML = result.svg;
     } catch {
-      host.textContent = "Could not render flowchart.";
+      host.textContent = T("Admin.Chart.FlowchartFailed");
     }
   }
 
@@ -775,7 +827,7 @@
     if (!body) return;
     body.replaceChildren();
     if (!items || !items.length) {
-      emptyRow(body, columns || 5, "No administrative activity yet.");
+      emptyRow(body, columns || 5, T("Admin.Common.NoActivity"));
       return;
     }
     items.forEach((log) => {
@@ -807,24 +859,24 @@
     const body = $("#users-body");
     UI.clear(body);
     if (!data.items.length) {
-      emptyRow(body, 8, "No users match these filters.");
+      emptyRow(body, 8, T("Admin.Common.NoUsersMatch"));
     } else {
       data.items.forEach((user) => {
         const row = UI.el("tr", { class: "clickable" });
         row.addEventListener("click", () => openUser(user.userId));
         row.appendChild(cell(user.fullName, user.email));
         const role = UI.el("td");
-        role.appendChild(tag(user.role, user.role === "Admin" ? "admin" : "neutral"));
+        role.appendChild(tag(roleLabel(user.role), user.role === "Admin" ? "admin" : "neutral"));
         row.appendChild(role);
         const status = UI.el("td");
         status.appendChild(tag(statusLabel(user.accountStatus), statusTone(user.accountStatus)));
         row.appendChild(status);
         row.appendChild(textCell(fmtNum(user.teamCount)));
         row.appendChild(textCell(fmtNum(user.reportCount)));
-        row.appendChild(textCell(fmtNum(user.warningCount) + (user.strikeCount ? " (" + user.strikeCount + " strike)" : "")));
+        row.appendChild(textCell(fmtNum(user.warningCount) + (user.strikeCount ? " (" + user.strikeCount + " " + T("Admin.Common.Strike") + ")" : "")));
         row.appendChild(textCell(fmtDate(user.createdAt)));
         const action = UI.el("td");
-        const button = UI.el("button", { class: "admin-btn ghost sm", type: "button", text: "Manage" });
+        const button = UI.el("button", { class: "admin-btn ghost sm", type: "button", text: T("Admin.Common.Manage") });
         button.addEventListener("click", (event) => { event.stopPropagation(); openUser(user.userId); });
         action.appendChild(button);
         row.appendChild(action);
@@ -841,72 +893,72 @@
     head.appendChild(UI.el("span", { class: "admin-detail-avatar", text: (user.fullName || "?").charAt(0).toUpperCase() }));
     head.appendChild(UI.el("div", {}, [
       UI.el("strong", { text: user.fullName }),
-      UI.el("small", { text: user.email + " · " + user.role })
+      UI.el("small", { text: user.email + " · " + roleLabel(user.role) })
     ]));
     head.appendChild(tag(statusLabel(user.accountStatus), statusTone(user.accountStatus)));
     body.appendChild(head);
 
     const grid = UI.el("div", { class: "admin-detail-grid" });
     [
-      ["Teams", fmtNum(user.teamCount)],
-      ["Messages", fmtNum(user.messageCount)],
-      ["Reports", fmtNum(user.reportCount)],
-      ["Warnings", fmtNum(user.warningCount)],
-      ["Strikes", fmtNum(user.strikeCount)],
-      ["Study", fmtHours(user.totalStudyHours)],
-      ["Completed tasks", fmtNum(user.completedTasks)],
-      ["Pending tasks", fmtNum(user.pendingTasks)],
-      ["Active days", fmtNum(user.activeDays)]
+      [T("Admin.Team.Teams"), fmtNum(user.teamCount)],
+      [T("Admin.Team.Messages"), fmtNum(user.messageCount)],
+      [T("Admin.Team.Reports"), fmtNum(user.reportCount)],
+      [T("Admin.Report.Warnings"), fmtNum(user.warningCount)],
+      [T("Admin.Report.Strikes"), fmtNum(user.strikeCount)],
+      [T("Admin.Team.Study"), fmtHours(user.totalStudyHours)],
+      [T("Admin.User.CompletedTasks"), fmtNum(user.completedTasks)],
+      [T("Admin.User.PendingTasks"), fmtNum(user.pendingTasks)],
+      [T("Admin.User.ActiveDays"), fmtNum(user.activeDays)]
     ].forEach(([label, value]) => {
       grid.appendChild(UI.el("div", {}, [UI.el("span", { text: label }), UI.el("strong", { text: value })]));
     });
     body.appendChild(grid);
 
     const meta = UI.el("div", { class: "admin-detail-list" });
-    meta.appendChild(UI.el("div", { class: "admin-detail-item", html: "<strong>Joined</strong> " + fmtDate(user.createdAt) }));
-    meta.appendChild(UI.el("div", { class: "admin-detail-item", html: "<strong>Last login</strong> " + fmtAgo(user.lastLoginAt) }));
-    meta.appendChild(UI.el("div", { class: "admin-detail-item", html: "<strong>Last active</strong> " + fmtAgo(user.lastActiveAt) }));
-    meta.appendChild(UI.el("div", { class: "admin-detail-item", html: "<strong>Email</strong> " + (user.emailVerified ? "Verified" : "Not verified") }));
+    meta.appendChild(UI.el("div", { class: "admin-detail-item", html: "<strong>" + T("Admin.User.Joined") + "</strong> " + fmtDate(user.createdAt) }));
+    meta.appendChild(UI.el("div", { class: "admin-detail-item", html: "<strong>" + T("Admin.User.LastLogin") + "</strong> " + fmtAgo(user.lastLoginAt) }));
+    meta.appendChild(UI.el("div", { class: "admin-detail-item", html: "<strong>" + T("Admin.User.LastActive") + "</strong> " + fmtAgo(user.lastActiveAt) }));
+    meta.appendChild(UI.el("div", { class: "admin-detail-item", html: "<strong>" + T("Admin.User.EmailLabel") + "</strong> " + (user.emailVerified ? T("Admin.Common.Verified") : T("Admin.Common.NotVerified")) }));
     body.appendChild(meta);
 
     if (user.teams && user.teams.length) {
-      body.appendChild(detailSection("Teams", user.teams.map((team) =>
-        UI.el("div", { class: "admin-detail-item", html: "<strong>" + escapeHtml(team.teamName) + "</strong> · " + escapeHtml(team.role) + " <small>" + fmtNum(team.totalCompleted) + " tasks · joined " + fmtDate(team.joinedAt) + "</small>" })
+      body.appendChild(detailSection(T("Admin.Nav.Teams"), user.teams.map((team) =>
+        UI.el("div", { class: "admin-detail-item", html: "<strong>" + escapeHtml(team.teamName) + "</strong> · " + escapeHtml(roleLabel(team.role)) + " <small>" + fmtNum(team.totalCompleted) + " " + T("Admin.Users.TeamRow", fmtNum(team.totalCompleted), fmtDate(team.joinedAt)) + " " + "</small>" })
       )));
     }
 
     if (user.warnings && user.warnings.length) {
-      body.appendChild(detailSection("Warnings", user.warnings.map((warning) =>
-        UI.el("div", { class: "admin-detail-item", html: "<strong>#" + warning.warningNumber + " " + escapeHtml(warning.violationType) + (warning.isStrike ? " · strike" : "") + "</strong> <small>" + escapeHtml(warning.reason) + " · " + fmtDateTime(warning.issuedAt) + "</small>" })
+      body.appendChild(detailSection(T("Admin.Report.Warnings"), user.warnings.map((warning) =>
+        UI.el("div", { class: "admin-detail-item", html: "<strong>#" + warning.warningNumber + " " + escapeHtml(warning.violationType) + (warning.isStrike ? " " + T("Admin.Common.StrikeSuffix") : "") + "</strong> <small>" + escapeHtml(warning.reason) + " · " + fmtDateTime(warning.issuedAt) + "</small>" })
       )));
     }
 
     if (user.reports && user.reports.length) {
-      body.appendChild(detailSection("Related reports", user.reports.map((report) =>
+      body.appendChild(detailSection(T("Admin.Report.Related"), user.reports.map((report) =>
         UI.el("div", { class: "admin-detail-item", html: "<strong>#" + report.reportId + " " + escapeHtml(report.reason) + "</strong> <small>" + escapeHtml(statusLabel(report.status)) + " · " + fmtDate(report.createdAt) + "</small>" })
       )));
     }
 
     if (user.auditHistory && user.auditHistory.length) {
-      body.appendChild(detailSection("Audit history", user.auditHistory.map((log) =>
+      body.appendChild(detailSection(T("Admin.User.AuditHistory"), user.auditHistory.map((log) =>
         UI.el("div", { class: "admin-detail-item", html: "<strong>" + escapeHtml(log.action) + "</strong> <small>" + fmtDateTime(log.createdAt) + " · " + escapeHtml(log.adminEmail) + "</small>" })
       )));
     }
 
     const actions = UI.el("div", { class: "admin-action-grid" });
     const isActive = user.isActive;
-    actions.appendChild(actionButton(user.role === "Admin" ? "Demote to user" : "Promote to admin", () => changeRole(user, user.role === "Admin" ? "User" : "Admin")));
+    actions.appendChild(actionButton(user.role === "Admin" ? T("Admin.User.Demote") : T("Admin.User.Promote"), () => changeRole(user, user.role === "Admin" ? "User" : "Admin")));
     if (isActive) {
-      actions.appendChild(actionButton("Suspend account", () => suspendUser(user)));
-      actions.appendChild(actionButton("Ban account", () => banUser(user)));
-      actions.appendChild(actionButton("Delete / anonymize", () => deleteUser(user), "danger"));
+      actions.appendChild(actionButton(T("Admin.User.Suspend"), () => suspendUser(user)));
+      actions.appendChild(actionButton(T("Admin.User.Ban"), () => banUser(user)));
+      actions.appendChild(actionButton(T("Admin.User.DeleteAnonymize"), () => deleteUser(user), "danger"));
     } else {
-      actions.appendChild(actionButton("Restore account", () => restoreUser(user)));
+      actions.appendChild(actionButton(T("Admin.User.Restore"), () => restoreUser(user)));
     }
-    actions.appendChild(actionButton("Open user analytics", () => { controller.close(); $("#analytics-user-id").value = user.userId; setSection("analytics", true); $("#analytics-user-load").click(); }));
-    body.appendChild(UI.el("div", { class: "admin-detail-section" }, [UI.el("h3", { text: "Actions" }), actions]));
+    actions.appendChild(actionButton(T("Admin.User.OpenAnalytics"), () => { controller.close(); $("#analytics-user-id").value = user.userId; setSection("analytics", true); $("#analytics-user-load").click(); }));
+    body.appendChild(UI.el("div", { class: "admin-detail-section" }, [UI.el("h3", { text: T("Admin.Common.Actions") }), actions]));
 
-    const controller = UI.modal({ title: "User · " + user.fullName, size: "lg", body: body });
+    const controller = UI.modal({ title: T("Admin.Audience.UserLabel", user.fullName), size: "lg", body: body });
 
     function actionButton(label, handler, tone) {
       const button = UI.el("button", { class: "admin-btn " + (tone === "danger" ? "danger" : "ghost") + " sm", type: "button", text: label });
@@ -933,15 +985,15 @@
 
   async function changeRole(user, role) {
     const confirmed = await UI.confirmDialog({
-      title: role === "Admin" ? "Promote to administrator?" : "Remove administrator role?",
-      message: user.fullName + " (" + user.email + ") will become " + (role === "Admin" ? "an administrator." : "a regular user."),
-      confirmLabel: role === "Admin" ? "Promote" : "Demote",
+      title: role === "Admin" ? T("Admin.Users.PromoteConfirm") : T("Admin.Users.DemoteConfirm"),
+      message: T("Admin.Users.RoleChangeMessage", user.fullName, user.email, role === "Admin" ? T("Admin.Users.BecomesAdmin") : T("Admin.Users.BecomesUser")),
+      confirmLabel: role === "Admin" ? T("Admin.Users.PromoteAction") : T("Admin.Users.DemoteAction"),
       danger: false
     });
     if (!confirmed) return;
     try {
       await Api.post("/admin/users/" + encodeURIComponent(user.userId) + "/role", { role: role });
-      UI.toast("Role updated.", "success");
+      UI.toast(T("Admin.User.RoleUpdated"), "success");
       loadUsers();
       loadOverview().catch(() => {});
       $$(".modal-backdrop").forEach((node) => node.remove());
@@ -952,25 +1004,25 @@
 
   function suspendUser(user) {
     const form = formNode([
-      field("Reason", UI.el("textarea", { name: "reason", placeholder: "Explain the suspension" })),
-      field("Days (blank = indefinite)", UI.el("input", { name: "days", type: "number", min: "1", max: "365", placeholder: "7" }))
+      field(T("Admin.Common.Reason"), UI.el("textarea", { name: "reason", placeholder: T("Admin.User.SuspendReason") })),
+      field(T("Admin.Users.SuspendDays"), UI.el("input", { name: "days", type: "number", min: "1", max: "365", placeholder: "7" }))
     ]);
     UI.modal({
-      title: "Suspend " + user.fullName,
+      title: T("Admin.User.Suspend") + " — " + user.fullName,
       body: form,
       actions: [
-        { label: "Cancel", className: "btn-ghost" },
+        { label: T("Common.Cancel"), className: "btn-ghost" },
         {
-          label: "Suspend account",
+          label: T("Admin.User.Suspend"),
           className: "btn-danger",
           onClick: async ({ close, button }) => {
             const reason = form.querySelector('[name="reason"]').value.trim();
             const days = form.querySelector('[name="days"]').value;
-            if (reason.length < 3) { UI.toast("Please provide a reason.", "error"); return false; }
+            if (reason.length < 3) { UI.toast(T("Admin.User.ReasonRequired"), "error"); return false; }
             button.disabled = true;
             try {
               await Api.post("/admin/users/" + encodeURIComponent(user.userId) + "/suspend", { reason: reason, days: days ? Number(days) : null });
-              UI.toast("Account suspended.", "success");
+              UI.toast(T("Admin.User.Suspended"), "success");
               close();
               loadUsers();
               loadOverview().catch(() => {});
@@ -987,23 +1039,23 @@
 
   function banUser(user) {
     const form = formNode([
-      field("Reason", UI.el("textarea", { name: "reason", placeholder: "Explain the ban. Owned teams will transfer automatically." }))
+      field(T("Admin.Common.Reason"), UI.el("textarea", { name: "reason", placeholder: T("Admin.User.BanReason") }))
     ]);
     UI.modal({
-      title: "Ban " + user.fullName,
+      title: T("Admin.User.Ban") + " — " + user.fullName,
       body: form,
       actions: [
-        { label: "Cancel", className: "btn-ghost" },
+        { label: T("Common.Cancel"), className: "btn-ghost" },
         {
-          label: "Ban account",
+          label: T("Admin.User.Ban"),
           className: "btn-danger",
           onClick: async ({ close, button }) => {
             const reason = form.querySelector('[name="reason"]').value.trim();
-            if (reason.length < 3) { UI.toast("Please provide a reason.", "error"); return false; }
+            if (reason.length < 3) { UI.toast(T("Admin.User.ReasonRequired"), "error"); return false; }
             button.disabled = true;
             try {
               await Api.post("/admin/users/" + encodeURIComponent(user.userId) + "/ban", { reason: reason });
-              UI.toast("Account banned and team ownership transferred.", "success");
+              UI.toast(T("Admin.User.Banned"), "success");
               close();
               loadUsers();
               loadOverview().catch(() => {});
@@ -1019,22 +1071,22 @@
   }
 
   function restoreUser(user) {
-    const form = formNode([field("Reason", UI.el("textarea", { name: "reason", placeholder: "Why is this account being restored?" }))]);
+    const form = formNode([field(T("Admin.Common.Reason"), UI.el("textarea", { name: "reason", placeholder: T("Admin.User.RestoreReason") }))]);
     UI.modal({
-      title: "Restore " + user.fullName,
+      title: T("Admin.User.Restore") + " — " + user.fullName,
       body: form,
       actions: [
-        { label: "Cancel", className: "btn-ghost" },
+        { label: T("Common.Cancel"), className: "btn-ghost" },
         {
-          label: "Restore account",
+          label: T("Admin.User.Restore"),
           className: "btn-primary",
           onClick: async ({ close, button }) => {
             const reason = form.querySelector('[name="reason"]').value.trim();
-            if (reason.length < 3) { UI.toast("Please provide a reason.", "error"); return false; }
+            if (reason.length < 3) { UI.toast(T("Admin.User.ReasonRequired"), "error"); return false; }
             button.disabled = true;
             try {
               await Api.post("/admin/users/" + encodeURIComponent(user.userId) + "/restore", { reason: reason });
-              UI.toast("Account restored.", "success");
+              UI.toast(T("Admin.User.Restored"), "success");
               close();
               loadUsers();
               loadOverview().catch(() => {});
@@ -1050,23 +1102,23 @@
   }
 
   function deleteUser(user) {
-    const form = formNode([field("Reason", UI.el("textarea", { name: "reason", placeholder: "Required for the audit trail" }))]);
-    form.appendChild(UI.el("p", { class: "admin-note", text: "Deletion anonymizes the account and preserves moderation evidence, reports and audit history." }));
+    const form = formNode([field(T("Admin.Common.Reason"), UI.el("textarea", { name: "reason", placeholder: T("Admin.User.DeleteReason") }))]);
+    form.appendChild(UI.el("p", { class: "admin-note", text: T("Admin.User.DeleteHint") }));
     UI.modal({
-      title: "Delete " + user.fullName,
+      title: T("Admin.User.DeleteAnonymize") + " — " + user.fullName,
       body: form,
       actions: [
-        { label: "Cancel", className: "btn-ghost" },
+        { label: T("Common.Cancel"), className: "btn-ghost" },
         {
-          label: "Delete account",
+          label: T("Admin.Users.DeleteConfirm"),
           className: "btn-danger",
           onClick: async ({ close, button }) => {
             const reason = form.querySelector('[name="reason"]').value.trim();
-            if (reason.length < 3) { UI.toast("Please provide a reason.", "error"); return false; }
+            if (reason.length < 3) { UI.toast(T("Admin.User.ReasonRequired"), "error"); return false; }
             button.disabled = true;
             try {
               await Api.del("/admin/users/" + encodeURIComponent(user.userId) + "?reason=" + encodeURIComponent(reason));
-              UI.toast("Account anonymized.", "success");
+              UI.toast(T("Admin.User.Anonymized"), "success");
               close();
               loadUsers();
               loadOverview().catch(() => {});
@@ -1083,18 +1135,18 @@
 
   function openCreateUser() {
     const form = formNode([
-      field("Full name", UI.el("input", { name: "fullName", type: "text", placeholder: "Jane Doe" })),
-      field("Email", UI.el("input", { name: "email", type: "email", placeholder: "jane@example.com" })),
-      field("Temporary password", UI.el("input", { name: "password", type: "password", placeholder: "At least 8 characters" })),
-      field("Role", UI.el("select", { name: "role" }, [UI.el("option", { value: "User", text: "User" }), UI.el("option", { value: "Admin", text: "Admin" })]))
+      field(T("Admin.Users.FullName"), UI.el("input", { name: "fullName", type: "text", placeholder: T("Admin.User.NamePlaceholder") })),
+      field(T("Admin.Common.Email"), UI.el("input", { name: "email", type: "email", placeholder: T("Admin.User.EmailPlaceholder") })),
+      field(T("Admin.Users.TempPassword"), UI.el("input", { name: "password", type: "password", placeholder: T("Admin.User.AtLeast8") })),
+      field(T("Admin.Common.Role"), UI.el("select", { name: "role" }, [UI.el("option", { value: "User", text: T("Admin.Common.User") }), UI.el("option", { value: "Admin", text: T("Admin.Common.Admin") })]))
     ]);
     UI.modal({
-      title: "Create account",
+      title: T("Admin.Users.CreateAccount"),
       body: form,
       actions: [
-        { label: "Cancel", className: "btn-ghost" },
+        { label: T("Common.Cancel"), className: "btn-ghost" },
         {
-          label: "Create",
+          label: T("Admin.Common.Create"),
           className: "btn-primary",
           onClick: async ({ close, button }) => {
             const payload = {
@@ -1103,11 +1155,11 @@
               password: form.querySelector('[name="password"]').value,
               role: form.querySelector('[name="role"]').value
             };
-            if (!payload.fullName || !payload.email || payload.password.length < 8) { UI.toast("Complete all fields; password needs 8+ characters.", "error"); return false; }
+            if (!payload.fullName || !payload.email || payload.password.length < 8) { UI.toast(T("Admin.Users.CreateInvalid"), "error"); return false; }
             button.disabled = true;
             try {
               await Api.post("/admin/users", payload);
-              UI.toast("Account created.", "success");
+              UI.toast(T("Admin.User.Created"), "success");
               close();
               loadUsers();
               loadOverview().catch(() => {});
@@ -1136,7 +1188,7 @@
     const body = $("#teams-body");
     UI.clear(body);
     if (!data.items.length) {
-      emptyRow(body, 8, "No teams match these filters.");
+      emptyRow(body, 8, T("Admin.Common.NoTeamsMatch"));
     } else {
       data.items.forEach((team) => {
         const row = UI.el("tr", { class: "clickable" });
@@ -1162,50 +1214,50 @@
     const body = UI.el("div");
     const head = UI.el("div", { class: "admin-detail-head" });
     head.appendChild(UI.el("span", { class: "admin-detail-avatar", text: (team.teamName || "?").charAt(0).toUpperCase() }));
-    head.appendChild(UI.el("div", {}, [UI.el("strong", { text: team.teamName }), UI.el("small", { text: team.studyMode + " · " + team.accessMode + " · owner " + team.ownerName })]));
-    head.appendChild(tag(team.isLocked ? "Locked" : team.isOwnerless ? "Ownerless" : "Active", team.isLocked ? "danger" : team.isOwnerless ? "warn" : "success"));
+    head.appendChild(UI.el("div", {}, [UI.el("strong", { text: team.teamName }), UI.el("small", { text: T("Admin.Team.HeadMeta", modeLabel(team.studyMode), modeLabel(team.accessMode), team.ownerName) })]));
+    head.appendChild(tag(team.isLocked ? T("Admin.Common.Locked") : team.isOwnerless ? T("Admin.Common.Ownerless") : T("Admin.Common.Active"), team.isLocked ? "danger" : team.isOwnerless ? "warn" : "success"));
     body.appendChild(head);
 
     const grid = UI.el("div", { class: "admin-detail-grid" });
     [
-      ["Members", fmtNum(team.memberCount)],
-      ["Messages", fmtNum(team.totalMessages)],
-      ["Study", fmtHours(team.studyHours)],
-      ["Tasks done", fmtNum(team.completedTeamTasks) + " / " + fmtNum(team.totalTeamTasks)],
-      ["Reports", fmtNum(team.reportCount)],
-      ["Created", fmtDate(team.createdAt)]
+      [T("Admin.Common.Members"), fmtNum(team.memberCount)],
+      [T("Admin.Common.Messages"), fmtNum(team.totalMessages)],
+      [T("Admin.Team.Study"), fmtHours(team.studyHours)],
+      [T("Admin.Kpi.TasksDone"), fmtNum(team.completedTeamTasks) + " / " + fmtNum(team.totalTeamTasks)],
+      [T("Admin.Common.Reports"), fmtNum(team.reportCount)],
+      [T("Admin.Common.Created"), fmtDate(team.createdAt)]
     ].forEach(([label, value]) => grid.appendChild(UI.el("div", {}, [UI.el("span", { text: label }), UI.el("strong", { text: value })])));
     body.appendChild(grid);
 
     if (team.lockReason) {
-      body.appendChild(UI.el("p", { class: "admin-note", text: "Lock reason: " + team.lockReason }));
+      body.appendChild(UI.el("p", { class: "admin-note", text: T("Admin.Team.LockReasonLine", team.lockReason) }));
     }
 
     if (team.members && team.members.length) {
-      body.appendChild(detailSection("Members", team.members.map((member) =>
-        UI.el("div", { class: "admin-detail-item", html: "<strong>" + escapeHtml(member.fullName) + "</strong> · " + escapeHtml(member.role) + " <small>" + escapeHtml(member.email) + " · " + fmtNum(member.totalCompleted) + " tasks · " + escapeHtml(statusLabel(member.accountStatus)) + "</small>" })
+      body.appendChild(detailSection(T("Admin.Common.Members"), team.members.map((member) =>
+        UI.el("div", { class: "admin-detail-item", html: "<strong>" + escapeHtml(member.fullName) + "</strong> · " + escapeHtml(roleLabel(member.role)) + " <small>" + escapeHtml(member.email) + " · " + fmtNum(member.totalCompleted) + " " + T("Admin.Team.MemberTasks", fmtNum(member.totalCompleted)) + " · " + escapeHtml(statusLabel(member.accountStatus)) + "</small>" })
       )));
     }
 
     if (team.reports && team.reports.length) {
-      body.appendChild(detailSection("Reports", team.reports.map((report) =>
+      body.appendChild(detailSection(T("Admin.Common.Reports"), team.reports.map((report) =>
         UI.el("div", { class: "admin-detail-item", html: "<strong>#" + report.reportId + " " + escapeHtml(report.reason) + "</strong> <small>" + escapeHtml(statusLabel(report.status)) + " · " + fmtDate(report.createdAt) + "</small>" })
       )));
     }
 
     const actions = UI.el("div", { class: "admin-action-grid" });
-    actions.appendChild(teamAction("Edit team", () => openEditTeam(team)));
-    actions.appendChild(teamAction("Add member", () => openAddTeamMember(team)));
-    if (team.isLocked) actions.appendChild(teamAction("Unlock team", () => lockTeam(team, false)));
-    else actions.appendChild(teamAction("Lock team", () => lockTeam(team, true)));
-    actions.appendChild(teamAction("Transfer ownership", () => transferTeam(team)));
+    actions.appendChild(teamAction(T("Admin.Team.Edit"), () => openEditTeam(team)));
+    actions.appendChild(teamAction(T("Admin.Team.AddMember"), () => openAddTeamMember(team)));
+    if (team.isLocked) actions.appendChild(teamAction(T("Admin.Team.Unlock"), () => lockTeam(team, false)));
+    else actions.appendChild(teamAction(T("Admin.Team.Lock"), () => lockTeam(team, true)));
+    actions.appendChild(teamAction(T("Admin.Team.Transfer"), () => transferTeam(team)));
     if ((team.members || []).some((m) => m.role !== "Owner")) {
-      actions.appendChild(teamAction("Remove member", () => openRemoveTeamMember(team)));
+      actions.appendChild(teamAction(T("Admin.Team.RemoveMember"), () => openRemoveTeamMember(team)));
     }
-    actions.appendChild(teamAction("Delete team", () => deleteTeam(team), "danger"));
-    body.appendChild(UI.el("div", { class: "admin-detail-section" }, [UI.el("h3", { text: "Actions" }), actions]));
+    actions.appendChild(teamAction(T("Admin.Team.Delete"), () => deleteTeam(team), "danger"));
+    body.appendChild(UI.el("div", { class: "admin-detail-section" }, [UI.el("h3", { text: T("Admin.Common.Actions") }), actions]));
 
-    UI.modal({ title: "Team · " + team.teamName, size: "lg", body: body });
+    UI.modal({ title: T("Admin.Audience.TeamLabel", team.teamName), size: "lg", body: body });
 
     function teamAction(label, handler, tone) {
       const button = UI.el("button", { class: "admin-btn " + (tone === "danger" ? "danger" : "ghost") + " sm", type: "button", text: label });
@@ -1216,35 +1268,35 @@
 
   function openCreateTeam() {
     const form = formNode([
-      field("Team name", UI.el("input", { type: "text", name: "teamName", placeholder: "Study squad", required: "required" })),
-      field("Owner user ID", UI.el("input", { type: "text", name: "ownerUserId", placeholder: "Paste active user ID", required: "required" })),
-      field("Study mode", UI.el("select", { name: "studyMode" }, [
-        UI.el("option", { value: "Pomodoro", text: "Pomodoro" }),
-        UI.el("option", { value: "Normal", text: "Normal" })
+      field(T("Admin.Team.Name"), UI.el("input", { type: "text", name: "teamName", placeholder: T("Admin.Team.NamePlaceholder"), required: "required" })),
+      field(T("Admin.Team.OwnerId"), UI.el("input", { type: "text", name: "ownerUserId", placeholder: T("Admin.Team.OwnerIdPlaceholder"), required: "required" })),
+      field(T("Admin.Team.StudyMode"), UI.el("select", { name: "studyMode" }, [
+        UI.el("option", { value: "Pomodoro", text: T("Admin.Team.ModePomodoro") }),
+        UI.el("option", { value: "Normal", text: T("Admin.Team.ModeNormal") })
       ])),
-      field("Access mode", UI.el("select", { name: "accessMode" }, [
-        UI.el("option", { value: "Closed", text: "Closed" }),
-        UI.el("option", { value: "Open", text: "Open" })
+      field(T("Admin.Team.AccessMode"), UI.el("select", { name: "accessMode" }, [
+        UI.el("option", { value: "Closed", text: T("Admin.Team.ModeClosed") }),
+        UI.el("option", { value: "Open", text: T("Admin.Team.ModeOpen") })
       ]))
     ]);
     UI.modal({
-      title: "Create team",
+      title: T("Admin.Team.Create"),
       body: form,
       actions: [
-        { label: "Cancel", className: "btn-ghost" },
+        { label: T("Common.Cancel"), className: "btn-ghost" },
         {
-          label: "Create team",
+          label: T("Admin.Team.Create"),
           className: "btn-primary",
           onClick: async ({ close, button }) => {
             const teamName = form.querySelector('[name="teamName"]').value.trim();
             const ownerUserId = form.querySelector('[name="ownerUserId"]').value.trim();
             const studyMode = form.querySelector('[name="studyMode"]').value;
             const accessMode = form.querySelector('[name="accessMode"]').value;
-            if (teamName.length < 3 || !ownerUserId) { UI.toast("Enter team name (3+ chars) and owner user ID.", "error"); return false; }
+            if (teamName.length < 3 || !ownerUserId) { UI.toast(T("Admin.Team.CreateRequired"), "error"); return false; }
             button.disabled = true;
             try {
               await Api.post("/admin/teams", { teamName, ownerUserId, studyMode, accessMode });
-              UI.toast("Team created.", "success");
+              UI.toast(T("Admin.Team.CreatedToast"), "success");
               close();
               loadTeams();
               loadOverview().catch(() => {});
@@ -1261,35 +1313,35 @@
 
   function openEditTeam(team) {
     const form = formNode([
-      field("Team name", UI.el("input", { type: "text", name: "teamName", value: team.teamName || "" })),
-      field("Study mode", UI.el("select", { name: "studyMode" }, [
-        UI.el("option", { value: "Pomodoro", text: "Pomodoro", selected: team.studyMode === "Pomodoro" ? "selected" : null }),
-        UI.el("option", { value: "Normal", text: "Normal", selected: team.studyMode === "Normal" ? "selected" : null })
+      field(T("Admin.Team.Name"), UI.el("input", { type: "text", name: "teamName", value: team.teamName || "" })),
+      field(T("Admin.Team.StudyMode"), UI.el("select", { name: "studyMode" }, [
+        UI.el("option", { value: "Pomodoro", text: T("Admin.Team.ModePomodoro"), selected: team.studyMode === "Pomodoro" ? "selected" : null }),
+        UI.el("option", { value: "Normal", text: T("Admin.Team.ModeNormal"), selected: team.studyMode === "Normal" ? "selected" : null })
       ])),
-      field("Access mode", UI.el("select", { name: "accessMode" }, [
-        UI.el("option", { value: "Closed", text: "Closed", selected: team.accessMode === "Closed" ? "selected" : null }),
-        UI.el("option", { value: "Open", text: "Open", selected: team.accessMode === "Open" ? "selected" : null })
+      field(T("Admin.Team.AccessMode"), UI.el("select", { name: "accessMode" }, [
+        UI.el("option", { value: "Closed", text: T("Admin.Team.ModeClosed"), selected: team.accessMode === "Closed" ? "selected" : null }),
+        UI.el("option", { value: "Open", text: T("Admin.Team.ModeOpen"), selected: team.accessMode === "Open" ? "selected" : null })
       ])),
-      field("Reason", UI.el("textarea", { name: "reason", placeholder: "Reason for updating team settings" }))
+      field(T("Admin.Common.Reason"), UI.el("textarea", { name: "reason", placeholder: T("Admin.Team.EditReasonPlaceholder") }))
     ]);
     UI.modal({
-      title: "Edit " + team.teamName,
+      title: T("Admin.Team.Edit") + " — " + team.teamName,
       body: form,
       actions: [
-        { label: "Cancel", className: "btn-ghost" },
+        { label: T("Common.Cancel"), className: "btn-ghost" },
         {
-          label: "Save changes",
+          label: T("Admin.Common.SaveChanges"),
           className: "btn-primary",
           onClick: async ({ close, button }) => {
             const teamName = form.querySelector('[name="teamName"]').value.trim();
             const studyMode = form.querySelector('[name="studyMode"]').value;
             const accessMode = form.querySelector('[name="accessMode"]').value;
             const reason = form.querySelector('[name="reason"]').value.trim();
-            if (teamName.length < 3 || reason.length < 3) { UI.toast("Team name and reason are required.", "error"); return false; }
+            if (teamName.length < 3 || reason.length < 3) { UI.toast(T("Admin.Team.NameAndReasonRequired"), "error"); return false; }
             button.disabled = true;
             try {
               await Api.put("/admin/teams/" + team.teamId, { teamName, studyMode, accessMode, reason });
-              UI.toast("Team updated.", "success");
+              UI.toast(T("Admin.Team.Updated"), "success");
               close();
               loadTeams();
               openTeam(team.teamId).catch(() => {});
@@ -1306,25 +1358,25 @@
 
   function openAddTeamMember(team) {
     const form = formNode([
-      field("User ID", UI.el("input", { type: "text", name: "userId", placeholder: "Paste active user ID" })),
-      field("Reason", UI.el("textarea", { name: "reason", placeholder: "Why is this user being added?" }))
+      field(T("Admin.Team.UserId"), UI.el("input", { type: "text", name: "userId", placeholder: T("Admin.Team.OwnerIdPlaceholder") })),
+      field(T("Admin.Common.Reason"), UI.el("textarea", { name: "reason", placeholder: T("Admin.Team.AddReasonPlaceholder") }))
     ]);
     UI.modal({
-      title: "Add member to " + team.teamName,
+      title: T("Admin.Audience.AddMemberTo", team.teamName),
       body: form,
       actions: [
-        { label: "Cancel", className: "btn-ghost" },
+        { label: T("Common.Cancel"), className: "btn-ghost" },
         {
-          label: "Add member",
+          label: T("Admin.Team.AddMember"),
           className: "btn-primary",
           onClick: async ({ close, button }) => {
             const userId = form.querySelector('[name="userId"]').value.trim();
             const reason = form.querySelector('[name="reason"]').value.trim();
-            if (!userId || reason.length < 3) { UI.toast("User ID and reason are required.", "error"); return false; }
+            if (!userId || reason.length < 3) { UI.toast(T("Admin.Team.IdAndReasonRequired"), "error"); return false; }
             button.disabled = true;
             try {
               await Api.post("/admin/teams/" + team.teamId + "/members", { userId, reason });
-              UI.toast("Member added.", "success");
+              UI.toast(T("Admin.Team.MemberAdded"), "success");
               close();
               loadTeams();
               openTeam(team.teamId).catch(() => {});
@@ -1343,25 +1395,25 @@
     const nonOwners = (team.members || []).filter((m) => m.role !== "Owner");
     const options = nonOwners.map((m) => UI.el("option", { value: m.userId, text: m.fullName + " · " + m.email }));
     const form = formNode([
-      field("Member", UI.el("select", { name: "userId" }, options)),
-      field("Reason", UI.el("textarea", { name: "reason", placeholder: "Reason for removing this member" }))
+      field(T("Admin.Team.Member"), UI.el("select", { name: "userId" }, options)),
+      field(T("Admin.Common.Reason"), UI.el("textarea", { name: "reason", placeholder: T("Admin.Team.RemoveReasonPlaceholder") }))
     ]);
     UI.modal({
-      title: "Remove member from " + team.teamName,
+      title: T("Admin.Audience.RemoveMemberFrom", team.teamName),
       body: form,
       actions: [
-        { label: "Cancel", className: "btn-ghost" },
+        { label: T("Common.Cancel"), className: "btn-ghost" },
         {
-          label: "Remove member",
+          label: T("Admin.Team.RemoveMember"),
           className: "btn-danger",
           onClick: async ({ close, button }) => {
             const userId = form.querySelector('[name="userId"]').value;
             const reason = form.querySelector('[name="reason"]').value.trim();
-            if (reason.length < 3) { UI.toast("Please provide a reason.", "error"); return false; }
+            if (reason.length < 3) { UI.toast(T("Admin.User.ReasonRequired"), "error"); return false; }
             button.disabled = true;
             try {
               await Api.del("/admin/teams/" + team.teamId + "/members/" + encodeURIComponent(userId) + "?reason=" + encodeURIComponent(reason));
-              UI.toast("Member removed.", "success");
+              UI.toast(T("Admin.Team.MemberRemoved"), "success");
               close();
               loadTeams();
               openTeam(team.teamId).catch(() => {});
@@ -1377,22 +1429,22 @@
   }
 
   function lockTeam(team, lock) {
-    const form = formNode([field("Reason", UI.el("textarea", { name: "reason", placeholder: lock ? "Why is this team being locked?" : "Why is this team being unlocked?" }))]);
+    const form = formNode([field(T("Admin.Common.Reason"), UI.el("textarea", { name: "reason", placeholder: lock ? T("Admin.Team.LockReasonPlaceholder") : T("Admin.Team.UnlockReasonPlaceholder") }))]);
     UI.modal({
-      title: (lock ? "Lock " : "Unlock ") + team.teamName,
+      title: lock ? T("Admin.Team.LockTitle", team.teamName) : T("Admin.Team.UnlockTitle", team.teamName),
       body: form,
       actions: [
-        { label: "Cancel", className: "btn-ghost" },
+        { label: T("Common.Cancel"), className: "btn-ghost" },
         {
-          label: lock ? "Lock team" : "Unlock team",
+          label: lock ? T("Admin.Team.Lock") : T("Admin.Team.Unlock"),
           className: lock ? "btn-danger" : "btn-primary",
           onClick: async ({ close, button }) => {
             const reason = form.querySelector('[name="reason"]').value.trim();
-            if (reason.length < 3) { UI.toast("Please provide a reason.", "error"); return false; }
+            if (reason.length < 3) { UI.toast(T("Admin.User.ReasonRequired"), "error"); return false; }
             button.disabled = true;
             try {
               await Api.post("/admin/teams/" + team.teamId + "/" + (lock ? "lock" : "unlock"), { reason: reason });
-              UI.toast(lock ? "Team locked." : "Team unlocked.", "success");
+              UI.toast(lock ? T("Admin.Team.LockedToast") : T("Admin.Team.UnlockedToast"), "success");
               close();
               loadTeams();
               loadOverview().catch(() => {});
@@ -1410,28 +1462,28 @@
   function transferTeam(team) {
     const options = (team.members || []).map((member) => UI.el("option", { value: member.userId, text: member.fullName + " · " + member.email }));
     const form = formNode([
-      field("New owner", UI.el("select", { name: "owner" }, options)),
-      field("Reason", UI.el("textarea", { name: "reason", placeholder: "Explain the ownership transfer" }))
+      field(T("Admin.Team.NewOwner"), UI.el("select", { name: "owner" }, options)),
+      field(T("Admin.Common.Reason"), UI.el("textarea", { name: "reason", placeholder: T("Admin.Team.TransferReasonPlaceholder") }))
     ]);
     if (!options.length) {
-      UI.toast("This team has no members to transfer ownership to.", "error");
+      UI.toast(T("Admin.Team.NoMembersToTransfer"), "error");
       return;
     }
     UI.modal({
-      title: "Transfer " + team.teamName,
+      title: T("Admin.Team.Transfer") + " — " + team.teamName,
       body: form,
       actions: [
-        { label: "Cancel", className: "btn-ghost" },
+        { label: T("Common.Cancel"), className: "btn-ghost" },
         {
-          label: "Transfer",
+          label: T("Admin.Team.TransferAction"),
           className: "btn-primary",
           onClick: async ({ close, button }) => {
             const reason = form.querySelector('[name="reason"]').value.trim();
-            if (reason.length < 3) { UI.toast("Please provide a reason.", "error"); return false; }
+            if (reason.length < 3) { UI.toast(T("Admin.User.ReasonRequired"), "error"); return false; }
             button.disabled = true;
             try {
               await Api.post("/admin/teams/" + team.teamId + "/transfer-ownership", { newOwnerUserId: form.querySelector('[name="owner"]').value, reason: reason });
-              UI.toast("Ownership transferred.", "success");
+              UI.toast(T("Admin.Team.Transferred"), "success");
               close();
               loadTeams();
             } catch (error) {
@@ -1446,23 +1498,23 @@
   }
 
   function deleteTeam(team) {
-    const form = formNode([field("Reason", UI.el("textarea", { name: "reason", placeholder: "Required for the audit trail" }))]);
-    form.appendChild(UI.el("p", { class: "admin-note", text: "Team messages and tasks will be removed. Reports keep their history but lose the team reference." }));
+    const form = formNode([field(T("Admin.Common.Reason"), UI.el("textarea", { name: "reason", placeholder: T("Admin.User.DeleteReason") }))]);
+    form.appendChild(UI.el("p", { class: "admin-note", text: T("Admin.Team.DeleteHint") }));
     UI.modal({
-      title: "Delete " + team.teamName,
+      title: T("Admin.Team.Delete") + " — " + team.teamName,
       body: form,
       actions: [
-        { label: "Cancel", className: "btn-ghost" },
+        { label: T("Common.Cancel"), className: "btn-ghost" },
         {
-          label: "Delete team",
+          label: T("Admin.Team.Delete"),
           className: "btn-danger",
           onClick: async ({ close, button }) => {
             const reason = form.querySelector('[name="reason"]').value.trim();
-            if (reason.length < 3) { UI.toast("Please provide a reason.", "error"); return false; }
+            if (reason.length < 3) { UI.toast(T("Admin.User.ReasonRequired"), "error"); return false; }
             button.disabled = true;
             try {
               await Api.del("/admin/teams/" + team.teamId + "?reason=" + encodeURIComponent(reason));
-              UI.toast("Team deleted.", "success");
+              UI.toast(T("Admin.Team.Deleted"), "success");
               close();
               loadTeams();
               loadOverview().catch(() => {});
@@ -1493,7 +1545,7 @@
     const body = $("#reports-body");
     UI.clear(body);
     if (!data.items.length) {
-      emptyRow(body, 8, "No reports match these filters.");
+      emptyRow(body, 8, T("Admin.Common.NoReportsMatch"));
     } else {
       data.items.forEach((report) => {
         const row = UI.el("tr", { class: "clickable" });
@@ -1520,26 +1572,26 @@
     const body = UI.el("div");
     const head = UI.el("div", { class: "admin-detail-head" });
     head.appendChild(UI.el("span", { class: "admin-detail-avatar", text: "!" }));
-    head.appendChild(UI.el("div", {}, [UI.el("strong", { text: "Report #" + report.reportId + " · " + statusLabel(report.reason) }), UI.el("small", { text: statusLabel(report.targetType) + " · " + report.reporterName + " · " + fmtDateTime(report.createdAt) })]));
+    head.appendChild(UI.el("div", {}, [UI.el("strong", { text: T("Admin.Reports.HeadTitle", report.reportId, statusLabel(report.reason)) }), UI.el("small", { text: statusLabel(report.targetType) + " · " + report.reporterName + " · " + fmtDateTime(report.createdAt) })]));
     head.appendChild(tag(statusLabel(report.status), statusTone(report.status)));
     body.appendChild(head);
 
     const grid = UI.el("div", { class: "admin-detail-grid" });
     [
-      ["Reported user", report.reportedUserName || "—"],
-      ["Reported status", detail.reportedUserStatus || "—"],
-      ["Team", report.teamName || "—"],
-      ["Message", report.targetType === "Team" ? "—" : "#" + report.targetId],
-      ["Reviewed", report.reviewedAt ? fmtDateTime(report.reviewedAt) : "—"],
-      ["Decision", report.adminDecision || "—"]
+      [T("Admin.Reports.ReportedUser"), report.reportedUserName || "—"],
+      [T("Admin.Reports.ReportedStatus"), statusLabel(detail.reportedUserStatus) || "—"],
+      [T("Admin.Common.Team"), report.teamName || "—"],
+      [T("Admin.Common.Message"), report.targetType === "Team" ? "—" : "#" + report.targetId],
+      [T("Admin.Reports.Reviewed"), report.reviewedAt ? fmtDateTime(report.reviewedAt) : "—"],
+      [T("Admin.Reports.Decision"), report.adminDecision || "—"]
     ].forEach(([label, value]) => grid.appendChild(UI.el("div", {}, [UI.el("span", { text: label }), UI.el("strong", { text: value })])));
     body.appendChild(grid);
 
     if (detail.reportedMessage) {
       body.appendChild(UI.el("div", { class: "admin-detail-section" }, [
-        UI.el("h3", { text: "Reported message" }),
+        UI.el("h3", { text: T("Admin.Reports.ReportedMessage") }),
         UI.el("div", { class: "admin-message reported" }, [
-          UI.el("strong", { text: report.reportedUserName || "Unknown" }),
+          UI.el("strong", { text: report.reportedUserName || T("Admin.Common.Unknown") }),
           UI.el("p", { text: detail.reportedMessage })
         ])
       ]));
@@ -1554,17 +1606,17 @@
         node.appendChild(UI.el("p", { text: message.content }));
         context.appendChild(node);
       });
-      body.appendChild(UI.el("div", { class: "admin-detail-section" }, [UI.el("h3", { text: "Message context" }), context]));
+      body.appendChild(UI.el("div", { class: "admin-detail-section" }, [UI.el("h3", { text: T("Admin.Reports.MessageContext") }), context]));
     }
 
     if (detail.reportedUserWarnings && detail.reportedUserWarnings.length) {
-      body.appendChild(detailSection("Reported user's warnings", detail.reportedUserWarnings.map((warning) =>
-        UI.el("div", { class: "admin-detail-item", html: "<strong>#" + warning.warningNumber + " " + escapeHtml(warning.violationType) + (warning.isStrike ? " · strike" : "") + "</strong> <small>" + escapeHtml(warning.reason) + " · " + escapeHtml(warning.status) + " · " + fmtDate(warning.issuedAt) + "</small>" })
+      body.appendChild(detailSection(T("Admin.Reports.ReportedWarnings"), detail.reportedUserWarnings.map((warning) =>
+        UI.el("div", { class: "admin-detail-item", html: "<strong>#" + warning.warningNumber + " " + escapeHtml(warning.violationType) + (warning.isStrike ? " " + T("Admin.Common.StrikeSuffix") : "") + "</strong> <small>" + escapeHtml(warning.reason) + " · " + escapeHtml(warning.status) + " · " + fmtDate(warning.issuedAt) + "</small>" })
       )));
     }
 
     if (detail.relatedReports && detail.relatedReports.length) {
-      body.appendChild(detailSection("Related reports", detail.relatedReports.map((related) =>
+      body.appendChild(detailSection(T("Admin.Report.Related"), detail.relatedReports.map((related) =>
         UI.el("div", { class: "admin-detail-item", html: "<strong>#" + related.reportId + " " + escapeHtml(related.reason) + "</strong> <small>" + escapeHtml(statusLabel(related.status)) + " · " + fmtDate(related.createdAt) + "</small>" })
       )));
     }
@@ -1575,53 +1627,67 @@
 
     const actions = UI.el("div", { class: "admin-action-grid" });
     const buttons = [
-      ["Mark under review", "underreview", "ghost"],
-      ["Resolve", "resolve", "primary"],
-      ["Dismiss", "dismiss", "ghost"],
-      ["Escalate", "escalate", "danger"],
-      ["Issue warning", "warn", "ghost"],
-      ["Issue strike", "strike", "danger"],
-      ["Suspend reported user", "suspend", "danger"],
-      ["Ban reported user", "ban", "danger"]
+      ["Admin.Mod.UnderReview", "underreview", "ghost"],
+      ["Admin.Mod.Resolve", "resolve", "primary"],
+      ["Admin.Mod.Dismiss", "dismiss", "ghost"],
+      ["Admin.Mod.Escalate", "escalate", "danger"],
+      ["Admin.Mod.IssueWarning", "warn", "ghost"],
+      ["Admin.Mod.IssueStrike", "strike", "danger"],
+      ["Admin.Mod.SuspendUser", "suspend", "danger"],
+      ["Admin.Mod.BanUser", "ban", "danger"]
     ];
-    if (report.targetType !== "Team") buttons.push(["Delete reported message", "deletemessage", "danger"]);
+    if (report.targetType !== "Team") buttons.push(["Admin.Mod.DeleteMessage", "deletemessage", "danger"]);
     if (report.teamId) {
-      buttons.push(["Lock team", "lockteam", "ghost"]);
-      buttons.push(["Delete team", "deleteteam", "danger"]);
+      buttons.push(["Admin.Team.Lock", "lockteam", "ghost"]);
+      buttons.push(["Admin.Mod.DeleteTeam", "deleteteam", "danger"]);
     }
-    buttons.forEach(([label, action, tone]) => {
-      const button = UI.el("button", { class: "admin-btn " + tone + " sm", type: "button", text: label });
+    buttons.forEach(([labelKey, action, tone]) => {
+      const button = UI.el("button", { class: "admin-btn " + tone + " sm", type: "button", text: T(labelKey) });
       button.addEventListener("click", () => moderationAction(report.reportId, action));
       actions.appendChild(button);
     });
-    body.appendChild(UI.el("div", { class: "admin-detail-section" }, [UI.el("h3", { text: "Moderation actions" }), actions]));
+    body.appendChild(UI.el("div", { class: "admin-detail-section" }, [UI.el("h3", { text: T("Admin.Reports.Actions") }), actions]));
 
-    UI.modal({ title: "Report #" + report.reportId, size: "lg", body: body });
+    UI.modal({ title: T("Admin.Audience.ReportLabel", report.reportId), size: "lg", body: body });
   }
+
+  const ACTION_KEYS = {
+    underreview: "Admin.Mod.UnderReview",
+    resolve: "Admin.Mod.Resolve",
+    dismiss: "Admin.Mod.Dismiss",
+    escalate: "Admin.Mod.Escalate",
+    warn: "Admin.Mod.IssueWarning",
+    strike: "Admin.Mod.IssueStrike",
+    suspend: "Admin.Mod.SuspendUser",
+    ban: "Admin.Mod.BanUser",
+    deletemessage: "Admin.Mod.DeleteMessage",
+    lockteam: "Admin.Team.Lock",
+    deleteteam: "Admin.Mod.DeleteTeam"
+  };
 
   function moderationAction(reportId, action) {
     const needsViolation = action === "warn" || action === "strike";
     const form = formNode([
-      field("Reason", UI.el("textarea", { name: "reason", placeholder: "Recorded in the audit log" }))
+      field(T("Admin.Common.Reason"), UI.el("textarea", { name: "reason", placeholder: T("Admin.Reports.ReasonPlaceholder") }))
     ]);
     let violation = null;
     if (needsViolation) {
       violation = UI.el("select", { name: "violationType" }, [
         "Harassment", "Spam", "HateSpeech", "InappropriateContent", "Impersonation", "Cheating", "Other"
       ].map((value) => UI.el("option", { value: value, text: statusLabel(value) })));
-      form.insertBefore(field("Violation type", violation), form.firstChild);
+      form.insertBefore(field(T("Admin.Reports.ViolationType"), violation), form.firstChild);
     }
     UI.modal({
-      title: "Confirm: " + action,
+      title: T("Admin.Reports.ConfirmAction", T(ACTION_KEYS[action] || action)),
       body: form,
       actions: [
-        { label: "Cancel", className: "btn-ghost" },
+        { label: T("Common.Cancel"), className: "btn-ghost" },
         {
-          label: "Apply action",
+          label: T("Admin.Reports.ApplyAction"),
           className: action === "dismiss" || action === "underreview" ? "btn-primary" : "btn-danger",
           onClick: async ({ close, button }) => {
             const reason = form.querySelector('[name="reason"]').value.trim();
-            if (reason.length < 3) { UI.toast("Please provide a reason.", "error"); return false; }
+            if (reason.length < 3) { UI.toast(T("Admin.User.ReasonRequired"), "error"); return false; }
             button.disabled = true;
             try {
               await Api.post("/admin/moderation/reports/" + reportId + "/action", {
@@ -1630,7 +1696,7 @@
                 violationType: violation ? violation.value : null,
                 isStrike: action === "strike"
               });
-              UI.toast("Moderation action applied.", "success");
+              UI.toast(T("Admin.Report.ActionApplied"), "success");
               close();
               loadReports();
               loadOverview().catch(() => {});
@@ -1652,14 +1718,14 @@
     const items = await Api.get("/admin/moderation/warnings" + query({ search: $("#warning-search").value.trim() }));
     const body = $("#warnings-body");
     UI.clear(body);
-    if (!items.length) { emptyRow(body, 9, "No warnings found."); return; }
+    if (!items.length) { emptyRow(body, 9, T("Admin.Reports.NoWarnings")); return; }
     items.forEach((warning) => {
       const row = UI.el("tr");
       row.appendChild(textCell("#" + warning.warningNumber));
       row.appendChild(cell(warning.userName, warning.userEmail));
       row.appendChild(textCell(statusLabel(warning.violationType)));
       const type = UI.el("td");
-      type.appendChild(tag(warning.isStrike ? "Strike" : "Warning", warning.isStrike ? "danger" : "warn"));
+      type.appendChild(tag(warning.isStrike ? T("Admin.Common.Strike") : T("Admin.Common.Warning"), warning.isStrike ? "danger" : "warn"));
       row.appendChild(type);
       row.appendChild(textCell(warning.reason));
       row.appendChild(textCell(warning.issuedBy));
@@ -1669,7 +1735,7 @@
       row.appendChild(status);
       const action = UI.el("td");
       if (warning.status === "Active") {
-        const button = UI.el("button", { class: "admin-btn ghost sm", type: "button", text: "Cancel" });
+        const button = UI.el("button", { class: "admin-btn ghost sm", type: "button", text: T("Common.Cancel") });
         button.addEventListener("click", () => cancelWarning(warning));
         action.appendChild(button);
       }
@@ -1679,22 +1745,22 @@
   }
 
   function cancelWarning(warning) {
-    const form = formNode([field("Reason", UI.el("textarea", { name: "reason", placeholder: "Why is this warning being cancelled?" }))]);
+    const form = formNode([field(T("Admin.Common.Reason"), UI.el("textarea", { name: "reason", placeholder: T("Admin.Report.CancelReasonPlaceholder") }))]);
     UI.modal({
-      title: "Cancel warning #" + warning.warningNumber,
+      title: T("Admin.Report.CancelWarning", warning.warningNumber),
       body: form,
       actions: [
-        { label: "Cancel", className: "btn-ghost" },
+        { label: T("Common.Cancel"), className: "btn-ghost" },
         {
-          label: "Cancel warning",
+          label: T("Admin.Report.CancelWarningAction"),
           className: "btn-danger",
           onClick: async ({ close, button }) => {
             const reason = form.querySelector('[name="reason"]').value.trim();
-            if (reason.length < 3) { UI.toast("Please provide a reason.", "error"); return false; }
+            if (reason.length < 3) { UI.toast(T("Admin.User.ReasonRequired"), "error"); return false; }
             button.disabled = true;
             try {
               await Api.post("/admin/moderation/warnings/" + warning.userWarningId + "/cancel", { reason: reason });
-              UI.toast("Warning cancelled.", "success");
+              UI.toast(T("Admin.Report.WarningCancelled"), "success");
               close();
               loadWarnings();
             } catch (error) {
@@ -1712,7 +1778,7 @@
     const items = await Api.get("/admin/moderation/restrictions" + query({ search: $("#restriction-search").value.trim() }));
     const body = $("#restrictions-body");
     UI.clear(body);
-    if (!items.length) { emptyRow(body, 8, "No restrictions found."); return; }
+    if (!items.length) { emptyRow(body, 8, T("Admin.Reports.NoRestrictions")); return; }
     items.forEach((restriction) => {
       const row = UI.el("tr");
       row.appendChild(cell(restriction.userName, restriction.userEmail));
@@ -1723,9 +1789,9 @@
       row.appendChild(textCell(restriction.reportReference || "—"));
       row.appendChild(textCell(restriction.issuedBy));
       row.appendChild(textCell(fmtDateTime(restriction.issuedAt)));
-      row.appendChild(textCell(restriction.expiresAt ? fmtDateTime(restriction.expiresAt) : "Indefinite"));
+      row.appendChild(textCell(restriction.expiresAt ? fmtDateTime(restriction.expiresAt) : T("Admin.Restrictions.Indefinite")));
       const stateCell = UI.el("td");
-      stateCell.appendChild(tag(restriction.isActive ? "Active" : "Expired", restriction.isActive ? "success" : "neutral"));
+      stateCell.appendChild(tag(restriction.isActive ? T("Admin.Common.Active") : T("Admin.Common.Expired"), restriction.isActive ? "success" : "neutral"));
       row.appendChild(stateCell);
       body.appendChild(row);
     });
@@ -1735,7 +1801,7 @@
     const items = await Api.get("/admin/moderation/appeals" + query({ status: $("#appeal-status").value }));
     const body = $("#appeals-body");
     UI.clear(body);
-    if (!items.length) { emptyRow(body, 7, "No appeals found."); return; }
+    if (!items.length) { emptyRow(body, 7, T("Admin.Reports.NoAppeals")); return; }
     items.forEach((appeal) => {
       const row = UI.el("tr");
       row.appendChild(cell(appeal.userName, appeal.userEmail));
@@ -1748,7 +1814,7 @@
       row.appendChild(textCell(appeal.reviewedBy || "—"));
       const action = UI.el("td");
       if (appeal.status === "Pending") {
-        const button = UI.el("button", { class: "admin-btn ghost sm", type: "button", text: "Decide" });
+        const button = UI.el("button", { class: "admin-btn ghost sm", type: "button", text: T("Admin.Reports.Decide") });
         button.addEventListener("click", () => decideAppeal(appeal));
         action.appendChild(button);
       }
@@ -1760,30 +1826,30 @@
 
   function decideAppeal(appeal) {
     const form = formNode([
-      field("Decision", UI.el("select", { name: "decision" }, [
-        UI.el("option", { value: "Approved", text: "Approve · reverse the penalty" }),
-        UI.el("option", { value: "Rejected", text: "Reject · keep the penalty" })
+      field(T("Admin.Appeals.Decision"), UI.el("select", { name: "decision" }, [
+        UI.el("option", { value: "Approved", text: T("Admin.Appeals.Approve") }),
+        UI.el("option", { value: "Rejected", text: T("Admin.Appeals.Reject") })
       ])),
-      field("Reason", UI.el("textarea", { name: "reason", placeholder: "Explain the decision" }))
+      field(T("Admin.Common.Reason"), UI.el("textarea", { name: "reason", placeholder: T("Admin.Appeals.ReasonPlaceholder") }))
     ]);
     UI.modal({
-      title: "Appeal from " + appeal.userName,
+      title: T("Admin.Audience.AppealFrom", appeal.userName),
       body: form,
       actions: [
-        { label: "Cancel", className: "btn-ghost" },
+        { label: T("Common.Cancel"), className: "btn-ghost" },
         {
-          label: "Submit decision",
+          label: T("Admin.Appeals.Submit"),
           className: "btn-primary",
           onClick: async ({ close, button }) => {
             const reason = form.querySelector('[name="reason"]').value.trim();
-            if (reason.length < 3) { UI.toast("Please provide a reason.", "error"); return false; }
+            if (reason.length < 3) { UI.toast(T("Admin.User.ReasonRequired"), "error"); return false; }
             button.disabled = true;
             try {
               await Api.post("/admin/moderation/appeals/" + appeal.moderationAppealId + "/decision", {
                 decision: form.querySelector('[name="decision"]').value,
                 reason: reason
               });
-              UI.toast("Appeal decided.", "success");
+              UI.toast(T("Admin.Report.AppealDecided"), "success");
               close();
               loadAppeals();
             } catch (error) {
@@ -1811,25 +1877,25 @@
     $("#an-new").textContent = fmtNum(data.newRegistrations30d);
     $("#an-sessions").textContent = fmtNum(data.totalSessions);
     $("#an-messages").textContent = fmtNum(data.totalMessages);
-    drawChart("#chart-registrations", "line", data.registrationsTrend, { color: "#8B7CFF", label: "Registrations" });
-    drawChart("#chart-activity", "line", data.activityTrend, { color: "#F7B955", fill: "rgba(247,185,85,.14)", label: "Activity" });
+    drawChart("#chart-registrations", "line", data.registrationsTrend, { color: "#8B7CFF", label: T("Admin.Chart.Registrations") });
+    drawChart("#chart-activity", "line", data.activityTrend, { color: "#F7B955", fill: "rgba(247,185,85,.14)", label: T("Admin.Analytics.Activity") });
     drawChart("#chart-features", "bar", data.featureUsage.map((item) => ({ label: item.feature, value: item.count })), {
-      horizontal: true, color: "#6C63FF", fill: "rgba(108,99,255,.55)", label: "Usage"
+      horizontal: true, color: "#6C63FF", fill: "rgba(108,99,255,.55)", label: T("Admin.Analytics.Usage")
     });
     drawChart("#chart-countries", "bar", audience.countries.map((item) => ({ label: item.country, value: item.visitors })), {
-      horizontal: true, color: "#4ADE9A", fill: "rgba(74,222,154,.55)", label: "Visitors"
+      horizontal: true, color: "#4ADE9A", fill: "rgba(74,222,154,.55)", label: T("Admin.Chart.Visitors")
     });
     drawChart("#chart-devices", "bar", audience.deviceDistribution, {
-      horizontal: true, color: "#F7B955", fill: "rgba(247,185,85,.55)", label: "Visits"
+      horizontal: true, color: "#F7B955", fill: "rgba(247,185,85,.55)", label: T("Admin.Analytics.Visits")
     });
     drawChart("#chart-browsers", "bar", audience.browserDistribution, {
-      horizontal: true, color: "#8B7CFF", fill: "rgba(139,124,255,.55)", label: "Visits"
+      horizontal: true, color: "#8B7CFF", fill: "rgba(139,124,255,.55)", label: T("Admin.Analytics.Visits")
     });
     const visitBody = $("#analytics-recent-visits");
     if (visitBody) {
       UI.clear(visitBody);
       if (!audience.recentVisits.length) {
-        visitBody.appendChild(UI.el("tr", {}, UI.el("td", { class: "admin-empty-cell", colspan: "4", text: "No page visits recorded yet." })));
+        visitBody.appendChild(UI.el("tr", {}, UI.el("td", { class: "admin-empty-cell", colspan: "4", text: T("Admin.Reports.NoVisits") })));
       } else {
         audience.recentVisits.slice(0, 8).forEach((visit) => {
           visitBody.appendChild(UI.el("tr", {}, [
@@ -1841,14 +1907,14 @@
         });
       }
     }
-    $("#analytics-note").textContent = data.geographicNote || audience.note || "No additional audience data is available.";
+    $("#analytics-note").textContent = data.geographicNote || audience.note || T("Admin.Reports.NoAudienceData");
     if (state.userAnalytics) renderUserAnalytics(state.userAnalytics);
     if (state.teamAnalytics) renderTeamAnalytics(state.teamAnalytics);
   }
 
   async function loadUserAnalytics() {
     const id = $("#analytics-user-id").value.trim();
-    if (!id) { UI.toast("Enter a user ID.", "error"); return; }
+    if (!id) { UI.toast(T("Admin.Audience.EnterUserId"), "error"); return; }
     const from = $("#analytics-from").value;
     const to = $("#analytics-to").value;
     state.userAnalytics = await Api.get("/admin/analytics/users/" + encodeURIComponent(id) + query({ from: from, to: to }));
@@ -1859,33 +1925,33 @@
     const panel = $("#user-analytics-panel");
     panel.hidden = false;
     UI.clear(panel);
-    panel.appendChild(UI.el("h4", { text: "User · " + data.fullName }));
+    panel.appendChild(UI.el("h4", { text: T("Admin.Analytics.UserPanel", data.fullName) }));
     const grid = UI.el("div", { class: "admin-mini-grid" });
     [
-      ["Study", fmtHours(data.totalStudyHours)],
-      ["Daily", data.dailyStudyMinutes + "m"],
-      ["Weekly", data.weeklyStudyMinutes + "m"],
-      ["Monthly", data.monthlyStudyMinutes + "m"],
-      ["Completion", fmtPct(data.completionRate)],
-      ["Teams", fmtNum(data.teamsJoined)]
+      [T("Admin.Analytics.Study"), fmtHours(data.totalStudyHours)],
+      [T("Admin.Analytics.Daily"), data.dailyStudyMinutes + "m"],
+      [T("Admin.Analytics.Weekly"), data.weeklyStudyMinutes + "m"],
+      [T("Admin.Analytics.Monthly"), data.monthlyStudyMinutes + "m"],
+      [T("Admin.Analytics.Completion"), fmtPct(data.completionRate)],
+      [T("Admin.Common.Teams"), fmtNum(data.teamsJoined)]
     ].forEach(([label, value]) => grid.appendChild(UI.el("div", {}, [UI.el("span", { text: label }), UI.el("strong", { text: value })])));
     panel.appendChild(grid);
     const canvas = UI.el("canvas", { id: "chart-user-study" });
     const box = UI.el("div", { class: "admin-chart" }, canvas);
     panel.appendChild(box);
-    drawChart("#chart-user-study", "line", data.studyTrend, { color: "#4ADE9A", fill: "rgba(74,222,154,.13)", label: "Study minutes" });
+    drawChart("#chart-user-study", "line", data.studyTrend, { color: "#4ADE9A", fill: "rgba(74,222,154,.13)", label: T("Admin.Analytics.StudyMinutes") });
     const taskCanvas = UI.el("canvas", { id: "chart-user-tasks" });
     const taskBox = UI.el("div", { class: "admin-donut-wrap", style: "margin:12px auto 0;width:150px;height:150px" }, taskCanvas);
     panel.appendChild(taskBox);
     drawDonut("#chart-user-tasks", [
-      { label: "Completed", value: data.completedTasks || 0, color: "#4ADE9A" },
-      { label: "Pending", value: data.pendingTasks || 0, color: "#F7B955" }
+      { label: T("Admin.Analytics.Completed"), value: data.completedTasks || 0, color: "#4ADE9A" },
+      { label: T("Admin.Common.Pending"), value: data.pendingTasks || 0, color: "#F7B955" }
     ]);
   }
 
   async function loadTeamAnalytics() {
     const id = $("#analytics-team-id").value.trim();
-    if (!id) { UI.toast("Enter a team ID.", "error"); return; }
+    if (!id) { UI.toast(T("Admin.Audience.EnterTeamId"), "error"); return; }
     const from = $("#analytics-from").value;
     const to = $("#analytics-to").value;
     state.teamAnalytics = await Api.get("/admin/analytics/teams/" + encodeURIComponent(id) + query({ from: from, to: to }));
@@ -1896,21 +1962,21 @@
     const panel = $("#team-analytics-panel");
     panel.hidden = false;
     UI.clear(panel);
-    panel.appendChild(UI.el("h4", { text: "Team · " + data.teamName }));
+    panel.appendChild(UI.el("h4", { text: T("Admin.Analytics.TeamPanel", data.teamName) }));
     const grid = UI.el("div", { class: "admin-mini-grid" });
     [
-      ["Study", fmtHours(data.totalStudyHours)],
-      ["Members", fmtNum(data.activeMembers) + " / " + fmtNum(data.totalMembers)],
-      ["Tasks", fmtNum(data.completedTeamTasks)],
-      ["Completion", fmtPct(data.taskCompletionRate)],
-      ["Messages", fmtNum(data.messagesSent)],
-      ["Growth · 7d", fmtNum(data.growthPerWeek)]
+      [T("Admin.Analytics.Study"), fmtHours(data.totalStudyHours)],
+      [T("Admin.Common.Members"), fmtNum(data.activeMembers) + " / " + fmtNum(data.totalMembers)],
+      [T("Admin.Analytics.Tasks"), fmtNum(data.completedTeamTasks)],
+      [T("Admin.Analytics.Completion"), fmtPct(data.taskCompletionRate)],
+      [T("Admin.Common.Messages"), fmtNum(data.messagesSent)],
+      [T("Admin.Analytics.Growth7d"), fmtNum(data.growthPerWeek)]
     ].forEach(([label, value]) => grid.appendChild(UI.el("div", {}, [UI.el("span", { text: label }), UI.el("strong", { text: value })])));
     panel.appendChild(grid);
     const canvas = UI.el("canvas", { id: "chart-team-activity" });
     const box = UI.el("div", { class: "admin-chart" }, canvas);
     panel.appendChild(box);
-    drawChart("#chart-team-activity", "line", data.activityTrend, { color: "#F7B955", fill: "rgba(247,185,85,.14)", label: "Activity" });
+    drawChart("#chart-team-activity", "line", data.activityTrend, { color: "#F7B955", fill: "rgba(247,185,85,.14)", label: T("Admin.Analytics.Activity") });
   }
 
   // -------------------------------------------------------------------------
@@ -1920,9 +1986,9 @@
     const data = await Api.get("/admin/performance");
     if (!silent) {
       $("#perf-uptime").textContent = data.uptimeHours.toFixed(2) + "h";
-      $("#perf-started").textContent = "Since " + fmtDateTime(data.startedAt);
+      $("#perf-started").textContent = T("Admin.Perf.Since", fmtDateTime(data.startedAt));
       $("#perf-rpm").textContent = data.requestsPerMinute.toFixed(2);
-      $("#perf-total").textContent = fmtNum(data.totalRequests) + " requests";
+      $("#perf-total").textContent = T("Admin.Perf.RequestsCount", fmtNum(data.totalRequests));
       $("#perf-p50").textContent = fmtMs(data.p50Ms);
       $("#perf-p95").textContent = fmtMs(data.p95Ms);
       $("#perf-p99").textContent = fmtMs(data.p99Ms);
@@ -1933,9 +1999,9 @@
       $("#perf-samples").textContent = fmtNum(data.totalRequests);
       const health = $("#perf-health");
       health.className = "admin-status-dot " + (data.healthHealthy ? "ok" : "bad");
-      health.innerHTML = "<i></i>" + (data.healthHealthy ? "Healthy" : "Degraded");
+      health.innerHTML = "<i></i>" + (data.healthHealthy ? T("Admin.Perf.Healthy") : T("Admin.Perf.Degraded"));
       $("#perf-health-text").textContent = data.healthStatus;
-      drawChart("#chart-requests", "line", data.requestsTrend, { color: "#5CC8FF", fill: "rgba(92,200,255,.12)", label: "Requests" });
+      drawChart("#chart-requests", "line", data.requestsTrend, { color: "#5CC8FF", fill: "rgba(92,200,255,.12)", label: T("Admin.Perf.RequestsLabel") });
       renderEndpointRows($("#perf-slow"), data.slowestEndpoints);
       renderEndpointRows($("#perf-hot"), data.mostCalledEndpoints);
       renderMetrics($("#perf-db"), data.databaseMetrics);
@@ -1953,14 +2019,14 @@
     const overall = Math.round((successRate + dbScore + apiScore) / 3);
     const badge = $("#perf-score-badge");
     if (badge) {
-      badge.textContent = "Score " + overall + "/100";
+      badge.textContent = T("Admin.Perf.ScoreBadge", overall);
       badge.className = "admin-badge-pill " + (overall >= 85 ? "ok" : overall >= 60 ? "warn" : "danger");
     }
     renderApex("#apex-perf-gauges", {
       chart: { type: "radialBar", height: 215, background: "transparent", fontFamily: "inherit" },
       theme: { mode: "dark" },
       series: [overall, successRate, dbScore],
-      labels: ["Overall", "Success %", "DB Speed"],
+      labels: [T("Admin.Perf.Overall"), T("Admin.Perf.SuccessRate"), T("Admin.Perf.DbSpeed")],
       colors: ["#4ADE9A", "#8B7CFF", "#5CC8FF"],
       plotOptions: {
         radialBar: {
@@ -1968,7 +2034,7 @@
           dataLabels: {
             name: { fontSize: "11px", color: isLightMode() ? "#4E4538" : "#9292AC" },
             value: { fontSize: "15px", color: isLightMode() ? "#1D1913" : "#F3F3FA", fontWeight: 700, formatter: (v) => Math.round(v) + "%" },
-            total: { show: true, label: "Health", color: isLightMode() ? "#4E4538" : "#9292AC", formatter: () => overall + "/100" }
+            total: { show: true, label: T("Admin.Perf.Health"), color: isLightMode() ? "#4E4538" : "#9292AC", formatter: () => overall + "/100" }
           }
         }
       },
@@ -1981,7 +2047,7 @@
     if (!body) return;
     body.replaceChildren();
     if (!checks.length) {
-      emptyRow(body, 6, "Click “Analyze now” to run your first probe.");
+      emptyRow(body, 6, T("Admin.Perf.NoChecks"));
       return;
     }
     checks.forEach((c) => {
@@ -2001,7 +2067,7 @@
   function renderEndpointRows(body, items) {
     if (!body) return;
     body.replaceChildren();
-    if (!items || !items.length) { emptyRow(body, 6, "No request samples yet. Browse the console to generate traffic."); return; }
+    if (!items || !items.length) { emptyRow(body, 6, T("Admin.Perf.NoTraffic")); return; }
     items.forEach((item) => {
       const row = UI.el("tr");
       row.appendChild(textCell(item.endpoint));
@@ -2050,34 +2116,34 @@
     UI.clear(hero);
     hero.appendChild(UI.el("span", { class: "admin-health-orb" }));
     hero.appendChild(UI.el("div", {}, [
-      UI.el("strong", { text: health.healthy ? "Operational" : "Degraded" }),
-      UI.el("p", { text: health.data.database === "reachable" ? "Application and database are responding." : "One or more dependencies are unavailable." })
+      UI.el("strong", { text: health.healthy ? T("Admin.Health.Operational") : T("Admin.Perf.Degraded") }),
+      UI.el("p", { text: health.data.database === "reachable" ? T("Admin.Health.Responding") : T("Admin.Health.DependenciesDown") })
     ]));
 
     const details = $("#health-details");
     UI.clear(details);
     [
-      ["Status", health.data.status || "Unknown"],
-      ["Application", health.data.application || "unknown"],
-      ["Database", health.data.database || "unknown"],
-      ["Checked", fmtDateTime(health.data.checkedAtUtc) || "just now"],
-      ["Detail", health.data.detail || "No issues reported."]
+      [T("Admin.Health.Status"), health.data.status || T("Admin.Common.Unknown")],
+      [T("Admin.Health.Application"), statusLabel(health.data.application || "unknown")],
+      [T("Admin.Health.Database"), statusLabel(health.data.database || "unknown")],
+      [T("Admin.Health.Checked"), fmtDateTime(health.data.checkedAtUtc) || T("Admin.Common.JustNow")],
+      [T("Admin.Health.Detail"), health.data.detail || T("Admin.Health.NoIssues")]
     ].forEach(([label, value]) => details.appendChild(UI.el("div", {}, [UI.el("span", { text: label }), UI.el("strong", { text: value })])));
 
     const services = $("#health-services");
     const serviceRows = [
-      ["Admin API", "Operational", "Authenticated"],
-      ["Request metrics", "Operational", "In-process"],
-      ["Audit trail", "Operational", "Persistent"],
-      ["Moderation engine", "Operational", "Automated escalation"],
-      ["CDN charts", "Optional", "jsDelivr"],
-      ["Geolocation", "Operational", "ipwho.is + cache"]
+      [T("Admin.Health.AdminApi"), T("Admin.Health.Operational"), T("Admin.Health.Authenticated")],
+      [T("Admin.Health.RequestMetrics"), T("Admin.Health.Operational"), T("Admin.Health.InProcess")],
+      [T("Admin.Health.AuditTrail"), T("Admin.Health.Operational"), T("Admin.Health.Persistent")],
+      [T("Admin.Health.ModerationEngine"), T("Admin.Health.Operational"), T("Admin.Health.AutomatedEscalation")],
+      [T("Admin.Health.CdnCharts"), T("Admin.Health.Optional"), "jsDelivr"],
+      [T("Admin.Health.Geolocation"), T("Admin.Health.Operational"), "ipwho.is + cache"]
     ];
     UI.clear(services);
     serviceRows.forEach(([name, status, detail]) => {
       const row = UI.el("div", { class: "admin-service" });
       const dot = UI.el("span", { class: "dot" });
-      if (status !== "Operational") dot.style.background = status === "Unavailable" ? "#FF6B6B" : "#F7B955";
+      if (status !== T("Admin.Health.Operational")) dot.style.background = status === T("Admin.Health.Unavailable") ? "#FF6B6B" : "#F7B955";
       row.appendChild(dot);
       row.appendChild(UI.el("strong", { text: name }));
       row.appendChild(tag(status, statusTone(status)));
@@ -2139,7 +2205,7 @@
         perfRunBtn.disabled = true;
         try {
           const check = await Api.post("/admin/performance/check?mode=" + encodeURIComponent(mode), {});
-          UI.toast("Probe completed: score " + check.score + "/100 (" + check.dbLatencyMs + " ms DB)", "success");
+          UI.toast(T("Admin.Perf.ProbeDone", check.score, check.dbLatencyMs), "success");
           await loadPerformance();
         } catch (error) {
           UI.toast(error.message, "error");
@@ -2268,8 +2334,10 @@
   function applyAdminLanguage(lang) {
     const safe = lang === "ar" ? "ar" : "en";
     try { localStorage.setItem("ff_lang", safe); } catch {}
+    // The admin console is rendered server-side from the ff_lang cookie, so switching
+    // in place would leave every @L string in the old language. Persist, then reload.
     if (window.FocusFlowI18n) window.FocusFlowI18n.applyLang(safe);
-    syncAdminPreferences();
+    location.reload();
   }
 
   function syncAdminPreferences() {
@@ -2299,7 +2367,7 @@
     try { accent = localStorage.getItem("ff_admin_accent") || "purple"; } catch {}
     applyPalette(accent, isLight ? "light" : "dark");
     const btn = $("#admin-theme-label");
-    if (btn) btn.textContent = isLight ? "Dark" : "Light";
+    if (btn) btn.textContent = isLight ? T("Admin.Common.Dark") : T("Admin.Common.Light");
     const icon = $("#admin-theme-icon");
     if (icon) {
       icon.innerHTML = isLight
@@ -2307,9 +2375,9 @@
         : '<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>';
     }
     const badge = $("#set-theme-badge");
-    if (badge) badge.textContent = isLight ? "Light" : "Dark";
+    if (badge) badge.textContent = isLight ? T("Admin.Common.Light") : T("Admin.Common.Dark");
     const label = $("#set-theme-label");
-    if (label) label.textContent = isLight ? "FocusFlow (light)" : "Obsidian (dark)";
+    if (label) label.textContent = isLight ? T("Admin.Settings.ThemeLightName") : T("Admin.Settings.ThemeDarkName");
     syncAdminPreferences();
   }
 
@@ -2331,7 +2399,7 @@
         maintenanceMode: current.maintenanceMode,
         reason: "Changed admin console theme"
       });
-      UI.toast("Theme switched to " + nextTheme + " mode.", "success");
+      UI.toast(T("Admin.Settings.ThemeSwitched", nextTheme), "success");
       if (state.section === "performance") loadPerformance().catch(() => {});
       else if (state.section === "overview") loadOverview().catch(() => {});
       else if (state.section === "analytics") loadAnalytics().catch(() => {});
@@ -2377,7 +2445,7 @@
       applyAdminTheme(updated.adminTheme);
       if ($("#set-reason")) $("#set-reason").value = "";
       if ($("#set-updated-at")) $("#set-updated-at").textContent = fmtDateTime(updated.updatedAt);
-      UI.toast("Platform settings saved & applied.", "success");
+      UI.toast(T("Admin.Settings.Saved"), "success");
       loadAudit().catch(() => {});
     } catch (error) {
       UI.toast(error.message, "error");

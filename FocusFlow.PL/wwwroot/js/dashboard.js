@@ -24,11 +24,17 @@
   const plural = (n, one, many) => n + " " + (n === 1 ? one : many || one + "s");
   const settled = (result, fallback) => (result && result.status === "fulfilled" && result.value != null ? result.value : fallback);
 
-  const t = (text) => (window.FocusFlowI18n ? window.FocusFlowI18n.t(text) : text);
+  /** Translate a UI key; extra arguments fill {0}, {1}, ... in the string. */
+  function T(key) {
+    return window.FocusFlowI18n ? window.FocusFlowI18n.t.apply(null, arguments) : key;
+  }
+
+  /** Locale for dates: the document language, so Arabic pages format in Arabic. */
+  const locale = () => document.documentElement.lang || undefined;
 
   function greetingWord() {
     const hour = new Date().getHours();
-    return hour < 5 ? t("Working late") : hour < 12 ? t("Good morning") : hour < 18 ? t("Good afternoon") : t("Good evening");
+    return hour < 5 ? T("Dash.Greeting.Late") : hour < 12 ? T("Dash.Greeting.Morning") : hour < 18 ? T("Dash.Greeting.Afternoon") : T("Dash.Greeting.Evening");
   }
 
   function greetingText() {
@@ -44,10 +50,10 @@
   function dueLabel(task, today) {
     if (task.dueDate < today) {
       const days = Math.max(1, Math.round((new Date(today + "T00:00:00") - new Date(task.dueDate + "T00:00:00")) / DAY));
-      return { text: "Overdue " + days + "d", tone: "late" };
+      return { text: T("Dash.OverdueDays", days), tone: "late" };
     }
-    if (task.dueDate === today) return { text: "Today", tone: "today" };
-    if (task.dueDate === ymd(addDays(new Date(), 1))) return { text: "Tomorrow", tone: "soon" };
+    if (task.dueDate === today) return { text: T("Dash.Kpi.Today"), tone: "today" };
+    if (task.dueDate === ymd(addDays(new Date(), 1))) return { text: T("Dash.Tomorrow"), tone: "soon" };
     return { text: UI.formatDate(task.dueDate), tone: "later" };
   }
 
@@ -116,13 +122,13 @@
   /* ------------------------------------------------------------------ cards */
   function renderHeader(s, open) {
     $("greeting").textContent = greetingText();
-    $("today-label").textContent = new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
+    $("today-label").textContent = new Date().toLocaleDateString(locale(), { weekday: "long", month: "long", day: "numeric" });
     let line;
-    if (!s.hasAnyTask) line = "Add your first task to get your day moving.";
-    else if (s.overdue.length) line = plural(s.overdue.length, "task") + " overdue and " + s.dueToday.length + " due today. Start with the oldest one.";
-    else if (s.dueToday.length) line = plural(s.dueToday.length, "task") + " left today" + (s.doneToday ? " · " + s.doneToday + " already done." : ".");
-    else if (open.length) line = "Nothing due today. " + plural(open.length, "task") + " planned ahead.";
-    else line = "You are all caught up. Enjoy it, or plan something small.";
+    if (!s.hasAnyTask) line = T("Dash.FirstTask");
+    else if (s.overdue.length) line = T("Dash.SummaryOverdue", s.overdue.length, s.dueToday.length);
+    else if (s.dueToday.length) line = s.doneToday ? T("Dash.SummaryLeft", s.dueToday.length, s.doneToday) : T("Dash.SummaryLeftOnly", s.dueToday.length);
+    else if (open.length) line = T("Dash.SummaryPlanned", open.length);
+    else line = T("Dash.SummaryAllDone");
     $("dx-summary").textContent = line;
   }
 
@@ -142,18 +148,18 @@
     const daily = s.goals.daily;
     const weekly = s.goals.weekly;
     const trend = s.last7 - s.prev7;
-    host.appendChild(kpi("Today", daily.target ? daily.done + " / " + daily.target : String(s.doneToday),
-      daily.target ? "Daily goal · " + pct(daily.done, daily.target) + "%" : "Set a daily goal", "", daily.target ? pct(daily.done, daily.target) : undefined, 1));
-    host.appendChild(kpi("Open tasks", String(open.length), s.dueToday.length ? plural(s.dueToday.length, "task") + " due today" : "Nothing due today", "", undefined, 2));
-    host.appendChild(kpi("Overdue", String(s.overdue.length), s.overdue.length ? "Needs your attention" : "All caught up", s.overdue.length ? "danger" : "good", undefined, s.overdue.length ? 1 : 3));
-    host.appendChild(kpi("Day streak", String(s.streak), s.best > s.streak ? "Best: " + plural(s.best, "day") : s.streak ? "Personal best" : "Finish a task today", s.streak ? "good" : "", undefined, s.streak ? 2 : 3));
-    host.appendChild(kpi("This week", weekly.target ? weekly.done + " / " + weekly.target : String(s.last7),
-      trend === 0 ? "Same as the 7 days before" : (trend > 0 ? "+" : "") + trend + " vs the 7 days before", "", weekly.target ? pct(weekly.done, weekly.target) : undefined, 2));
-    host.appendChild(kpi("On-time rate", s.hitRate === null ? "—" : s.hitRate + "%", s.hitRate === null ? "No tasks were due in 14 days" : "of tasks due in 14 days", s.hitRate !== null && s.hitRate < 50 ? "danger" : "", undefined, 3));
+    host.appendChild(kpi(T("Dash.Kpi.Today"), daily.target ? daily.done + " / " + daily.target : String(s.doneToday),
+      daily.target ? T("Dash.DailyGoal", pct(daily.done, daily.target)) : T("Dash.SetDailyGoal"), "", daily.target ? pct(daily.done, daily.target) : undefined, 1));
+    host.appendChild(kpi(T("Dash.Kpi.OpenTasks"), String(open.length), s.dueToday.length ? T("Dash.DueTodayCount", s.dueToday.length) : T("Dash.NothingDueToday"), "", undefined, 2));
+    host.appendChild(kpi(T("Dash.Kpi.Overdue"), String(s.overdue.length), s.overdue.length ? T("Dash.NeedsAttention") : T("Dash.AllCaughtUp"), s.overdue.length ? "danger" : "good", undefined, s.overdue.length ? 1 : 3));
+    host.appendChild(kpi(T("Dash.Kpi.Streak"), String(s.streak), s.best > s.streak ? T("Dash.BestStreakDays", s.best) : s.streak ? T("Dash.PersonalBest") : T("Dash.FinishTaskToday"), s.streak ? "good" : "", undefined, s.streak ? 2 : 3));
+    host.appendChild(kpi(T("Dash.Kpi.ThisWeek"), weekly.target ? weekly.done + " / " + weekly.target : String(s.last7),
+      trend === 0 ? T("Dash.SameAsBefore") : T("Dash.TrendVs7", (trend > 0 ? "+" : "") + trend), "", weekly.target ? pct(weekly.done, weekly.target) : undefined, 2));
+    host.appendChild(kpi(T("Dash.Kpi.OnTime"), s.hitRate === null ? "—" : s.hitRate + "%", s.hitRate === null ? T("Dash.NoTasksDue14") : T("Dash.OfTasksDue14"), s.hitRate !== null && s.hitRate < 50 ? "danger" : "", undefined, 3));
   }
 
   function taskRow(task, s) {
-    const box = UI.el("input", { class: "task-check", type: "checkbox", "aria-label": "Mark " + task.title + " done" });
+    const box = UI.el("input", { class: "task-check", type: "checkbox", "aria-label": T("Dash.MarkDone", task.title) });
     box.addEventListener("change", async () => {
       box.disabled = true;
       try { await Api.patch("/tasks/" + task.taskId + "/done", { isDone: true }); await load(); }
@@ -172,7 +178,7 @@
     const host = $("dx-upnext");
     UI.clear(host);
     if (!open.length) {
-      host.appendChild(UI.emptyState("✓", s.hasAnyTask ? "Everything is done" : "No tasks yet", s.hasAnyTask ? "Add something small to keep the streak alive." : "Type a task above, or open the task board to plan your week."));
+      host.appendChild(UI.emptyState("✓", s.hasAnyTask ? T("Dash.EverythingDone") : T("Dash.NoTasksYet"), s.hasAnyTask ? T("Dash.EverythingDoneSub") : T("Dash.EmptyHint")));
       return;
     }
     const sorted = open.slice().sort((a, b) =>
@@ -180,7 +186,7 @@
       a.dueDate.localeCompare(b.dueDate) ||
       (PRIORITY_ORDER[String(a.priority).toLowerCase()] ?? 1) - (PRIORITY_ORDER[String(b.priority).toLowerCase()] ?? 1));
     sorted.slice(0, 7).forEach((task) => host.appendChild(taskRow(task, s)));
-    if (sorted.length > 7) host.appendChild(UI.el("a", { class: "dx-more", href: "/tasks", text: "View all " + sorted.length + " open tasks →" }));
+    if (sorted.length > 7) host.appendChild(UI.el("a", { class: "dx-more", href: "/tasks", text: T("Dash.ViewAllOpen", sorted.length) }));
   }
 
   function ring(label, done, target) {
@@ -196,7 +202,7 @@
     svg.appendChild(bar);
     return UI.el("div", { class: "dx-ring" }, [
       UI.el("div", { class: "dx-ring-art" }, [svg, UI.el("span", { text: target ? value + "%" : "—" })]),
-      UI.el("div", null, [UI.el("strong", { text: label }), UI.el("small", { text: target ? done + " of " + target + " tasks" : "No goal set" })])
+      UI.el("div", null, [UI.el("strong", { text: label }), UI.el("small", { text: target ? T("Dash.RingOfTasks", done, target) : T("Dash.NoGoal") })])
     ]);
   }
 
@@ -258,20 +264,20 @@
     for (let pad = 0; pad < days[0].getDay(); pad += 1) host.appendChild(UI.el("i", { class: "pad" }));
     days.forEach((date) => {
       const count = s.byDay.get(ymd(date)) || 0;
-      host.appendChild(UI.el("i", { class: "l" + level(count) + (ymd(date) === s.today ? " today" : ""), title: plural(count, "task") + " · " + date.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" }) }));
+      host.appendChild(UI.el("i", { class: "l" + level(count) + (ymd(date) === s.today ? " today" : ""), title: (count === 1 ? T("Dash.TaskOne") : T("Dash.TasksCount", count)) + " · " + date.toLocaleDateString(locale(), { weekday: "short", month: "short", day: "numeric" }) }));
     });
   }
 
   function renderInsights(s) {
     const host = $("dx-insights");
     UI.clear(host);
-    const names = ["Sundays", "Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays"];
+    const names = [T("Dash.Weekday.Sun"), T("Dash.Weekday.Mon"), T("Dash.Weekday.Tue"), T("Dash.Weekday.Wed"), T("Dash.Weekday.Thu"), T("Dash.Weekday.Fri"), T("Dash.Weekday.Sat")];
     const items = [
-      ["Finished (12 wks)", String(s.total84)],
-      ["Active days", s.active84 + " of 84"],
-      ["Avg per active day", s.active84 ? (s.total84 / s.active84).toFixed(1) + " tasks" : "—"],
-      ["Best weekday", s.bestWeekday === null ? "—" : names[s.bestWeekday]],
-      ["Longest streak", plural(s.best, "day")]
+      [T("Dash.Insights.Finished"), String(s.total84)],
+      [T("Dash.Insights.ActiveDays"), s.active84 + " / 84"],
+      [T("Dash.Insights.AvgPerDay"), s.active84 ? T("Dash.TasksCount", (s.total84 / s.active84).toFixed(1)) : "—"],
+      [T("Dash.Insights.BestWeekday"), s.bestWeekday === null ? "—" : names[s.bestWeekday]],
+      [T("Dash.Insights.LongestStreak"), s.best === 1 ? T("Dash.DayOne") : T("Dash.DaysCount", s.best)]
     ];
     items.forEach(([label, value]) => host.appendChild(UI.el("div", { class: "dx-insight" }, [UI.el("small", { text: label }), UI.el("strong", { text: value })])));
   }
@@ -279,11 +285,11 @@
   function renderMix(s, open) {
     const host = $("dx-mix");
     UI.clear(host);
-    $("dx-mix-sub").textContent = open.length ? plural(open.length, "open task") : "Nothing open right now";
+    $("dx-mix-sub").textContent = open.length ? (open.length === 1 ? T("Dash.OpenTaskOne") : T("Dash.OpenTasksCount", open.length)) : T("Dash.NothingOpen");
     const max = Math.max(1, s.mix.High, s.mix.Medium, s.mix.Low);
     ["High", "Medium", "Low"].forEach((name) => {
       host.appendChild(UI.el("div", { class: "dx-mix-row" }, [
-        UI.el("span", { text: name }),
+        UI.el("span", { text: T("Common.Priority." + name) }),
         UI.el("div", { class: "dx-mix-track" }, UI.el("i", { class: name.toLowerCase(), style: "width:" + (s.mix[name] ? Math.max(4, (s.mix[name] / max) * 100) : 0) + "%" })),
         UI.el("strong", { text: String(s.mix[name] || 0) })
       ]));
@@ -296,23 +302,23 @@
     UI.clear(host);
     const steps = [];
     if (s.overdue.length) {
-      steps.push({ tone: "danger", title: "Clear your oldest overdue task", detail: s.overdue[0].title });
+      steps.push({ tone: "danger", title: T("Dash.Step.ClearOldest"), detail: s.overdue[0].title });
     }
     if (s.dueToday.length) {
-      steps.push({ tone: "today", title: "Finish what is due today", detail: s.dueToday[0].title });
+      steps.push({ tone: "today", title: T("Dash.Step.FinishDueToday"), detail: s.dueToday[0].title });
     }
     if (s.goals.daily.target && s.goals.daily.done < s.goals.daily.target) {
       const left = s.goals.daily.target - s.goals.daily.done;
-      steps.push({ tone: "", title: "Finish " + plural(left, "task") + " to hit today's goal", detail: "Daily goal " + s.goals.daily.done + " of " + s.goals.daily.target });
+      steps.push({ tone: "", title: T("Dash.Step.FinishToGoal", left === 1 ? T("Dash.TaskOne") : T("Dash.TasksCount", left)), detail: T("Dash.Step.DailyGoalDetail", s.goals.daily.done, s.goals.daily.target) });
     }
     if (!steps.length && openTasks.length) {
-      steps.push({ tone: "", title: "Pick one task and start a focus block", detail: openTasks[0].title });
+      steps.push({ tone: "", title: T("Dash.Step.PickOne"), detail: openTasks[0].title });
     }
     if (!steps.length) {
-      steps.push({ tone: "good", title: "You are all caught up", detail: "Add a small task or enjoy a well-earned break." });
+      steps.push({ tone: "good", title: T("Dash.Step.AllCaughtUp"), detail: T("Dash.Step.AllCaughtUpDetail") });
     }
 
-    host.appendChild(UI.el("p", { class: "dx-next-title", text: "Do this next" }));
+    host.appendChild(UI.el("p", { class: "dx-next-title", text: T("Dash.DoThisNext") }));
     steps.slice(0, 3).forEach((step, index) => {
       host.appendChild(UI.el("div", { class: "dx-step" + (step.tone ? " " + step.tone : "") }, [
         UI.el("span", { class: "dx-step-num", "aria-hidden": "true", text: String(index + 1) }),
@@ -323,8 +329,8 @@
       ]));
     });
     const primary = s.overdue.length || s.dueToday.length || openTasks.length
-      ? UI.el("a", { class: "btn btn-sm btn-primary", href: "/focus", text: "Start focus" })
-      : UI.el("a", { class: "btn btn-sm", href: "/tasks", text: "Plan a task" });
+      ? UI.el("a", { class: "btn btn-sm btn-primary", href: "/focus", text: T("Dash.StartFocus") })
+      : UI.el("a", { class: "btn btn-sm", href: "/tasks", text: T("Dash.PlanATask") });
     host.appendChild(primary);
   }
 
@@ -362,7 +368,7 @@
     report.addEventListener("click", async () => {
       if (!aiState) return;
       const out = $("ai-report-out");
-      UI.setLoading(report, true, "Building…");
+      UI.setLoading(report, true, T("Dash.Building"));
       try {
         const result = await Api.post("/ai/me/report", aiState.facts);
         UI.clear(out);
@@ -371,11 +377,11 @@
           UI.el("p", { text: result.status }),
           result.warning ? UI.el("p", { class: "ai-warning", text: result.warning }) : null,
           (result.wins || []).length ? UI.el("div", { class: "ai-report-block" }, [
-            UI.el("span", { class: "ai-report-label", text: "Going well" }),
+            UI.el("span", { class: "ai-report-label", text: T("Dash.GoingWell") }),
             UI.el("ul", null, result.wins.map((win) => UI.el("li", { text: win })))
           ]) : null,
           (result.nextSteps || []).length ? UI.el("div", { class: "ai-report-block" }, [
-            UI.el("span", { class: "ai-report-label", text: "What to do next" }),
+            UI.el("span", { class: "ai-report-label", text: T("Dash.WhatNext") }),
             UI.el("ul", null, result.nextSteps.map((step) => UI.el("li", { text: step })))
           ]) : null
         ]));
@@ -389,7 +395,7 @@
     explain.addEventListener("click", async () => {
       if (!aiState) return;
       const out = $("ai-explain-out");
-      UI.setLoading(explain, true, "Thinking...");
+      UI.setLoading(explain, true, T("Dash.Thinking"));
       try {
         const result = await Api.post("/ai/dashboard/explain", aiState.facts);
         out.textContent = result.text;
@@ -404,7 +410,7 @@
       if (!aiState) return;
       const out = $("ai-plan-out");
       const minutes = Number($("ai-minutes").value) || 120;
-      UI.setLoading(plan, true, "Thinking...");
+      UI.setLoading(plan, true, T("Dash.Thinking"));
       try {
         const result = await Api.post("/ai/dashboard/day-plan", { availableMinutes: minutes, openTasks: aiState.planTasks });
         UI.clear(out);
@@ -413,12 +419,12 @@
           out.appendChild(UI.el("div", { class: "ai-block" }, [
             UI.el("div", { class: "ai-block-head" }, [
               UI.el("strong", { text: block.order + ". " + block.title }),
-              UI.el("span", { class: "ai-block-min", text: block.minutes + " min" })
+              UI.el("span", { class: "ai-block-min", text: T("Dash.BlockMinutes", block.minutes) })
             ]),
             UI.el("small", { class: "ai-block-why", text: block.why })
           ]));
         });
-        out.appendChild(UI.el("a", { class: "btn btn-sm", href: "/focus", text: "Open Focus" }));
+        out.appendChild(UI.el("a", { class: "btn btn-sm", href: "/focus", text: T("Dash.OpenFocus") }));
       } catch (error) {
         UI.clear(out);
         out.textContent = error.message;
@@ -432,18 +438,18 @@
     const host = $("dx-teams");
     UI.clear(host);
     if (!teams.length) {
-      host.appendChild(UI.emptyState("◎", "No teams yet", "Study rooms, chat and a leaderboard are waiting.", { label: "Create or join a team", onClick: () => { location.href = "/teams"; } }));
+      host.appendChild(UI.emptyState("◎", T("Dash.NoTeams"), T("Dash.NoTeamsSub"), { label: T("Dash.CreateOrJoinTeam"), onClick: () => { location.href = "/teams"; } }));
       return;
     }
     teams.slice(0, 6).forEach((team) => host.appendChild(UI.el("div", { class: "dx-row dx-team", dataset: { team: String(team.teamId) } }, [
       UI.el("span", { class: "dx-team-mark", text: "#" }),
       UI.el("div", { class: "dx-row-main" }, [
         UI.el("strong", { class: "dx-row-title", text: team.name }),
-        UI.el("small", { class: "dx-team-rank", text: plural(team.memberCount, "member") })
+        UI.el("small", { class: "dx-team-rank", text: team.memberCount === 1 ? T("Dash.MemberOne") : T("Dash.Members", team.memberCount) })
       ]),
       team.hasActiveSession && team.activeSessionId
-        ? UI.el("a", { class: "btn btn-sm btn-primary", href: "/session-room?sessionId=" + team.activeSessionId, text: "Join live" })
-        : UI.el("a", { class: "btn btn-sm", href: "/teams?teamId=" + team.teamId, text: "Open" })
+        ? UI.el("a", { class: "btn btn-sm btn-primary", href: "/session-room?sessionId=" + team.activeSessionId, text: T("Dash.JoinLive") })
+        : UI.el("a", { class: "btn btn-sm", href: "/teams?teamId=" + team.teamId, text: T("Dash.Open") })
     ])));
     // Ranks need one request per team; do it after first paint so the card never blocks the page.
     const mine = String(user.userId || "");
@@ -452,7 +458,7 @@
       if (result.status !== "fulfilled") return;
       const me = (result.value.members || []).find((m) => String(m.userId) === mine);
       const row = host.querySelector('[data-team="' + teams[index].teamId + '"] .dx-team-rank');
-      if (me && row) row.textContent = "Rank #" + me.rank + " of " + result.value.memberCount + " · " + plural(me.totalCompleted || 0, "task") + " done";
+      if (me && row) row.textContent = T("Dash.Rank", me.rank, result.value.memberCount, me.totalCompleted || 0);
     });
   }
 
@@ -462,12 +468,12 @@
     const list = (friends && friends.friends) || [];
     const requests = ((friends && friends.requests) || []).filter((r) => r.incoming);
     const online = list.filter((f) => f.isOnline);
-    $("dx-people-sub").textContent = list.length ? plural(list.length, "friend") + " · " + online.length + " online" : "No friends yet";
+    $("dx-people-sub").textContent = list.length ? T("Dash.FriendsOnline", list.length === 1 ? T("Dash.FriendOne") : T("Dash.FriendsCount", list.length), online.length) : T("Dash.NoFriendsYet");
 
     if (requests.length) {
       host.appendChild(UI.el("a", { class: "dx-request", href: "/friends" }, [
-        UI.el("strong", { text: plural(requests.length, "friend request") }),
-        UI.el("small", { text: requests.slice(0, 2).map((r) => r.name).join(", ") + (requests.length > 2 ? " and more" : "") + " · Review →" })
+        UI.el("strong", { text: requests.length === 1 ? T("Dash.FriendRequestOne") : T("Dash.FriendRequestsCount", requests.length) }),
+        UI.el("small", { text: requests.slice(0, 2).map((r) => r.name).join(", ") + (requests.length > 2 ? T("Dash.AndMore") : "") + " " + T("Dash.ReviewArrow") })
       ]));
     }
     const faces = (online.length ? online : list).slice(0, 6);
@@ -500,7 +506,7 @@
       Api.get("/dashboard"), Api.get("/tasks?status=open"), Api.get("/tasks?status=done"), Api.get("/teams"), Api.get("/friends")
     ]);
     if (dash.status === "rejected" && open.status === "rejected") {
-      UI.toast((dash.reason && dash.reason.message) || "Could not load your dashboard.", "error");
+      UI.toast((dash.reason && dash.reason.message) || T("Dash.CouldNotLoad"), "error");
     }
     const dashboard = settled(dash, null);
     const openTasks = settled(open, []);
@@ -553,28 +559,28 @@
     const daily = UI.el("input", { class: "input", type: "number", min: "1", max: "1000", value: current.daily.target || 3 });
     const weekly = UI.el("input", { class: "input", type: "number", min: "1", max: "1000", value: current.weekly.target || 15 });
     const body = UI.el("form", { id: "goals-form" }, [
-      UI.field("Daily target", daily, "Tasks you want to finish today."),
-      UI.field("Weekly target", weekly, "Tasks you want to finish this week.")
+      UI.field(T("Dash.DailyTarget"), daily, T("Dash.DailyTargetHint")),
+      UI.field(T("Dash.WeeklyTarget"), weekly, T("Dash.WeeklyTargetHint"))
     ]);
     body.addEventListener("submit", (event) => event.preventDefault());
     UI.modal({
-      title: "Edit goals",
+      title: T("Dash.EditGoals"),
       body,
       actions: [
-        { label: "Cancel", className: "btn-ghost" },
+        { label: T("Common.Cancel"), className: "btn-ghost" },
         {
-          label: "Save goals",
+          label: T("Dash.SaveGoals"),
           className: "btn-primary",
           onClick: async ({ button }) => {
             const d = Number(daily.value);
             const w = Number(weekly.value);
-            if (!Number.isInteger(d) || d < 1 || d > 1000) { UI.showFieldError(daily, "Enter a number between 1 and 1000."); return false; }
-            if (!Number.isInteger(w) || w < 1 || w > 1000) { UI.showFieldError(weekly, "Enter a number between 1 and 1000."); return false; }
-            UI.setLoading(button, true, "Saving…");
+            if (!Number.isInteger(d) || d < 1 || d > 1000) { UI.showFieldError(daily, T("Dash.GoalRange")); return false; }
+            if (!Number.isInteger(w) || w < 1 || w > 1000) { UI.showFieldError(weekly, T("Dash.GoalRange")); return false; }
+            UI.setLoading(button, true, T("Common.Saving"));
             try {
               await Api.put("/goals/Daily", { targetTasks: d });
               await Api.put("/goals/Weekly", { targetTasks: w });
-              UI.toast("Goals updated.", "success");
+              UI.toast(T("Dash.GoalsUpdated"), "success");
               await load();
             } catch (error) {
               UI.toast(error.message, "error");
@@ -589,6 +595,6 @@
 
   skeletons();
   $("greeting").textContent = greetingText();
-  $("today-label").textContent = new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" });
+  $("today-label").textContent = new Date().toLocaleDateString(locale(), { weekday: "long", month: "long", day: "numeric" });
   load();
 })();

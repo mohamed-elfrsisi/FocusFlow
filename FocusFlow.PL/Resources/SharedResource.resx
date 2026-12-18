@@ -12,238 +12,1679 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="Dashboard" xml:space="preserve"><value>Dashboard</value></data>
-  <data name="Hello there" xml:space="preserve"><value>Hello there</value></data>
-  <data name="Start focus" xml:space="preserve"><value>Start focus</value></data>
-  <data name="New task" xml:space="preserve"><value>New task</value></data>
-  <data name="Add friend by ID" xml:space="preserve"><value>Add friend by ID</value></data>
-  <data name="Up next" xml:space="preserve"><value>Up next</value></data>
-  <data name="Overdue first, then by due date and priority" xml:space="preserve"><value>Overdue first, then by due date and priority</value></data>
-  <data name="All tasks" xml:space="preserve"><value>All tasks</value></data>
-  <data name="Add a task for today and press Enter" xml:space="preserve"><value>Add a task for today and press Enter</value></data>
-  <data name="Add" xml:space="preserve"><value>Add</value></data>
-  <data name="Your coach" xml:space="preserve"><value>Your coach</value></data>
-  <data name="Your status, what to do next, and a short report about you." xml:space="preserve"><value>Your status, what to do next, and a short report about you.</value></data>
-  <data name="Get my report" xml:space="preserve"><value>Get my report</value></data>
-  <data name="Explain my numbers" xml:space="preserve"><value>Explain my numbers</value></data>
-  <data name="Minutes available" xml:space="preserve"><value>Minutes available</value></data>
-  <data name="Plan my day" xml:space="preserve"><value>Plan my day</value></data>
-  <data name="More insights" xml:space="preserve"><value>More insights</value></data>
-  <data name="This week, activity, teams, people, task mix" xml:space="preserve"><value>This week, activity, teams, people, task mix</value></data>
-  <data name="This week" xml:space="preserve"><value>This week</value></data>
-  <data name="Tasks finished per day" xml:space="preserve"><value>Tasks finished per day</value></data>
-  <data name="Edit goals" xml:space="preserve"><value>Edit goals</value></data>
-  <data name="Last 12 weeks" xml:space="preserve"><value>Last 12 weeks</value></data>
-  <data name="Every square is a day. Darker means more tasks finished." xml:space="preserve"><value>Every square is a day. Darker means more tasks finished.</value></data>
-  <data name="Less" xml:space="preserve"><value>Less</value></data>
-  <data name="More" xml:space="preserve"><value>More</value></data>
-  <data name="My teams" xml:space="preserve"><value>My teams</value></data>
-  <data name="Your rank and live sessions" xml:space="preserve"><value>Your rank and live sessions</value></data>
-  <data name="Open" xml:space="preserve"><value>Open</value></data>
-  <data name="People" xml:space="preserve"><value>People</value></data>
-  <data name="Friends and requests" xml:space="preserve"><value>Friends and requests</value></data>
-  <data name="Friends" xml:space="preserve"><value>Friends</value></data>
-  <data name="Open tasks by priority" xml:space="preserve"><value>Open tasks by priority</value></data>
-  <data name="Library" xml:space="preserve"><value>Library</value></data>
-  <data name="Tasks" xml:space="preserve"><value>Tasks</value></data>
-  <data name="Plan the day, then give it your full attention." xml:space="preserve"><value>Plan the day, then give it your full attention.</value></data>
-  <data name="Summarize &amp; suggest" xml:space="preserve"><value>Summarize &amp; suggest</value></data>
-  <data name="What needs your focus?" xml:space="preserve"><value>What needs your focus?</value></data>
-  <data name="Priority" xml:space="preserve"><value>Priority</value></data>
-  <data name="Category" xml:space="preserve"><value>Category</value></data>
-  <data name="Due date" xml:space="preserve"><value>Due date</value></data>
-  <data name="Add task" xml:space="preserve"><value>Add task</value></data>
-  <data name="Eisenhower matrix" xml:space="preserve"><value>Eisenhower matrix</value></data>
-  <data name="List" xml:space="preserve"><value>List</value></data>
-  <data name="Today" xml:space="preserve"><value>Today</value></data>
-  <data name="Upcoming" xml:space="preserve"><value>Upcoming</value></data>
-  <data name="Done" xml:space="preserve"><value>Done</value></data>
-  <data name="All" xml:space="preserve"><value>All</value></data>
-  <data name="Do first" xml:space="preserve"><value>Do first</value></data>
-  <data name="Important · Urgent" xml:space="preserve"><value>Important · Urgent</value></data>
-  <data name="Schedule" xml:space="preserve"><value>Schedule</value></data>
-  <data name="Important · Not urgent" xml:space="preserve"><value>Important · Not urgent</value></data>
-  <data name="Delegate" xml:space="preserve"><value>Delegate</value></data>
-  <data name="Not important · Urgent" xml:space="preserve"><value>Not important · Urgent</value></data>
-  <data name="Eliminate" xml:space="preserve"><value>Eliminate</value></data>
-  <data name="Not important · Not urgent" xml:space="preserve"><value>Not important · Not urgent</value></data>
-  <data name="Focus session" xml:space="preserve"><value>Focus session</value></data>
-  <data name="Opening your session…" xml:space="preserve"><value>Opening your session…</value></data>
-  <data name="Focus" xml:space="preserve"><value>Focus</value></data>
-  <data name="Pause" xml:space="preserve"><value>Pause</value></data>
-  <data name="Skip break" xml:space="preserve"><value>Skip break</value></data>
-  <data name="End session" xml:space="preserve"><value>End session</value></data>
-  <data name="Your focus box" xml:space="preserve"><value>Your focus box</value></data>
-  <data name="Solo" xml:space="preserve"><value>Solo</value></data>
-  <data name="Add a task to this session" xml:space="preserve"><value>Add a task to this session</value></data>
-  <data name="Back to tasks" xml:space="preserve"><value>Back to tasks</value></data>
-  <data name="Refresh" xml:space="preserve"><value>Refresh</value></data>
-  <data name="Sign in" xml:space="preserve"><value>Sign in</value></data>
-  <data name="Study together · Stay focused" xml:space="preserve"><value>Study together · Stay focused</value></data>
-  <data name="Sign in to Focus Flow" xml:space="preserve"><value>Sign in to Focus Flow</value></data>
-  <data name="Sign in to continue" xml:space="preserve"><value>Sign in to continue</value></data>
-  <data name="Use the" xml:space="preserve"><value>Use the</value></data>
-  <data name="email address you signed up with" xml:space="preserve"><value>email address you signed up with</value></data>
-  <data name=", or continue with your account below." xml:space="preserve"><value>, or continue with your account below.</value></data>
-  <data name="Email address" xml:space="preserve"><value>Email address</value></data>
-  <data name="Password" xml:space="preserve"><value>Password</value></data>
-  <data name="Forgot password?" xml:space="preserve"><value>Forgot password?</value></data>
-  <data name="Your password" xml:space="preserve"><value>Your password</value></data>
-  <data name="Show password" xml:space="preserve"><value>Show password</value></data>
-  <data name="Show" xml:space="preserve"><value>Show</value></data>
-  <data name="Sign In With Email" xml:space="preserve"><value>Sign In With Email</value></data>
-  <data name="Signing in…" xml:space="preserve"><value>Signing in…</value></data>
-  <data name="Resend verification email" xml:space="preserve"><value>Resend verification email</value></data>
-  <data name="New to Focus Flow?" xml:space="preserve"><value>New to Focus Flow?</value></data>
-  <data name="Create an account" xml:space="preserve"><value>Create an account</value></data>
-  <data name="Create account" xml:space="preserve"><value>Create account</value></data>
-  <data name="Sign up with" xml:space="preserve"><value>Sign up with</value></data>
-  <data name="Check your email" xml:space="preserve"><value>Check your email</value></data>
-  <data name="We sent a verification link to" xml:space="preserve"><value>We sent a verification link to</value></data>
-  <data name=". Open it to activate your account." xml:space="preserve"><value>. Open it to activate your account.</value></data>
-  <data name="Sending…" xml:space="preserve"><value>Sending…</value></data>
-  <data name="Back to sign in" xml:space="preserve"><value>Back to sign in</value></data>
-  <data name="Create your account" xml:space="preserve"><value>Create your account</value></data>
-  <data name="A calmer way to plan, focus and" xml:space="preserve"><value>A calmer way to plan, focus and</value></data>
-  <data name="study together" xml:space="preserve"><value>study together</value></data>
-  <data name="Creating account…" xml:space="preserve"><value>Creating account…</value></data>
-  <data name="Full name" xml:space="preserve"><value>Full name</value></data>
-  <data name="Your name" xml:space="preserve"><value>Your name</value></data>
-  <data name="At least 8 characters" xml:space="preserve"><value>At least 8 characters</value></data>
-  <data name="8+ characters with a letter and a number." xml:space="preserve"><value>8+ characters with a letter and a number.</value></data>
-  <data name="Confirm password" xml:space="preserve"><value>Confirm password</value></data>
-  <data name="Repeat your password" xml:space="preserve"><value>Repeat your password</value></data>
-  <data name="Already using Focus Flow?" xml:space="preserve"><value>Already using Focus Flow?</value></data>
-  <data name="Forgot password" xml:space="preserve"><value>Forgot password</value></data>
-  <data name="Check your inbox" xml:space="preserve"><value>Check your inbox</value></data>
-  <data name="If" xml:space="preserve"><value>If</value></data>
-  <data name="is registered, a reset link is on its way. The link expires after one hour." xml:space="preserve"><value>is registered, a reset link is on its way. The link expires after one hour.</value></data>
-  <data name="Reset your password" xml:space="preserve"><value>Reset your password</value></data>
-  <data name="Enter the email address you signed up with and we'll send you a reset link." xml:space="preserve"><value>Enter the email address you signed up with and we'll send you a reset link.</value></data>
-  <data name="Send Reset Link" xml:space="preserve"><value>Send Reset Link</value></data>
-  <data name="Remembered it?" xml:space="preserve"><value>Remembered it?</value></data>
-  <data name="Reset password" xml:space="preserve"><value>Reset password</value></data>
-  <data name="Password updated" xml:space="preserve"><value>Password updated</value></data>
-  <data name="You can now sign in with your new password." xml:space="preserve"><value>You can now sign in with your new password.</value></data>
-  <data name="This reset link is incomplete" xml:space="preserve"><value>This reset link is incomplete</value></data>
-  <data name="Request a fresh link and try again." xml:space="preserve"><value>Request a fresh link and try again.</value></data>
-  <data name="Request a New Link" xml:space="preserve"><value>Request a New Link</value></data>
-  <data name="Choose a new password" xml:space="preserve"><value>Choose a new password</value></data>
-  <data name="Make it strong and different from your old one." xml:space="preserve"><value>Make it strong and different from your old one.</value></data>
-  <data name="New password" xml:space="preserve"><value>New password</value></data>
-  <data name="Confirm new password" xml:space="preserve"><value>Confirm new password</value></data>
-  <data name="Repeat the new password" xml:space="preserve"><value>Repeat the new password</value></data>
-  <data name="Save New Password" xml:space="preserve"><value>Save New Password</value></data>
-  <data name="Saving…" xml:space="preserve"><value>Saving…</value></data>
-  <data name="Verify email" xml:space="preserve"><value>Verify email</value></data>
-  <data name="Email verified" xml:space="preserve"><value>Email verified</value></data>
-  <data name="Your account is ready. Sign in and start your first focus session." xml:space="preserve"><value>Your account is ready. Sign in and start your first focus session.</value></data>
-  <data name="Continue to Sign In" xml:space="preserve"><value>Continue to Sign In</value></data>
-  <data name="Confirm your email" xml:space="preserve"><value>Confirm your email</value></data>
-  <data name="Click the button below to finish verifying this address. The link can only be used once." xml:space="preserve"><value>Click the button below to finish verifying this address. The link can only be used once.</value></data>
-  <data name="This link is invalid or expired" xml:space="preserve"><value>This link is invalid or expired</value></data>
-  <data name="Verification links can only be used once and expire after 24 hours." xml:space="preserve"><value>Verification links can only be used once and expire after 24 hours.</value></data>
-  <data name="Send a New Link" xml:space="preserve"><value>Send a New Link</value></data>
-  <data name="Keep your notes, slides and references in one calm place." xml:space="preserve"><value>Keep your notes, slides and references in one calm place.</value></data>
-  <data name="Add item" xml:space="preserve"><value>Add item</value></data>
-  <data name="Loading your library…" xml:space="preserve"><value>Loading your library…</value></data>
-  <data name="Get study report" xml:space="preserve"><value>Get study report</value></data>
-  <data name="Opening your library…" xml:space="preserve"><value>Opening your library…</value></data>
-  <data name="Friends &amp; messages" xml:space="preserve"><value>Friends &amp; messages</value></data>
-  <data name="Add people by nickname or user id and chat privately." xml:space="preserve"><value>Add people by nickname or user id and chat privately.</value></data>
-  <data name="Profile" xml:space="preserve"><value>Profile</value></data>
-  <data name="Your account, your pace." xml:space="preserve"><value>Your account, your pace.</value></data>
-  <data name="Admin console" xml:space="preserve"><value>Admin console</value></data>
-  <data name="Log out" xml:space="preserve"><value>Log out</value></data>
-  <data name="Loading your profile…" xml:space="preserve"><value>Loading your profile…</value></data>
-  <data name="Change picture" xml:space="preserve"><value>Change picture</value></data>
-  <data name="PNG or JPG, up to 2 MB." xml:space="preserve"><value>PNG or JPG, up to 2 MB.</value></data>
-  <data name="Your ID" xml:space="preserve"><value>Your ID</value></data>
-  <data name="Share your ID or friend link. Anyone who has it can send you a friend request in one tap." xml:space="preserve"><value>Share your ID or friend link. Anyone who has it can send you a friend request in one tap.</value></data>
-  <data name="Copy ID" xml:space="preserve"><value>Copy ID</value></data>
-  <data name="Copy friend link" xml:space="preserve"><value>Copy friend link</value></data>
-  <data name="Add a friend by ID" xml:space="preserve"><value>Add a friend by ID</value></data>
-  <data name="Account details" xml:space="preserve"><value>Account details</value></data>
-  <data name="Email" xml:space="preserve"><value>Email</value></data>
-  <data name="Email changes are not available yet." xml:space="preserve"><value>Email changes are not available yet.</value></data>
-  <data name="Email notifications" xml:space="preserve"><value>Email notifications</value></data>
-  <data name="Save changes" xml:space="preserve"><value>Save changes</value></data>
-  <data name="Preferences" xml:space="preserve"><value>Preferences</value></data>
-  <data name="Appearance and language, saved on this device." xml:space="preserve"><value>Appearance and language, saved on this device.</value></data>
-  <data name="Personal" xml:space="preserve"><value>Personal</value></data>
-  <data name="Appearance" xml:space="preserve"><value>Appearance</value></data>
-  <data name="Choose the workspace light or dark look." xml:space="preserve"><value>Choose the workspace light or dark look.</value></data>
-  <data name="Light" xml:space="preserve"><value>Light</value></data>
-  <data name="Dark" xml:space="preserve"><value>Dark</value></data>
-  <data name="Language" xml:space="preserve"><value>Language</value></data>
-  <data name="Switch the whole workspace between English and Arabic." xml:space="preserve"><value>Switch the whole workspace between English and Arabic.</value></data>
-  <data name="English" xml:space="preserve"><value>English</value></data>
-  <data name="Change password" xml:space="preserve"><value>Change password</value></data>
-  <data name="Current password" xml:space="preserve"><value>Current password</value></data>
-  <data name="At least 8 characters with a letter and a number." xml:space="preserve"><value>At least 8 characters with a letter and a number.</value></data>
-  <data name="Update password" xml:space="preserve"><value>Update password</value></data>
-  <data name="Danger zone" xml:space="preserve"><value>Danger zone</value></data>
-  <data name="Deleting your account removes your tasks, library, teams and focus history. This cannot be undone." xml:space="preserve"><value>Deleting your account removes your tasks, library, teams and focus history. This cannot be undone.</value></data>
-  <data name="Delete account" xml:space="preserve"><value>Delete account</value></data>
-  <data name="Session room" xml:space="preserve"><value>Session room</value></data>
-  <data name="Reconnecting… your timer keeps running on the server." xml:space="preserve"><value>Reconnecting… your timer keeps running on the server.</value></data>
-  <data name="Joining the session…" xml:space="preserve"><value>Joining the session…</value></data>
-  <data name="← Back to team" xml:space="preserve"><value>← Back to team</value></data>
-  <data name="Hide chat" xml:space="preserve"><value>Hide chat</value></data>
-  <data name="Pomodoro" xml:space="preserve"><value>Pomodoro</value></data>
-  <data name="Focus boxes" xml:space="preserve"><value>Focus boxes</value></data>
-  <data name="Shared team box" xml:space="preserve"><value>Shared team box</value></data>
-  <data name="Everyone can add, tick and edit these tasks." xml:space="preserve"><value>Everyone can add, tick and edit these tasks.</value></data>
-  <data name="Add a shared task" xml:space="preserve"><value>Add a shared task</value></data>
-  <data name="Shared task title" xml:space="preserve"><value>Shared task title</value></data>
-  <data name="Leave session" xml:space="preserve"><value>Leave session</value></data>
-  <data name="Close session" xml:space="preserve"><value>Close session</value></data>
-  <data name="Session chat" xml:space="preserve"><value>Session chat</value></data>
-  <data name="Live" xml:space="preserve"><value>Live</value></data>
-  <data name="Write a message…" xml:space="preserve"><value>Write a message…</value></data>
-  <data name="Message" xml:space="preserve"><value>Message</value></data>
-  <data name="Send" xml:space="preserve"><value>Send</value></data>
-  <data name="Team room" xml:space="preserve"><value>Team room</value></data>
-  <data name="Opening the team room…" xml:space="preserve"><value>Opening the team room…</value></data>
-  <data name="← All teams" xml:space="preserve"><value>← All teams</value></data>
-  <data name="Team" xml:space="preserve"><value>Team</value></data>
-  <data name="Enter Session" xml:space="preserve"><value>Enter Session</value></data>
-  <data name="Start Session" xml:space="preserve"><value>Start Session</value></data>
-  <data name="Leave Team" xml:space="preserve"><value>Leave Team</value></data>
-  <data name="Members" xml:space="preserve"><value>Members</value></data>
-  <data name="Chat" xml:space="preserve"><value>Chat</value></data>
-  <data name="Shared tasks" xml:space="preserve"><value>Shared tasks</value></data>
-  <data name="Members &amp; leaderboard" xml:space="preserve"><value>Members &amp; leaderboard</value></data>
-  <data name="Community" xml:space="preserve"><value>Community</value></data>
-  <data name="Text channels, threads, voice rooms, screen sharing, friends and private messages for this team." xml:space="preserve"><value>Text channels, threads, voice rooms, screen sharing, friends and private messages for this team.</value></data>
-  <data name="Open team chat" xml:space="preserve"><value>Open team chat</value></data>
-  <data name="Teams" xml:space="preserve"><value>Teams</value></data>
-  <data name="Opening your workspace…" xml:space="preserve"><value>Opening your workspace…</value></data>
-  <data name="Your study workspace" xml:space="preserve"><value>Your study workspace</value></data>
-  <data name="Teams work like Slack workspaces: channels for chat, voice huddles, threads, direct messages and shared focus sessions." xml:space="preserve"><value>Teams work like Slack workspaces: channels for chat, voice huddles, threads, direct messages and shared focus sessions.</value></data>
-  <data name="Create a team" xml:space="preserve"><value>Create a team</value></data>
-  <data name="Join a team" xml:space="preserve"><value>Join a team</value></data>
-  <data name="Team menu" xml:space="preserve"><value>Team menu</value></data>
-  <data name="Create" xml:space="preserve"><value>Create</value></data>
-  <data name="Search this team" xml:space="preserve"><value>Search this team</value></data>
-  <data name="Spam protection" xml:space="preserve"><value>Spam protection</value></data>
-  <data name="Direct messages" xml:space="preserve"><value>Direct messages</value></data>
-  <data name="Messages" xml:space="preserve"><value>Messages</value></data>
-  <data name="Show channels" xml:space="preserve"><value>Show channels</value></data>
-  <data name="Show members" xml:space="preserve"><value>Show members</value></data>
-  <data name="Threads" xml:space="preserve"><value>Threads</value></data>
-  <data name="AI recap" xml:space="preserve"><value>AI recap</value></data>
-  <data name="My report" xml:space="preserve"><value>My report</value></data>
-  <data name="Huddle" xml:space="preserve"><value>Huddle</value></data>
-  <data name="Thread" xml:space="preserve"><value>Thread</value></data>
-  <data name="Archive" xml:space="preserve"><value>Archive</value></data>
-  <data name="Close thread" xml:space="preserve"><value>Close thread</value></data>
-  <data name="High" xml:space="preserve"><value>High</value></data>
-  <data name="Medium" xml:space="preserve"><value>Medium</value></data>
-  <data name="Low" xml:space="preserve"><value>Low</value></data>
-  <data name="AI recap of this channel" xml:space="preserve"><value>AI recap of this channel</value></data>
-  <data name="AI report on your own messages" xml:space="preserve"><value>AI report on your own messages</value></data>
-  <data name="Sign in with" xml:space="preserve"><value>Sign in with</value></data>
-  <data name="OR" xml:space="preserve"><value>OR</value></data>
-  <data name="Study together. Stay focused." xml:space="preserve"><value>Study together. Stay focused.</value></data>
+  <!-- i18n batch1 - English -->
+  <data name="Common.Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Common.Done" xml:space="preserve"><value>Done</value></data>
+  <data name="Common.Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Common.Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="Common.Copied" xml:space="preserve"><value>Copied.</value></data>
+  <data name="Common.Loading" xml:space="preserve"><value>Loading…</value></data>
+  <data name="Common.TryAgain" xml:space="preserve"><value>Try again</value></data>
+  <data name="Common.PleaseTryAgain" xml:space="preserve"><value>Please try again.</value></data>
+  <data name="Common.Sending" xml:space="preserve"><value>Sending…</value></data>
+  <data name="Common.Saving" xml:space="preserve"><value>Saving…</value></data>
+  <data name="Common.Adding" xml:space="preserve"><value>Adding…</value></data>
+  <data name="Common.PleaseWait" xml:space="preserve"><value>Please wait…</value></data>
+  <data name="Common.Confirm" xml:space="preserve"><value>Confirm</value></data>
+  <data name="Common.AreYouSure" xml:space="preserve"><value>Are you sure?</value></data>
+  <data name="Common.NothingHere" xml:space="preserve"><value>Nothing here yet</value></data>
+  <data name="Common.CouldNotLoad" xml:space="preserve"><value>Could not load this</value></data>
+  <data name="Common.CopyUnavailable" xml:space="preserve"><value>Copy is not available here.</value></data>
+  <data name="Common.Priority.High" xml:space="preserve"><value>High</value></data>
+  <data name="Common.Priority.Medium" xml:space="preserve"><value>Medium</value></data>
+  <data name="Common.Priority.Low" xml:space="preserve"><value>Low</value></data>
+  <data name="Nav.Home" xml:space="preserve"><value>Home</value></data>
+  <data name="Nav.Dashboard" xml:space="preserve"><value>Dashboard</value></data>
+  <data name="Nav.Tasks" xml:space="preserve"><value>Tasks</value></data>
+  <data name="Nav.MyTasks" xml:space="preserve"><value>My tasks</value></data>
+  <data name="Nav.Teams" xml:space="preserve"><value>Teams</value></data>
+  <data name="Nav.Focus" xml:space="preserve"><value>Focus</value></data>
+  <data name="Nav.FocusSessions" xml:space="preserve"><value>Focus sessions</value></data>
+  <data name="Nav.Friends" xml:space="preserve"><value>Friends &amp; requests</value></data>
+  <data name="Nav.DMs" xml:space="preserve"><value>DMs</value></data>
+  <data name="Nav.Messages" xml:space="preserve"><value>Messages</value></data>
+  <data name="Nav.Library" xml:space="preserve"><value>Library</value></data>
+  <data name="Nav.Profile" xml:space="preserve"><value>Profile</value></data>
+  <data name="Nav.AdminConsole" xml:space="preserve"><value>Admin console</value></data>
+  <data name="Nav.You" xml:space="preserve"><value>You</value></data>
+  <data name="Nav.Session" xml:space="preserve"><value>Session</value></data>
+  <data name="Nav.TeamRoom" xml:space="preserve"><value>Team room</value></data>
+  <data name="Nav.Page" xml:space="preserve"><value>Page</value></data>
+  <data name="Nav.Action" xml:space="preserve"><value>Action</value></data>
+  <data name="Nav.Team" xml:space="preserve"><value>Team</value></data>
+  <data name="Nav.Message" xml:space="preserve"><value>Message</value></data>
+  <data name="Nav.StartFocusSession" xml:space="preserve"><value>Start focus session</value></data>
+  <data name="Nav.FriendsAndMessages" xml:space="preserve"><value>Friends &amp; messages</value></data>
+  <data name="Nav.AddPeopleById" xml:space="preserve"><value>Add people by ID</value></data>
+  <data name="Nav.NewTask" xml:space="preserve"><value>New task</value></data>
+  <data name="Nav.Main" xml:space="preserve"><value>Main</value></data>
+  <data name="Nav.MainNavigation" xml:space="preserve"><value>Main navigation</value></data>
+  <data name="Nav.WorkspaceSidebar" xml:space="preserve"><value>Workspace sidebar</value></data>
+  <data name="Nav.OpenMenu" xml:space="preserve"><value>Open menu</value></data>
+  <data name="Nav.OpenProfile" xml:space="preserve"><value>Open profile</value></data>
+  <data name="Nav.OpenAdmin" xml:space="preserve"><value>Open admin console</value></data>
+  <data name="Nav.Manage" xml:space="preserve"><value>Manage</value></data>
+  <data name="Nav.DirectMessages" xml:space="preserve"><value>Direct messages</value></data>
+  <data name="Nav.CreateTeam" xml:space="preserve"><value>Create a team</value></data>
+  <data name="Nav.JoinTeam" xml:space="preserve"><value>Join a team</value></data>
+  <data name="Shell.Search" xml:space="preserve"><value>Search Focus Flow</value></data>
+  <data name="Shell.SearchShort" xml:space="preserve"><value>Search</value></data>
+  <data name="Shell.QuickSwitcher" xml:space="preserve"><value>Quick switcher</value></data>
+  <data name="Shell.JumpTo" xml:space="preserve"><value>Jump to a team, person or page…</value></data>
+  <data name="Shell.NoMatches" xml:space="preserve"><value>No matches. Try a team name or a friend.</value></data>
+  <data name="Shell.Activity" xml:space="preserve"><value>Activity</value></data>
+  <data name="Shell.Notifications" xml:space="preserve"><value>Notifications</value></data>
+  <data name="Shell.MarkAllRead" xml:space="preserve"><value>Mark all as read</value></data>
+  <data name="Shell.NoNotifications" xml:space="preserve"><value>You have no notifications yet.</value></data>
+  <data name="Shell.CloseActivity" xml:space="preserve"><value>Close activity</value></data>
+  <data name="Shell.ProfilePreferences" xml:space="preserve"><value>Profile &amp; preferences</value></data>
+  <data name="Shell.SwitchToLight" xml:space="preserve"><value>Switch to light mode</value></data>
+  <data name="Shell.SwitchToDark" xml:space="preserve"><value>Switch to dark mode</value></data>
+  <data name="Shell.SwitchToEnglish" xml:space="preserve"><value>Switch to English</value></data>
+  <data name="Shell.SwitchLanguage" xml:space="preserve"><value>Switch language</value></data>
+  <data name="Shell.ToggleTheme" xml:space="preserve"><value>Toggle Light / Dark mode</value></data>
+  <data name="Shell.ToggleThemeShort" xml:space="preserve"><value>Toggle theme</value></data>
+  <data name="Shell.CopyMyId" xml:space="preserve"><value>Copy my user ID</value></data>
+  <data name="Shell.CopyMyIdHint" xml:space="preserve"><value>Copy my user ID. Share it so people can add you.</value></data>
+  <data name="Shell.CopyFriendLink" xml:space="preserve"><value>Copy my friend link</value></data>
+  <data name="Shell.IdCopied" xml:space="preserve"><value>Your ID is copied.</value></data>
+  <data name="Shell.FriendLinkCopied" xml:space="preserve"><value>Friend link copied.</value></data>
+  <data name="Shell.LogOut" xml:space="preserve"><value>Log out</value></data>
+  <data name="Shell.Create" xml:space="preserve"><value>Create</value></data>
+  <data name="Shell.Active" xml:space="preserve"><value>Active</value></data>
+  <data name="Shell.You" xml:space="preserve"><value>You</value></data>
+  <data name="Shell.SessionRunning" xml:space="preserve"><value>Session running</value></data>
+  <data name="Shell.SessionStarted" xml:space="preserve"><value>{0} started a session</value></data>
+  <data name="Shell.SessionStartedIn" xml:space="preserve"><value>{0} started a session in {1}.</value></data>
+  <data name="Shell.Someone" xml:space="preserve"><value>Someone</value></data>
+  <data name="Shell.Ateammate" xml:space="preserve"><value>A teammate</value></data>
+  <data name="Shell.EnterSession" xml:space="preserve"><value>Enter session</value></data>
+  <data name="Shell.Dismiss" xml:space="preserve"><value>Dismiss</value></data>
+  <data name="Shell.DismissBanner" xml:space="preserve"><value>Dismiss session banner</value></data>
+  <data name="Shell.NoTeams" xml:space="preserve"><value>No teams yet. Study is better together.</value></data>
+  <data name="Shell.AllFriends" xml:space="preserve"><value>All {0} friends</value></data>
+  <data name="Shell.AddFriendToChat" xml:space="preserve"><value>Add a friend by ID to start chatting.</value></data>
+  <data name="Shell.AddFriendById" xml:space="preserve"><value>Add friend by ID</value></data>
+  <data name="Shell.JoinRequestToast" xml:space="preserve"><value>{0} requested to join your team.</value></data>
+  <data name="People.AddTitle" xml:space="preserve"><value>Add people</value></data>
+  <data name="People.SendRequest" xml:space="preserve"><value>Send request</value></data>
+  <data name="People.IdentifierPlaceholder" xml:space="preserve"><value>Paste a user ID, friend link or @nickname</value></data>
+  <data name="People.IdentifierLabel" xml:space="preserve"><value>User ID or nickname</value></data>
+  <data name="People.EnterIdentifier" xml:space="preserve"><value>Enter a user ID or nickname.</value></data>
+  <data name="People.OwnId" xml:space="preserve"><value>That is your own ID.</value></data>
+  <data name="People.RequestSentTo" xml:space="preserve"><value>Request sent to {0}.</value></data>
+  <data name="People.RequestSentToThatUser" xml:space="preserve"><value>Request sent to that user.</value></data>
+  <data name="People.FriendRequestSentTo" xml:space="preserve"><value>Friend request sent to {0}.</value></data>
+  <data name="People.FriendRequestSentDot" xml:space="preserve"><value>Friend request sent.</value></data>
+  <data name="People.YourId" xml:space="preserve"><value>Your ID</value></data>
+  <data name="People.CopyId" xml:space="preserve"><value>Copy ID</value></data>
+  <data name="People.IdCopied" xml:space="preserve"><value>ID copied.</value></data>
+  <data name="People.CopyFriendLink" xml:space="preserve"><value>Copy friend link</value></data>
+  <data name="People.FriendLinkCopiedLong" xml:space="preserve"><value>Friend link copied. Anyone who opens it can add you in one tap.</value></data>
+  <data name="People.ShareHint" xml:space="preserve"><value>Share your ID or link. When someone opens the link they can send you a request in one tap.</value></data>
+  <data name="People.SendFriendRequestTitle" xml:space="preserve"><value>Send a friend request</value></data>
+  <data name="People.PasteOtherHint" xml:space="preserve"><value>Paste the other person's user ID (or @nickname). They get a notification and can accept right away.</value></data>
+  <data name="People.Nickname" xml:space="preserve"><value>Nickname: @{0}</value></data>
+  <data name="People.OwnFriendLink" xml:space="preserve"><value>That friend link is your own.</value></data>
+  <data name="People.AddThisPerson" xml:space="preserve"><value>Add this person?</value></data>
+  <data name="People.SharedLinkHint" xml:space="preserve"><value>Someone shared their Focus Flow friend link with you.</value></data>
+  <data name="People.FriendRequest" xml:space="preserve"><value>Friend request</value></data>
+  <data name="People.NotNow" xml:space="preserve"><value>Not now</value></data>
+  <data name="Tasks.PageTitle" xml:space="preserve"><value>Tasks</value></data>
+  <data name="Tasks.Subtitle" xml:space="preserve"><value>Plan the day, then give it your full attention.</value></data>
+  <data name="Tasks.SummarizeSuggest" xml:space="preserve"><value>Summarize &amp; suggest</value></data>
+  <data name="Tasks.StartFocus" xml:space="preserve"><value>Start focus</value></data>
+  <data name="Tasks.NewTask" xml:space="preserve"><value>New task</value></data>
+  <data name="Tasks.AddTask" xml:space="preserve"><value>Add task</value></data>
+  <data name="Tasks.TitleLabel" xml:space="preserve"><value>Title</value></data>
+  <data name="Tasks.WhatNeedsFocus" xml:space="preserve"><value>What needs your focus?</value></data>
+  <data name="Tasks.Priority" xml:space="preserve"><value>Priority</value></data>
+  <data name="Tasks.DueDate" xml:space="preserve"><value>Due date</value></data>
+  <data name="Tasks.Matrix" xml:space="preserve"><value>Eisenhower matrix</value></data>
+  <data name="Tasks.List" xml:space="preserve"><value>List</value></data>
+  <data name="Tasks.Today" xml:space="preserve"><value>Today</value></data>
+  <data name="Tasks.Upcoming" xml:space="preserve"><value>Upcoming</value></data>
+  <data name="Tasks.Done" xml:space="preserve"><value>Done</value></data>
+  <data name="Tasks.All" xml:space="preserve"><value>All</value></data>
+  <data name="Tasks.DoFirst" xml:space="preserve"><value>Do first</value></data>
+  <data name="Tasks.Schedule" xml:space="preserve"><value>Schedule</value></data>
+  <data name="Tasks.Delegate" xml:space="preserve"><value>Delegate</value></data>
+  <data name="Tasks.Eliminate" xml:space="preserve"><value>Eliminate</value></data>
+  <data name="Tasks.EnterTitle" xml:space="preserve"><value>Enter a task title.</value></data>
+  <data name="Tasks.ChooseDueDate" xml:space="preserve"><value>Choose a due date.</value></data>
+  <data name="Tasks.GiveTitle" xml:space="preserve"><value>Give the task a title.</value></data>
+  <data name="Tasks.TaskAdded" xml:space="preserve"><value>Task added.</value></data>
+  <data name="Tasks.DeleteTitle" xml:space="preserve"><value>Delete task?</value></data>
+  <data name="Tasks.DeleteConfirm" xml:space="preserve"><value>“{0}” will be removed. This cannot be undone.</value></data>
+  <data name="Tasks.DeleteAction" xml:space="preserve"><value>Delete task</value></data>
+  <data name="Tasks.BreakDown" xml:space="preserve"><value>Break down</value></data>
+  <data name="Tasks.BreakDownTitle" xml:space="preserve"><value>Break down task</value></data>
+  <data name="Tasks.BreakingDown" xml:space="preserve"><value>Breaking it down…</value></data>
+  <data name="Tasks.AddSelected" xml:space="preserve"><value>Add selected</value></data>
+  <data name="Tasks.NothingToAdd" xml:space="preserve"><value>Nothing to add. Close this dialog or try again.</value></data>
+  <data name="Tasks.SelectOneSubtask" xml:space="preserve"><value>Select at least one subtask.</value></data>
+  <data name="Tasks.AddManually" xml:space="preserve"><value>Add tasks manually</value></data>
+  <data name="Tasks.Summarizing" xml:space="preserve"><value>Summarizing…</value></data>
+  <data name="Tasks.Thinking" xml:space="preserve"><value>Thinking…</value></data>
+  <data name="Tasks.MinutesRange" xml:space="preserve"><value>Minutes must be between 1 and 180.</value></data>
+  <data name="Tasks.Starting" xml:space="preserve"><value>Starting…</value></data>
+  <data name="Tasks.AddBeforeSession" xml:space="preserve"><value>Add an open task before starting a focus session.</value></data>
+  <data name="Tasks.StartSessionTitle" xml:space="preserve"><value>Start a focus session</value></data>
+  <data name="Tasks.ModePomodoro" xml:space="preserve"><value>Pomodoro timer</value></data>
+  <data name="Tasks.ModePomodoroDesc" xml:space="preserve"><value>Focus and break cycles to keep your energy steady.</value></data>
+  <data name="Tasks.ModeNormal" xml:space="preserve"><value>Normal clock</value></data>
+  <data name="Tasks.ModeNormalDesc" xml:space="preserve"><value>A simple count-up timer with no breaks.</value></data>
+  <data name="Tasks.FocusBoxHint" xml:space="preserve"><value>{0} will be ready in your focus box. Tasks due today or earlier are added automatically.</value></data>
+  <data name="Dash.PageTitle" xml:space="preserve"><value>Dashboard</value></data>
+  <data name="Dash.HelloThere" xml:space="preserve"><value>Hello there</value></data>
+  <data name="Dash.LoadingDay" xml:space="preserve"><value>Loading your day…</value></data>
+  <data name="Dash.StartFocus" xml:space="preserve"><value>Start focus</value></data>
+  <data name="Dash.NewTask" xml:space="preserve"><value>New task</value></data>
+  <data name="Dash.AddFriendById" xml:space="preserve"><value>Add friend by ID</value></data>
+  <data name="Dash.NumbersAria" xml:space="preserve"><value>Your numbers</value></data>
+  <data name="Dash.UpNext" xml:space="preserve"><value>Up next</value></data>
+  <data name="Dash.UpNextSub" xml:space="preserve"><value>Overdue first, then by due date and priority</value></data>
+  <data name="Dash.AllTasks" xml:space="preserve"><value>All tasks</value></data>
+  <data name="Dash.QuickAddPlaceholder" xml:space="preserve"><value>Add a task for today and press Enter</value></data>
+  <data name="Dash.Add" xml:space="preserve"><value>Add</value></data>
+  <data name="Dash.Coach" xml:space="preserve"><value>Your coach</value></data>
+  <data name="Dash.CoachSub" xml:space="preserve"><value>Your status, what to do next, and a short report about you.</value></data>
+  <data name="Dash.GetReport" xml:space="preserve"><value>Get my report</value></data>
+  <data name="Dash.ExplainNumbers" xml:space="preserve"><value>Explain my numbers</value></data>
+  <data name="Dash.MinutesAvailable" xml:space="preserve"><value>Minutes available</value></data>
+  <data name="Dash.PlanDay" xml:space="preserve"><value>Plan my day</value></data>
+  <data name="Dash.MoreInsights" xml:space="preserve"><value>More insights</value></data>
+  <data name="Dash.MoreHint" xml:space="preserve"><value>This week, activity, teams, people, task mix</value></data>
+  <data name="Dash.ThisWeek" xml:space="preserve"><value>This week</value></data>
+  <data name="Dash.TasksFinishedPerDay" xml:space="preserve"><value>Tasks finished per day</value></data>
+  <data name="Dash.EditGoals" xml:space="preserve"><value>Edit goals</value></data>
+  <data name="Dash.WeekEmpty" xml:space="preserve"><value>No finished tasks yet this week. A small start counts.</value></data>
+  <data name="Dash.Last12Weeks" xml:space="preserve"><value>Last 12 weeks</value></data>
+  <data name="Dash.HeatmapSub" xml:space="preserve"><value>Every square is a day. Darker means more tasks finished.</value></data>
+  <data name="Dash.Less" xml:space="preserve"><value>Less</value></data>
+  <data name="Dash.More" xml:space="preserve"><value>More</value></data>
+  <data name="Dash.MyTeams" xml:space="preserve"><value>My teams</value></data>
+  <data name="Dash.MyTeamsSub" xml:space="preserve"><value>Your rank and live sessions</value></data>
+  <data name="Dash.Open" xml:space="preserve"><value>Open</value></data>
+  <data name="Dash.People" xml:space="preserve"><value>People</value></data>
+  <data name="Dash.PeopleSub" xml:space="preserve"><value>Friends and requests</value></data>
+  <data name="Dash.Friends" xml:space="preserve"><value>Friends</value></data>
+  <data name="Dash.OpenByPriority" xml:space="preserve"><value>Open tasks by priority</value></data>
+  <data name="Dash.Library" xml:space="preserve"><value>Library</value></data>
+  <data name="Dash.EverythingDone" xml:space="preserve"><value>Everything is done</value></data>
+  <data name="Dash.EverythingDoneSub" xml:space="preserve"><value>Add something small to keep the streak alive.</value></data>
+  <data name="Dash.EmptyHint" xml:space="preserve"><value>Type a task above, or open the task board to plan your week.</value></data>
+  <data name="Dash.NoGoal" xml:space="preserve"><value>No goal set</value></data>
+  <data name="Dash.SummaryOverdue" xml:space="preserve"><value>{0} overdue and {1} due today. Start with the oldest one.</value></data>
+  <data name="Dash.SummaryLeft" xml:space="preserve"><value>{0} left today · {1} already done.</value></data>
+  <data name="Dash.SummaryLeftOnly" xml:space="preserve"><value>{0} left today.</value></data>
+  <data name="Dash.SummaryPlanned" xml:space="preserve"><value>Nothing due today. {0} planned ahead.</value></data>
+  <data name="Dash.DueTodayCount" xml:space="preserve"><value>{0} due today</value></data>
+  <data name="Dash.NothingDueToday" xml:space="preserve"><value>Nothing due today</value></data>
+  <data name="Dash.PersonalBest" xml:space="preserve"><value>Personal best</value></data>
+  <data name="Dash.FinishTaskToday" xml:space="preserve"><value>Finish a task today</value></data>
+  <data name="Dash.DailyGoal" xml:space="preserve"><value>Daily goal · {0}%</value></data>
+  <data name="Dash.Step.FinishToGoal" xml:space="preserve"><value>Finish {0} to hit today's goal</value></data>
+  <data name="Dash.Step.DailyGoalDetail" xml:space="preserve"><value>Daily goal {0} of {1}</value></data>
+  <data name="Dash.Step.ClearOldest" xml:space="preserve"><value>Clear your oldest overdue task</value></data>
+  <data name="Dash.Step.FinishDueToday" xml:space="preserve"><value>Finish what is due today</value></data>
+  <data name="Dash.Step.PickOne" xml:space="preserve"><value>Pick one task and start a focus block</value></data>
+  <data name="Dash.Step.AllCaughtUp" xml:space="preserve"><value>You are all caught up</value></data>
+  <data name="Dash.Step.AllCaughtUpDetail" xml:space="preserve"><value>Add a small task or enjoy a well-earned break.</value></data>
+  <data name="Dash.DoThisNext" xml:space="preserve"><value>Do this next</value></data>
+  <data name="Dash.PlanATask" xml:space="preserve"><value>Plan a task</value></data>
+  <data name="Dash.Building" xml:space="preserve"><value>Building…</value></data>
+  <data name="Dash.GoingWell" xml:space="preserve"><value>Going well</value></data>
+  <data name="Dash.WhatNext" xml:space="preserve"><value>What to do next</value></data>
+  <data name="Dash.OpenFocus" xml:space="preserve"><value>Open Focus</value></data>
+  <data name="Dash.NoTeamsSub" xml:space="preserve"><value>Study rooms, chat and a leaderboard are waiting.</value></data>
+  <data name="Dash.CreateOrJoinTeam" xml:space="preserve"><value>Create or join a team</value></data>
+  <data name="Dash.JoinLive" xml:space="preserve"><value>Join live</value></data>
+  <data name="Dash.Rank" xml:space="preserve"><value>Rank #{0} of {1} · {2} done</value></data>
+  <data name="Dash.NoFriendsYet" xml:space="preserve"><value>No friends yet</value></data>
+  <data name="Dash.FriendsOnline" xml:space="preserve"><value>{0} · {1} online</value></data>
+  <data name="Dash.ReviewArrow" xml:space="preserve"><value>· Review →</value></data>
+  <data name="Dash.AndMore" xml:space="preserve"><value> and more</value></data>
+  <data name="Dash.CouldNotLoad" xml:space="preserve"><value>Could not load your dashboard.</value></data>
+  <data name="Dash.GoalRange" xml:space="preserve"><value>Enter a number between 1 and 1000.</value></data>
+  <data name="Dash.Insights.Finished" xml:space="preserve"><value>Finished (12 wks)</value></data>
+  <data name="Dash.Insights.ActiveDays" xml:space="preserve"><value>Active days</value></data>
+  <data name="Dash.Insights.AvgPerDay" xml:space="preserve"><value>Avg per active day</value></data>
+  <data name="Dash.Insights.BestWeekday" xml:space="preserve"><value>Best weekday</value></data>
+  <data name="Dash.Insights.LongestStreak" xml:space="preserve"><value>Longest streak</value></data>
+  <data name="Dash.Weekday.Sun" xml:space="preserve"><value>Sundays</value></data>
+  <data name="Dash.Weekday.Mon" xml:space="preserve"><value>Mondays</value></data>
+  <data name="Dash.Weekday.Tue" xml:space="preserve"><value>Tuesdays</value></data>
+  <data name="Dash.Weekday.Wed" xml:space="preserve"><value>Wednesdays</value></data>
+  <data name="Dash.Weekday.Thu" xml:space="preserve"><value>Thursdays</value></data>
+  <data name="Dash.Weekday.Fri" xml:space="preserve"><value>Fridays</value></data>
+  <data name="Dash.Weekday.Sat" xml:space="preserve"><value>Saturdays</value></data>
+  <data name="Dash.Members" xml:space="preserve"><value>{0} members</value></data>
+  <data name="Dash.MemberOne" xml:space="preserve"><value>1 member</value></data>
+  <data name="Dash.TasksCount" xml:space="preserve"><value>{0} tasks</value></data>
+  <data name="Dash.TaskOne" xml:space="preserve"><value>1 task</value></data>
+  <data name="Dash.OverdueDays" xml:space="preserve"><value>Overdue {0}d</value></data>
+  <data name="Dash.FriendsCount" xml:space="preserve"><value>{0} friends</value></data>
+  <data name="Dash.FriendOne" xml:space="preserve"><value>1 friend</value></data>
+  <data name="Dash.FriendRequestsCount" xml:space="preserve"><value>{0} friend requests</value></data>
+  <data name="Dash.FriendRequestOne" xml:space="preserve"><value>1 friend request</value></data>
+  <data name="Auth.SignIn" xml:space="preserve"><value>Sign in</value></data>
+  <data name="Auth.CreateAccount" xml:space="preserve"><value>Create an account</value></data>
+  <data name="Auth.NewHere" xml:space="preserve"><value>New to Focus Flow?</value></data>
+  <data name="Auth.AlreadyHere" xml:space="preserve"><value>Already using Focus Flow?</value></data>
+  <data name="Auth.Tagline" xml:space="preserve"><value>Study together. Stay focused.</value></data>
+  <data name="Auth.Or" xml:space="preserve"><value>OR</value></data>
+  <data name="Auth.SignInWith" xml:space="preserve"><value>Sign in with</value></data>
+  <data name="Auth.SignUpWith" xml:space="preserve"><value>Sign up with</value></data>
+  <data name="Auth.Email" xml:space="preserve"><value>Email address</value></data>
+  <data name="Auth.Password" xml:space="preserve"><value>Password</value></data>
+  <data name="Auth.PasswordPlaceholder" xml:space="preserve"><value>Your password</value></data>
+  <data name="Auth.Show" xml:space="preserve"><value>Show</value></data>
+  <data name="Auth.ShowPassword" xml:space="preserve"><value>Show password</value></data>
+  <data name="Auth.Login.Title" xml:space="preserve"><value>Sign in to Focus Flow</value></data>
+  <data name="Auth.Login.Subtitle" xml:space="preserve"><value>Sign in to continue</value></data>
+  <data name="Auth.Login.ForgotLink" xml:space="preserve"><value>Forgot password?</value></data>
+  <data name="Auth.Login.Submit" xml:space="preserve"><value>Sign In With Email</value></data>
+  <data name="Auth.Login.SigningIn" xml:space="preserve"><value>Signing in…</value></data>
+  <data name="Auth.Login.ResendVerification" xml:space="preserve"><value>Resend verification email</value></data>
+  <data name="Auth.Register.PageTitle" xml:space="preserve"><value>Create account</value></data>
+  <data name="Auth.Register.Title" xml:space="preserve"><value>Create your account</value></data>
+  <data name="Auth.Register.FullName" xml:space="preserve"><value>Full name</value></data>
+  <data name="Auth.Register.NamePlaceholder" xml:space="preserve"><value>Your name</value></data>
+  <data name="Auth.Register.ConfirmPassword" xml:space="preserve"><value>Confirm password</value></data>
+  <data name="Auth.Register.RepeatPassword" xml:space="preserve"><value>Repeat your password</value></data>
+  <data name="Auth.Register.AtLeast8" xml:space="preserve"><value>At least 8 characters</value></data>
+  <data name="Auth.Register.Submit" xml:space="preserve"><value>Create account</value></data>
+  <data name="Auth.Register.Creating" xml:space="preserve"><value>Creating account…</value></data>
+  <data name="Auth.Register.CheckEmail" xml:space="preserve"><value>Check your email</value></data>
+  <data name="Auth.Register.SentPrefix" xml:space="preserve"><value>We sent a verification link to</value></data>
+  <data name="Auth.Register.SentSuffix" xml:space="preserve"><value>. Open it to activate your account.</value></data>
+  <data name="Auth.Register.BackToSignIn" xml:space="preserve"><value>Back to sign in</value></data>
+  <data name="Auth.Forgot.PageTitle" xml:space="preserve"><value>Forgot password</value></data>
+  <data name="Auth.Forgot.Heading" xml:space="preserve"><value>Reset your password</value></data>
+  <data name="Auth.Forgot.Subtitle" xml:space="preserve"><value>Enter the email address you signed up with and we'll send you a reset link.</value></data>
+  <data name="Auth.Forgot.Submit" xml:space="preserve"><value>Send Reset Link</value></data>
+  <data name="Auth.Forgot.CheckInbox" xml:space="preserve"><value>Check your inbox</value></data>
+  <data name="Auth.Forgot.SentIf" xml:space="preserve"><value>If</value></data>
+  <data name="Auth.Forgot.SentSuffix" xml:space="preserve"><value>is registered, a reset link is on its way. The link expires after one hour.</value></data>
+  <data name="Auth.Forgot.Remembered" xml:space="preserve"><value>Remembered it?</value></data>
+  <data name="Auth.Reset.PageTitle" xml:space="preserve"><value>Reset password</value></data>
+  <data name="Auth.Reset.Heading" xml:space="preserve"><value>Choose a new password</value></data>
+  <data name="Auth.Reset.Subtitle" xml:space="preserve"><value>Make it strong and different from your old one.</value></data>
+  <data name="Auth.Reset.NewPassword" xml:space="preserve"><value>New password</value></data>
+  <data name="Auth.Reset.ConfirmPassword" xml:space="preserve"><value>Confirm new password</value></data>
+  <data name="Auth.Reset.RepeatNew" xml:space="preserve"><value>Repeat the new password</value></data>
+  <data name="Auth.Reset.Hint" xml:space="preserve"><value>8+ characters with a letter and a number.</value></data>
+  <data name="Auth.Reset.Submit" xml:space="preserve"><value>Save New Password</value></data>
+  <data name="Auth.Reset.Updated" xml:space="preserve"><value>Password updated</value></data>
+  <data name="Auth.Reset.UpdatedBody" xml:space="preserve"><value>You can now sign in with your new password.</value></data>
+  <data name="Auth.Reset.Incomplete" xml:space="preserve"><value>This reset link is incomplete</value></data>
+  <data name="Auth.Reset.IncompleteBody" xml:space="preserve"><value>Request a fresh link and try again.</value></data>
+  <data name="Auth.Reset.RequestNew" xml:space="preserve"><value>Request a New Link</value></data>
+  <data name="Auth.Verify.PageTitle" xml:space="preserve"><value>Verify email</value></data>
+  <data name="Auth.Verify.Verified" xml:space="preserve"><value>Email verified</value></data>
+  <data name="Auth.Verify.VerifiedBody" xml:space="preserve"><value>Your account is ready. Sign in and start your first focus session.</value></data>
+  <data name="Auth.Verify.Continue" xml:space="preserve"><value>Continue to Sign In</value></data>
+  <data name="Auth.Verify.Confirm" xml:space="preserve"><value>Confirm your email</value></data>
+  <data name="Auth.Verify.ConfirmBody" xml:space="preserve"><value>Click the button below to finish verifying this address. The link can only be used once.</value></data>
+  <data name="Auth.Verify.Submit" xml:space="preserve"><value>Verify email</value></data>
+  <data name="Auth.Verify.Invalid" xml:space="preserve"><value>This link is invalid or expired</value></data>
+  <data name="Auth.Verify.InvalidBody" xml:space="preserve"><value>Verification links can only be used once and expire after 24 hours.</value></data>
+  <data name="Auth.Verify.SendNew" xml:space="preserve"><value>Send a New Link</value></data>
+  <data name="Auth.Callback.SigningIn" xml:space="preserve"><value>Signing in</value></data>
+  <data name="Bemo.Hi" xml:space="preserve"><value>Hi! I'm Bemo 👋</value></data>
+  <data name="Bemo.WelcomeBack" xml:space="preserve"><value>Welcome back! Sign in</value></data>
+  <data name="Bemo.CreateAccount" xml:space="preserve"><value>Let's create your account ✨</value></data>
+  <data name="Bemo.TypeEmail" xml:space="preserve"><value>Type your email 📧</value></data>
+  <data name="Bemo.GoOn" xml:space="preserve"><value>Go on ✍️</value></data>
+  <data name="Bemo.Watching" xml:space="preserve"><value>I'm watching 👀</value></data>
+  <data name="Bemo.KeepGoing" xml:space="preserve"><value>Nice, keep going..</value></data>
+  <data name="Bemo.NiceEmail" xml:space="preserve"><value>Nice email 👌</value></data>
+  <data name="Bemo.EmailIncomplete" xml:space="preserve"><value>That email looks incomplete 🤔</value></data>
+  <data name="Bemo.YourName" xml:space="preserve"><value>What's your name? 😊</value></data>
+  <data name="Bemo.LovelyName" xml:space="preserve"><value>Lovely name! 😍</value></data>
+  <data name="Bemo.WontLook" xml:space="preserve"><value>I won't look, promise 🙈</value></data>
+  <data name="Bemo.SecretSafe" xml:space="preserve"><value>Your secret is safe 🤐</value></data>
+  <data name="Bemo.Weak" xml:space="preserve"><value>A bit weak 😬</value></data>
+  <data name="Bemo.AddSymbols" xml:space="preserve"><value>Okay, add symbols &amp; numbers</value></data>
+  <data name="Bemo.Strong" xml:space="preserve"><value>Super strong 💪</value></data>
+  <data name="Bemo.QuickPeek" xml:space="preserve"><value>Just a quick peek 👀</value></data>
+  <data name="Bemo.TypeAgain" xml:space="preserve"><value>Type it again to confirm 🔁</value></data>
+  <data name="Bemo.NoMatch" xml:space="preserve"><value>They don't match 😅</value></data>
+  <data name="Bemo.PerfectMatch" xml:space="preserve"><value>Perfect match 🎉</value></data>
+  <data name="Bemo.LetsGo" xml:space="preserve"><value>Let's go! 🚀</value></data>
+  <data name="Bemo.SomethingOff" xml:space="preserve"><value>Something's off.. check it 😟</value></data>
+  <data name="Bemo.YoureBack" xml:space="preserve"><value>Oh? You're back! 😄</value></data>
+  <data name="Bemo.Tickles" xml:space="preserve"><value>Hehe, tickles! 😆</value></data>
+  <data name="Bemo.StopIt" xml:space="preserve"><value>Stop it! 🤭</value></data>
+  <data name="Bemo.IAmBemo" xml:space="preserve"><value>I'm Bemo 💜</value></data>
+
+  <!-- i18n batch1b - English -->
+  <data name="Common.Dialog" xml:space="preserve"><value>Dialog</value></data>
+  <data name="Common.CloseDialog" xml:space="preserve"><value>Close dialog</value></data>
+  <data name="Common.JustNow" xml:space="preserve"><value>just now</value></data>
+  <data name="Common.MinutesAgo" xml:space="preserve"><value>{0}m ago</value></data>
+  <data name="Common.HoursAgo" xml:space="preserve"><value>{0}h ago</value></data>
+  <data name="Common.DaysAgo" xml:space="preserve"><value>{0}d ago</value></data>
+  <data name="Common.Medal.Gold" xml:space="preserve"><value>Gold</value></data>
+  <data name="Common.Medal.Silver" xml:space="preserve"><value>Silver</value></data>
+  <data name="Common.Medal.Bronze" xml:space="preserve"><value>Bronze</value></data>
+  <data name="Tasks.FieldTask" xml:space="preserve"><value>Task</value></data>
+  <data name="Tasks.FieldDue" xml:space="preserve"><value>Due</value></data>
+
+  <!-- i18n batch1c - English -->
+  <data name="Dash.FirstTask" xml:space="preserve"><value>Add your first task to get your day moving.</value></data>
+  <data name="Dash.SummaryAllDone" xml:space="preserve"><value>You are all caught up. Enjoy it, or plan something small.</value></data>
+  <data name="Dash.Kpi.Today" xml:space="preserve"><value>Today</value></data>
+  <data name="Dash.Kpi.OpenTasks" xml:space="preserve"><value>Open tasks</value></data>
+  <data name="Dash.Kpi.Overdue" xml:space="preserve"><value>Overdue</value></data>
+  <data name="Dash.Kpi.Streak" xml:space="preserve"><value>Day streak</value></data>
+  <data name="Dash.Kpi.ThisWeek" xml:space="preserve"><value>This week</value></data>
+  <data name="Dash.Kpi.OnTime" xml:space="preserve"><value>On-time rate</value></data>
+  <data name="Dash.SetDailyGoal" xml:space="preserve"><value>Set a daily goal</value></data>
+  <data name="Dash.NeedsAttention" xml:space="preserve"><value>Needs your attention</value></data>
+  <data name="Dash.AllCaughtUp" xml:space="preserve"><value>All caught up</value></data>
+  <data name="Dash.SameAsBefore" xml:space="preserve"><value>Same as the 7 days before</value></data>
+  <data name="Dash.TrendVs7" xml:space="preserve"><value>{0} vs the 7 days before</value></data>
+  <data name="Dash.NoTasksDue14" xml:space="preserve"><value>No tasks were due in 14 days</value></data>
+  <data name="Dash.OfTasksDue14" xml:space="preserve"><value>of tasks due in 14 days</value></data>
+  <data name="Dash.MarkDone" xml:space="preserve"><value>Mark {0} done</value></data>
+  <data name="Dash.NoTasksYet" xml:space="preserve"><value>No tasks yet</value></data>
+  <data name="Dash.ViewAllOpen" xml:space="preserve"><value>View all {0} open tasks →</value></data>
+  <data name="Dash.RingOfTasks" xml:space="preserve"><value>{0} of {1} tasks</value></data>
+  <data name="Dash.NoTeams" xml:space="preserve"><value>No teams yet</value></data>
+  <data name="Dash.Greeting.Late" xml:space="preserve"><value>Working late</value></data>
+  <data name="Dash.Greeting.Morning" xml:space="preserve"><value>Good morning</value></data>
+  <data name="Dash.Greeting.Afternoon" xml:space="preserve"><value>Good afternoon</value></data>
+  <data name="Dash.Greeting.Evening" xml:space="preserve"><value>Good evening</value></data>
+  <data name="Dash.OpenTasksCount" xml:space="preserve"><value>{0} open tasks</value></data>
+  <data name="Dash.OpenTaskOne" xml:space="preserve"><value>1 open task</value></data>
+  <data name="Dash.BestStreakDays" xml:space="preserve"><value>Best: {0} days</value></data>
+  <data name="Dash.DailyTarget" xml:space="preserve"><value>Daily target</value></data>
+  <data name="Dash.DailyTargetHint" xml:space="preserve"><value>Tasks you want to finish today.</value></data>
+  <data name="Dash.WeeklyTarget" xml:space="preserve"><value>Weekly target</value></data>
+  <data name="Dash.WeeklyTargetHint" xml:space="preserve"><value>Tasks you want to finish this week.</value></data>
+  <data name="Dash.SaveGoals" xml:space="preserve"><value>Save goals</value></data>
+  <data name="Dash.GoalsUpdated" xml:space="preserve"><value>Goals updated.</value></data>
+  <data name="Dash.Thinking" xml:space="preserve"><value>Thinking...</value></data>
+  <data name="Dash.BlockMinutes" xml:space="preserve"><value>{0} min</value></data>
+
+  <!-- i18n batch1d - English -->
+  <data name="Dash.DayOne" xml:space="preserve"><value>1 day</value></data>
+  <data name="Dash.DaysCount" xml:space="preserve"><value>{0} days</value></data>
+  <data name="Dash.NothingOpen" xml:space="preserve"><value>Nothing open right now</value></data>
+  <data name="Dash.Tomorrow" xml:space="preserve"><value>Tomorrow</value></data>
+  <data name="Tasks.Category" xml:space="preserve"><value>Category</value></data>
+  <data name="Tasks.EditTask" xml:space="preserve"><value>Edit task</value></data>
+  <data name="Tasks.SaveChanges" xml:space="preserve"><value>Save changes</value></data>
+  <data name="Tasks.TaskUpdated" xml:space="preserve"><value>Task updated.</value></data>
+  <data name="Tasks.TaskDeleted" xml:space="preserve"><value>Task deleted.</value></data>
+  <data name="Tasks.AddATask" xml:space="preserve"><value>Add a task</value></data>
+  <data name="Tasks.NothingHere" xml:space="preserve"><value>Nothing here.</value></data>
+  <data name="Tasks.NothingLeftToPlan" xml:space="preserve"><value>Nothing left to plan</value></data>
+  <data name="Tasks.NothingLeftHint" xml:space="preserve"><value>Add a task above and it will land in the right quadrant.</value></data>
+  <data name="Tasks.Empty.Today.Body" xml:space="preserve"><value>Add a task above or enjoy the breathing room.</value></data>
+  <data name="Tasks.Empty.Upcoming.Title" xml:space="preserve"><value>No upcoming tasks</value></data>
+  <data name="Tasks.Empty.Upcoming.Body" xml:space="preserve"><value>Future plans will show up here.</value></data>
+  <data name="Tasks.Empty.Done.Title" xml:space="preserve"><value>Nothing finished yet</value></data>
+  <data name="Tasks.Empty.Done.Body" xml:space="preserve"><value>Tick a task and it will land here.</value></data>
+  <data name="Tasks.Empty.All.Body" xml:space="preserve"><value>Add your first task above to get started.</value></data>
+  <data name="Tasks.TasksAdded" xml:space="preserve"><value>{0} tasks added.</value></data>
+  <data name="Tasks.OneTaskAdded" xml:space="preserve"><value>1 task added.</value></data>
+  <data name="Tasks.MarkNotDone" xml:space="preserve"><value>Mark {0} as not done</value></data>
+  <data name="Tasks.DueOn" xml:space="preserve"><value>Due {0}</value></data>
+  <data name="Tasks.BreakDownAria" xml:space="preserve"><value>Break down {0}</value></data>
+  <data name="Tasks.EditAria" xml:space="preserve"><value>Edit {0}</value></data>
+  <data name="Tasks.DeleteAria" xml:space="preserve"><value>Delete {0}</value></data>
+  <data name="Tasks.LoadingTasks" xml:space="preserve"><value>Loading tasks…</value></data>
+  <data name="Tasks.FocusMinutesLabel" xml:space="preserve"><value>Focus minutes</value></data>
+  <data name="Tasks.BreakMinutesLabel" xml:space="preserve"><value>Break minutes</value></data>
+  <data name="Tasks.LongBreakLabel" xml:space="preserve"><value>Long break</value></data>
+  <data name="Auth.Password.TooShort" xml:space="preserve"><value>Too short</value></data>
+  <data name="Auth.Password.Weak" xml:space="preserve"><value>Weak</value></data>
+  <data name="Auth.Password.Fair" xml:space="preserve"><value>Fair</value></data>
+  <data name="Auth.Password.Good" xml:space="preserve"><value>Good</value></data>
+  <data name="Auth.Password.Strong" xml:space="preserve"><value>Strong</value></data>
+
+  <!-- i18n batch1e - English -->
+  <data name="Auth.Hide" xml:space="preserve"><value>Hide</value></data>
+  <data name="Auth.HidePassword" xml:space="preserve"><value>Hide password</value></data>
+
+  <!-- restored: still referenced by pages that are not converted yet -->
+  <!-- i18n batch2 - English -->
+  <data name="Teams.CreateTitle" xml:space="preserve"><value>Create a team</value></data>
+  <data name="Teams.JoinTitle" xml:space="preserve"><value>Join a team</value></data>
+  <data name="Teams.NoTeams" xml:space="preserve"><value>No teams yet</value></data>
+  <data name="Teams.NoTeamsHint" xml:space="preserve"><value>Create your first study space, or join one with an invite.</value></data>
+  <data name="Teams.FocusLive" xml:space="preserve"><value>Focus live</value></data>
+  <data name="Teams.SessionLive" xml:space="preserve"><value>Focus session live</value></data>
+  <data name="Teams.Dismiss" xml:space="preserve"><value>Dismiss</value></data>
+  <data name="Teams.TeamLabel" xml:space="preserve"><value>Team</value></data>
+  <data name="Teams.RequestWaiting" xml:space="preserve"><value>Request sent · waiting for the owner</value></data>
+  <data name="Teams.NamePlaceholder" xml:space="preserve"><value>e.g. Calculus Crew</value></data>
+  <data name="Teams.NameLabel" xml:space="preserve"><value>Team name</value></data>
+  <data name="Teams.NameHint" xml:space="preserve"><value>3–80 characters. Team names are unique.</value></data>
+  <data name="Teams.StudyMode" xml:space="preserve"><value>Study mode</value></data>
+  <data name="Teams.PomodoroHint" xml:space="preserve"><value>Focus and break cycles for the team.</value></data>
+  <data name="Teams.NormalHint" xml:space="preserve"><value>A simple shared clock.</value></data>
+  <data name="Teams.CreateAction" xml:space="preserve"><value>Create team</value></data>
+  <data name="Teams.MinNameChars" xml:space="preserve"><value>Use at least 3 characters.</value></data>
+  <data name="Teams.Creating" xml:space="preserve"><value>Creating…</value></data>
+  <data name="Teams.SearchPlaceholder" xml:space="preserve"><value>Search by team name</value></data>
+  <data name="Teams.Search" xml:space="preserve"><value>Search</value></data>
+  <data name="Teams.InvitePlaceholder" xml:space="preserve"><value>Paste an invite link or token</value></data>
+  <data name="Teams.JoinAction" xml:space="preserve"><value>Join team</value></data>
+  <data name="Teams.JoinHint" xml:space="preserve"><value>Open teams add you immediately. Closed teams send a request to the owner.</value></data>
+  <data name="Teams.SearchByName" xml:space="preserve"><value>Search by name</value></data>
+  <data name="Teams.UseInvite" xml:space="preserve"><value>Use invite link</value></data>
+  <data name="Teams.EnterName" xml:space="preserve"><value>Enter a team name.</value></data>
+  <data name="Teams.Searching" xml:space="preserve"><value>Searching…</value></data>
+  <data name="Teams.NotFound" xml:space="preserve"><value>Team not found</value></data>
+  <data name="Teams.NotFoundHint" xml:space="preserve"><value>Check the spelling or ask the owner for an invite link.</value></data>
+  <data name="Teams.MemberLabel" xml:space="preserve"><value>Member</value></data>
+  <data name="Teams.RequestSent" xml:space="preserve"><value>Request sent</value></data>
+  <data name="Teams.RequestToJoin" xml:space="preserve"><value>Request to join</value></data>
+  <data name="Teams.RequestSentHint" xml:space="preserve"><value>Request sent. The owner will review it.</value></data>
+  <data name="Teams.InvalidInvite" xml:space="preserve"><value>Paste a valid invite link or token.</value></data>
+  <data name="Teams.Joining" xml:space="preserve"><value>Joining…</value></data>
+  <data name="Teams.OpenHint" xml:space="preserve"><value>This team is open. Join and start studying together.</value></data>
+  <data name="Teams.ClosedHint" xml:space="preserve"><value>This team is closed. Your request will be sent to the owner.</value></data>
+  <data name="Teams.InviteTitle" xml:space="preserve"><value>Team invite</value></data>
+  <data name="Teams.NotNow" xml:space="preserve"><value>Not now</value></data>
+  <data name="Teams.SwitchTeam" xml:space="preserve"><value>Switch team</value></data>
+  <data name="Teams.MemberWord" xml:space="preserve"><value>{0} members</value></data>
+  <data name="Teams.MemberOne" xml:space="preserve"><value>1 member</value></data>
+  <data name="Teams.Members" xml:space="preserve"><value>Members</value></data>
+  <data name="Library.AllowedTypes" xml:space="preserve"><value>PDF, DOCX, PPTX, XLSX, TXT, PNG, JPG or JPEG</value></data>
+  <data name="Library.Empty" xml:space="preserve"><value>Your library is empty.</value></data>
+  <data name="Library.EmptyTitle" xml:space="preserve"><value>Your library is empty</value></data>
+  <data name="Library.EmptyHint" xml:space="preserve"><value>Upload notes, slides or references and they will be waiting here.</value></data>
+  <data name="Library.AddItem" xml:space="preserve"><value>Add item</value></data>
+  <data name="Library.Download" xml:space="preserve"><value>Download</value></data>
+  <data name="Library.Rename" xml:space="preserve"><value>Rename</value></data>
+  <data name="Library.RenameTitle" xml:space="preserve"><value>Rename item</value></data>
+  <data name="Library.ItemName" xml:space="preserve"><value>Item name</value></data>
+  <data name="Library.SaveName" xml:space="preserve"><value>Save name</value></data>
+  <data name="Library.EnterName" xml:space="preserve"><value>Enter an item name.</value></data>
+  <data name="Library.Saving" xml:space="preserve"><value>Saving…</value></data>
+  <data name="Library.Renamed" xml:space="preserve"><value>Item renamed.</value></data>
+  <data name="Library.DeleteTitle" xml:space="preserve"><value>Delete this item?</value></data>
+  <data name="Library.DeleteConfirm" xml:space="preserve"><value>“{0}” will be removed from your library. This cannot be undone.</value></data>
+  <data name="Library.DeleteItem" xml:space="preserve"><value>Delete item</value></data>
+  <data name="Library.Deleted" xml:space="preserve"><value>Item deleted.</value></data>
+  <data name="Library.NamePlaceholder" xml:space="preserve"><value>e.g. Week 4 lecture notes</value></data>
+  <data name="Library.Preparing" xml:space="preserve"><value>Preparing upload…</value></data>
+  <data name="Library.UploadProgress" xml:space="preserve"><value>Upload progress</value></data>
+  <data name="Library.DropHere" xml:space="preserve"><value>Choose a file or drop it here</value></data>
+  <data name="Library.ClickToChoose" xml:space="preserve"><value>Click to choose a file</value></data>
+  <data name="Library.Unsupported" xml:space="preserve"><value>That file type is not supported. Use {0}.</value></data>
+  <data name="Library.FileSize" xml:space="preserve"><value>The file must be larger than 0 bytes and no more than 20 MB.</value></data>
+  <data name="Library.OptionalName" xml:space="preserve"><value>Optional — we can use the file name.</value></data>
+  <data name="Library.File" xml:space="preserve"><value>File</value></data>
+  <data name="Library.AddToLibrary" xml:space="preserve"><value>Add to library</value></data>
+  <data name="Library.UploadTitle" xml:space="preserve"><value>Upload item</value></data>
+  <data name="Library.ChooseFile" xml:space="preserve"><value>Choose a file to upload.</value></data>
+  <data name="Library.NameTooLong" xml:space="preserve"><value>Use 150 characters or fewer.</value></data>
+  <data name="Library.Uploading" xml:space="preserve"><value>Uploading…</value></data>
+  <data name="Library.UploadingPct" xml:space="preserve"><value>Uploading… {0}%</value></data>
+  <data name="Library.Finishing" xml:space="preserve"><value>Finishing up…</value></data>
+  <data name="Library.Added" xml:space="preserve"><value>Added to your library.</value></data>
+  <data name="Library.Reading" xml:space="preserve"><value>Reading…</value></data>
+  <data name="Library.ReadingLibrary" xml:space="preserve"><value>Reading your library…</value></data>
+  <data name="Library.Report" xml:space="preserve"><value>Your library report</value></data>
+  <data name="Library.Loading" xml:space="preserve"><value>Loading your library…</value></data>
+  <data name="Library.CouldNotLoad" xml:space="preserve"><value>Your library could not be loaded.</value></data>
+  <data name="Attach.ChooseFile" xml:space="preserve"><value>Choose a file to attach.</value></data>
+  <data name="Attach.Size" xml:space="preserve"><value>Files must be 20 MB or smaller.</value></data>
+  <data name="Attach.Attach" xml:space="preserve"><value>Attach an image, audio or file</value></data>
+  <data name="Attach.Record" xml:space="preserve"><value>Record a voice message</value></data>
+  <data name="Attach.Remove" xml:space="preserve"><value>Remove attachment</value></data>
+  <data name="Attach.Stop" xml:space="preserve"><value>Stop recording</value></data>
+  <data name="Attach.NoVoice" xml:space="preserve"><value>Voice recording is not supported in this browser.</value></data>
+  <data name="Attach.NoMic" xml:space="preserve"><value>Microphone access was denied or is unavailable.</value></data>
+  <data name="Attach.Attachment" xml:space="preserve"><value>Attachment</value></data>
+  <data name="Chat.LoadOlder" xml:space="preserve"><value>Load older messages</value></data>
+  <data name="Chat.Placeholder" xml:space="preserve"><value>Write a message…</value></data>
+  <data name="Chat.Message" xml:space="preserve"><value>Message</value></data>
+  <data name="Chat.Emoji" xml:space="preserve"><value>Insert emoji</value></data>
+  <data name="Chat.Send" xml:space="preserve"><value>Send</value></data>
+  <data name="Chat.AddReaction" xml:space="preserve"><value>Add reaction</value></data>
+  <data name="Chat.EditMessage" xml:space="preserve"><value>Edit message</value></data>
+  <data name="Chat.DeleteMessage" xml:space="preserve"><value>Delete message</value></data>
+  <data name="Chat.DeleteTitle" xml:space="preserve"><value>Delete message?</value></data>
+  <data name="Chat.DeleteConfirm" xml:space="preserve"><value>This removes the message for everyone in the team.</value></data>
+  <data name="Chat.Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Chat.Deleted" xml:space="preserve"><value>This message was deleted.</value></data>
+  <data name="Chat.NoReplies" xml:space="preserve"><value>No replies yet.</value></data>
+  <data name="Chat.ChannelStart" xml:space="preserve"><value>This is the start of the channel. Say hello!</value></data>
+  <data name="Chat.ThreadArchived" xml:space="preserve"><value>Thread archived.</value></data>
+  <data name="Chat.ReplyInThread" xml:space="preserve"><value>Reply in thread…</value></data>
+  <data name="Chat.NoThreads" xml:space="preserve"><value>No threads in this channel yet. Use 💬 on a message to start one.</value></data>
+  <data name="Report.Title" xml:space="preserve"><value>Report message</value></data>
+  <data name="Report.Spam" xml:space="preserve"><value>Spam</value></data>
+  <data name="Report.Harassment" xml:space="preserve"><value>Harassment</value></data>
+  <data name="Report.HateSpeech" xml:space="preserve"><value>Hate speech</value></data>
+  <data name="Report.Inappropriate" xml:space="preserve"><value>Inappropriate content</value></data>
+  <data name="Report.Impersonation" xml:space="preserve"><value>Impersonation</value></data>
+  <data name="Report.Cheating" xml:space="preserve"><value>Cheating</value></data>
+  <data name="Report.Other" xml:space="preserve"><value>Other</value></data>
+  <data name="Report.WhatHappened" xml:space="preserve"><value>What happened? (optional)</value></data>
+  <data name="Report.Reason" xml:space="preserve"><value>Reason</value></data>
+  <data name="Report.Details" xml:space="preserve"><value>Details</value></data>
+  <data name="Report.Submit" xml:space="preserve"><value>Submit report</value></data>
+  <data name="Report.Thanks" xml:space="preserve"><value>Report submitted. Thank you.</value></data>
+  <data name="Report.Error" xml:space="preserve"><value>Something went wrong.</value></data>
+  <data name="Report.ChooseEmoji" xml:space="preserve"><value>Choose an emoji</value></data>
+  <data name="Dm.Unknown" xml:space="preserve"><value>Unknown</value></data>
+  <data name="Dm.ShowFewer" xml:space="preserve"><value>Show fewer</value></data>
+  <data name="Dm.ShowAll" xml:space="preserve"><value>Show all {0}</value></data>
+  <data name="Dm.Nobody" xml:space="preserve"><value>Nobody to message yet. Invite teammates or add a friend by ID.</value></data>
+  <data name="Dm.Blocked" xml:space="preserve"><value>Blocked</value></data>
+  <data name="Dm.Unblock" xml:space="preserve"><value>Unblock</value></data>
+  <data name="Dm.Unblocked" xml:space="preserve"><value>{0} is unblocked.</value></data>
+  <data name="Dm.You" xml:space="preserve"><value>You</value></data>
+  <data name="Dm.Seen" xml:space="preserve"><value>· Seen</value></data>
+  <data name="Dm.BlockUser" xml:space="preserve"><value>Block user</value></data>
+  <data name="Dm.BlockConfirm" xml:space="preserve"><value>Block {0} from direct messaging you? You can undo this later.</value></data>
+  <data name="Dm.BlockOnly" xml:space="preserve"><value>Block only</value></data>
+  <data name="Dm.BlockedToast" xml:space="preserve"><value>{0} is blocked.</value></data>
+  <data name="Dm.BlockAndReport" xml:space="preserve"><value>Block + report</value></data>
+  <data name="Dm.DeleteTitle" xml:space="preserve"><value>Delete message?</value></data>
+  <data name="Dm.DeleteConfirm" xml:space="preserve"><value>This removes the message from the conversation.</value></data>
+  <data name="Dm.FriendRequestSentTo" xml:space="preserve"><value>Friend request sent to {0}.</value></data>
+  <data name="Dm.RequestSent" xml:space="preserve"><value>Request sent</value></data>
+  <data name="Dm.IsFriend" xml:space="preserve"><value>Friends ✓</value></data>
+  <data name="Dm.WantsFriends" xml:space="preserve"><value>Wants to be friends</value></data>
+  <data name="Dm.RequestPending" xml:space="preserve"><value>Request pending</value></data>
+  <data name="Dm.CopyId" xml:space="preserve"><value>Copy ID</value></data>
+  <data name="Dm.IdCopied" xml:space="preserve"><value>ID copied.</value></data>
+  <data name="Dm.StartOfConversation" xml:space="preserve"><value>This is the start of your direct messages with {0}.</value></data>
+  <data name="Dm.MessagePlaceholder" xml:space="preserve"><value>Message {0}</value></data>
+  <data name="Dm.DirectMessage" xml:space="preserve"><value>Direct message</value></data>
+  <data name="Dm.OnlineNow" xml:space="preserve"><value>Online now</value></data>
+  <data name="Dm.NewMessageFrom" xml:space="preserve"><value>New message from {0}</value></data>
+  <data name="Dm.Title" xml:space="preserve"><value>@ {0}</value></data>
+  <data name="Friends.Change" xml:space="preserve"><value>Change</value></data>
+  <data name="Friends.Nickname" xml:space="preserve"><value>Nickname</value></data>
+  <data name="Friends.NicknameHint" xml:space="preserve"><value>3-32 characters: letters, numbers, dots and underscores. Friends can add you with it.</value></data>
+  <data name="Friends.YourNickname" xml:space="preserve"><value>Your nickname</value></data>
+  <data name="Friends.IdCopied" xml:space="preserve"><value>Your ID is copied.</value></data>
+  <data name="Friends.LinkCopied" xml:space="preserve"><value>Friend link copied. One tap and they can add you.</value></data>
+  <data name="Friends.ShareId" xml:space="preserve"><value>Share this ID so people can add you</value></data>
+  <data name="Friends.IdLabel" xml:space="preserve"><value>ID:</value></data>
+  <data name="Friends.AddBy" xml:space="preserve"><value>Add by nickname or user id</value></data>
+  <data name="Friends.NicknameOrId" xml:space="preserve"><value>Nickname or user id</value></data>
+  <data name="Friends.RequestSent" xml:space="preserve"><value>Friend request sent.</value></data>
+  <data name="Friends.NoFriends" xml:space="preserve"><value>No friends yet. Add someone by nickname or user id.</value></data>
+  <data name="Friends.Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="Friends.RemoveTitle" xml:space="preserve"><value>Remove friend?</value></data>
+  <data name="Friends.Decline" xml:space="preserve"><value>Decline</value></data>
+  <data name="Friends.Sent" xml:space="preserve"><value>Sent</value></data>
+  <data name="Friends.NoConversations" xml:space="preserve"><value>No conversations yet. Message a friend or a teammate.</value></data>
+  <data name="Friends.PrivateMessage" xml:space="preserve"><value>Private message</value></data>
+  <data name="Friends.Back" xml:space="preserve"><value>← Back</value></data>
+  <data name="Friends.SayHello" xml:space="preserve"><value>Say hello to {0}</value></data>
+  <data name="Friends.FriendsCount" xml:space="preserve"><value>Friends ({0})</value></data>
+  <data name="Friends.Requests" xml:space="preserve"><value>Requests</value></data>
+  <data name="Friends.Messages" xml:space="preserve"><value>Messages</value></data>
+  <data name="Friends.Accept" xml:space="preserve"><value>Accept</value></data>
+  <data name="Friends.Message" xml:space="preserve"><value>Message</value></data>
+  <data name="TeamHome.NoMembers" xml:space="preserve"><value>No members to show yet.</value></data>
+  <data name="TeamHome.Member" xml:space="preserve"><value>Member</value></data>
+  <data name="TeamHome.AllDone" xml:space="preserve"><value>Everything is done. Nice work!</value></data>
+  <data name="TeamHome.NoSharedTasks" xml:space="preserve"><value>No shared tasks yet. Add the first thing the team should finish.</value></data>
+  <data name="TeamHome.AddSharedTask" xml:space="preserve"><value>Add a shared task</value></data>
+  <data name="TeamHome.SharedTaskTitle" xml:space="preserve"><value>Shared task title</value></data>
+  <data name="TeamHome.OpenBoard" xml:space="preserve"><value>Open the full task board →</value></data>
+  <data name="TeamHome.SharedTasks" xml:space="preserve"><value>Shared tasks</value></data>
+  <data name="TeamHome.Loading" xml:space="preserve"><value>Loading team home…</value></data>
+  <data name="TeamHome.Title" xml:space="preserve"><value>🏠 Team home</value></data>
+  <data name="TeamHome.Subtitle" xml:space="preserve"><value>Overview of your team</value></data>
+  <data name="TeamHome.Settings" xml:space="preserve"><value>Team settings</value></data>
+  <data name="TeamHome.SessionLive" xml:space="preserve"><value>A focus session is live</value></data>
+  <data name="TeamHome.Someone" xml:space="preserve"><value>Someone</value></data>
+  <data name="TeamHome.InviteHint" xml:space="preserve"><value>Anyone with this link can join (or request to join).</value></data>
+  <data name="TeamHome.CopyInvite" xml:space="preserve"><value>Copy invite link</value></data>
+  <data name="TeamHome.InviteCopied" xml:space="preserve"><value>Invite link copied.</value></data>
+  <data name="TeamHome.AddFriend" xml:space="preserve"><value>Add a friend by ID</value></data>
+  <data name="TeamHome.JoinRequests" xml:space="preserve"><value>{0} join requests waiting for review →</value></data>
+  <data name="TeamHome.Leaderboard" xml:space="preserve"><value>Leaderboard</value></data>
+  <data name="TeamHome.InviteAndPeople" xml:space="preserve"><value>Invite &amp; people</value></data>
+  <data name="TeamHome.LastSession" xml:space="preserve"><value>Last session</value></data>
+  <data name="Community.Members" xml:space="preserve"><value>Members</value></data>
+  <data name="Community.Text" xml:space="preserve"><value>Text</value></data>
+  <data name="Community.CreateChannelFirst" xml:space="preserve"><value>Create a channel first.</value></data>
+  <data name="Community.LoadingThreads" xml:space="preserve"><value>Loading threads…</value></data>
+  <data name="Community.Threads" xml:space="preserve"><value>Threads</value></data>
+  <data name="Community.OpenTextFirst" xml:space="preserve"><value>Open a text channel first.</value></data>
+  <data name="Community.Reading" xml:space="preserve"><value>Reading this channel…</value></data>
+  <data name="Community.AiRecap" xml:space="preserve"><value>AI recap</value></data>
+  <data name="Community.TalkingAbout" xml:space="preserve"><value>What the team is talking about</value></data>
+  <data name="Community.FocusIdea" xml:space="preserve"><value>Focus idea</value></data>
+  <data name="Community.CheckingMessages" xml:space="preserve"><value>Checking your messages…</value></data>
+  <data name="Community.MyReport" xml:space="preserve"><value>My message report</value></data>
+  <data name="Community.NothingToReview" xml:space="preserve"><value>You have not sent anything in this channel yet. Nothing to review.</value></data>
+  <data name="Community.SpamDetected" xml:space="preserve"><value>Spam pattern detected</value></data>
+  <data name="Community.LooksNormal" xml:space="preserve"><value>Looks normal</value></data>
+  <data name="Community.HowToImprove" xml:space="preserve"><value>How to improve</value></data>
+  <data name="Community.MessageHash" xml:space="preserve"><value>Message #</value></data>
+  <data name="Community.AddTopic" xml:space="preserve"><value>Add a topic so people know what this channel is for.</value></data>
+  <data name="Community.TeamHome" xml:space="preserve"><value>Team home</value></data>
+  <data name="Community.JoinLive" xml:space="preserve"><value>Join live session</value></data>
+  <data name="Community.StartFocus" xml:space="preserve"><value>Start focus session</value></data>
+  <data name="Community.SharedTasksSettings" xml:space="preserve"><value>Shared tasks &amp; settings</value></data>
+  <data name="Community.Library" xml:space="preserve"><value>Library</value></data>
+  <data name="Community.Voice" xml:space="preserve"><value>Voice</value></data>
+  <data name="Community.Huddle" xml:space="preserve"><value>Huddle</value></data>
+  <data name="Community.Channel" xml:space="preserve"><value>Channel</value></data>
+  <data name="Community.MessageTeammate" xml:space="preserve"><value>Message teammate</value></data>
+  <data name="Community.TeamSettingsRequests" xml:space="preserve"><value>Team settings &amp; requests</value></data>
+  <data name="Community.TeamRoomMembers" xml:space="preserve"><value>Team room &amp; members</value></data>
+  <data name="Community.NewChannel" xml:space="preserve"><value>New channel</value></data>
+  <data name="Community.LeaveHuddle" xml:space="preserve"><value>🎧 Leave huddle</value></data>
+  <data name="Community.HuddleLabel" xml:space="preserve"><value>🎧 Huddle</value></data>
+  <data name="Community.LiveUnavailable" xml:space="preserve"><value>Live updates are unavailable. Reload the page to retry.</value></data>
+  <data name="Community.BackToChannels" xml:space="preserve"><value>Back to channels</value></data>
+  <data name="Community.Team" xml:space="preserve"><value>Team</value></data>
+  <data name="Community.NewTask" xml:space="preserve"><value>New task</value></data>
+  <data name="Community.AddFriend" xml:space="preserve"><value>Add friend by ID</value></data>
+  <data name="Community.CreateTeam" xml:space="preserve"><value>Create a team</value></data>
+  <data name="Community.JoinTeam" xml:space="preserve"><value>Join a team</value></data>
+  <data name="Members.YouAreFriends" xml:space="preserve"><value>You are friends</value></data>
+  <data name="Members.Friend" xml:space="preserve"><value>Friend ✓</value></data>
+  <data name="Members.RequestSent" xml:space="preserve"><value>Request sent</value></data>
+  <data name="Members.Pending" xml:space="preserve"><value>Pending</value></data>
+  <data name="Members.TheyAsked" xml:space="preserve"><value>They asked to be your friend</value></data>
+  <data name="Members.NowFriends" xml:space="preserve"><value>You are now friends.</value></data>
+  <data name="Members.Add" xml:space="preserve"><value>＋ Add</value></data>
+  <data name="Members.RequestSentTo" xml:space="preserve"><value>Friend request sent to {0}</value></data>
+  <data name="Members.Online" xml:space="preserve"><value>Online</value></data>
+  <data name="Members.Offline" xml:space="preserve"><value>Offline</value></data>
+  <data name="Members.Owner" xml:space="preserve"><value>Owner</value></data>
+  <data name="Members.InVoice" xml:space="preserve"><value>In a voice channel</value></data>
+  <data name="Members.MutedBy" xml:space="preserve"><value>Muted by spam protection or the owner</value></data>
+  <data name="Members.UserId" xml:space="preserve"><value>User ID</value></data>
+  <data name="Members.CopyId" xml:space="preserve"><value>Copy ID</value></data>
+  <data name="Members.IdCopied" xml:space="preserve"><value>ID copied.</value></data>
+  <data name="Members.CopyLink" xml:space="preserve"><value>Copy friend link</value></data>
+  <data name="Members.LinkCopied" xml:space="preserve"><value>Friend link copied.</value></data>
+  <data name="Members.Unmute" xml:space="preserve"><value>Unmute</value></data>
+  <data name="Members.Unmuted" xml:space="preserve"><value>Member unmuted.</value></data>
+  <data name="Members.Mute10" xml:space="preserve"><value>Mute 10 min</value></data>
+  <data name="Members.Muted10" xml:space="preserve"><value>Member muted for 10 minutes.</value></data>
+  <data name="Members.YouWereMuted" xml:space="preserve"><value>You have been muted in this team.</value></data>
+  <data name="Channel.AboutPlaceholder" xml:space="preserve"><value>What is this channel about?</value></data>
+  <data name="Channel.NoCategory" xml:space="preserve"><value>No category</value></data>
+  <data name="Channel.Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Channel.Category" xml:space="preserve"><value>Category</value></data>
+  <data name="Channel.Topic" xml:space="preserve"><value>Topic (optional)</value></data>
+  <data name="Channel.CreateTitle" xml:space="preserve"><value>Create channel</value></data>
+  <data name="Channel.EnterName" xml:space="preserve"><value>Enter a name.</value></data>
+  <data name="Channel.Creating" xml:space="preserve"><value>Creating…</value></data>
+  <data name="Channel.EditTitle" xml:space="preserve"><value>Edit channel</value></data>
+  <data name="Channel.Saving" xml:space="preserve"><value>Saving…</value></data>
+  <data name="Channel.DeleteTitle" xml:space="preserve"><value>Delete channel?</value></data>
+  <data name="Channel.DeleteConfirm" xml:space="preserve"><value>“{0}” and all of its messages will be removed.</value></data>
+  <data name="Channel.DeleteAction" xml:space="preserve"><value>Delete channel</value></data>
+  <data name="Channel.CategoryName" xml:space="preserve"><value>Category name</value></data>
+  <data name="Channel.RenameCategory" xml:space="preserve"><value>Rename category</value></data>
+  <data name="Channel.CreateCategory" xml:space="preserve"><value>Create category</value></data>
+  <data name="Channel.DeleteCategoryTitle" xml:space="preserve"><value>Delete category?</value></data>
+  <data name="Channel.DeleteCategoryConfirm" xml:space="preserve"><value>Channels inside “{0}” are kept and moved out of the category.</value></data>
+  <data name="Channel.DeleteCategory" xml:space="preserve"><value>Delete category</value></data>
+  <data name="Channel.SharingScreen" xml:space="preserve"><value>Sharing screen</value></data>
+  <data name="Channel.Muted" xml:space="preserve"><value>Muted</value></data>
+  <data name="Channel.AddChannel" xml:space="preserve"><value>Add channel</value></data>
+  <data name="Channel.RenameSection" xml:space="preserve"><value>Rename section</value></data>
+  <data name="Channel.DeleteSection" xml:space="preserve"><value>Delete section</value></data>
+  <data name="Channel.Channels" xml:space="preserve"><value>Channels</value></data>
+  <data name="Channel.AddSection" xml:space="preserve"><value>Add section</value></data>
+  <data name="Voice.NoSupport" xml:space="preserve"><value>Voice chat is not supported in this browser.</value></data>
+  <data name="Voice.NoMic" xml:space="preserve"><value>Microphone access was denied. Allow it in your browser to join voice.</value></data>
+  <data name="Voice.CouldNotJoin" xml:space="preserve"><value>Could not join voice.</value></data>
+  <data name="Voice.NoScreenShare" xml:space="preserve"><value>Screen sharing is not supported in this browser.</value></data>
+  <data name="Voice.Disconnected" xml:space="preserve"><value>Voice was disconnected. Rejoin the channel to talk.</value></data>
+  <data name="Voice.Unmute" xml:space="preserve"><value>🔇 Unmute</value></data>
+  <data name="Voice.Mute" xml:space="preserve"><value>🎙 Mute</value></data>
+  <data name="Voice.StopShare" xml:space="preserve"><value>Stop sharing</value></data>
+  <data name="Voice.ShareScreen" xml:space="preserve"><value>🖥 Share screen</value></data>
+  <data name="Voice.Leave" xml:space="preserve"><value>Leave</value></data>
+  <data name="Voice.SharingScreen" xml:space="preserve"><value>Sharing screen</value></data>
+  <data name="Voice.Muted" xml:space="preserve"><value>Muted</value></data>
+  <data name="Voice.YourScreen" xml:space="preserve"><value>Your screen</value></data>
+
+  <!-- i18n batch2b - English -->
+  <data name="Library.Summary" xml:space="preserve"><value>{0} · {1} stored</value></data>
+  <data name="Library.ItemOne" xml:space="preserve"><value>1 item</value></data>
+  <data name="Library.ItemsCount" xml:space="preserve"><value>{0} items</value></data>
+  <data name="Library.OrDrag" xml:space="preserve"><value> or drag and drop it here</value></data>
+  <data name="Library.AllowedAndLimit" xml:space="preserve"><value>{0} · up to 20 MB</value></data>
+  <data name="Chat.TypingOneSuffix" xml:space="preserve"><value> is typing…</value></data>
+  <data name="Chat.TypingManySuffix" xml:space="preserve"><value> are typing…</value></data>
+  <data name="Chat.AndOthers" xml:space="preserve"><value> and others</value></data>
+  <data name="Common.Create" xml:space="preserve"><value>Create</value></data>
+  <data name="Common.Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Dm.AddFriendById" xml:space="preserve"><value>Add friend by ID</value></data>
+
+  <!-- i18n batch2c - English -->
+  <data name="Common.Add" xml:space="preserve"><value>Add</value></data>
+  <data name="Common.Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Friends.NoPending" xml:space="preserve"><value>No pending requests.</value></data>
+  <data name="Friends.RemoveSuffix" xml:space="preserve"><value> will be removed from your friends.</value></data>
+
+  <!-- i18n batch2d - English -->
+  <data name="Chat.MessageActions" xml:space="preserve"><value>Message actions</value></data>
+  <data name="Chat.MoreActions" xml:space="preserve"><value>More actions</value></data>
+  <data name="Chat.ReplyInThreadShort" xml:space="preserve"><value>Reply in thread</value></data>
+  <data name="Chat.CopyText" xml:space="preserve"><value>Copy text</value></data>
+  <data name="Chat.MessageCopied" xml:space="preserve"><value>Message copied.</value></data>
+
+  <!-- i18n batch2e - English -->
+  <data name="Chat.Edited" xml:space="preserve"><value>(edited)</value></data>
+
+  <!-- i18n batch3a - English -->
+  <data name="Focus.LongBreak" xml:space="preserve"><value>Long break</value></data>
+  <data name="Focus.BreakOver" xml:space="preserve"><value>Break is over. Back to focus.</value></data>
+  <data name="Focus.LongBreakTime" xml:space="preserve"><value>Time for a long break.</value></data>
+  <data name="Focus.BreakTime" xml:space="preserve"><value>Time for a break.</value></data>
+  <data name="Focus.NormalClock" xml:space="preserve"><value>Normal clock</value></data>
+  <data name="Focus.PausedCountsUp" xml:space="preserve"><value>Paused · counts up</value></data>
+  <data name="Focus.CountingUp" xml:space="preserve"><value>Counting up · take your time</value></data>
+  <data name="Focus.Paused" xml:space="preserve"><value>Paused</value></data>
+  <data name="Focus.PomodoroDot" xml:space="preserve"><value>Pomodoro ·</value></data>
+  <data name="Focus.Resume" xml:space="preserve"><value>Resume</value></data>
+  <data name="Focus.Pause" xml:space="preserve"><value>Pause</value></data>
+  <data name="Focus.BoxEmpty" xml:space="preserve"><value>Your box is empty</value></data>
+  <data name="Focus.BoxEmptyHint" xml:space="preserve"><value>Add a task below to start ticking things off.</value></data>
+  <data name="Focus.TaskRemoved" xml:space="preserve"><value>Task removed from this session.</value></data>
+  <data name="Focus.AllDone" xml:space="preserve"><value>Everything done. Nice work.</value></data>
+  <data name="Focus.Cleared" xml:space="preserve"><value>You cleared your focus box</value></data>
+  <data name="Focus.ClearedHint" xml:space="preserve"><value>Add a little more, wrap up the session, or take the win and head back.</value></data>
+  <data name="Focus.AddMore" xml:space="preserve"><value>Add more tasks</value></data>
+  <data name="Focus.BackToDashboard" xml:space="preserve"><value>Back to dashboard</value></data>
+  <data name="Focus.Finish" xml:space="preserve"><value>Finish session</value></data>
+  <data name="Focus.Finishing" xml:space="preserve"><value>Finishing…</value></data>
+  <data name="Focus.Complete" xml:space="preserve"><value>Session complete</value></data>
+  <data name="Focus.CompletedHint" xml:space="preserve"><value>Tasks completed in this session.</value></data>
+  <data name="Focus.OpenTasks" xml:space="preserve"><value>Open tasks</value></data>
+  <data name="Focus.EndTitle" xml:space="preserve"><value>End this session?</value></data>
+  <data name="Focus.EndConfirm" xml:space="preserve"><value>Your completed tasks will be saved and goals will update. This cannot be undone.</value></data>
+  <data name="Focus.EndAction" xml:space="preserve"><value>End session</value></data>
+  <data name="Focus.Ended" xml:space="preserve"><value>This session has ended</value></data>
+  <data name="Focus.EndedHint" xml:space="preserve"><value>Start a new focus session from your tasks page.</value></data>
+  <data name="Focus.GoToTasks" xml:space="preserve"><value>Go to tasks</value></data>
+  <data name="Focus.BreakSkipped" xml:space="preserve"><value>Break skipped. Back to focus.</value></data>
+  <data name="Focus.LinkIncomplete" xml:space="preserve"><value>This session link is incomplete.</value></data>
+  <data name="Profile.Updated" xml:space="preserve"><value>Profile updated.</value></data>
+  <data name="Profile.NameInvalid" xml:space="preserve"><value>Full name must be between 2 and 100 characters.</value></data>
+  <data name="Profile.AvatarType" xml:space="preserve"><value>Profile pictures must be PNG or JPG.</value></data>
+  <data name="Profile.AvatarSize" xml:space="preserve"><value>Profile pictures must be no more than 2 MB.</value></data>
+  <data name="Profile.AvatarUpdated" xml:space="preserve"><value>Profile picture updated.</value></data>
+  <data name="Profile.EnterCurrent" xml:space="preserve"><value>Enter your current password.</value></data>
+  <data name="Profile.PasswordRule" xml:space="preserve"><value>Use at least 8 characters with a letter and a number.</value></data>
+  <data name="Profile.PasswordMismatch" xml:space="preserve"><value>The new passwords do not match.</value></data>
+  <data name="Profile.Updating" xml:space="preserve"><value>Updating…</value></data>
+  <data name="Profile.PasswordChanged" xml:space="preserve"><value>Password changed.</value></data>
+  <data name="Profile.Permanent" xml:space="preserve"><value>This is permanent.</value></data>
+  <data name="Profile.DeleteHint" xml:space="preserve"><value>Your tasks, library, teams and focus history will be deleted.</value></data>
+  <data name="Profile.TypeDelete" xml:space="preserve"><value>Type DELETE to confirm</value></data>
+  <data name="Profile.DeleteTitle" xml:space="preserve"><value>Delete your account?</value></data>
+  <data name="Profile.DeleteAction" xml:space="preserve"><value>Delete account</value></data>
+  <data name="Profile.EnterPassword" xml:space="preserve"><value>Enter your password.</value></data>
+  <data name="Profile.DeleteMismatch" xml:space="preserve"><value>Type DELETE in capital letters.</value></data>
+  <data name="Profile.Deleting" xml:space="preserve"><value>Deleting…</value></data>
+  <data name="Spam.TooMany" xml:space="preserve"><value>Too many messages</value></data>
+  <data name="Spam.Repeated" xml:space="preserve"><value>Repeated message</value></data>
+  <data name="Spam.Links" xml:space="preserve"><value>Too many links</value></data>
+  <data name="Spam.Caps" xml:space="preserve"><value>All capitals</value></data>
+  <data name="Spam.Chars" xml:space="preserve"><value>Repeated characters</value></data>
+  <data name="Spam.Loading" xml:space="preserve"><value>Loading spam log…</value></data>
+  <data name="Spam.Title" xml:space="preserve"><value>Spam protection</value></data>
+  <data name="Spam.MutedMembers" xml:space="preserve"><value>Muted members ({0})</value></data>
+  <data name="Spam.Nobody" xml:space="preserve"><value>Nobody is muted right now.</value></data>
+  <data name="Spam.Unmute" xml:space="preserve"><value>Unmute</value></data>
+  <data name="Spam.Recent" xml:space="preserve"><value>Recent incidents</value></data>
+  <data name="Spam.None" xml:space="preserve"><value>No spam has been detected.</value></data>
+  <data name="TR.Owner" xml:space="preserve"><value>Owner</value></data>
+  <data name="TR.EnterSession" xml:space="preserve"><value>Enter session</value></data>
+  <data name="TR.OwnerControls" xml:space="preserve"><value>Owner controls</value></data>
+  <data name="TR.InviteLink" xml:space="preserve"><value>Invite link</value></data>
+  <data name="TR.CopyLink" xml:space="preserve"><value>Copy link</value></data>
+  <data name="TR.InviteCopied" xml:space="preserve"><value>Invite link copied.</value></data>
+  <data name="TR.Access" xml:space="preserve"><value>Access</value></data>
+  <data name="TR.OpenHint" xml:space="preserve"><value>Anyone with the invite link can join immediately.</value></data>
+  <data name="TR.ClosedHint" xml:space="preserve"><value>People with the link send a request that you approve.</value></data>
+  <data name="TR.Pending" xml:space="preserve"><value>Pending requests</value></data>
+  <data name="TR.NoPending" xml:space="preserve"><value>No pending requests.</value></data>
+  <data name="TR.Accept" xml:space="preserve"><value>Accept</value></data>
+  <data name="TR.Reject" xml:space="preserve"><value>Reject</value></data>
+  <data name="TR.ViaInvite" xml:space="preserve"><value>Via invite link</value></data>
+  <data name="TR.ViaSearch" xml:space="preserve"><value>Via search</value></data>
+  <data name="TR.Joined" xml:space="preserve"><value>{0} joined the team.</value></data>
+  <data name="TR.Rejected" xml:space="preserve"><value>Request rejected.</value></data>
+  <data name="TR.NoShared" xml:space="preserve"><value>No shared tasks</value></data>
+  <data name="TR.NoSharedHint" xml:space="preserve"><value>Add the first thing the team should finish together.</value></data>
+  <data name="TR.EditShared" xml:space="preserve"><value>Edit shared task</value></data>
+  <data name="TR.SharedUpdated" xml:space="preserve"><value>Shared task updated.</value></data>
+  <data name="TR.SharedDeleted" xml:space="preserve"><value>Shared task deleted.</value></data>
+  <data name="TR.LinkIncomplete" xml:space="preserve"><value>This team link is incomplete.</value></data>
+  <data name="TR.OwnerLeave" xml:space="preserve"><value>You are the owner. Ownership will pass to the earliest remaining member, or the team will be deleted if nobody else is left.</value></data>
+  <data name="TR.MemberLeave" xml:space="preserve"><value>You will stop seeing this team's chat, sessions and shared tasks.</value></data>
+
+  <!-- i18n batch3b - English -->
+  <data name="Focus.RemoveAria" xml:space="preserve"><value>Remove {0} from session</value></data>
+  <data name="Focus.YouSuffix" xml:space="preserve"><value> (you)</value></data>
+
+  <!-- i18n batch3c - English -->
+  <data name="TR.WaitingJoinMany" xml:space="preserve"><value>{0} people are waiting to join your team.</value></data>
+  <data name="TR.WaitingJoinOne" xml:space="preserve"><value>1 person is waiting to join your team.</value></data>
+  <data name="TR.ReviewRequests" xml:space="preserve"><value>Review requests</value></data>
+  <data name="TR.PendingCount" xml:space="preserve"><value>Pending requests ({0})</value></data>
+  <data name="TR.LeaveTitle" xml:space="preserve"><value>Leave this team?</value></data>
+  <data name="TR.LeaveAction" xml:space="preserve"><value>Leave team</value></data>
+  <data name="TR.LastWinnerFull" xml:space="preserve"><value>Last session winner: {0} ({1})</value></data>
+  <data name="TR.AccessSetTo" xml:space="preserve"><value>Access set to {0}.</value></data>
+
+  <!-- i18n batch3d - English -->
+  <data name="SR.BackToTeam" xml:space="preserve"><value>← Back to team</value></data>
+  <data name="SR.BackToTasks" xml:space="preserve"><value>← Back to tasks</value></data>
+  <data name="SR.Team" xml:space="preserve"><value>Team</value></data>
+  <data name="SR.Solo" xml:space="preserve"><value>Solo focus session</value></data>
+  <data name="SR.HostPrefix" xml:space="preserve"><value>Host:</value></data>
+  <data name="SR.Ended" xml:space="preserve"><value>This session has ended</value></data>
+  <data name="SR.EndedHint" xml:space="preserve"><value>Head back to the team room to see the leaderboard, or start a fresh session.</value></data>
+  <data name="SR.BackToRoom" xml:space="preserve"><value>Back to team room</value></data>
+  <data name="SR.BoxEmpty" xml:space="preserve"><value>Your box is empty. Add a task below.</value></data>
+  <data name="SR.NoTasks" xml:space="preserve"><value>No tasks yet.</value></data>
+  <data name="SR.AddToBox" xml:space="preserve"><value>Add to your box</value></data>
+  <data name="SR.AddTaskToBox" xml:space="preserve"><value>Add a task to your box</value></data>
+  <data name="SR.Priority" xml:space="preserve"><value>Priority</value></data>
+  <data name="SR.NoShared" xml:space="preserve"><value>No shared tasks yet. Add one below.</value></data>
+  <data name="SR.DeleteSharedTitle" xml:space="preserve"><value>Delete shared task?</value></data>
+  <data name="SR.DeleteSharedConfirm" xml:space="preserve"><value>“{0}” will be removed for everyone.</value></data>
+  <data name="SR.NoMessages" xml:space="preserve"><value>No messages yet. Say hello.</value></data>
+  <data name="SR.Results" xml:space="preserve"><value>Session results</value></data>
+  <data name="SR.ResultsHint" xml:space="preserve"><value>Tasks completed in this session. The team leaderboard has been updated.</value></data>
+  <data name="SR.Dashboard" xml:space="preserve"><value>Dashboard</value></data>
+  <data name="SR.CloseTitle" xml:space="preserve"><value>Close this session?</value></data>
+  <data name="SR.CloseConfirm" xml:space="preserve"><value>Results will be calculated, ranks assigned, and the team leaderboard updated. This cannot be undone.</value></data>
+  <data name="SR.CloseAction" xml:space="preserve"><value>Close session</value></data>
+  <data name="SR.PausedDot" xml:space="preserve"><value>· paused</value></data>
+  <data name="SR.ServerSynced" xml:space="preserve"><value>· server synced</value></data>
+  <data name="SR.NowHost" xml:space="preserve"><value>{0} is now the host.</value></data>
+  <data name="SR.Participant" xml:space="preserve"><value>A participant</value></data>
+  <data name="SR.CouldNotJoin" xml:space="preserve"><value>Could not join the live room. You can still use the page.</value></data>
+  <data name="SR.LinkIncomplete" xml:space="preserve"><value>This session link is incomplete.</value></data>
+  <data name="TR.ModeChip" xml:space="preserve"><value>{0} mode</value></data>
+  <data name="TR.AccessChip" xml:space="preserve"><value>{0} access</value></data>
+
+  <!-- i18n batch3e - English -->
+  <data name="SR.InRoom" xml:space="preserve"><value>{0} in the room</value></data>
+
+  <!-- i18n batch3f - English -->
+  <data name="SR.LeaveTitle" xml:space="preserve"><value>Leave this session?</value></data>
+  <data name="SR.LeaveAction" xml:space="preserve"><value>Leave session</value></data>
+  <data name="SR.HideChat" xml:space="preserve"><value>Hide chat</value></data>
+  <data name="SR.ShowChat" xml:space="preserve"><value>Show chat</value></data>
+
+  <!-- i18n batch3g - English -->
+  <data name="Admin.Nav.Overview" xml:space="preserve"><value>Overview</value></data>
+  <data name="Admin.Nav.Users" xml:space="preserve"><value>Users</value></data>
+  <data name="Admin.Nav.Teams" xml:space="preserve"><value>Teams</value></data>
+  <data name="Admin.Nav.Reports" xml:space="preserve"><value>Reports</value></data>
+  <data name="Admin.Nav.Warnings" xml:space="preserve"><value>Warnings</value></data>
+  <data name="Admin.Nav.Restrictions" xml:space="preserve"><value>Restrictions</value></data>
+  <data name="Admin.Nav.Appeals" xml:space="preserve"><value>Appeals</value></data>
+  <data name="Admin.Nav.Analytics" xml:space="preserve"><value>Analytics</value></data>
+  <data name="Admin.Nav.Performance" xml:space="preserve"><value>Performance</value></data>
+  <data name="Admin.Nav.ActivityLog" xml:space="preserve"><value>Activity log</value></data>
+  <data name="Admin.Nav.SystemHealth" xml:space="preserve"><value>System health</value></data>
+  <data name="Admin.Nav.Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Admin.Nav.Operations" xml:space="preserve"><value>Operations</value></data>
+  <data name="Admin.Nav.AccountManagement" xml:space="preserve"><value>Account management</value></data>
+  <data name="Admin.Nav.CommunityManagement" xml:space="preserve"><value>Community management</value></data>
+  <data name="Admin.Nav.TrustSafety" xml:space="preserve"><value>Trust &amp; safety</value></data>
+  <data name="Admin.Nav.Intelligence" xml:space="preserve"><value>Intelligence</value></data>
+  <data name="Admin.Nav.System" xml:space="preserve"><value>System</value></data>
+  <data name="Admin.Common.Value" xml:space="preserve"><value>Value</value></data>
+  <data name="Admin.Common.NoData" xml:space="preserve"><value>No data</value></data>
+  <data name="Admin.Common.Previous" xml:space="preserve"><value>Previous</value></data>
+  <data name="Admin.Common.Next" xml:space="preserve"><value>Next</value></data>
+  <data name="Admin.Common.Actions" xml:space="preserve"><value>Actions</value></data>
+  <data name="Admin.Common.Manage" xml:space="preserve"><value>Manage</value></data>
+  <data name="Admin.Common.Pending" xml:space="preserve"><value>Pending</value></data>
+  <data name="Admin.Common.UnderReview" xml:space="preserve"><value>Under review</value></data>
+  <data name="Admin.Common.Administrator" xml:space="preserve"><value>Administrator</value></data>
+  <data name="Admin.Common.Admin" xml:space="preserve"><value>Admin</value></data>
+  <data name="Admin.Common.User" xml:space="preserve"><value>User</value></data>
+  <data name="Admin.Common.Verified" xml:space="preserve"><value>Verified</value></data>
+  <data name="Admin.Common.NotVerified" xml:space="preserve"><value>Not verified</value></data>
+  <data name="Admin.Common.Create" xml:space="preserve"><value>Create</value></data>
+  <data name="Admin.Common.LoadFailed" xml:space="preserve"><value>Could not load this section.</value></data>
+  <data name="Admin.Common.NoUsersMatch" xml:space="preserve"><value>No users match these filters.</value></data>
+  <data name="Admin.Common.NoTeamsMatch" xml:space="preserve"><value>No teams match these filters.</value></data>
+  <data name="Admin.Common.NoReportsMatch" xml:space="preserve"><value>No reports match these filters.</value></data>
+  <data name="Admin.Common.NoActivity" xml:space="preserve"><value>No administrative activity yet.</value></data>
+  <data name="Admin.Kpi.ActiveMembers" xml:space="preserve"><value>Active members</value></data>
+  <data name="Admin.Kpi.Admins" xml:space="preserve"><value>Admins</value></data>
+  <data name="Admin.Kpi.Suspended" xml:space="preserve"><value>Suspended</value></data>
+  <data name="Admin.Kpi.Banned" xml:space="preserve"><value>Banned</value></data>
+  <data name="Admin.Kpi.ActiveTeams" xml:space="preserve"><value>Active teams</value></data>
+  <data name="Admin.Kpi.LiveSessions" xml:space="preserve"><value>Live sessions</value></data>
+  <data name="Admin.Kpi.PendingReports" xml:space="preserve"><value>Pending reports</value></data>
+  <data name="Admin.Kpi.LockedTeams" xml:space="preserve"><value>Locked teams</value></data>
+  <data name="Admin.Kpi.QueueClear" xml:space="preserve"><value>Queue clear</value></data>
+  <data name="Admin.Kpi.Active" xml:space="preserve"><value>Active</value></data>
+  <data name="Admin.Kpi.Locked" xml:space="preserve"><value>Locked</value></data>
+  <data name="Admin.Kpi.PercentActive" xml:space="preserve"><value>{0}% active</value></data>
+  <data name="Admin.Kpi.New30d" xml:space="preserve"><value>new (30d)</value></data>
+  <data name="Admin.Chart.Registrations" xml:space="preserve"><value>Registrations</value></data>
+  <data name="Admin.Chart.PlatformActivity" xml:space="preserve"><value>Platform activity</value></data>
+  <data name="Admin.Chart.Visitors" xml:space="preserve"><value>Visitors</value></data>
+  <data name="Admin.Chart.Events" xml:space="preserve"><value>Events</value></data>
+  <data name="Admin.Chart.NoTrend" xml:space="preserve"><value>No trend samples yet.</value></data>
+  <data name="Admin.Chart.NoCountryVisits" xml:space="preserve"><value>No country visits recorded yet. Browse pages to populate GeoIP stats.</value></data>
+  <data name="Admin.Chart.NoFeatureUsage" xml:space="preserve"><value>No feature usage data yet.</value></data>
+  <data name="Admin.Chart.NoHourlyShort" xml:space="preserve"><value>No hourly traffic recorded yet.</value></data>
+  <data name="Admin.Chart.ChartOffline" xml:space="preserve"><value>Chart library loading or offline.</value></data>
+  <data name="Admin.Chart.FlowchartOffline" xml:space="preserve"><value>Flowchart library offline.</value></data>
+  <data name="Admin.Chart.FlowchartFailed" xml:space="preserve"><value>Could not render flowchart.</value></data>
+  <data name="Admin.Common.ModerationClear" xml:space="preserve"><value>The moderation queue is clear.</value></data>
+  <data name="Admin.Common.TrustQueueClear" xml:space="preserve"><value>Trust &amp; safety queue is clear</value></data>
+  <data name="Admin.User.Promote" xml:space="preserve"><value>Promote to admin</value></data>
+  <data name="Admin.User.Demote" xml:space="preserve"><value>Demote to user</value></data>
+  <data name="Admin.User.Suspend" xml:space="preserve"><value>Suspend account</value></data>
+  <data name="Admin.User.Ban" xml:space="preserve"><value>Ban account</value></data>
+  <data name="Admin.User.DeleteAnonymize" xml:space="preserve"><value>Delete / anonymize</value></data>
+  <data name="Admin.User.Restore" xml:space="preserve"><value>Restore account</value></data>
+  <data name="Admin.User.OpenAnalytics" xml:space="preserve"><value>Open user analytics</value></data>
+  <data name="Admin.User.RoleUpdated" xml:space="preserve"><value>Role updated.</value></data>
+  <data name="Admin.User.SuspendReason" xml:space="preserve"><value>Explain the suspension</value></data>
+  <data name="Admin.User.BanReason" xml:space="preserve"><value>Explain the ban. Owned teams will transfer automatically.</value></data>
+  <data name="Admin.User.RestoreReason" xml:space="preserve"><value>Why is this account being restored?</value></data>
+  <data name="Admin.User.DeleteReason" xml:space="preserve"><value>Required for the audit trail</value></data>
+  <data name="Admin.User.DeleteHint" xml:space="preserve"><value>Deletion anonymizes the account and preserves moderation evidence, reports and audit history.</value></data>
+  <data name="Admin.User.ReasonRequired" xml:space="preserve"><value>Please provide a reason.</value></data>
+  <data name="Admin.User.Suspended" xml:space="preserve"><value>Account suspended.</value></data>
+  <data name="Admin.User.Banned" xml:space="preserve"><value>Account banned and team ownership transferred.</value></data>
+  <data name="Admin.User.Restored" xml:space="preserve"><value>Account restored.</value></data>
+  <data name="Admin.User.Anonymized" xml:space="preserve"><value>Account anonymized.</value></data>
+  <data name="Admin.User.NamePlaceholder" xml:space="preserve"><value>Jane Doe</value></data>
+  <data name="Admin.User.EmailPlaceholder" xml:space="preserve"><value>jane@example.com</value></data>
+  <data name="Admin.User.AtLeast8" xml:space="preserve"><value>At least 8 characters</value></data>
+  <data name="Admin.User.Created" xml:space="preserve"><value>Account created.</value></data>
+  <data name="Admin.Team.Messages" xml:space="preserve"><value>Messages</value></data>
+  <data name="Admin.Team.Study" xml:space="preserve"><value>Study</value></data>
+  <data name="Admin.Team.Reports" xml:space="preserve"><value>Reports</value></data>
+  <data name="Admin.Team.Edit" xml:space="preserve"><value>Edit team</value></data>
+  <data name="Admin.Team.AddMember" xml:space="preserve"><value>Add member</value></data>
+  <data name="Admin.Team.Transfer" xml:space="preserve"><value>Transfer ownership</value></data>
+  <data name="Admin.Team.RemoveMember" xml:space="preserve"><value>Remove member</value></data>
+  <data name="Admin.Team.Delete" xml:space="preserve"><value>Delete team</value></data>
+  <data name="Admin.Team.NamePlaceholder" xml:space="preserve"><value>Study squad</value></data>
+  <data name="Admin.Team.OwnerIdPlaceholder" xml:space="preserve"><value>Paste active user ID</value></data>
+  <data name="Admin.Team.CreateRequired" xml:space="preserve"><value>Enter team name (3+ chars) and owner user ID.</value></data>
+  <data name="Admin.Team.CreatedToast" xml:space="preserve"><value>Team created.</value></data>
+  <data name="Admin.Team.NameAndReasonRequired" xml:space="preserve"><value>Team name and reason are required.</value></data>
+  <data name="Admin.Team.Updated" xml:space="preserve"><value>Team updated.</value></data>
+  <data name="Admin.Team.IdAndReasonRequired" xml:space="preserve"><value>User ID and reason are required.</value></data>
+  <data name="Admin.Team.MemberAdded" xml:space="preserve"><value>Member added.</value></data>
+  <data name="Admin.Team.MemberRemoved" xml:space="preserve"><value>Member removed.</value></data>
+  <data name="Admin.Team.NoMembersToTransfer" xml:space="preserve"><value>This team has no members to transfer ownership to.</value></data>
+  <data name="Admin.Team.Transferred" xml:space="preserve"><value>Ownership transferred.</value></data>
+  <data name="Admin.Team.Deleted" xml:space="preserve"><value>Team deleted.</value></data>
+  <data name="Admin.Report.Warnings" xml:space="preserve"><value>Reported user's warnings</value></data>
+  <data name="Admin.Report.ActionApplied" xml:space="preserve"><value>Moderation action applied.</value></data>
+  <data name="Admin.Report.WarningCancelled" xml:space="preserve"><value>Warning cancelled.</value></data>
+  <data name="Admin.Report.AppealDecided" xml:space="preserve"><value>Appeal decided.</value></data>
+  <data name="Admin.Perf.ProbeDone" xml:space="preserve"><value>Probe completed: score {0}/100 ({1} ms DB)</value></data>
+  <data name="Admin.Settings.Saved" xml:space="preserve"><value>Platform settings saved &amp; applied.</value></data>
+  <data name="Admin.Settings.ThemeSwitched" xml:space="preserve"><value>Theme switched to {0} mode.</value></data>
+  <data name="Admin.Audience.EnterUserId" xml:space="preserve"><value>Enter a user ID.</value></data>
+  <data name="Admin.Audience.EnterTeamId" xml:space="preserve"><value>Enter a team ID.</value></data>
+  <data name="Admin.Audience.UserLabel" xml:space="preserve"><value>User · {0}</value></data>
+  <data name="Admin.Audience.TeamLabel" xml:space="preserve"><value>Team · {0}</value></data>
+  <data name="Admin.Audience.ReportLabel" xml:space="preserve"><value>Report #{0}</value></data>
+  <data name="Admin.Audience.AppealFrom" xml:space="preserve"><value>Appeal from {0}</value></data>
+  <data name="Admin.Audience.AddMemberTo" xml:space="preserve"><value>Add member to {0}</value></data>
+  <data name="Admin.Audience.RemoveMemberFrom" xml:space="preserve"><value>Remove member from {0}</value></data>
+  <data name="Admin.Audience.CommunityActivation" xml:space="preserve"><value>Community activation: {0}%</value></data>
+  <data name="Admin.Audience.ActiveWarnings" xml:space="preserve"><value>{0} active warnings, {1} escalated, and {2} pending appeals.</value></data>
+
+  <!-- i18n batch3h - English -->
+  <data name="Admin.Kpi.InQueue" xml:space="preserve"><value>{0} in queue</value></data>
+  <data name="Admin.Kpi.ReportsAwaiting" xml:space="preserve"><value>{0} reports awaiting review</value></data>
+  <data name="Admin.Audience.ActiveAccounts" xml:space="preserve"><value>{0} active accounts with {1} new signups in the last 30 days.</value></data>
+  <data name="Admin.Common.PageOf" xml:space="preserve"><value>Page {0} of {1} · {2} total</value></data>
+  <data name="Admin.Report.CancelWarning" xml:space="preserve"><value>Cancel warning #{0}</value></data>
+  <data name="Admin.Common.SubUsers" xml:space="preserve"><value>{0} active · {1} suspended</value></data>
+  <data name="Admin.Common.SubReports" xml:space="preserve"><value>{0} escalated · {1} appeals</value></data>
+  <data name="Admin.Common.SubTasks" xml:space="preserve"><value>{0} tasks ({1} open · {2} done)</value></data>
+  <data name="Admin.Common.SubTeams" xml:space="preserve"><value>{0} active · {1} locked</value></data>
+  <data name="Admin.Common.SubAppeals" xml:space="preserve"><value>{0} pending appeals</value></data>
+
+  <!-- i18n batch3i - English -->
+  <data name="Admin.Chart.Actions" xml:space="preserve"><value>Actions</value></data>
+  <data name="Admin.Team.Teams" xml:space="preserve"><value>Teams</value></data>
+  <data name="Admin.Report.Strikes" xml:space="preserve"><value>Strikes</value></data>
+  <data name="Admin.User.CompletedTasks" xml:space="preserve"><value>Completed tasks</value></data>
+  <data name="Admin.User.PendingTasks" xml:space="preserve"><value>Pending tasks</value></data>
+  <data name="Admin.User.ActiveDays" xml:space="preserve"><value>Active days</value></data>
+  <data name="Admin.User.AuditHistory" xml:space="preserve"><value>Audit history</value></data>
+  <data name="Admin.Report.Related" xml:space="preserve"><value>Related reports</value></data>
+  <data name="Admin.Perf.UptimeLine" xml:space="preserve"><value>Uptime {0}h · {1} threads</value></data>
+
+  <!-- i18n batch3j - English -->
+  <data name="Admin.User.Joined" xml:space="preserve"><value>Joined</value></data>
+  <data name="Admin.User.LastLogin" xml:space="preserve"><value>Last login</value></data>
+  <data name="Admin.User.LastActive" xml:space="preserve"><value>Last active</value></data>
+  <data name="Admin.User.EmailLabel" xml:space="preserve"><value>Email</value></data>
+
+  <!-- page keys - English -->
+  <data name="Profile.Profile" xml:space="preserve"><value>Profile</value></data>
+  <data name="Profile.AccountPace" xml:space="preserve"><value>Your account, your pace.</value></data>
+  <data name="Profile.AdminConsole" xml:space="preserve"><value>Admin console</value></data>
+  <data name="Profile.LogOut" xml:space="preserve"><value>Log out</value></data>
+  <data name="Profile.LoadingProfile" xml:space="preserve"><value>Loading your profile…</value></data>
+  <data name="Profile.ChangePicture" xml:space="preserve"><value>Change picture</value></data>
+  <data name="Profile.PNGJPGUp2MB" xml:space="preserve"><value>PNG or JPG, up to 2 MB.</value></data>
+  <data name="Profile.ID" xml:space="preserve"><value>Your ID</value></data>
+  <data name="Profile.ShareIDFriendLinkAnyone" xml:space="preserve"><value>Share your ID or friend link. Anyone who has it can send you a friend request in one tap.</value></data>
+  <data name="Profile.CopyID" xml:space="preserve"><value>Copy ID</value></data>
+  <data name="Profile.CopyFriendLink" xml:space="preserve"><value>Copy friend link</value></data>
+  <data name="Profile.AddFriendByID" xml:space="preserve"><value>Add a friend by ID</value></data>
+  <data name="Profile.AccountDetails" xml:space="preserve"><value>Account details</value></data>
+  <data name="Profile.FullName" xml:space="preserve"><value>Full name</value></data>
+  <data name="Profile.Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Profile.EmailChangesNotAvailableYet" xml:space="preserve"><value>Email changes are not available yet.</value></data>
+  <data name="Profile.EmailNotifications" xml:space="preserve"><value>Email notifications</value></data>
+  <data name="Profile.SaveChanges" xml:space="preserve"><value>Save changes</value></data>
+  <data name="Profile.Preferences" xml:space="preserve"><value>Preferences</value></data>
+  <data name="Profile.AppearanceLanguageSavedDevice" xml:space="preserve"><value>Appearance and language, saved on this device.</value></data>
+  <data name="Profile.Personal" xml:space="preserve"><value>Personal</value></data>
+  <data name="Profile.Appearance" xml:space="preserve"><value>Appearance</value></data>
+  <data name="Profile.ChooseWorkspaceLightDarkLook" xml:space="preserve"><value>Choose the workspace light or dark look.</value></data>
+  <data name="Profile.Light" xml:space="preserve"><value>Light</value></data>
+  <data name="Profile.Dark" xml:space="preserve"><value>Dark</value></data>
+  <data name="Profile.Language" xml:space="preserve"><value>Language</value></data>
+  <data name="Profile.SwitchWholeWorkspaceBetweenEnglish" xml:space="preserve"><value>Switch the whole workspace between English and Arabic.</value></data>
+  <data name="Profile.English" xml:space="preserve"><value>English</value></data>
+  <data name="Profile.ChangePassword" xml:space="preserve"><value>Change password</value></data>
+  <data name="Profile.CurrentPassword" xml:space="preserve"><value>Current password</value></data>
+  <data name="Profile.NewPassword" xml:space="preserve"><value>New password</value></data>
+  <data name="Profile.AtLeast8CharactersLetter" xml:space="preserve"><value>At least 8 characters with a letter and a number.</value></data>
+  <data name="Profile.ConfirmNewPassword" xml:space="preserve"><value>Confirm new password</value></data>
+  <data name="Profile.UpdatePassword" xml:space="preserve"><value>Update password</value></data>
+  <data name="Profile.DangerZone" xml:space="preserve"><value>Danger zone</value></data>
+  <data name="Profile.DeletingAccountRemovesTasksLibrary" xml:space="preserve"><value>Deleting your account removes your tasks, library, teams and focus history. This cannot be undone.</value></data>
+  <data name="Profile.DeleteAccount" xml:space="preserve"><value>Delete account</value></data>
+  <data name="Teams.Teams" xml:space="preserve"><value>Teams</value></data>
+  <data name="Teams.JoinTeam" xml:space="preserve"><value>Join a team</value></data>
+  <data name="Teams.CreateTeam" xml:space="preserve"><value>Create a team</value></data>
+  <data name="Teams.OpeningWorkspace" xml:space="preserve"><value>Opening your workspace…</value></data>
+  <data name="Teams.StudyWorkspace" xml:space="preserve"><value>Your study workspace</value></data>
+  <data name="Teams.TeamsWorkLikeSlackWorkspaces" xml:space="preserve"><value>Teams work like Slack workspaces: channels for chat, voice huddles, threads, direct messages and shared focus sessions.</value></data>
+  <data name="Teams.TeamMenu" xml:space="preserve"><value>Team menu</value></data>
+  <data name="Teams.Team" xml:space="preserve"><value>Team</value></data>
+  <data name="Teams.Create" xml:space="preserve"><value>Create</value></data>
+  <data name="Teams.SearchTeam" xml:space="preserve"><value>Search this team</value></data>
+  <data name="Teams.SpamProtection" xml:space="preserve"><value>Spam protection</value></data>
+  <data name="Teams.DirectMessages" xml:space="preserve"><value>Direct messages</value></data>
+  <data name="Teams.Messages" xml:space="preserve"><value>Messages</value></data>
+  <data name="Teams.ShowChannels" xml:space="preserve"><value>Show channels</value></data>
+  <data name="Teams.ShowMembers" xml:space="preserve"><value>Show members</value></data>
+  <data name="Teams.Threads" xml:space="preserve"><value>Threads</value></data>
+  <data name="Teams.AIRecapChannel" xml:space="preserve"><value>AI recap of this channel</value></data>
+  <data name="Teams.AIRecap" xml:space="preserve"><value>AI recap</value></data>
+  <data name="Teams.AIReportOwnMessages" xml:space="preserve"><value>AI report on your own messages</value></data>
+  <data name="Teams.MyReport" xml:space="preserve"><value>My report</value></data>
+  <data name="Teams.Huddle" xml:space="preserve"><value>Huddle</value></data>
+  <data name="Teams.Thread" xml:space="preserve"><value>Thread</value></data>
+  <data name="Teams.Friends" xml:space="preserve"><value>Friends</value></data>
+  <data name="Teams.Archive" xml:space="preserve"><value>Archive</value></data>
+  <data name="Teams.CloseThread" xml:space="preserve"><value>Close thread</value></data>
+  <data name="Friends.FriendsMessages" xml:space="preserve"><value>Friends &amp; messages</value></data>
+  <data name="Friends.AddPeopleByNicknameUser" xml:space="preserve"><value>Add people by nickname or user id and chat privately.</value></data>
+  <data name="TeamRoom.TeamRoom" xml:space="preserve"><value>Team room</value></data>
+  <data name="TeamRoom.OpeningTeamRoom" xml:space="preserve"><value>Opening the team room…</value></data>
+  <data name="TeamRoom.AllTeams" xml:space="preserve"><value>← All teams</value></data>
+  <data name="TeamRoom.EnterSession" xml:space="preserve"><value>Enter Session</value></data>
+  <data name="TeamRoom.StartSession" xml:space="preserve"><value>Start Session</value></data>
+  <data name="TeamRoom.LeaveTeam" xml:space="preserve"><value>Leave Team</value></data>
+  <data name="TeamRoom.Chat" xml:space="preserve"><value>Chat</value></data>
+  <data name="TeamRoom.SharedTasks" xml:space="preserve"><value>Shared tasks</value></data>
+  <data name="TeamRoom.MembersLeaderboard" xml:space="preserve"><value>Members &amp; leaderboard</value></data>
+  <data name="TeamRoom.Community" xml:space="preserve"><value>Community</value></data>
+  <data name="TeamRoom.Live" xml:space="preserve"><value>Live</value></data>
+  <data name="TeamRoom.TextChannelsThreadsVoiceRooms" xml:space="preserve"><value>Text channels, threads, voice rooms, screen sharing, friends and private messages for this team.</value></data>
+  <data name="TeamRoom.OpenTeamChat" xml:space="preserve"><value>Open team chat</value></data>
+  <data name="TeamRoom.AddSharedTask" xml:space="preserve"><value>Add a shared task</value></data>
+  <data name="TeamRoom.SharedTaskTitle" xml:space="preserve"><value>Shared task title</value></data>
+  <data name="TeamRoom.Priority" xml:space="preserve"><value>Priority</value></data>
+  <data name="TeamRoom.High" xml:space="preserve"><value>High</value></data>
+  <data name="TeamRoom.Medium" xml:space="preserve"><value>Medium</value></data>
+  <data name="TeamRoom.Low" xml:space="preserve"><value>Low</value></data>
+  <data name="TeamRoom.Add" xml:space="preserve"><value>Add</value></data>
+  <data name="SessionRoom.SessionRoom" xml:space="preserve"><value>Session room</value></data>
+  <data name="SessionRoom.ReconnectingTimerKeepsRunningServer" xml:space="preserve"><value>Reconnecting… your timer keeps running on the server.</value></data>
+  <data name="SessionRoom.JoiningSession" xml:space="preserve"><value>Joining the session…</value></data>
+  <data name="SessionRoom.BackTeam" xml:space="preserve"><value>← Back to team</value></data>
+  <data name="SessionRoom.FocusSession" xml:space="preserve"><value>Focus session</value></data>
+  <data name="SessionRoom.HideChat" xml:space="preserve"><value>Hide chat</value></data>
+  <data name="SessionRoom.Focus" xml:space="preserve"><value>Focus</value></data>
+  <data name="SessionRoom.Pomodoro" xml:space="preserve"><value>Pomodoro</value></data>
+  <data name="SessionRoom.Pause" xml:space="preserve"><value>Pause</value></data>
+  <data name="SessionRoom.SkipBreak" xml:space="preserve"><value>Skip break</value></data>
+  <data name="SessionRoom.FocusBoxes" xml:space="preserve"><value>Focus boxes</value></data>
+  <data name="SessionRoom.SharedTeamBox" xml:space="preserve"><value>Shared team box</value></data>
+  <data name="SessionRoom.EveryoneCanAddTickEdit" xml:space="preserve"><value>Everyone can add, tick and edit these tasks.</value></data>
+  <data name="SessionRoom.LeaveSession" xml:space="preserve"><value>Leave session</value></data>
+  <data name="SessionRoom.CloseSession" xml:space="preserve"><value>Close session</value></data>
+  <data name="SessionRoom.SessionChat" xml:space="preserve"><value>Session chat</value></data>
+  <data name="SessionRoom.WriteMessage" xml:space="preserve"><value>Write a message…</value></data>
+  <data name="SessionRoom.Message" xml:space="preserve"><value>Message</value></data>
+  <data name="SessionRoom.Send" xml:space="preserve"><value>Send</value></data>
+  <data name="Library.Library" xml:space="preserve"><value>Library</value></data>
+  <data name="Library.KeepNotesSlidesReferencesOne" xml:space="preserve"><value>Keep your notes, slides and references in one calm place.</value></data>
+  <data name="Library.LoadingLibrary" xml:space="preserve"><value>Loading your library…</value></data>
+  <data name="Library.GetStudyReport" xml:space="preserve"><value>Get study report</value></data>
+  <data name="Library.OpeningLibrary" xml:space="preserve"><value>Opening your library…</value></data>
+  <data name="Focus.OpeningSession" xml:space="preserve"><value>Opening your session…</value></data>
+  <data name="Focus.EndSession" xml:space="preserve"><value>End session</value></data>
+  <data name="Focus.FocusBox" xml:space="preserve"><value>Your focus box</value></data>
+  <data name="Focus.Solo" xml:space="preserve"><value>Solo</value></data>
+  <data name="Focus.AddTaskSession" xml:space="preserve"><value>Add a task to this session</value></data>
+  <data name="Focus.NewTask" xml:space="preserve"><value>New task</value></data>
+  <data name="Focus.BackTasks" xml:space="preserve"><value>Back to tasks</value></data>
+  <data name="Focus.Refresh" xml:space="preserve"><value>Refresh</value></data>
+  <!-- i18n batch3k - English -->
+  <data name="Teams.StudySpaces" xml:space="preserve"><value>Your study spaces</value></data>
+  <data name="Teams.LoadingTeams" xml:space="preserve"><value>Loading teams…</value></data>
+  <data name="Teams.BackToTeams" xml:space="preserve"><value>Back to teams</value></data>
+
+  <!-- i18n batch3l - English -->
+  <data name="Admin.Nav.Workspace" xml:space="preserve"><value>Workspace</value></data>
+  <data name="Admin.Nav.Audience" xml:space="preserve"><value>Audience</value></data>
+  <data name="Admin.Identity.Administrator" xml:space="preserve"><value>Administrator</value></data>
+  <data name="Admin.Nav.BackToWorkspace" xml:space="preserve"><value>Back to workspace</value></data>
+  <data name="Admin.Nav.BackToConsole" xml:space="preserve"><value>Back to console</value></data>
+  <data name="Admin.Kpi.TotalUsers" xml:space="preserve"><value>Total users</value></data>
+  <data name="Admin.Kpi.StudyHours" xml:space="preserve"><value>Study hours</value></data>
+  <data name="Admin.Kpi.ActiveSessions" xml:space="preserve"><value>Active sessions</value></data>
+  <data name="Admin.Kpi.LiveFocus" xml:space="preserve"><value>Live focus sessions</value></data>
+  <data name="Admin.Kpi.ActiveWarnings" xml:space="preserve"><value>Active warnings</value></data>
+  <data name="Admin.Kpi.Light" xml:space="preserve"><value>Light</value></data>
+  <data name="Admin.Audience.PageTitle" xml:space="preserve"><value>Audience intelligence</value></data>
+  <data name="Admin.Audience.WhereOpened" xml:space="preserve"><value>Where the web is opened</value></data>
+  <data name="Admin.Audience.From" xml:space="preserve"><value>From</value></data>
+  <data name="Admin.Audience.ApplyRange" xml:space="preserve"><value>Apply range</value></data>
+  <data name="Admin.Audience.PageVisits" xml:space="preserve"><value>Page visits</value></data>
+  <data name="Admin.Audience.InRange" xml:space="preserve"><value>Recorded in the selected range</value></data>
+  <data name="Admin.Audience.UniqueVisitors" xml:space="preserve"><value>Unique visitors</value></data>
+  <data name="Admin.Audience.HashedIps" xml:space="preserve"><value>Distinct hashed IPs</value></data>
+  <data name="Admin.Audience.CountriesReached" xml:space="preserve"><value>Countries reached</value></data>
+  <data name="Admin.Audience.ResolvedNames" xml:space="preserve"><value>Resolved country names</value></data>
+
+  <!-- i18n batch3m - English -->
+  <data name="Admin.Kpi.StatusDist" xml:space="preserve"><value>User status distribution and 30-day growth.</value></data>
+  <data name="Admin.Kpi.ActiveRatio" xml:space="preserve"><value>Active account ratio</value></data>
+  <data name="Admin.Kpi.SafetyHealth" xml:space="preserve"><value>Community spaces, live sessions and moderation load.</value></data>
+  <data name="Admin.Kpi.HealthyTeams" xml:space="preserve"><value>Healthy teams ratio</value></data>
+  <data name="Admin.Kpi.QuickInsights" xml:space="preserve"><value>Quick insights</value></data>
+  <data name="Admin.Kpi.SignalsHint" xml:space="preserve"><value>Live operational signals computed from current platform metrics.</value></data>
+  <data name="Admin.Kpi.DeepAnalytics" xml:space="preserve"><value>Deep analytics</value></data>
+  <data name="Admin.Audience.Intro2" xml:space="preserve"><value>Real page openings resolved from public IP addresses. Private and local addresses are grouped as Local network; unresolved addresses stay Unknown. No country data is fabricated.</value></data>
+  <data name="Admin.Audience.LatestVisit" xml:space="preserve"><value>Latest visit</value></data>
+  <data name="Admin.Audience.BrowserOpening" xml:space="preserve"><value>Browser page opening</value></data>
+  <data name="Admin.Audience.Countries" xml:space="preserve"><value>Countries</value></data>
+  <data name="Focus.CycleLabel" xml:space="preserve"><value>Pomodoro · focus cycle 1 of 4</value></data>
+  <data name="Focus.DoneCounter" xml:space="preserve"><value>0 of 0 done</value></data>
+  <data name="Account.Suspended.Title" xml:space="preserve"><value>Account suspended</value></data>
+  <data name="Account.Banned.Title" xml:space="preserve"><value>Account banned</value></data>
+  <data name="Account.Suspended.Body" xml:space="preserve"><value>Your Focus Flow account is suspended. You cannot use Focus Flow until an administrator restores it.</value></data>
+  <data name="Account.Banned.Body" xml:space="preserve"><value>Your Focus Flow account has been banned. You cannot use Focus Flow.</value></data>
+  <data name="Account.Reason" xml:space="preserve"><value>Reason</value></data>
+  <data name="Account.ScheduledToEndOn" xml:space="preserve"><value>Scheduled to end on</value></data>
+  <data name="Account.MistakeEmailUs" xml:space="preserve"><value>If you think this is a mistake, email us at</value></data>
+  <data name="Account.MistakeContactAdmin" xml:space="preserve"><value>If you think this is a mistake, contact your Focus Flow administrator.</value></data>
+  <data name="TR.Open" xml:space="preserve"><value>Open</value></data>
+  <data name="TR.Closed" xml:space="preserve"><value>Closed</value></data>
+  <data name="Tasks.Hint.DoFirst" xml:space="preserve"><value>Urgent and important, do it now.</value></data>
+  <data name="Tasks.Hint.Schedule" xml:space="preserve"><value>Important but not urgent, pick a time for it.</value></data>
+  <data name="Tasks.Hint.Delegate" xml:space="preserve"><value>Urgent but not important, hand it to someone.</value></data>
+  <data name="Tasks.Hint.Eliminate" xml:space="preserve"><value>Not urgent, not important, drop it.</value></data>
+
+  <!-- i18n admin console batch (en) -->
+  <data name="Admin.Shell.Nav" xml:space="preserve"><value>Admin navigation</value></data>
+  <data name="Admin.Shell.CloseNav" xml:space="preserve"><value>Close navigation</value></data>
+  <data name="Admin.Shell.OpenNav" xml:space="preserve"><value>Open navigation</value></data>
+  <data name="Admin.Shell.SwitchLanguage" xml:space="preserve"><value>Switch language</value></data>
+  <data name="Admin.Shell.ToggleTheme" xml:space="preserve"><value>Toggle light / dark theme</value></data>
+  <data name="Admin.Shell.Refresh" xml:space="preserve"><value>Refresh data</value></data>
+  <data name="Admin.Shell.QuickNav" xml:space="preserve"><value>Admin quick navigation</value></data>
+  <data name="Admin.Shell.ConsoleTitle" xml:space="preserve"><value>Admin console</value></data>
+  <data name="Admin.Common.When" xml:space="preserve"><value>When</value></data>
+  <data name="Admin.Common.Action" xml:space="preserve"><value>Action</value></data>
+  <data name="Admin.Common.Target" xml:space="preserve"><value>Target</value></data>
+  <data name="Admin.Common.Details" xml:space="preserve"><value>Details</value></data>
+  <data name="Admin.Common.Status" xml:space="preserve"><value>Status</value></data>
+  <data name="Admin.Common.Reason" xml:space="preserve"><value>Reason</value></data>
+  <data name="Admin.Common.Type" xml:space="preserve"><value>Type</value></data>
+  <data name="Admin.Common.Role" xml:space="preserve"><value>Role</value></data>
+  <data name="Admin.Common.Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Admin.Common.Team" xml:space="preserve"><value>Team</value></data>
+  <data name="Admin.Common.Message" xml:space="preserve"><value>Message</value></data>
+  <data name="Admin.Common.Members" xml:space="preserve"><value>Members</value></data>
+  <data name="Admin.Common.Messages" xml:space="preserve"><value>Messages</value></data>
+  <data name="Admin.Common.Teams" xml:space="preserve"><value>Teams</value></data>
+  <data name="Admin.Common.Reports" xml:space="preserve"><value>Reports</value></data>
+  <data name="Admin.Common.Created" xml:space="preserve"><value>Created</value></data>
+  <data name="Admin.Common.Owner" xml:space="preserve"><value>Owner</value></data>
+  <data name="Admin.Common.Active" xml:space="preserve"><value>Active</value></data>
+  <data name="Admin.Common.Suspended" xml:space="preserve"><value>Suspended</value></data>
+  <data name="Admin.Common.Banned" xml:space="preserve"><value>Banned</value></data>
+  <data name="Admin.Common.Locked" xml:space="preserve"><value>Locked</value></data>
+  <data name="Admin.Common.Ownerless" xml:space="preserve"><value>Ownerless</value></data>
+  <data name="Admin.Common.AllRoles" xml:space="preserve"><value>All roles</value></data>
+  <data name="Admin.Common.AllStatuses" xml:space="preserve"><value>All statuses</value></data>
+  <data name="Admin.Common.Escalated" xml:space="preserve"><value>Escalated</value></data>
+  <data name="Admin.Common.Resolved" xml:space="preserve"><value>Resolved</value></data>
+  <data name="Admin.Common.Dismissed" xml:space="preserve"><value>Dismissed</value></data>
+  <data name="Admin.Common.Approved" xml:space="preserve"><value>Approved</value></data>
+  <data name="Admin.Common.Rejected" xml:space="preserve"><value>Rejected</value></data>
+  <data name="Admin.Common.Expired" xml:space="preserve"><value>Expired</value></data>
+  <data name="Admin.Common.Unknown" xml:space="preserve"><value>Unknown</value></data>
+  <data name="Admin.Common.Live" xml:space="preserve"><value>Live</value></data>
+  <data name="Admin.Common.ViewAll" xml:space="preserve"><value>View all</value></data>
+  <data name="Admin.Common.AllTime" xml:space="preserve"><value>All time</value></data>
+  <data name="Admin.Common.Mode" xml:space="preserve"><value>Mode</value></data>
+  <data name="Admin.Common.Method" xml:space="preserve"><value>Method</value></data>
+  <data name="Admin.Common.Errors" xml:space="preserve"><value>Errors</value></data>
+  <data name="Admin.Common.IssuedBy" xml:space="preserve"><value>Issued by</value></data>
+  <data name="Admin.Common.Issued" xml:space="preserve"><value>Issued</value></data>
+  <data name="Admin.Common.Expires" xml:space="preserve"><value>Expires</value></data>
+  <data name="Admin.Common.State" xml:space="preserve"><value>State</value></data>
+  <data name="Admin.Common.Country" xml:space="preserve"><value>Country</value></data>
+  <data name="Admin.Common.City" xml:space="preserve"><value>City</value></data>
+  <data name="Admin.Common.Page" xml:space="preserve"><value>Page</value></data>
+  <data name="Admin.Common.Warning" xml:space="preserve"><value>Warning</value></data>
+  <data name="Admin.Common.Strike" xml:space="preserve"><value>Strike</value></data>
+  <data name="Admin.Common.StrikeSuffix" xml:space="preserve"><value>· strike</value></data>
+  <data name="Admin.Common.SaveChanges" xml:space="preserve"><value>Save changes</value></data>
+  <data name="Admin.Common.Dark" xml:space="preserve"><value>Dark</value></data>
+  <data name="Admin.Common.Light" xml:space="preserve"><value>Light</value></data>
+  <data name="Admin.Common.JustNow" xml:space="preserve"><value>just now</value></data>
+  <data name="Admin.Common.MinutesAgo" xml:space="preserve"><value>{0}m ago</value></data>
+  <data name="Admin.Common.HoursAgo" xml:space="preserve"><value>{0}h ago</value></data>
+  <data name="Admin.Common.DaysAgo" xml:space="preserve"><value>{0}d ago</value></data>
+  <data name="Admin.Common.LoadingUsers" xml:space="preserve"><value>Loading users…</value></data>
+  <data name="Admin.Common.LoadingTeams" xml:space="preserve"><value>Loading teams…</value></data>
+  <data name="Admin.Common.LoadingReports" xml:space="preserve"><value>Loading reports…</value></data>
+  <data name="Admin.Common.LoadingWarnings" xml:space="preserve"><value>Loading warnings…</value></data>
+  <data name="Admin.Common.LoadingRestrictions" xml:space="preserve"><value>Loading restrictions…</value></data>
+  <data name="Admin.Common.LoadingAppeals" xml:space="preserve"><value>Loading appeals…</value></data>
+  <data name="Admin.Common.LoadingActivity" xml:space="preserve"><value>Loading activity…</value></data>
+  <data name="Admin.Overview.AccountHealth" xml:space="preserve"><value>Account &amp; community health</value></data>
+  <data name="Admin.Overview.SafetyHealthTitle" xml:space="preserve"><value>Teams &amp; safety health</value></data>
+  <data name="Admin.Overview.ComputingInsights" xml:space="preserve"><value>Computing insights…</value></data>
+  <data name="Admin.Overview.GrowthPulse" xml:space="preserve"><value>Growth &amp; activity pulse</value></data>
+  <data name="Admin.Overview.GrowthPulseHint" xml:space="preserve"><value>Registrations vs platform activity over the last 30 days.</value></data>
+  <data name="Admin.Overview.Trend30d" xml:space="preserve"><value>30d trend</value></data>
+  <data name="Admin.Overview.TopCountries" xml:space="preserve"><value>Top 10 countries</value></data>
+  <data name="Admin.Overview.TopCountriesHint" xml:space="preserve"><value>Registered &amp; visiting audience by country.</value></data>
+  <data name="Admin.Overview.AudienceMap" xml:space="preserve"><value>Audience map</value></data>
+  <data name="Admin.Overview.Features" xml:space="preserve"><value>Feature adoption &amp; devices</value></data>
+  <data name="Admin.Overview.FeaturesHint" xml:space="preserve"><value>Platform feature usage and visitor device mix.</value></data>
+  <data name="Admin.Overview.Flow" xml:space="preserve"><value>Platform &amp; safety flow</value></data>
+  <data name="Admin.Overview.FlowHint" xml:space="preserve"><value>Live user journey from onboarding to focus &amp; moderation.</value></data>
+  <data name="Admin.Overview.Flowchart" xml:space="preserve"><value>Flowchart</value></data>
+  <data name="Admin.Overview.PeakHours" xml:space="preserve"><value>Peak load &amp; traffic hours (24h UTC)</value></data>
+  <data name="Admin.Overview.PeakHoursHint" xml:space="preserve"><value>Hourly distribution of real visits, sessions, tasks, messages and logins.</value></data>
+  <data name="Admin.Overview.Analyzing" xml:space="preserve"><value>Analyzing…</value></data>
+  <data name="Admin.Overview.ModQueue" xml:space="preserve"><value>Moderation queue</value></data>
+  <data name="Admin.Overview.ModQueueHint" xml:space="preserve"><value>Reports that need a decision.</value></data>
+  <data name="Admin.Overview.OpenQueue" xml:space="preserve"><value>Open queue</value></data>
+  <data name="Admin.Overview.Pulse" xml:space="preserve"><value>Platform pulse</value></data>
+  <data name="Admin.Overview.PulseHint" xml:space="preserve"><value>Live account and community totals.</value></data>
+  <data name="Admin.Overview.RecentActivity" xml:space="preserve"><value>Recent admin activity</value></data>
+  <data name="Admin.Overview.RecentActivityHint" xml:space="preserve"><value>Immutable audit trail of privileged actions.</value></data>
+  <data name="Admin.Kpi.ActiveUsers" xml:space="preserve"><value>Active users</value></data>
+  <data name="Admin.Kpi.New30dLabel" xml:space="preserve"><value>New · 30d</value></data>
+  <data name="Admin.Kpi.TasksOpen" xml:space="preserve"><value>Tasks open</value></data>
+  <data name="Admin.Kpi.TasksDone" xml:space="preserve"><value>Tasks done</value></data>
+  <data name="Admin.Kpi.TotalTasks" xml:space="preserve"><value>Total tasks</value></data>
+  <data name="Admin.Kpi.RatioOf" xml:space="preserve"><value>{0} of {1} ({2}%)</value></data>
+  <data name="Admin.Kpi.LiveCount" xml:space="preserve"><value>{0} live</value></data>
+  <data name="Admin.Kpi.NoTeamsYet" xml:space="preserve"><value>No teams created yet</value></data>
+  <data name="Admin.Insight.HoursLogged" xml:space="preserve"><value>{0} logged across platform</value></data>
+  <data name="Admin.Insight.TasksSummary" xml:space="preserve"><value>{0} tasks ({1} open, {2} done · {3} done/user) and {4} team messages.</value></data>
+  <data name="Admin.Chart.Devices" xml:space="preserve"><value>Devices</value></data>
+  <data name="Admin.Chart.DevicesHint" xml:space="preserve"><value>Page visits by device class.</value></data>
+  <data name="Admin.Chart.Browsers" xml:space="preserve"><value>Browsers</value></data>
+  <data name="Admin.Chart.BrowsersHint" xml:space="preserve"><value>Page visits by browser family.</value></data>
+  <data name="Admin.Chart.PeakLoad" xml:space="preserve"><value>Peak load at {0} UTC ({1} events)</value></data>
+  <data name="Admin.Chart.NoHourlyTraffic" xml:space="preserve"><value>No hourly traffic yet</value></data>
+  <data name="Admin.Chart.NodeUsers" xml:space="preserve"><value>Users ({0})</value></data>
+  <data name="Admin.Chart.NodeTeams" xml:space="preserve"><value>Teams ({0})</value></data>
+  <data name="Admin.Chart.NodeFocus" xml:space="preserve"><value>Focus sessions ({0} live)</value></data>
+  <data name="Admin.Chart.NodeTasks" xml:space="preserve"><value>Tasks ({0} total · {1} done)</value></data>
+  <data name="Admin.Chart.NodeChat" xml:space="preserve"><value>Chat ({0})</value></data>
+  <data name="Admin.Chart.NodeReports" xml:space="preserve"><value>Reports ({0})</value></data>
+  <data name="Admin.Chart.NodeWarnings" xml:space="preserve"><value>Warnings ({0})</value></data>
+  <data name="Admin.Users.SearchPlaceholder" xml:space="preserve"><value>Search name or email</value></data>
+  <data name="Admin.Users.SearchLabel" xml:space="preserve"><value>Search users</value></data>
+  <data name="Admin.Users.FilterRole" xml:space="preserve"><value>Filter by role</value></data>
+  <data name="Admin.Users.FilterStatus" xml:space="preserve"><value>Filter by status</value></data>
+  <data name="Admin.Users.SortLabel" xml:space="preserve"><value>Sort users</value></data>
+  <data name="Admin.Users.SortNewest" xml:space="preserve"><value>Newest first</value></data>
+  <data name="Admin.Users.SortOldest" xml:space="preserve"><value>Oldest first</value></data>
+  <data name="Admin.Users.SortName" xml:space="preserve"><value>Name A–Z</value></data>
+  <data name="Admin.Users.SortActive" xml:space="preserve"><value>Recently active</value></data>
+  <data name="Admin.Users.NewAccount" xml:space="preserve"><value>New account</value></data>
+  <data name="Admin.Users.PromoteConfirm" xml:space="preserve"><value>Promote to administrator?</value></data>
+  <data name="Admin.Users.DemoteConfirm" xml:space="preserve"><value>Remove administrator role?</value></data>
+  <data name="Admin.Users.RoleChangeMessage" xml:space="preserve"><value>{0} ({1}) will become {2}</value></data>
+  <data name="Admin.Users.BecomesAdmin" xml:space="preserve"><value>an administrator.</value></data>
+  <data name="Admin.Users.BecomesUser" xml:space="preserve"><value>a regular user.</value></data>
+  <data name="Admin.Users.PromoteAction" xml:space="preserve"><value>Promote</value></data>
+  <data name="Admin.Users.DemoteAction" xml:space="preserve"><value>Demote</value></data>
+  <data name="Admin.Users.SuspendDays" xml:space="preserve"><value>Days (blank = indefinite)</value></data>
+  <data name="Admin.Users.DeleteConfirm" xml:space="preserve"><value>Delete account</value></data>
+  <data name="Admin.Users.FullName" xml:space="preserve"><value>Full name</value></data>
+  <data name="Admin.Users.TempPassword" xml:space="preserve"><value>Temporary password</value></data>
+  <data name="Admin.Users.CreateAccount" xml:space="preserve"><value>Create account</value></data>
+  <data name="Admin.Users.CreateInvalid" xml:space="preserve"><value>Complete all fields; password needs 8+ characters.</value></data>
+  <data name="Admin.Users.TeamRow" xml:space="preserve"><value>{0} tasks · joined {1}</value></data>
+  <data name="Admin.Teams.SearchPlaceholder" xml:space="preserve"><value>Search team or owner</value></data>
+  <data name="Admin.Teams.SearchLabel" xml:space="preserve"><value>Search teams</value></data>
+  <data name="Admin.Teams.FilterLabel" xml:space="preserve"><value>Filter teams</value></data>
+  <data name="Admin.Teams.AllTeams" xml:space="preserve"><value>All teams</value></data>
+  <data name="Admin.Teams.NewTeam" xml:space="preserve"><value>New team</value></data>
+  <data name="Admin.Team.Name" xml:space="preserve"><value>Team name</value></data>
+  <data name="Admin.Team.OwnerId" xml:space="preserve"><value>Owner user ID</value></data>
+  <data name="Admin.Team.StudyMode" xml:space="preserve"><value>Study mode</value></data>
+  <data name="Admin.Team.AccessMode" xml:space="preserve"><value>Access mode</value></data>
+  <data name="Admin.Team.ModePomodoro" xml:space="preserve"><value>Pomodoro</value></data>
+  <data name="Admin.Team.ModeNormal" xml:space="preserve"><value>Normal</value></data>
+  <data name="Admin.Team.ModeClosed" xml:space="preserve"><value>Closed</value></data>
+  <data name="Admin.Team.ModeOpen" xml:space="preserve"><value>Open</value></data>
+  <data name="Admin.Team.Create" xml:space="preserve"><value>Create team</value></data>
+  <data name="Admin.Team.EditReasonPlaceholder" xml:space="preserve"><value>Reason for updating team settings</value></data>
+  <data name="Admin.Team.UserId" xml:space="preserve"><value>User ID</value></data>
+  <data name="Admin.Team.AddReasonPlaceholder" xml:space="preserve"><value>Why is this user being added?</value></data>
+  <data name="Admin.Team.Member" xml:space="preserve"><value>Member</value></data>
+  <data name="Admin.Team.RemoveReasonPlaceholder" xml:space="preserve"><value>Reason for removing this member</value></data>
+  <data name="Admin.Team.LockReasonPlaceholder" xml:space="preserve"><value>Why is this team being locked?</value></data>
+  <data name="Admin.Team.UnlockReasonPlaceholder" xml:space="preserve"><value>Why is this team being unlocked?</value></data>
+  <data name="Admin.Team.LockTitle" xml:space="preserve"><value>Lock {0}</value></data>
+  <data name="Admin.Team.UnlockTitle" xml:space="preserve"><value>Unlock {0}</value></data>
+  <data name="Admin.Team.Lock" xml:space="preserve"><value>Lock team</value></data>
+  <data name="Admin.Team.Unlock" xml:space="preserve"><value>Unlock team</value></data>
+  <data name="Admin.Team.LockedToast" xml:space="preserve"><value>Team locked.</value></data>
+  <data name="Admin.Team.UnlockedToast" xml:space="preserve"><value>Team unlocked.</value></data>
+  <data name="Admin.Team.NewOwner" xml:space="preserve"><value>New owner</value></data>
+  <data name="Admin.Team.TransferReasonPlaceholder" xml:space="preserve"><value>Explain the ownership transfer</value></data>
+  <data name="Admin.Team.TransferAction" xml:space="preserve"><value>Transfer</value></data>
+  <data name="Admin.Team.DeleteHint" xml:space="preserve"><value>Team messages and tasks will be removed. Reports keep their history but lose the team reference.</value></data>
+  <data name="Admin.Team.HeadMeta" xml:space="preserve"><value>{0} · {1} · owner {2}</value></data>
+  <data name="Admin.Team.MemberTasks" xml:space="preserve"><value>{0} tasks</value></data>
+  <data name="Admin.Reports.SearchPlaceholder" xml:space="preserve"><value>Search reporter, target, team</value></data>
+  <data name="Admin.Reports.SearchLabel" xml:space="preserve"><value>Search reports</value></data>
+  <data name="Admin.Reports.FilterStatus" xml:space="preserve"><value>Filter report status</value></data>
+  <data name="Admin.Reports.AllReasons" xml:space="preserve"><value>All reasons</value></data>
+  <data name="Admin.Reports.FilterReason" xml:space="preserve"><value>Filter report reason</value></data>
+  <data name="Admin.Reports.AllTargets" xml:space="preserve"><value>All targets</value></data>
+  <data name="Admin.Reports.FilterTarget" xml:space="preserve"><value>Filter report target</value></data>
+  <data name="Admin.Reports.Report" xml:space="preserve"><value>Report</value></data>
+  <data name="Admin.Reports.Reporter" xml:space="preserve"><value>Reporter</value></data>
+  <data name="Admin.Reports.Reported" xml:space="preserve"><value>Reported</value></data>
+  <data name="Admin.Reports.HeadTitle" xml:space="preserve"><value>Report #{0} · {1}</value></data>
+  <data name="Admin.Reports.ReportedUser" xml:space="preserve"><value>Reported user</value></data>
+  <data name="Admin.Reports.ReportedStatus" xml:space="preserve"><value>Reported status</value></data>
+  <data name="Admin.Reports.Reviewed" xml:space="preserve"><value>Reviewed</value></data>
+  <data name="Admin.Reports.Decision" xml:space="preserve"><value>Decision</value></data>
+  <data name="Admin.Reports.ReportedMessage" xml:space="preserve"><value>Reported message</value></data>
+  <data name="Admin.Reports.MessageContext" xml:space="preserve"><value>Message context</value></data>
+  <data name="Admin.Reports.ReportedWarnings" xml:space="preserve"><value>Reported user's warnings</value></data>
+  <data name="Admin.Reports.Actions" xml:space="preserve"><value>Moderation actions</value></data>
+  <data name="Admin.Reports.ReasonPlaceholder" xml:space="preserve"><value>Recorded in the audit log</value></data>
+  <data name="Admin.Reports.ViolationType" xml:space="preserve"><value>Violation type</value></data>
+  <data name="Admin.Reports.ConfirmAction" xml:space="preserve"><value>Confirm: {0}</value></data>
+  <data name="Admin.Reports.ApplyAction" xml:space="preserve"><value>Apply action</value></data>
+  <data name="Admin.Reports.NoWarnings" xml:space="preserve"><value>No warnings found.</value></data>
+  <data name="Admin.Reports.NoRestrictions" xml:space="preserve"><value>No restrictions found.</value></data>
+  <data name="Admin.Reports.NoAppeals" xml:space="preserve"><value>No appeals found.</value></data>
+  <data name="Admin.Reports.NoVisits" xml:space="preserve"><value>No page visits recorded yet.</value></data>
+  <data name="Admin.Reports.NoAudienceData" xml:space="preserve"><value>No additional audience data is available.</value></data>
+  <data name="Admin.Reports.Decide" xml:space="preserve"><value>Decide</value></data>
+  <data name="Admin.Mod.UnderReview" xml:space="preserve"><value>Mark under review</value></data>
+  <data name="Admin.Mod.Resolve" xml:space="preserve"><value>Resolve</value></data>
+  <data name="Admin.Mod.Dismiss" xml:space="preserve"><value>Dismiss</value></data>
+  <data name="Admin.Mod.Escalate" xml:space="preserve"><value>Escalate</value></data>
+  <data name="Admin.Mod.IssueWarning" xml:space="preserve"><value>Issue warning</value></data>
+  <data name="Admin.Mod.IssueStrike" xml:space="preserve"><value>Issue strike</value></data>
+  <data name="Admin.Mod.SuspendUser" xml:space="preserve"><value>Suspend reported user</value></data>
+  <data name="Admin.Mod.BanUser" xml:space="preserve"><value>Ban reported user</value></data>
+  <data name="Admin.Mod.DeleteMessage" xml:space="preserve"><value>Delete reported message</value></data>
+  <data name="Admin.Mod.DeleteTeam" xml:space="preserve"><value>Delete team</value></data>
+  <data name="Admin.Violation.Harassment" xml:space="preserve"><value>Harassment</value></data>
+  <data name="Admin.Violation.Spam" xml:space="preserve"><value>Spam</value></data>
+  <data name="Admin.Violation.HateSpeech" xml:space="preserve"><value>Hate speech</value></data>
+  <data name="Admin.Violation.Inappropriate" xml:space="preserve"><value>Inappropriate content</value></data>
+  <data name="Admin.Violation.Impersonation" xml:space="preserve"><value>Impersonation</value></data>
+  <data name="Admin.Violation.Cheating" xml:space="preserve"><value>Cheating</value></data>
+  <data name="Admin.Violation.Other" xml:space="preserve"><value>Other</value></data>
+  <data name="Admin.Target.ChannelMessage" xml:space="preserve"><value>Channel message</value></data>
+  <data name="Admin.Target.DirectMessage" xml:space="preserve"><value>Direct message</value></data>
+  <data name="Admin.Warnings.SearchPlaceholder" xml:space="preserve"><value>Search user, email, reason</value></data>
+  <data name="Admin.Warnings.SearchLabel" xml:space="preserve"><value>Search warnings</value></data>
+  <data name="Admin.Warnings.Violation" xml:space="preserve"><value>Violation</value></data>
+  <data name="Admin.Restrictions.SearchLabel" xml:space="preserve"><value>Search restrictions</value></data>
+  <data name="Admin.Restrictions.Reference" xml:space="preserve"><value>Reference</value></data>
+  <data name="Admin.Restrictions.Indefinite" xml:space="preserve"><value>Indefinite</value></data>
+  <data name="Admin.Appeals.FilterLabel" xml:space="preserve"><value>Filter appeals</value></data>
+  <data name="Admin.Appeals.AllAppeals" xml:space="preserve"><value>All appeals</value></data>
+  <data name="Admin.Appeals.ReviewedBy" xml:space="preserve"><value>Reviewed by</value></data>
+  <data name="Admin.Appeals.Decision" xml:space="preserve"><value>Decision</value></data>
+  <data name="Admin.Appeals.Approve" xml:space="preserve"><value>Approve · reverse the penalty</value></data>
+  <data name="Admin.Appeals.Reject" xml:space="preserve"><value>Reject · keep the penalty</value></data>
+  <data name="Admin.Appeals.ReasonPlaceholder" xml:space="preserve"><value>Explain the decision</value></data>
+  <data name="Admin.Appeals.Submit" xml:space="preserve"><value>Submit decision</value></data>
+  <data name="Admin.Analytics.UserIdPlaceholder" xml:space="preserve"><value>User ID for deep dive</value></data>
+  <data name="Admin.Analytics.UserIdLabel" xml:space="preserve"><value>User ID</value></data>
+  <data name="Admin.Analytics.UserAnalytics" xml:space="preserve"><value>User analytics</value></data>
+  <data name="Admin.Analytics.TeamIdPlaceholder" xml:space="preserve"><value>Team ID</value></data>
+  <data name="Admin.Analytics.TeamIdLabel" xml:space="preserve"><value>Team ID</value></data>
+  <data name="Admin.Analytics.TeamAnalytics" xml:space="preserve"><value>Team analytics</value></data>
+  <data name="Admin.Analytics.ActiveUsers7d" xml:space="preserve"><value>Active users · 7d</value></data>
+  <data name="Admin.Analytics.ActiveUsersHint" xml:space="preserve"><value>Last active or login</value></data>
+  <data name="Admin.Analytics.NewRegistrations" xml:space="preserve"><value>New registrations · 30d</value></data>
+  <data name="Admin.Analytics.NewRegistrationsHint" xml:space="preserve"><value>Account creation</value></data>
+  <data name="Admin.Analytics.StudySessions" xml:space="preserve"><value>Study sessions</value></data>
+  <data name="Admin.Analytics.RegistrationsHint" xml:space="preserve"><value>New accounts over the selected range.</value></data>
+  <data name="Admin.Analytics.Activity" xml:space="preserve"><value>Activity</value></data>
+  <data name="Admin.Analytics.ActivityHint" xml:space="preserve"><value>Tasks, messages, sessions and logins.</value></data>
+  <data name="Admin.Analytics.FeatureUsage" xml:space="preserve"><value>Feature usage</value></data>
+  <data name="Admin.Analytics.FeatureUsageHint" xml:space="preserve"><value>Adoption across the platform.</value></data>
+  <data name="Admin.Analytics.AudienceInsights" xml:space="preserve"><value>Audience insights</value></data>
+  <data name="Admin.Analytics.AudienceHint" xml:space="preserve"><value>Device, browser and geography.</value></data>
+  <data name="Admin.Analytics.OpenLocations" xml:space="preserve"><value>Open locations</value></data>
+  <data name="Admin.Analytics.VisitorsByCountry" xml:space="preserve"><value>Visitors by country</value></data>
+  <data name="Admin.Analytics.VisitorsByCountryHint" xml:space="preserve"><value>Distinct hashed visitors in the selected range.</value></data>
+  <data name="Admin.Analytics.RecentLocations" xml:space="preserve"><value>Recent visitor locations</value></data>
+  <data name="Admin.Analytics.RecentLocationsHint" xml:space="preserve"><value>Latest resolved page openings.</value></data>
+  <data name="Admin.Analytics.FullTable" xml:space="preserve"><value>Full table</value></data>
+  <data name="Admin.Analytics.LoadingVisits" xml:space="preserve"><value>Loading visits…</value></data>
+  <data name="Admin.Analytics.Usage" xml:space="preserve"><value>Usage</value></data>
+  <data name="Admin.Analytics.Visits" xml:space="preserve"><value>Visits</value></data>
+  <data name="Admin.Analytics.StudyMinutes" xml:space="preserve"><value>Study minutes</value></data>
+  <data name="Admin.Analytics.Completed" xml:space="preserve"><value>Completed</value></data>
+  <data name="Admin.Analytics.Study" xml:space="preserve"><value>Study</value></data>
+  <data name="Admin.Analytics.Daily" xml:space="preserve"><value>Daily</value></data>
+  <data name="Admin.Analytics.Weekly" xml:space="preserve"><value>Weekly</value></data>
+  <data name="Admin.Analytics.Monthly" xml:space="preserve"><value>Monthly</value></data>
+  <data name="Admin.Analytics.Completion" xml:space="preserve"><value>Completion</value></data>
+  <data name="Admin.Analytics.Tasks" xml:space="preserve"><value>Tasks</value></data>
+  <data name="Admin.Analytics.Growth7d" xml:space="preserve"><value>Growth · 7d</value></data>
+  <data name="Admin.Analytics.UserPanel" xml:space="preserve"><value>User · {0}</value></data>
+  <data name="Admin.Analytics.TeamPanel" xml:space="preserve"><value>Team · {0}</value></data>
+  <data name="Admin.Perf.Runtime" xml:space="preserve"><value>Runtime</value></data>
+  <data name="Admin.Perf.RuntimeHint" xml:space="preserve"><value>Application process metrics.</value></data>
+  <data name="Admin.Perf.Database" xml:space="preserve"><value>Database</value></data>
+  <data name="Admin.Perf.DatabaseHint" xml:space="preserve"><value>Availability and instrumentation.</value></data>
+  <data name="Admin.Perf.RequestsPerMin" xml:space="preserve"><value>Requests / min</value></data>
+  <data name="Admin.Perf.ProcessMemory" xml:space="preserve"><value>Process memory</value></data>
+  <data name="Admin.Perf.Threads" xml:space="preserve"><value>Threads</value></data>
+  <data name="Admin.Perf.TotalRequests" xml:space="preserve"><value>Total requests</value></data>
+  <data name="Admin.Perf.SamplesRetained" xml:space="preserve"><value>Samples retained</value></data>
+  <data name="Admin.Perf.Infrastructure" xml:space="preserve"><value>Infrastructure</value></data>
+  <data name="Admin.Perf.InfrastructureHint" xml:space="preserve"><value>Host and exporter status.</value></data>
+  <data name="Admin.Perf.CheckTitle" xml:space="preserve"><value>Live speed &amp; health check</value></data>
+  <data name="Admin.Perf.CheckHint" xml:space="preserve"><value>Run a real-time probe measuring DB latency, API P95, and error rate.</value></data>
+  <data name="Admin.Perf.Ready" xml:space="preserve"><value>Ready</value></data>
+  <data name="Admin.Perf.CheckMode" xml:space="preserve"><value>Check mode</value></data>
+  <data name="Admin.Perf.ModeDesktop" xml:space="preserve"><value>Desktop</value></data>
+  <data name="Admin.Perf.ModeMobile" xml:space="preserve"><value>Mobile</value></data>
+  <data name="Admin.Perf.ModeApi" xml:space="preserve"><value>API probe</value></data>
+  <data name="Admin.Perf.AnalyzeNow" xml:space="preserve"><value>Analyze now</value></data>
+  <data name="Admin.Perf.PreviousChecks" xml:space="preserve"><value>Previous check results</value></data>
+  <data name="Admin.Perf.PreviousChecksHint" xml:space="preserve"><value>Real measured probes retained in memory for this runtime.</value></data>
+  <data name="Admin.Perf.NoChecks" xml:space="preserve"><value>Click “Analyze now” to run your first probe.</value></data>
+  <data name="Admin.Perf.Score" xml:space="preserve"><value>Score</value></data>
+  <data name="Admin.Perf.Db" xml:space="preserve"><value>DB</value></data>
+  <data name="Admin.Perf.ApiP95" xml:space="preserve"><value>API P95</value></data>
+  <data name="Admin.Perf.Uptime" xml:space="preserve"><value>Uptime</value></data>
+  <data name="Admin.Perf.Since" xml:space="preserve"><value>Since {0}</value></data>
+  <data name="Admin.Perf.P50" xml:space="preserve"><value>P50 latency</value></data>
+  <data name="Admin.Perf.P50Hint" xml:space="preserve"><value>Median response</value></data>
+  <data name="Admin.Perf.P95" xml:space="preserve"><value>P95 latency</value></data>
+  <data name="Admin.Perf.P95Hint" xml:space="preserve"><value>95th percentile</value></data>
+  <data name="Admin.Perf.P99" xml:space="preserve"><value>P99 latency</value></data>
+  <data name="Admin.Perf.P99Hint" xml:space="preserve"><value>99th percentile</value></data>
+  <data name="Admin.Perf.ErrorRate" xml:space="preserve"><value>Error rate</value></data>
+  <data name="Admin.Perf.ErrorRateHint" xml:space="preserve"><value>Responses ≥ 400</value></data>
+  <data name="Admin.Perf.RequestVolume" xml:space="preserve"><value>Request volume</value></data>
+  <data name="Admin.Perf.RequestVolumeHint" xml:space="preserve"><value>Last 30 minutes, per minute.</value></data>
+  <data name="Admin.Perf.Checking" xml:space="preserve"><value>Checking</value></data>
+  <data name="Admin.Perf.Slowest" xml:space="preserve"><value>Slowest endpoints</value></data>
+  <data name="Admin.Perf.SlowestHint" xml:space="preserve"><value>Average response time.</value></data>
+  <data name="Admin.Perf.MostCalled" xml:space="preserve"><value>Most called</value></data>
+  <data name="Admin.Perf.MostCalledHint" xml:space="preserve"><value>Traffic by endpoint.</value></data>
+  <data name="Admin.Perf.Endpoint" xml:space="preserve"><value>Endpoint</value></data>
+  <data name="Admin.Perf.Requests" xml:space="preserve"><value>Requests</value></data>
+  <data name="Admin.Perf.Avg" xml:space="preserve"><value>Avg</value></data>
+  <data name="Admin.Perf.P95Short" xml:space="preserve"><value>P95</value></data>
+  <data name="Admin.Perf.NoSamples" xml:space="preserve"><value>No samples yet.</value></data>
+  <data name="Admin.Perf.Healthy" xml:space="preserve"><value>Healthy</value></data>
+  <data name="Admin.Perf.Degraded" xml:space="preserve"><value>Degraded</value></data>
+  <data name="Admin.Perf.Unreachable" xml:space="preserve"><value>Unreachable</value></data>
+  <data name="Admin.Perf.ScoreBadge" xml:space="preserve"><value>Score {0}/100</value></data>
+  <data name="Admin.Perf.Overall" xml:space="preserve"><value>Overall</value></data>
+  <data name="Admin.Perf.SuccessRate" xml:space="preserve"><value>Success %</value></data>
+  <data name="Admin.Perf.DbSpeed" xml:space="preserve"><value>DB speed</value></data>
+  <data name="Admin.Perf.Health" xml:space="preserve"><value>Health</value></data>
+  <data name="Admin.Perf.NoTraffic" xml:space="preserve"><value>No request samples yet. Browse the console to generate traffic.</value></data>
+  <data name="Admin.Perf.RequestsCount" xml:space="preserve"><value>{0} requests</value></data>
+  <data name="Admin.Perf.P95ErrLine" xml:space="preserve"><value>P95 {0} · {1} err</value></data>
+  <data name="Admin.Perf.RequestsLabel" xml:space="preserve"><value>Requests</value></data>
+  <data name="Admin.Health.AppTitle" xml:space="preserve"><value>Application health</value></data>
+  <data name="Admin.Health.AppHint" xml:space="preserve"><value>Live check against the database.</value></data>
+  <data name="Admin.Health.RunCheck" xml:space="preserve"><value>Run check</value></data>
+  <data name="Admin.Health.Checking" xml:space="preserve"><value>Checking…</value></data>
+  <data name="Admin.Health.RunningDiagnostics" xml:space="preserve"><value>Running diagnostics.</value></data>
+  <data name="Admin.Health.ServiceMap" xml:space="preserve"><value>Service map</value></data>
+  <data name="Admin.Health.ServiceMapHint" xml:space="preserve"><value>Components used by the admin console.</value></data>
+  <data name="Admin.Health.PerfTitle" xml:space="preserve"><value>Performance health</value></data>
+  <data name="Admin.Health.PerfHint" xml:space="preserve"><value>Runtime status and instrumentation coverage.</value></data>
+  <data name="Admin.Health.Operational" xml:space="preserve"><value>Operational</value></data>
+  <data name="Admin.Health.Responding" xml:space="preserve"><value>Application and database are responding.</value></data>
+  <data name="Admin.Health.DependenciesDown" xml:space="preserve"><value>One or more dependencies are unavailable.</value></data>
+  <data name="Admin.Health.Status" xml:space="preserve"><value>Status</value></data>
+  <data name="Admin.Health.Application" xml:space="preserve"><value>Application</value></data>
+  <data name="Admin.Health.Checked" xml:space="preserve"><value>Checked</value></data>
+  <data name="Admin.Health.Detail" xml:space="preserve"><value>Detail</value></data>
+  <data name="Admin.Health.NoIssues" xml:space="preserve"><value>No issues reported.</value></data>
+  <data name="Admin.Health.AdminApi" xml:space="preserve"><value>Admin API</value></data>
+  <data name="Admin.Health.RequestMetrics" xml:space="preserve"><value>Request metrics</value></data>
+  <data name="Admin.Health.AuditTrail" xml:space="preserve"><value>Audit trail</value></data>
+  <data name="Admin.Health.ModerationEngine" xml:space="preserve"><value>Moderation engine</value></data>
+  <data name="Admin.Health.CdnCharts" xml:space="preserve"><value>CDN charts</value></data>
+  <data name="Admin.Health.Geolocation" xml:space="preserve"><value>Geolocation</value></data>
+  <data name="Admin.Health.Authenticated" xml:space="preserve"><value>Authenticated</value></data>
+  <data name="Admin.Health.InProcess" xml:space="preserve"><value>In-process</value></data>
+  <data name="Admin.Health.Persistent" xml:space="preserve"><value>Persistent</value></data>
+  <data name="Admin.Health.AutomatedEscalation" xml:space="preserve"><value>Automated escalation</value></data>
+  <data name="Admin.Health.Optional" xml:space="preserve"><value>Optional</value></data>
+  <data name="Admin.Health.Unavailable" xml:space="preserve"><value>Unavailable</value></data>
+  <data name="Admin.Settings.Appearance" xml:space="preserve"><value>Console appearance</value></data>
+  <data name="Admin.Settings.AppearanceHint" xml:space="preserve"><value>Switch between Obsidian Dark and FocusFlow Light mode (persisted in SQL Server).</value></data>
+  <data name="Admin.Settings.AccentPurple" xml:space="preserve"><value>Aubergine Purple (#611F69)</value></data>
+  <data name="Admin.Settings.AccentPurpleLabel" xml:space="preserve"><value>Purple accent</value></data>
+  <data name="Admin.Settings.AccentAmber" xml:space="preserve"><value>Amber Gold (#ECB22E)</value></data>
+  <data name="Admin.Settings.AccentAmberLabel" xml:space="preserve"><value>Amber accent</value></data>
+  <data name="Admin.Settings.AccentSlate" xml:space="preserve"><value>Cool Slate (#2F6F8F)</value></data>
+  <data name="Admin.Settings.AccentSlateLabel" xml:space="preserve"><value>Slate accent</value></data>
+  <data name="Admin.Settings.AccentMint" xml:space="preserve"><value>Mint Emerald (#2EB67D)</value></data>
+  <data name="Admin.Settings.AccentMintLabel" xml:space="preserve"><value>Mint accent</value></data>
+  <data name="Admin.Settings.Theme" xml:space="preserve"><value>Console theme</value></data>
+  <data name="Admin.Settings.ThemeGroup" xml:space="preserve"><value>Console theme</value></data>
+  <data name="Admin.Settings.Language" xml:space="preserve"><value>Console language</value></data>
+  <data name="Admin.Settings.LanguageGroup" xml:space="preserve"><value>Console language</value></data>
+  <data name="Admin.Settings.English" xml:space="preserve"><value>English</value></data>
+  <data name="Admin.Settings.ActiveTheme" xml:space="preserve"><value>Active theme</value></data>
+  <data name="Admin.Settings.ThemeDarkName" xml:space="preserve"><value>Obsidian (dark)</value></data>
+  <data name="Admin.Settings.ThemeLightName" xml:space="preserve"><value>FocusFlow (light)</value></data>
+  <data name="Admin.Settings.Primary" xml:space="preserve"><value>Primary</value></data>
+  <data name="Admin.Settings.Accent" xml:space="preserve"><value>Accent</value></data>
+  <data name="Admin.Settings.Updated" xml:space="preserve"><value>Updated</value></data>
+  <data name="Admin.Settings.PlatformConfig" xml:space="preserve"><value>Platform configuration</value></data>
+  <data name="Admin.Settings.PlatformConfigHint" xml:space="preserve"><value>Live settings persisted in SQL Server and enforced across the platform.</value></data>
+  <data name="Admin.Settings.AdminTheme" xml:space="preserve"><value>Admin theme</value></data>
+  <data name="Admin.Settings.WeekStarts" xml:space="preserve"><value>Week starts on</value></data>
+  <data name="Admin.Settings.MaxUpload" xml:space="preserve"><value>Max upload (MB)</value></data>
+  <data name="Admin.Settings.FocusMinutes" xml:space="preserve"><value>Focus (min)</value></data>
+  <data name="Admin.Settings.BreakMinutes" xml:space="preserve"><value>Break (min)</value></data>
+  <data name="Admin.Settings.LongBreakMinutes" xml:space="preserve"><value>Long break (min)</value></data>
+  <data name="Admin.Settings.BanThreshold" xml:space="preserve"><value>Ban threshold (warnings)</value></data>
+  <data name="Admin.Settings.AllowRegistration" xml:space="preserve"><value>Allow public user registration (/register)</value></data>
+  <data name="Admin.Settings.MaintenanceMode" xml:space="preserve"><value>Maintenance mode</value></data>
+  <data name="Admin.Settings.AuditReason" xml:space="preserve"><value>Audit reason (optional)</value></data>
+  <data name="Admin.Settings.AuditReasonPlaceholder" xml:space="preserve"><value>Why are you changing these settings?</value></data>
+  <data name="Admin.Settings.Save" xml:space="preserve"><value>Save settings</value></data>
+  <data name="Admin.Weekday.Saturday" xml:space="preserve"><value>Saturday</value></data>
+  <data name="Admin.Weekday.Sunday" xml:space="preserve"><value>Sunday</value></data>
+  <data name="Admin.Weekday.Monday" xml:space="preserve"><value>Monday</value></data>
+  <data name="Admin.Audience.Title" xml:space="preserve"><value>Audience</value></data>
+  <data name="Admin.Audience.CountriesHint" xml:space="preserve"><value>Visitors and registered users by resolved country.</value></data>
+  <data name="Admin.Audience.EmptyCountries" xml:space="preserve"><value>No countries resolved yet. Open a page in another browser or network and refresh after the background geolocation finishes.</value></data>
+  <data name="Admin.Audience.CountriesCount" xml:space="preserve"><value>{0} countries</value></data>
+  <data name="Admin.Audience.VisitorsCount" xml:space="preserve"><value>{0} visitors</value></data>
+  <data name="Admin.Audience.CountryRow" xml:space="preserve"><value>{0} signed-in visitors · {1} new registrations</value></data>
+  <data name="Admin.Audience.NoDevices" xml:space="preserve"><value>No device data yet.</value></data>
+  <data name="Admin.Audience.NoBrowsers" xml:space="preserve"><value>No browser data yet.</value></data>
+  <data name="Admin.Audience.RecentOpenings" xml:space="preserve"><value>Recent page openings</value></data>
+  <data name="Admin.Audience.RecentOpeningsHint" xml:space="preserve"><value>Latest tracked visits with resolved city and device.</value></data>
+  <data name="Admin.Audience.NewestFirst" xml:space="preserve"><value>Newest first</value></data>
+  <data name="Admin.Audience.Device" xml:space="preserve"><value>Device</value></data>
+  <data name="Admin.Audience.Browser" xml:space="preserve"><value>Browser</value></data>
+  <data name="Admin.Audience.User" xml:space="preserve"><value>User</value></data>
+  <data name="Admin.Audience.NoRecentVisits" xml:space="preserve"><value>No recent visits recorded yet.</value></data>
+  <data name="Admin.Audience.NoVisitsYet" xml:space="preserve"><value>No visits yet</value></data>
+  <data name="Admin.Audience.SignedIn" xml:space="preserve"><value>Signed in</value></data>
+  <data name="Admin.Audience.Guest" xml:space="preserve"><value>Guest</value></data>
+  <data name="Admin.Common.To" xml:space="preserve"><value>To</value></data>
+  <data name="Admin.Audit.SearchPlaceholder" xml:space="preserve"><value>Search action, target, admin</value></data>
+  <data name="Admin.Audit.SearchLabel" xml:space="preserve"><value>Search audit logs</value></data>
+  <data name="Admin.Audit.FilterPlaceholder" xml:space="preserve"><value>Filter action prefix</value></data>
+  <data name="Admin.Audit.FilterLabel" xml:space="preserve"><value>Filter action</value></data>
+  <data name="Admin.Audit.Filter" xml:space="preserve"><value>Filter</value></data>
+  <data name="Admin.Restrictions.Ban" xml:space="preserve"><value>Ban</value></data>
+  <data name="Admin.Team.LockReasonLine" xml:space="preserve"><value>Lock reason: {0}</value></data>
+  <data name="Admin.Report.CancelReasonPlaceholder" xml:space="preserve"><value>Why is this warning being cancelled?</value></data>
+  <data name="Admin.Report.CancelWarningAction" xml:space="preserve"><value>Cancel warning</value></data>
+  <!-- i18n admin console batch 2 (en) -->
+  <data name="Admin.Common.Joined" xml:space="preserve"><value>Joined</value></data>
+  <data name="Admin.Health.Database" xml:space="preserve"><value>Database</value></data>
+  <!-- i18n admin console batch 3 (en) -->
+  <data name="Admin.Common.HoursShort" xml:space="preserve"><value>h</value></data>
 </root>

@@ -2,6 +2,11 @@
 (function () {
   "use strict";
 
+  /** Translate a UI key; extra arguments fill {0}, {1}, ... in the string. */
+  function T(key) {
+    return window.FocusFlowI18n ? window.FocusFlowI18n.t.apply(null, arguments) : key;
+  }
+
   const sessionId = Number(UI.getParam("sessionId"));
   const loading = document.getElementById("session-loading");
   const errorBox = document.getElementById("session-error");
@@ -77,8 +82,8 @@
     localSyncAt = Date.now();
     if (previousPhase && previousPhase !== state.phase) {
       const message = state.phase === "Focus"
-        ? "Break is over. Back to focus."
-        : (state.phase === "LongBreak" ? "Time for a long break." : "Time for a break.");
+        ? T("Focus.BreakOver")
+        : (state.phase === "LongBreak" ? T("Focus.LongBreakTime") : T("Focus.BreakTime"));
       showPhase(message);
       UI.toast(message, "info", 5000);
     }
@@ -100,12 +105,12 @@
     const total = timer.phaseDurationSec || 0;
     timerValue.closest(".timer-card").style.setProperty("--p", !isNormal && total ? Math.min(100, elapsed / total * 100) : 0);
     timerValue.textContent = UI.formatDuration(isNormal ? elapsed : remaining);
-    timerPhase.textContent = isNormal ? "Normal clock" : phaseLabel(timer.phase);
-    timerSub.textContent = (isNormal ? "Normal clock" : "Pomodoro") + (timer.isPaused ? " · paused" : " · server synced");
+    timerPhase.textContent = isNormal ? T("Focus.NormalClock") : phaseLabel(timer.phase);
+    timerSub.textContent = (isNormal ? T("Focus.NormalClock") : T("Tasks.ModePomodoro")) + (timer.isPaused ? T("SR.PausedDot") : T("SR.ServerSynced"));
     const host = session && session.isHost && session.status === "Active";
     timerToggle.hidden = !host;
     skipBreak.hidden = !host || isNormal || timer.phase === "Focus";
-    timerToggle.textContent = timer.isPaused ? "Resume" : "Pause";
+    timerToggle.textContent = timer.isPaused ? T("Focus.Resume") : T("Focus.Pause");
     hostControls.hidden = !host;
     closeButton.hidden = !(session && session.canClose && session.status === "Active");
   }
@@ -152,14 +157,14 @@
     content.hidden = false;
     closed = false;
     backLink.href = session.teamId ? "/team-room?teamId=" + session.teamId : "/tasks";
-    backLink.textContent = session.teamId ? "← Back to team" : "← Back to tasks";
-    sessionTitle.textContent = session.teamId ? (session.teamName || "Team") + " session" : "Solo focus session";
+    backLink.textContent = session.teamId ? T("SR.BackToTeam") : T("SR.BackToTasks");
+    sessionTitle.textContent = session.teamId ? (session.teamName || T("SR.Team")) + " — " + T("Nav.Session") : T("SR.Solo");
     UI.clear(sessionMeta);
     sessionMeta.append(
       UI.el("span", { class: "chip", text: session.timerMode + " timer" }),
       UI.el("span", { class: "chip", text: session.status }),
-      UI.el("span", { text: "Host: " + (session.hostName || "—") }),
-      UI.el("span", { text: activeParticipants().length + " in the room" })
+      UI.el("span", { text: T("SR.HostPrefix") + " " + (session.hostName || "—") }),
+      UI.el("span", { text: T("SR.InRoom", activeParticipants().length) })
     );
     renderParticipants();
     renderShared();
@@ -190,8 +195,8 @@
     content.hidden = true;
     errorBox.hidden = false;
     UI.clear(errorBox);
-    errorBox.appendChild(UI.emptyState("✓", "This session has ended", "Head back to the team room to see the leaderboard, or start a fresh session.", {
-      label: session && session.teamId ? "Back to team room" : "Back to tasks",
+    errorBox.appendChild(UI.emptyState("✓", T("SR.Ended"), T("SR.EndedHint"), {
+      label: session && session.teamId ? T("SR.BackToRoom") : T("SR.BackToTasks"),
       onClick: () => {
         location.href = session && session.teamId ? "/team-room?teamId=" + session.teamId : "/tasks";
       }
@@ -199,7 +204,7 @@
   }
 
   function taskControls(participant, task) {
-    const checkbox = UI.el("input", { type: "checkbox", checked: task.isChecked, "aria-label": "Mark " + task.title + " done" });
+    const checkbox = UI.el("input", { type: "checkbox", checked: task.isChecked, "aria-label": T("Dash.MarkDone", task.title) });
     if (!participant.isYou) {
       checkbox.disabled = true;
       return checkbox;
@@ -230,13 +235,13 @@
     const body = UI.el("div", { class: "participant-tasks" });
     const tasks = participant.tasks || [];
     if (!tasks.length) {
-      body.appendChild(UI.el("div", { class: "participant-empty", text: participant.isYou ? "Your box is empty. Add a task below." : "No tasks yet." }));
+      body.appendChild(UI.el("div", { class: "participant-empty", text: participant.isYou ? T("SR.BoxEmpty") : T("SR.NoTasks") }));
     } else {
       const groups = UI.groupSessionTasks(tasks);
       ["High", "Medium", "Low"].forEach((priority) => {
         const items = groups[priority];
         if (!items.length) return;
-        body.appendChild(UI.el("div", { class: "mini-priority " + priority.toLowerCase(), text: priority + " (" + items.length + ")" }));
+        body.appendChild(UI.el("div", { class: "mini-priority " + priority.toLowerCase(), text: T("Common.Priority." + priority) + " (" + items.length + ")" }));
         items.forEach((task) => {
           const label = UI.el("label", { class: "mini-task" + (task.isChecked ? " done" : "") }, [
             taskControls(participant, task),
@@ -257,11 +262,11 @@
     box.appendChild(body);
 
     if (participant.isYou && session.status === "Active") {
-      const input = UI.el("input", { class: "input", type: "text", maxlength: "200", placeholder: "Add to your box", "aria-label": "Add a task to your box" });
-      const priority = UI.el("select", { class: "select", "aria-label": "Priority" }, ["High", "Medium", "Low"].map((value) =>
-        UI.el("option", { value, text: value, selected: value === "Medium" })
+      const input = UI.el("input", { class: "input", type: "text", maxlength: "200", placeholder: T("SR.AddToBox"), "aria-label": T("SR.AddTaskToBox") });
+      const priority = UI.el("select", { class: "select", "aria-label": T("SR.Priority") }, ["High", "Medium", "Low"].map((value) =>
+        UI.el("option", { value, text: T("Common.Priority." + value), selected: value === "Medium" })
       ));
-      const submit = UI.el("button", { class: "btn btn-primary btn-sm", type: "submit", text: "Add" });
+      const submit = UI.el("button", { class: "btn btn-primary btn-sm", type: "submit", text: T("Common.Add") });
       const form = UI.el("form", { class: "shared-task-form" }, [input, priority, submit]);
       form.addEventListener("submit", async (event) => {
         event.preventDefault();
@@ -309,16 +314,16 @@
     sharedCount.textContent = String(tasks.length);
     UI.clear(sharedList);
     if (!tasks.length) {
-      sharedList.appendChild(UI.el("p", { class: "small muted", text: "No shared tasks yet. Add one below." }));
+      sharedList.appendChild(UI.el("p", { class: "small muted", text: T("SR.NoShared") }));
       return;
     }
     const groups = UI.groupTasks(tasks);
     ["High", "Medium", "Low"].forEach((priority) => {
       const items = groups[priority];
       if (!items.length) return;
-      sharedList.appendChild(UI.el("div", { class: "mini-priority " + priority.toLowerCase(), text: priority + " (" + items.length + ")" }));
+      sharedList.appendChild(UI.el("div", { class: "mini-priority " + priority.toLowerCase(), text: T("Common.Priority." + priority) + " (" + items.length + ")" }));
       items.forEach((task) => {
-        const checkbox = UI.el("input", { type: "checkbox", checked: task.isDone, "aria-label": "Mark " + task.title + " done" });
+        const checkbox = UI.el("input", { type: "checkbox", checked: task.isDone, "aria-label": T("Dash.MarkDone", task.title) });
         checkbox.addEventListener("change", async () => {
           checkbox.disabled = true;
           try {
@@ -331,9 +336,9 @@
             UI.toast(error.message, "error");
           }
         });
-        const remove = UI.el("button", { class: "btn btn-ghost btn-sm", type: "button", text: "×", "aria-label": "Delete " + task.title, style: "margin-left:auto;padding:0 6px" });
+        const remove = UI.el("button", { class: "btn btn-ghost btn-sm", type: "button", text: "×", "aria-label": T("Tasks.DeleteAria", task.title), style: "margin-left:auto;padding:0 6px" });
         remove.addEventListener("click", async () => {
-          const ok = await UI.confirmDialog({ title: "Delete shared task?", message: "“" + task.title + "” will be removed for everyone.", confirmLabel: "Delete" });
+          const ok = await UI.confirmDialog({ title: T("SR.DeleteSharedTitle"), message: T("SR.DeleteSharedConfirm", task.title), confirmLabel: T("Common.Delete") });
           if (!ok) return;
           try {
             await Api.del("/sessions/" + sessionId + "/shared-tasks/" + task.teamTaskId);
@@ -364,7 +369,7 @@
     UI.clear(chatList);
     if (!messages.length) {
       chatList.appendChild(UI.el("div", { class: "empty", style: "padding:20px 8px" }, [
-        UI.el("p", { class: "small muted", text: "No messages yet. Say hello." })
+        UI.el("p", { class: "small muted", text: T("SR.NoMessages") })
       ]));
       return;
     }
@@ -372,7 +377,7 @@
       const mine = isYou(message.senderId);
       chatList.appendChild(UI.el("div", { class: "chat-msg" + (mine ? " mine" : "") }, [
         UI.el("div", { class: "chat-meta" }, [
-          UI.el("span", { class: "strong", text: mine ? "You" : message.senderName }),
+          UI.el("span", { class: "strong", text: mine ? T("Dm.You") : message.senderName }),
           UI.el("span", { text: UI.formatTime(message.sentAt) })
         ]),
         UI.el("div", { class: "chat-bubble" }, [
@@ -425,14 +430,14 @@
       ]));
     });
     UI.modal({
-      title: "Session results",
+      title: T("SR.Results"),
       body: UI.el("div", null, [
-        UI.el("p", { class: "small muted mb-4", text: "Tasks completed in this session. The team leaderboard has been updated." }),
+        UI.el("p", { class: "small muted mb-4", text: T("SR.ResultsHint") }),
         list
       ]),
       actions: [
-        { label: "Dashboard", className: "btn", onClick: () => { location.href = "/dashboard"; } },
-        { label: session && session.teamId ? "Back to team room" : "Back to tasks", className: "btn-primary", onClick: () => {
+        { label: T("SR.Dashboard"), className: "btn", onClick: () => { location.href = "/dashboard"; } },
+        { label: session && session.teamId ? T("SR.BackToRoom") : T("SR.BackToTasks"), className: "btn-primary", onClick: () => {
           location.href = session && session.teamId ? "/team-room?teamId=" + session.teamId : "/tasks";
         } }
       ]
@@ -442,9 +447,9 @@
   async function closeSession() {
     if (!session || !session.canClose) return;
     const ok = await UI.confirmDialog({
-      title: "Close this session?",
-      message: "Results will be calculated, ranks assigned, and the team leaderboard updated. This cannot be undone.",
-      confirmLabel: "Close session"
+      title: T("SR.CloseTitle"),
+      message: T("SR.CloseConfirm"),
+      confirmLabel: T("SR.CloseAction")
     });
     if (!ok) return;
     closeButton.disabled = true;
@@ -519,7 +524,7 @@
     hub.on("HostChanged", async (userId) => {
       await loadSession(false);
       const newHost = session && (session.participants || []).find((p) => p.userId === userId);
-      UI.toast((newHost ? newHost.name : "A participant") + " is now the host.", "info");
+      UI.toast(T("SR.NowHost", newHost ? newHost.name : T("SR.Participant")), "info");
     });
     hub.on("SessionClosed", (payload) => {
       if (closed) return;
@@ -542,7 +547,7 @@
         try {
           await hub.invoke("EnterSession", sessionId);
         } catch (error) {
-          UI.toast("Could not join the live room. You can still use the page.", "error");
+          UI.toast(T("SR.CouldNotJoin"), "error");
         }
       })
       .catch(() => {
@@ -569,7 +574,7 @@
     try {
       const state = await Api.post("/sessions/" + sessionId + "/timer", { action: "skipBreak" });
       syncTimer(state);
-      showPhase("Break skipped. Back to focus.");
+      showPhase(T("Focus.BreakSkipped"));
     } catch (error) {
       UI.toast(error.message, "error");
     } finally {
@@ -581,9 +586,9 @@
 
   leaveButton.addEventListener("click", async () => {
     const ok = await UI.confirmDialog({
-      title: "Leave this session?",
+      title: T("SR.LeaveTitle"),
       message: "The session keeps running for everyone else. You can re-enter from the team room.",
-      confirmLabel: "Leave session"
+      confirmLabel: T("SR.LeaveAction")
     });
     if (!ok) return;
     try {
@@ -603,7 +608,7 @@
       UI.showFieldError(sharedTitle, "Enter a task title.");
       return;
     }
-    UI.setLoading(sharedSubmit, true, "Adding…");
+    UI.setLoading(sharedSubmit, true, T("Common.Adding"));
     try {
       await Api.post("/sessions/" + sessionId + "/shared-tasks", {
         title: sharedTitle.value.trim(),
@@ -623,7 +628,7 @@
   chatToggle.addEventListener("click", () => {
     const hidden = chatCard.hidden;
     chatCard.hidden = !hidden;
-    chatToggle.textContent = hidden ? "Hide chat" : "Show chat";
+    chatToggle.textContent = hidden ? T("SR.HideChat") : T("SR.ShowChat");
     chatToggle.setAttribute("aria-expanded", hidden ? "true" : "false");
   });
 
@@ -634,7 +639,7 @@
   if (!sessionId || Number.isNaN(sessionId)) {
     loading.hidden = true;
     errorBox.hidden = false;
-    errorBox.appendChild(UI.errorBlock("This session link is incomplete.", () => location.href = "/teams"));
+    errorBox.appendChild(UI.errorBlock(T("SR.LinkIncomplete"), () => location.href = "/teams"));
   } else {
     connectHub();
     loadSession(true);

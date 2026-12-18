@@ -2,6 +2,11 @@
 (function () {
   "use strict";
 
+  /** Translate a UI key; extra arguments fill {0}, {1}, ... in the string. */
+  function T(key) {
+    return window.FocusFlowI18n ? window.FocusFlowI18n.t.apply(null, arguments) : key;
+  }
+
   const C = (window.Community = {
     state: {
       teamId: Number(UI.getParam("teamId")) || null,
@@ -26,7 +31,7 @@
   C.isMe = (userId) => String(C.me().userId) === String(userId);
   C.teamPath = (path) => "/teams/" + C.state.teamId + (path || "");
   C.channelPath = (channelId, path) => C.teamPath("/channels/" + channelId + (path || ""));
-  C.fail = (error) => UI.toast(error && error.message ? error.message : "Something went wrong.", "error");
+  C.fail = (error) => UI.toast(error && error.message ? error.message : T("Report.Error"), "error");
 
   C.allChannels = () => {
     const layout = C.state.layout;
@@ -60,7 +65,7 @@
   /** Small popover that lets the user pick an emoji. */
   C.pickEmoji = function (anchor, onPick) {
     document.querySelectorAll(".cm-emoji-picker").forEach((node) => node.remove());
-    const picker = UI.el("div", { class: "cm-emoji-picker", role: "dialog", "aria-label": "Choose an emoji" });
+    const picker = UI.el("div", { class: "cm-emoji-picker", role: "dialog", "aria-label": T("Report.ChooseEmoji") });
     C.EMOJIS.forEach((emoji) => {
       const button = UI.el("button", { type: "button", class: "cm-emoji-option", text: emoji });
       button.addEventListener("click", () => { picker.remove(); onPick(emoji); });
@@ -83,23 +88,23 @@
   C.reportMessage = function (targetType, targetId) {
     const reason = UI.el("select", { class: "select" }, [
       "Spam", "Harassment", "HateSpeech", "InappropriateContent", "Impersonation", "Cheating", "Other"
-    ].map((value) => UI.el("option", { value, text: value === "HateSpeech" ? "Hate speech"
-      : value === "InappropriateContent" ? "Inappropriate content" : value })));
-    const details = UI.el("textarea", { class: "input", rows: "3", maxlength: "2000", placeholder: "What happened? (optional)" });
-    const form = UI.el("form", null, [UI.field("Reason", reason), UI.field("Details", details)]);
+    ].map((value) => UI.el("option", { value, text: value === "HateSpeech" ? T("Report.HateSpeech")
+      : value === "InappropriateContent" ? T("Report.Inappropriate") : T("Report." + value) })));
+    const details = UI.el("textarea", { class: "input", rows: "3", maxlength: "2000", placeholder: T("Report.WhatHappened") });
+    const form = UI.el("form", null, [UI.field(T("Report.Reason"), reason), UI.field(T("Report.Details"), details)]);
     form.addEventListener("submit", (event) => event.preventDefault());
     UI.modal({
-      title: "Report message",
+      title: T("Report.Title"),
       body: form,
-      actions: [{ label: "Cancel", className: "btn-ghost" }, {
-        label: "Submit report", className: "btn-danger",
+      actions: [{ label: T("Common.Cancel"), className: "btn-ghost" }, {
+        label: T("Report.Submit"), className: "btn-danger",
         onClick: async ({ button }) => {
           UI.setLoading(button, true, "…");
           try {
             await Api.post("/moderation/reports", {
               targetType, targetId, reason: reason.value, details: details.value || null
             });
-            UI.toast("Report submitted. Thank you.", "success");
+            UI.toast(T("Report.Thanks"), "success");
           } catch (error) { C.fail(error); UI.setLoading(button, false); return false; }
         }
       }]

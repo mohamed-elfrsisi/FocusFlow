@@ -6,5 +6,7 @@ public enum SpamReason
     DuplicateMessage,
     ExcessiveLinks,
     ExcessiveCaps,
-    RepeatedCharacters
+    RepeatedCharacters,
+    Profanity,
+    Gibberish
 }

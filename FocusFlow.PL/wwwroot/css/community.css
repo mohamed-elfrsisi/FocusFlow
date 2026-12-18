@@ -147,3 +147,39 @@
   .cm-add-friend .btn{width:100%}
   .cm-friends{padding:10px}
 }
+
+/* ---------- Per-message actions: one ⋯ menu, hover on desktop, long-press on touch ---------- */
+.cm-actions.show,.cm-msg.cm-tools-open .cm-actions,.cm-dm-msg.cm-tools-open .cm-actions{display:flex}
+.cm-more{font-size:15px;line-height:1;font-weight:700;letter-spacing:.02em}
+.cm-dm-bubble{display:flex;align-items:center;gap:6px;max-width:100%}
+.cm-dm-msg.mine .cm-dm-bubble{flex-direction:row-reverse}
+.cm-dm-bubble .cm-actions{position:static;display:none;flex:none;gap:2px;padding:0;border:0;background:transparent;box-shadow:none}
+.cm-dm-msg:hover .cm-dm-bubble .cm-actions,.cm-dm-msg:focus-within .cm-dm-bubble .cm-actions{display:flex}
+.cm-dm-bubble .cm-deleted{font-style:italic;color:var(--c-text-muted)}
+.cm-menu{position:fixed;z-index:1200;display:flex;flex-direction:column;gap:2px;min-width:196px;max-width:min(280px,92vw);max-height:min(70vh,420px);overflow:auto;padding:6px;background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--radius);box-shadow:var(--shadow-lg)}
+.cm-menu-item{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:0;border-radius:6px;background:none;font:inherit;font-size:14px;text-align:left;color:var(--c-text);cursor:pointer}
+.cm-menu-item:hover,.cm-menu-item:focus-visible{background:rgba(127,127,160,.16);outline:none}
+.cm-menu-item.danger{color:var(--c-danger)}
+.cm-menu-item.danger:hover,.cm-menu-item.danger:focus-visible{background:var(--c-high-soft)}
+.cm-menu-ico{flex:none;width:18px;text-align:center;font-size:15px}
+.cm-menu-sep{height:1px;margin:4px 2px;background:var(--c-border)}
+@media (hover:none){
+  .cm-msg,.cm-dm-msg{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+  .cm-menu-item{padding:11px 12px;font-size:15px}
+}
+
+/* Hover/long-press toolbar must overlay the message, never reflow it. */
+.cm-dm-bubble{position:relative}
+.cm-dm-bubble .cm-actions{
+  position:absolute;top:-14px;inset-inline-end:6px;display:none;flex:none;gap:2px;
+  padding:2px;border:1px solid var(--c-border);border-radius:8px;
+  background:var(--c-surface);box-shadow:var(--shadow);
+}
+.cm-dm-msg.mine .cm-dm-bubble .cm-actions{inset-inline-end:auto;inset-inline-start:6px}
+.ws-dm-msg{position:relative}
+.ws-dm-msg > .cm-actions{
+  position:absolute;top:-14px;inset-inline-end:8px;display:none;gap:2px;
+  padding:2px;border:1px solid var(--c-border);border-radius:8px;
+  background:var(--c-surface);box-shadow:var(--shadow);
+}
+.cm-msg:hover > .cm-actions,.cm-msg.cm-tools-open > .cm-actions{display:flex}

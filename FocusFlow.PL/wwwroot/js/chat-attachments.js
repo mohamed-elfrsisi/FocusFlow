@@ -2,6 +2,11 @@
 (function () {
   "use strict";
 
+  /** Translate a UI key; extra arguments fill {0}, {1}, ... in the string. */
+  function T(key) {
+    return window.FocusFlowI18n ? window.FocusFlowI18n.t.apply(null, arguments) : key;
+  }
+
   const ENDPOINT = "/chat/attachments";
   const MAX = 20 * 1024 * 1024;
   const ACCEPT = "image/*,audio/*,video/mp4,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.csv,.zip";
@@ -14,8 +19,8 @@
   }
 
   function upload(file) {
-    if (!file) return Promise.reject(new Error("Choose a file to attach."));
-    if (file.size > MAX) return Promise.reject(new Error("Files must be 20 MB or smaller."));
+    if (!file) return Promise.reject(new Error(T("Attach.ChooseFile")));
+    if (file.size > MAX) return Promise.reject(new Error(T("Attach.Size")));
     const form = new FormData();
     form.append("file", file, file.name);
     return Api.upload(ENDPOINT, form);
@@ -28,15 +33,15 @@
     const fileInput = UI.el("input", { type: "file", accept: ACCEPT, hidden: true, "aria-hidden": "true" });
     const button = UI.el("button", {
       type: "button", class: "btn btn-ghost chat-attach-btn",
-      title: "Attach an image, audio or file", "aria-label": "Attach an image, audio or file", html: ICON_ATTACH
+      title: T("Attach.Attach"), "aria-label": T("Attach.Attach"), html: ICON_ATTACH
     });
     const voiceButton = UI.el("button", {
       type: "button", class: "btn btn-ghost chat-attach-btn",
-      title: "Record a voice message", "aria-label": "Record a voice message", html: ICON_MIC
+      title: T("Attach.Record"), "aria-label": T("Attach.Record"), html: ICON_MIC
     });
     const chip = UI.el("span", { class: "chat-attach-chip", hidden: true });
     const chipName = UI.el("span", { class: "chat-attach-name" });
-    const chipRemove = UI.el("button", { type: "button", class: "chat-attach-remove", title: "Remove attachment", "aria-label": "Remove attachment", text: "×" });
+    const chipRemove = UI.el("button", { type: "button", class: "chat-attach-remove", title: T("Attach.Remove"), "aria-label": T("Attach.Remove"), text: "×" });
     chip.append(chipName, chipRemove);
 
     let recorder = null;
@@ -53,7 +58,7 @@
     function choose(file) {
       if (!file) return clear();
       if (file.size > MAX) {
-        toast("Files must be 20 MB or smaller.", "error");
+        toast(T("Attach.Size"), "error");
         return clear();
       }
       state.file = file;
@@ -70,8 +75,8 @@
     function setRecording(on) {
       voiceButton.classList.toggle("recording", on);
       voiceButton.innerHTML = on ? ICON_STOP : ICON_MIC;
-      voiceButton.title = on ? "Stop recording" : "Record a voice message";
-      voiceButton.setAttribute("aria-label", on ? "Stop recording" : "Record a voice message");
+      voiceButton.title = on ? T("Attach.Stop") : T("Attach.Record");
+      voiceButton.setAttribute("aria-label", on ? T("Attach.Stop") : T("Attach.Record"));
     }
 
     async function toggleRecording() {
@@ -81,7 +86,7 @@
       }
 
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
-        toast("Voice recording is not supported in this browser.", "error");
+        toast(T("Attach.NoVoice"), "error");
         return;
       }
 
@@ -118,7 +123,7 @@
         recorderStream = null;
         recorder = null;
         setRecording(false);
-        toast("Microphone access was denied or is unavailable.", "error");
+        toast(T("Attach.NoMic"), "error");
       }
     }
 
@@ -144,7 +149,7 @@
   function render(message) {
     if (!message || !message.attachmentUrl) return null;
     const url = message.attachmentUrl;
-    const name = message.attachmentName || "Attachment";
+    const name = message.attachmentName || T("Attach.Attachment");
     const kind = message.attachmentKind || "file";
 
     if (kind === "image") {

@@ -1,6 +1,6 @@
 @page "/friends"
 @{
-    ViewData["Title"] = Localizer["Friends"].Value;
+    ViewData["Title"] = L["Teams.Friends"].Value;
     ViewData["Page"] = "friends";
     ViewData["SignalR"] = true;
 }
@@ -12,8 +12,8 @@
 <main class="container page">
   <div class="page-header">
     <div class="page-header-main">
-      <h1 class="page-title">@Localizer["Friends & messages"]</h1>
-      <p class="page-subtitle">@Localizer["Add people by nickname or user id and chat privately."] <span id="friends-conn" class="badge">…</span></p>
+      <h1 class="page-title">@L["Friends.FriendsMessages"]</h1>
+      <p class="page-subtitle">@L["Friends.AddPeopleByNicknameUser"] <span id="friends-conn" class="badge">…</span></p>
     </div>
   </div>
   <div class="card card-pad cm-friends-page" id="friends-root"></div>
@@ -22,6 +22,7 @@
 @section Scripts {
   <script src="~/js/chat-attachments.js" asp-append-version="true" defer></script>
   <script src="~/js/community/core.js" asp-append-version="true" defer></script>
+  <script src="~/js/community/msg-menu.js" asp-append-version="true" defer></script>
   <script src="~/js/community/hub.js" asp-append-version="true" defer></script>
   <script src="~/js/community/friends.js" asp-append-version="true" defer></script>
   <script src="~/js/community/friends-page.js" asp-append-version="true" defer></script>

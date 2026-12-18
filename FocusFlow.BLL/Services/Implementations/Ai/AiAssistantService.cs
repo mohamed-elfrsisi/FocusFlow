@@ -18,20 +18,27 @@ public sealed class AiAssistantService : IAiAssistantService
 {
     private static readonly JsonSerializerOptions Json = new() { PropertyNameCaseInsensitive = true };
 
+    private static readonly string[] AccusingPhrases = { "spam", "spammy", "spam-like", "مزعج", "سبام", "block", "mute", "حظر" };
+    private static readonly string[] ClearingPhrases = { "no spam", "not spam", "nothing suspicious", "looks normal", "look normal", "seems normal", "طبيعي", "لا مشكلة", "ليس هناك" };
+    private static readonly string[] NegatedPhrases = { "no spam", "not spam", "nothing looks like spam", "nothing like spam", "no signs of spam", "لا يوجد سبام", "لا يوجد مزعج" };
+
     private readonly IAiService _ai;
     private readonly IAiQuotaService _quota;
     private readonly AiOptions _options;
+    private readonly SpamOptions _spam;
     private readonly ILogger<AiAssistantService> _logger;
 
     public AiAssistantService(
         IAiService ai,
         IAiQuotaService quota,
         IOptions<AiOptions> options,
+        IOptions<CommunityOptions> community,
         ILogger<AiAssistantService> logger)
     {
         _ai = ai;
         _quota = quota;
         _options = options.Value;
+        _spam = community.Value.Spam;
         _logger = logger;
     }
 
@@ -197,15 +204,81 @@ public sealed class AiAssistantService : IAiAssistantService
     public async Task<AiSpamReportDto?> SpamReportAsync(string userId, AiSpamReportRequest request, CancellationToken cancellationToken = default)
     {
         var messages = request.Messages ?? Array.Empty<AiSpamMessageDto>();
-        var report = BuildSpamReport(messages);
-
-        var aiText = await TryEnrichAsync(AiPromptTemplates.SpamReportSystem, AiPromptTemplates.BuildSpamReport(request), cancellationToken);
-        if (!string.IsNullOrWhiteSpace(aiText))
+        var assessment = BuildSpamReport(messages);
+        if (messages.Count == 0)
         {
-            report = report with { Summary = aiText };
+            return Reconcile(assessment, null);
         }
 
-        return report;
+        var aiText = await TryEnrichAsync(AiPromptTemplates.SpamReportSystem, AiPromptTemplates.BuildSpamReport(request), cancellationToken);
+        var aiReport = string.IsNullOrWhiteSpace(aiText) ? null : TryDeserialize<SpamReportPayload>(aiText);
+
+        return Reconcile(assessment, aiReport);
+    }
+
+    /// <summary>The rules set the floor, the model may raise it, and the wording always follows the final level.</summary>
+    private static AiSpamReportDto Reconcile(SpamAssessment assessment, SpamReportPayload? ai)
+    {
+        var level = Math.Max(assessment.Level, VerdictLevel(ai?.Verdict));
+        var signals = Merge(assessment.Signals, ai?.Signals);
+        var advice = Merge(assessment.Advice, ai?.Advice);
+        var aiSummary = ai?.Summary?.Trim();
+        var fallback = level == assessment.Level ? assessment.Summary : SummaryFor(level, signals.Count);
+        var summary = !string.IsNullOrEmpty(aiSummary) && SummaryFits(aiSummary, level) ? aiSummary : fallback;
+
+        return new AiSpamReportDto(level > 0, RiskName(level), summary, signals, advice);
+    }
+
+    private static int VerdictLevel(string? verdict) => (verdict ?? string.Empty).Trim().ToLowerInvariant() switch
+    {
+        "spam" => 2,
+        "suspicious" or "warning" or "medium" => 1,
+        _ => 0
+    };
+
+    private static string RiskName(int level) => level >= 2 ? "high" : level == 1 ? "medium" : "low";
+
+    private static string SummaryFor(int level, int signalCount) => level >= 2
+        ? CultureText.T(
+            "Your recent messages show " + signalCount + " spam-like patterns. This is a warning, not a punishment.",
+            "تُظهر رسائلك الأخيرة " + signalCount + " أنماط تشبه الرسائل المزعجة. هذا تحذير وليس عقوبة.")
+        : level == 1
+            ? CultureText.T(
+                "One small pattern could be read as spam. Keep messages calm and spaced out.",
+                "نمط صغير قد يُفهم كرسائل مزعجة. حافظ على هدوء الرسائل وتباعدها.")
+            : CultureText.T(
+                "Your recent messages look normal. No spam pattern found.",
+                "تبدو رسائلك الأخيرة طبيعية. لم يتم العثور على نمط مزعج.");
+
+    private static bool SummaryFits(string summary, int level)
+    {
+        var text = summary.ToLowerInvariant();
+        if (level > 0)
+        {
+            return !ClearingPhrases.Any(text.Contains);
+        }
+
+        foreach (var negated in NegatedPhrases)
+        {
+            text = text.Replace(negated, " ");
+        }
+
+        return !AccusingPhrases.Any(text.Contains);
+    }
+
+    private static List<string> Merge(IReadOnlyList<string>? first, IReadOnlyList<string>? second)
+    {
+        var merged = new List<string>();
+        foreach (var item in (first ?? Array.Empty<string>()).Concat(second ?? Array.Empty<string>()))
+        {
+            var value = (item ?? string.Empty).Trim();
+            if (value.Length > 0 && merged.Count < 5 && !merged.Contains(value, StringComparer.OrdinalIgnoreCase))
+            {
+                merged.Add(value);
+            }
+        }
+
+        return merged;
     }
 
     private async Task<string?> TryEnrichAsync(string system, string user, CancellationToken cancellationToken)
@@ -444,14 +517,14 @@ public sealed class AiAssistantService : IAiAssistantService
             "جرّب جلسة تركيز لمدة " + minutes + " دقيقة، ثم شارك تقدمك مع الفريق.");
     }
 
-    private static AiSpamReportDto BuildSpamReport(IReadOnlyList<AiSpamMessageDto> messages)
+    private SpamAssessment BuildSpamReport(IReadOnlyList<AiSpamMessageDto> messages)
     {
         var signals = new List<string>();
         var advice = new List<string>();
 
         if (messages.Count == 0)
         {
-            return new AiSpamReportDto(false, "low",
+            return new SpamAssessment(0,
                 CultureText.T("No recent messages to review. Nothing looks like spam.",
                     "لا توجد رسائل حديثة للمراجعة. لا يبدو شيء كرسائل مزعجة."),
                 signals, new List<string>
@@ -512,6 +585,28 @@ public sealed class AiAssistantService : IAiAssistantService
                 "تجنب الحشو المزعج مثل تكرار الأحرف أو الرموز."));
         }
 
+        var profane = messages.Count(message => SpamText.ContainsProfanity(message.Content, _spam.ProfanityWords));
+        if (profane > 0)
+        {
+            signals.Add(CultureText.T(
+                profane + " of " + messages.Count + " messages contain profanity.",
+                profane + " من " + messages.Count + " رسالة تحتوي على ألفاظ نابية."));
+            advice.Add(CultureText.T(
+                "Keep the chat respectful; profanity is blocked automatically.",
+                "حافظ على احترام المحادثة؛ الألفاظ النابية تُحظر تلقائيًا."));
+        }
+
+        var gibberish = messages.Count(message => SpamText.LooksLikeGibberish(message.Content, _spam));
+        if (gibberish > 0)
+        {
+            signals.Add(CultureText.T(
+                gibberish + " of " + messages.Count + " messages read as gibberish.",
+                gibberish + " من " + messages.Count + " رسالة تبدو بلا معنى."));
+            advice.Add(CultureText.T(
+                "Write real words so people can follow the conversation.",
+                "اكتب كلمات حقيقية ليتمكن الآخرون من متابعة المحادثة."));
+        }
+
         var ordered = messages.OrderBy(message => message.CreatedAt).ToList();
         var rapid = false;
         for (var i = 0; i + 6 < ordered.Count; i += 1)
@@ -532,20 +627,7 @@ public sealed class AiAssistantService : IAiAssistantService
                 "تمهّل واجمع أفكارك في رسائل أقل."));
         }
 
-        var risk = signals.Count >= 2 ? "high" : signals.Count == 1 ? "medium" : "low";
-        var isSpamming = signals.Count >= 2;
-
-        var summary = isSpamming
-            ? CultureText.T(
-                "Your recent messages show " + signals.Count + " spam-like patterns. This is a warning, not a punishment.",
-                "تُظهر رسائلك الأخيرة " + signals.Count + " أنماط تشبه الرسائل المزعجة. هذا تحذير وليس عقوبة.")
-            : signals.Count == 1
-                ? CultureText.T(
-                    "One small pattern could be read as spam. Keep messages calm and spaced out.",
-                    "نمط صغير قد يُفهم كرسائل مزعجة. حافظ على هدوء الرسائل وتباعدها.")
-                : CultureText.T(
-                    "Your recent messages look normal. No spam pattern found.",
-                    "تبدو رسائلك الأخيرة طبيعية. لم يتم العثور على نمط مزعج.");
+        var level = signals.Count >= 2 ? 2 : signals.Count == 1 ? 1 : 0;
 
         if (advice.Count == 0)
         {
@@ -554,7 +636,7 @@ public sealed class AiAssistantService : IAiAssistantService
                 "حافظ على رسائل قصيرة ولطيفة ومتباعدة."));
         }
 
-        return new AiSpamReportDto(isSpamming, risk, summary, signals, advice);
+        return new SpamAssessment(level, SummaryFor(level, signals.Count), signals, advice);
     }
 
     private static string Plural(int count, string word) => count == 1 ? word : word + "s";
@@ -613,6 +695,16 @@ public sealed class AiAssistantService : IAiAssistantService
         var end = trimmed.LastIndexOf('}');
         return start >= 0 && end > start ? trimmed[start..(end + 1)] : null;
     }
+
+    private sealed class SpamReportPayload
+    {
+        public string? Verdict { get; set; }
+        public string? Summary { get; set; }
+        public List<string>? Signals { get; set; }
+        public List<string>? Advice { get; set; }
+    }
+
+    private sealed record SpamAssessment(int Level, string Summary, List<string> Signals, List<string> Advice);
 
     private sealed class BreakdownPayload
     {

@@ -1,6 +1,6 @@
 @page "/teams"
 @{
-    ViewData["Title"] = Localizer["Teams"].Value;
+    ViewData["Title"] = L["Teams.Teams"].Value;
     ViewData["Page"] = "teams";
     ViewData["SignalR"] = true;
     ViewData["Shell"] = "workspace";
@@ -11,33 +11,33 @@
 }
 
 <main class="ws-page">
-  <section id="m-teams-screen" class="m-teams-screen" aria-label="@Localizer["Teams"]">
+  <section id="m-teams-screen" class="m-teams-screen" aria-label="@L["Teams.Teams"]">
     <div class="m-head">
       <div class="m-head-title">
-        <b>@Localizer["Teams"]</b>
-        <small>@Localizer["Your study spaces"]</small>
+        <b>@L["Teams.Teams"]</b>
+        <small>@L["Teams.StudySpaces"]</small>
       </div>
-      <button id="m-teams-join" class="m-head-btn" type="button" aria-label="@Localizer["Join a team"]" title="@Localizer["Join a team"]">
+      <button id="m-teams-join" class="m-head-btn" type="button" aria-label="@L["Teams.JoinTeam"]" title="@L["Teams.JoinTeam"]">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>
       </button>
-      <button id="m-teams-create" class="m-head-btn" type="button" aria-label="@Localizer["Create a team"]" title="@Localizer["Create a team"]">
+      <button id="m-teams-create" class="m-head-btn" type="button" aria-label="@L["Teams.CreateTeam"]" title="@L["Teams.CreateTeam"]">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
       </button>
     </div>
     <div id="m-teams-list" class="m-body m-teams-list">
-      <div class="m-row"><span class="spinner" aria-hidden="true"></span><div class="m-row-main"><div class="m-row-title">@Localizer["Loading teams…"]</div></div></div>
+      <div class="m-row"><span class="spinner" aria-hidden="true"></span><div class="m-row-main"><div class="m-row-title">@L["Teams.LoadingTeams"]</div></div></div>
     </div>
   </section>
 
-  <div id="ws-status" class="loading-center"><span class="spinner" aria-hidden="true"></span><span>@Localizer["Opening your workspace…"]</span></div>
+  <div id="ws-status" class="loading-center"><span class="spinner" aria-hidden="true"></span><span>@L["Teams.OpeningWorkspace"]</span></div>
 
   <div id="ws-empty" class="ws-empty" hidden>
     <div class="ws-empty-card">
-      <h1>@Localizer["Your study workspace"]</h1>
-      <p>@Localizer["Teams work like Slack workspaces: channels for chat, voice huddles, threads, direct messages and shared focus sessions."]</p>
+      <h1>@L["Teams.StudyWorkspace"]</h1>
+      <p>@L["Teams.TeamsWorkLikeSlackWorkspaces"]</p>
       <div class="ws-empty-actions">
-        <button class="btn btn-primary btn-lg" type="button" id="ws-empty-create">@Localizer["Create a team"]</button>
-        <button class="btn btn-lg" type="button" id="ws-empty-join">@Localizer["Join a team"]</button>
+        <button class="btn btn-primary btn-lg" type="button" id="ws-empty-create">@L["Teams.CreateTeam"]</button>
+        <button class="btn btn-lg" type="button" id="ws-empty-join">@L["Teams.JoinTeam"]</button>
       </div>
       <div id="ws-empty-pending" class="ws-empty-pending" hidden></div>
     </div>
@@ -46,14 +46,14 @@
   <div id="cm-shell" class="cm-shell ws-shell" hidden>
     <aside class="ws-sidebar" id="ws-sidebar" aria-label="Team sidebar">
       <div class="ff-side-head">
-        <button id="ws-back-list" class="ws-mobile-back" type="button" aria-label="@Localizer["Back to teams"]" title="@Localizer["Back to teams"]">
+        <button id="ws-back-list" class="ws-mobile-back" type="button" aria-label="@L["Teams.BackToTeams"]" title="@L["Teams.BackToTeams"]">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
         </button>
-        <button id="ws-team-btn" class="ff-ws-btn" type="button" aria-haspopup="menu" title="@Localizer["Team menu"]">
-          <span class="ff-ws-name" id="cm-team-name">@Localizer["Team"]</span>
+        <button id="ws-team-btn" class="ff-ws-btn" type="button" aria-haspopup="menu" title="@L["Teams.TeamMenu"]">
+          <span class="ff-ws-name" id="cm-team-name">@L["Teams.Team"]</span>
           <span class="ff-ws-caret"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
         </button>
-        <button id="ws-compose" class="ff-compose" type="button" title="@Localizer["Create"]" aria-label="@Localizer["Create"]">
+        <button id="ws-compose" class="ff-compose" type="button" title="@L["Teams.Create"]" aria-label="@L["Teams.Create"]">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
         </button>
       </div>
@@ -61,20 +61,20 @@
       <div class="ff-search-wrap">
         <button id="ws-search" class="ff-search" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21l-4.3-4.3M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z"/></svg>
-          <span>@Localizer["Search this team"]</span><kbd>Ctrl K</kbd>
+          <span>@L["Teams.SearchTeam"]</span><kbd>Ctrl K</kbd>
         </button>
       </div>
 
       <div class="ff-side-scroll ws-scroll">
         <div class="ff-side-group" id="ws-quick"></div>
         <div id="cm-owner-tools" class="ws-owner-tools" hidden>
-          <button id="cm-spam-btn" type="button" class="ff-side-item ff-add"><span class="ff-side-ico">🛡</span><span class="ff-side-label">@Localizer["Spam protection"]</span></button>
+          <button id="cm-spam-btn" type="button" class="ff-side-item ff-add"><span class="ff-side-ico">🛡</span><span class="ff-side-label">@L["Teams.SpamProtection"]</span></button>
         </div>
         <div id="cm-channels" class="cm-channels ws-channels"></div>
         <section class="ff-side-section" data-key="ws-dms">
           <button class="ff-side-section-head" type="button" id="ws-dms-head" aria-expanded="true">
             <span class="ff-caret"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
-            <span>@Localizer["Direct messages"]</span>
+            <span>@L["Teams.DirectMessages"]</span>
           </button>
           <div class="ff-side-section-body" id="ws-dms"></div>
         </section>
@@ -84,24 +84,24 @@
       <div class="ff-side-foot" id="ff-me"></div>
     </aside>
 
-    <section class="cm-main ws-main" aria-label="@Localizer["Messages"]">
+    <section class="cm-main ws-main" aria-label="@L["Teams.Messages"]">
       <header class="cm-main-head ws-main-head">
-        <button id="cm-sidebar-toggle" type="button" class="ws-iconbtn cm-only-mobile" aria-label="@Localizer["Show channels"]">☰</button>
+        <button id="cm-sidebar-toggle" type="button" class="ws-iconbtn cm-only-mobile" aria-label="@L["Teams.ShowChannels"]">☰</button>
         <div class="cm-main-titles">
           <h2 id="cm-channel-title" class="cm-channel-title"># general</h2>
           <p id="cm-channel-topic" class="cm-channel-topic"></p>
         </div>
         <div class="ws-head-actions">
           <span id="cm-conn" class="badge ws-conn">…</span>
-          <button id="ws-members-btn" type="button" class="ws-members-btn" title="@Localizer["Show members"]">
+          <button id="ws-members-btn" type="button" class="ws-members-btn" title="@L["Teams.ShowMembers"]">
             <span class="ws-avatars" id="ws-head-avatars"></span>
             <span id="ws-head-count">0</span>
           </button>
-          <button id="cm-threads-btn" type="button" class="ws-pill">@Localizer["Threads"]</button>
-          <button id="cm-ai-recap" type="button" class="ws-pill" title="@Localizer["AI recap of this channel"]">✨ @Localizer["AI recap"]</button>
-          <button id="cm-my-report" type="button" class="ws-pill" title="@Localizer["AI report on your own messages"]">🛡 @Localizer["My report"]</button>
-          <button id="ws-huddle-btn" type="button" class="ws-pill" hidden>🎧 @Localizer["Huddle"]</button>
-          <button id="cm-right-toggle" type="button" class="ws-iconbtn cm-only-mobile" aria-label="@Localizer["Show members"]">👥</button>
+          <button id="cm-threads-btn" type="button" class="ws-pill">@L["Teams.Threads"]</button>
+          <button id="cm-ai-recap" type="button" class="ws-pill" title="@L["Teams.AIRecapChannel"]">✨ @L["Teams.AIRecap"]</button>
+          <button id="cm-my-report" type="button" class="ws-pill" title="@L["Teams.AIReportOwnMessages"]">🛡 @L["Teams.MyReport"]</button>
+          <button id="ws-huddle-btn" type="button" class="ws-pill" hidden>🎧 @L["Teams.Huddle"]</button>
+          <button id="cm-right-toggle" type="button" class="ws-iconbtn cm-only-mobile" aria-label="@L["Teams.ShowMembers"]">👥</button>
         </div>
       </header>
       <div id="cm-stage" class="cm-stage" hidden></div>
@@ -110,17 +110,17 @@
 
     <aside id="cm-right" class="cm-right ws-right" aria-label="Members, threads and friends">
       <div class="cm-right-tabs" role="tablist">
-        <button type="button" class="cm-right-tab active" data-right-tab="members" role="tab">@Localizer["Members"] <span id="cm-online-count" class="badge">0</span></button>
-        <button type="button" class="cm-right-tab" data-right-tab="thread" role="tab" hidden>@Localizer["Thread"]</button>
-        <button type="button" class="cm-right-tab" data-right-tab="friends" role="tab">@Localizer["Friends"] <span id="cm-dm-badge" class="badge badge-primary" hidden>0</span></button>
+        <button type="button" class="cm-right-tab active" data-right-tab="members" role="tab">@L["Teams.Members"] <span id="cm-online-count" class="badge">0</span></button>
+        <button type="button" class="cm-right-tab" data-right-tab="thread" role="tab" hidden>@L["Teams.Thread"]</button>
+        <button type="button" class="cm-right-tab" data-right-tab="friends" role="tab">@L["Teams.Friends"] <span id="cm-dm-badge" class="badge badge-primary" hidden>0</span></button>
       </div>
       <div id="cm-right-members" class="cm-right-panel"><div id="cm-members"></div></div>
       <div id="cm-right-thread" class="cm-right-panel cm-thread-panel" hidden>
         <div class="cm-thread-head">
-          <strong id="cm-thread-title">@Localizer["Thread"]</strong>
+          <strong id="cm-thread-title">@L["Teams.Thread"]</strong>
           <span>
-            <button id="cm-thread-archive" type="button" class="btn btn-ghost btn-sm">@Localizer["Archive"]</button>
-            <button id="cm-thread-close" type="button" class="btn btn-ghost btn-sm" aria-label="@Localizer["Close thread"]">×</button>
+            <button id="cm-thread-archive" type="button" class="btn btn-ghost btn-sm">@L["Teams.Archive"]</button>
+            <button id="cm-thread-close" type="button" class="btn btn-ghost btn-sm" aria-label="@L["Teams.CloseThread"]">×</button>
           </span>
         </div>
         <div id="cm-thread-body" class="cm-thread-body"></div>
@@ -136,6 +136,7 @@
   <script src="~/js/teams.js" asp-append-version="true" defer></script>
   <script src="~/js/chat-attachments.js" asp-append-version="true" defer></script>
   <script src="~/js/community/core.js" asp-append-version="true" defer></script>
+  <script src="~/js/community/msg-menu.js" asp-append-version="true" defer></script>
   <script src="~/js/community/hub.js" asp-append-version="true" defer></script>
   <script src="~/js/community/chat.js" asp-append-version="true" defer></script>
   <script src="~/js/community/sidebar.js" asp-append-version="true" defer></script>

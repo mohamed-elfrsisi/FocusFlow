@@ -77,6 +77,11 @@ public class SpamGuard : ISpamGuard
 
     private async Task<SpamReason?> DetectAsync(string userId, string content, DateTime now, CancellationToken cancellationToken)
     {
+        if (SpamText.ContainsProfanity(content, _options.ProfanityWords))
+        {
+            return SpamReason.Profanity;
+        }
+
         if (LinkPattern.Matches(content).Count > _options.MaxLinks)
         {
             return SpamReason.ExcessiveLinks;
@@ -91,6 +96,11 @@ public class SpamGuard : ISpamGuard
         if (letters >= _options.CapsMinLength && (double)content.Count(char.IsUpper) / letters > _options.CapsRatio)
         {
             return SpamReason.ExcessiveCaps;
+        }
+
+        if (SpamText.LooksLikeGibberish(content, _options))
+        {
+            return SpamReason.Gibberish;
         }
 
         var windowStart = now.AddSeconds(-_options.WindowSeconds);
@@ -115,6 +125,8 @@ public class SpamGuard : ISpamGuard
         SpamReason.ExcessiveLinks => "Too many links in one message.",
         SpamReason.ExcessiveCaps => "Please avoid writing in all capitals.",
         SpamReason.RepeatedCharacters => "Please avoid long runs of repeated characters.",
+        SpamReason.Profanity => "Please keep the chat free of profanity.",
+        SpamReason.Gibberish => "That message reads as gibberish. Please write real words.",
         _ => "That message looks like spam."
     };
 }

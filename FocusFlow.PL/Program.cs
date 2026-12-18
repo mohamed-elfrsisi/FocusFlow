@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Threading.RateLimiting;
 using FocusFlow.BLL.Services.Implementations.Ai;
+using FocusFlow.PL.Endpoints;
 using FocusFlow.PL.Localization;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Http.Features;
@@ -182,6 +183,10 @@ app.UseForwardedHeaders();
 
 app.UseSerilogRequestLogging();
 app.UseResponseCompression();
+// Request localization must run before the exception middleware so that error
+// responses are produced with the right culture, and before anything that
+// renders text (pages, the /api/i18n endpoint, server messages).
+app.UseRequestLocalization();
 app.UseMiddleware<RequestMetricsMiddleware>();
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 
@@ -206,7 +211,6 @@ if (!app.Environment.IsDevelopment())
 
 app.UseStaticFiles();
 app.UseRouting();
-app.UseRequestLocalization();
 app.UseCors("App");
 app.UseRateLimiter();
 app.UseAuthentication();
@@ -216,6 +220,7 @@ app.UseMiddleware<AudienceTrackingMiddleware>();
 
 app.MapRazorPages();
 app.MapControllers();
+app.MapI18nEndpoints();
 
 // Old static entry points keep working and land on the Razor pages.
 app.MapGet("/login.html", (HttpContext context) => Results.Redirect("/login" + context.Request.QueryString));

@@ -2,6 +2,11 @@
 (function () {
   "use strict";
 
+  /** Translate a UI key; extra arguments fill {0}, {1}, ... in the string. */
+  function T(key) {
+    return window.FocusFlowI18n ? window.FocusFlowI18n.t.apply(null, arguments) : key;
+  }
+
   // Focus the first field only with a mouse, so phones don't open the keyboard on page load.
   const first = document.querySelector("[data-autofocus]");
   if (first && window.matchMedia("(pointer: fine)").matches) first.focus({ preventScroll: true });
@@ -20,9 +25,9 @@
     button.addEventListener("click", () => {
       const show = input.type === "password";
       input.type = show ? "text" : "password";
-      button.textContent = show ? "Hide" : "Show";
+      button.textContent = show ? T("Auth.Hide") : T("Auth.Show");
       button.setAttribute("aria-pressed", String(show));
-      button.setAttribute("aria-label", show ? "Hide password" : "Show password");
+      button.setAttribute("aria-label", show ? T("Auth.HidePassword") : T("Auth.ShowPassword"));
     });
   });
 
@@ -31,7 +36,7 @@
   const label = document.querySelector("[data-password-label]");
   if (passwordInput && meter) {
     const fill = meter.querySelector("span");
-    const words = ["Too short", "Weak", "Fair", "Good", "Strong"];
+    const words = [T("Auth.Password.TooShort"), T("Auth.Password.Weak"), T("Auth.Password.Fair"), T("Auth.Password.Good"), T("Auth.Password.Strong")];
     const colors = ["var(--c-danger)", "var(--c-danger)", "var(--c-medium)", "var(--c-success)", "var(--c-success)"];
     passwordInput.addEventListener("input", () => {
       const value = passwordInput.value;

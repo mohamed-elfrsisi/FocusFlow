@@ -1,0 +1,74 @@
+/* FocusFlow right-to-left overrides.
+   Loaded on every page (see _AppLayout / _AuthLayout). Every rule is scoped to
+   html[dir="rtl"], so the English layout is untouched. The shell already has
+   its RTL rules in slack.css / aubergine.css / mobile.css; this file covers the
+   page-level components (auth forms, dashboard, tasks, and shared widgets). */
+
+/* ------------------------------------------------------------------ forms */
+html[dir="rtl"] .sl-form,
+html[dir="rtl"] .sl-alert,
+html[dir="rtl"] .sl-left { text-align: right; }
+
+/* The select arrow is painted on the right by components.css; mirror it so it
+   sits on the reading-start side in Arabic. */
+html[dir="rtl"] .select {
+  background-position: left 12px center;
+  padding-right: 12px;
+  padding-left: 34px;
+}
+
+/* Toasts stack in the opposite corner so they do not cover the sidebar. */
+html[dir="rtl"] .toast-stack { right: auto; left: 18px; }
+@media (max-width: 700px) {
+  html[dir="rtl"] .toast-stack { right: 12px; left: 12px; }
+}
+
+/* -------------------------------------------------------------- task rows */
+/* The priority stripe follows the reading direction. */
+html[dir="rtl"] .task-row {
+  border-left-width: 1px;
+  border-left-color: var(--c-border);
+  border-right: 4px solid var(--c-border);
+}
+
+/* Anything that pushes itself to the far side with margin-left:auto needs the
+   mirrored side in RTL. */
+html[dir="rtl"] .priority-head .count,
+html[dir="rtl"] .quadrant-count,
+html[dir="rtl"] .participant-head .badge,
+html[dir="rtl"] .banner-active .btn,
+html[dir="rtl"] .team-notice .btn,
+html[dir="rtl"] .session-actions .right {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+html[dir="rtl"] .mode-card { text-align: right; }
+html[dir="rtl"] .member-total { text-align: left; }
+
+/* --------------------------------------------------------------- dashboard */
+/* The heatmap keeps calendar order (oldest on the left) in both directions so
+   the day columns still line up with the weekday labels above it. */
+html[dir="rtl"] .dx-heat { direction: ltr; }
+html[dir="rtl"] .dx-legend { direction: ltr; }
+
+/* A back chevron points the other way in RTL. */
+html[dir="rtl"] .m-head-back svg,
+html[dir="rtl"] .ws-mobile-back svg,
+html[dir="rtl"] .m-notif-back svg { transform: scaleX(-1); }
+
+/* Arrows written as text (for example "open tasks →") should point the way the
+   sentence runs. */
+html[dir="rtl"] .dx-more,
+html[dir="rtl"] .ff-back-link { direction: rtl; }
+
+/* Numbers joined by a slash ("2 / 3") flip under the Arabic bidi algorithm.
+   Keeping the value itself LTR keeps the order the code wrote. */
+html[dir="rtl"] .dx-kpi-value,
+html[dir="rtl"] .dx-ring-art span { direction: ltr; text-align: right; unicode-bidi: isolate; }
+
+/* Email and URL fields stay LTR so the caret and the value read correctly,
+   while the box itself still sits in the RTL flow. */
+html[dir="rtl"] input[type="email"],
+html[dir="rtl"] input[type="url"],
+html[dir="rtl"] input[type="tel"] { direction: ltr; text-align: right; }

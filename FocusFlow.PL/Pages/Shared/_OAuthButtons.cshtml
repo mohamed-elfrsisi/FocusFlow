@@ -1,5 +1,5 @@
 @{
-    var verb = ViewData["OAuthVerb"] as string ?? Localizer["Sign in with"];
+    var verb = ViewData["OAuthVerb"] as string ?? L["Auth.SignInWith"];
 }
 <div class="sl-oauth">
   <a class="sl-oauth-btn" href="/api/auth/oauth/google/start">
@@ -11,4 +11,4 @@
     <span>@verb LinkedIn</span>
   </a>
 </div>
-<div class="sl-or"><span>@Localizer["OR"]</span></div>
+<div class="sl-or"><span>@L["Auth.Or"]</span></div>
