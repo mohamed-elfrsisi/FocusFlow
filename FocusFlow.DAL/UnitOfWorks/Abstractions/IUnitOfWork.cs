@@ -39,6 +39,7 @@ public interface IUnitOfWork
     IGenericRepository<DirectMessageReaction> DirectMessageReactions { get; }
     IFriendshipRepository Friendships { get; }
     IGenericRepository<UserBlock> UserBlocks { get; }
+    IGenericRepository<UserNote> UserNotes { get; }
 
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
     Task<IUnitOfWorkTransaction> BeginTransactionAsync(CancellationToken cancellationToken = default);

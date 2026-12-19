@@ -1,61 +1,129 @@
-/* Voice channel controls (Teams workspace sidebar dock + mobile mini player).
-   Namespaced on purpose: every rule here is ffv-* or a m-voicebar-btn state, so this
-   file never touches community.css or the DM/message styles. Loaded by Teams.cshtml. */
+/* Voice channel call view (Discord-style grid) + sidebar dock + mobile mini player.
+   Namespaced on purpose: every rule here is ffc-* / ffv-* or a m-voicebar-btn state, so this
+   file never touches community.css or the DM/message styles. Loaded by Teams.cshtml.
+   The call surface is always dark, in both themes, like a call window. */
 
-/* ---------- Dock: who is connected ---------- */
+/* ================= Call view: takes over the main column while connected ================= */
+.cm-stage.ff-call{padding:0;border:0;background:#0b0b0d;max-height:none;overflow:hidden;display:flex;flex-direction:column;min-height:0;color:#dbdee1}
+.cm-stage.ff-call[hidden]{display:none}
+.ws-main.ffc-open .cm-main-head{display:none}
+.ws-main.ffc-open .cm-main-body{display:none}
+.ws-main.ffc-open .cm-stage.ff-call{flex:1;min-height:0}
+
+.ffc-head{display:flex;align-items:center;gap:9px;padding:10px 14px;border-bottom:1px solid #1e1f22;flex:none;min-width:0}
+.ffc-live{flex:none;width:8px;height:8px;border-radius:50%;background:#23a55a;box-shadow:0 0 0 3px rgba(35,165,90,.2)}
+.ffc-head-main{display:flex;align-items:baseline;gap:8px;min-width:0;flex:1}
+.ffc-title{font-size:14px;font-weight:800;color:#f2f3f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ffc-count{font-size:12px;font-weight:600;color:#949ba4;white-space:nowrap}
+.ffc-head-btn{flex:none;display:grid;place-items:center;width:30px;height:30px;border:0;border-radius:8px;background:#2b2d31;color:#dbdee1;cursor:pointer}
+.ffc-head-btn:hover{background:#3a3d42;color:#fff}
+.ffc-head-btn svg{width:16px;height:16px}
+.ffc-head-btn:focus-visible{outline:2px solid #5865f2;outline-offset:2px}
+
+/* ---- tiles ---- */
+.ffc-grid{flex:1;min-height:0;display:grid;gap:8px;justify-content:center;align-content:center;padding:10px;overflow:hidden}
+.ffc-tile{position:relative;border-radius:8px;overflow:hidden;background:#1e1f22;min-width:0;min-height:0;isolation:isolate}
+.ffc-tile::after{content:"";position:absolute;inset:0;border-radius:8px;box-shadow:inset 0 0 0 2px transparent;transition:box-shadow .12s ease;pointer-events:none}
+.ffc-tile.is-speaking::after{box-shadow:inset 0 0 0 2px #23a55a}
+.ffc-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;display:none}
+.ffc-tile.has-video .ffc-video{display:block}
+.ffc-tile[data-kind="screen"] .ffc-video{object-fit:contain;background:#000}
+.ffc-tile.is-self .ffc-video{transform:scaleX(-1)}
+
+.ffc-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  background:hsl(var(--ffc-h, 260) 34% 34%)}
+.ffc-tile.has-video .ffc-fallback{display:none}
+.ffc-avatar-img{width:76px;height:76px;font-size:26px;border:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+  background:rgba(0,0,0,.28);color:#fff;font-weight:700}
+.ffc-cam-cta{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:6px 12px;
+  background:rgba(0,0,0,.55);color:#fff;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.ffc-cam-cta:hover{background:rgba(0,0,0,.72)}
+.ffc-cam-cta svg{width:15px;height:15px}
+.ffc-cam-cta[hidden]{display:none}
+
+.ffc-label{position:absolute;left:8px;bottom:8px;right:8px;display:flex;align-items:center;gap:6px;pointer-events:none}
+.ffc-name-text{min-width:0;padding:2px 8px;border-radius:6px;background:rgba(0,0,0,.62);color:#fff;font-size:12.5px;font-weight:700;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ffc-flags{display:flex;gap:4px;margin-left:auto}
+.ffc-flag{display:grid;place-items:center;width:24px;height:24px;border-radius:6px;background:rgba(0,0,0,.62);color:#dbdee1}
+.ffc-flag svg{width:14px;height:14px}
+.ffc-flag.is-muted{background:#ed4245;color:#fff}
+
+.ffc-watch{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:7px;
+  border:0;border-radius:999px;padding:8px 16px;background:rgba(0,0,0,.72);color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.ffc-watch:hover{background:rgba(0,0,0,.88)}
+.ffc-watch svg{width:16px;height:16px}
+.ffc-watch[hidden]{display:none}
+
+/* ---- bottom control bar ---- */
+.ffc-bar{flex:none;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 14px 16px}
+.ffc-btn{display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:50%;background:#2b2d31;color:#dbdee1;cursor:pointer;
+  transition:background .12s ease,color .12s ease}
+.ffc-btn:hover{background:#3a3d42;color:#fff}
+.ffc-btn:active{transform:translateY(1px)}
+.ffc-btn:focus-visible{outline:2px solid #5865f2;outline-offset:2px}
+.ffc-btn svg{width:21px;height:21px}
+.ffc-btn.is-off{background:#ed4245;color:#fff}
+.ffc-btn.is-off:hover{background:#f25c5f}
+.ffc-btn.is-on{background:#248046;color:#fff}
+.ffc-btn.is-on:hover{background:#1f6f3d}
+.ffc-btn.is-leave{background:#ed4245;color:#fff;width:auto;padding:0 18px;border-radius:24px}
+.ffc-btn.is-leave:hover{background:#f25c5f}
+
+/* ================= Sidebar dock: who is connected ================= */
 /* The dock is part of the aubergine sidebar, in both themes. community.css paints
    .cm-voice-dock with --c-surface, which made the old white-on-white controls vanish
    in light mode; this keeps the strip dark and the controls readable in both. */
 .ws-voice-dock{background:rgba(0,0,0,.22);border-top:1px solid var(--ff-side-line);color:#fff;padding:10px 12px 12px}
 .ffv{display:flex;flex-direction:column;gap:8px;min-width:0}
-.ffv-head{display:flex;align-items:center;gap:8px;min-width:0;color:#fff}
+.ffv-head{display:flex;align-items:center;gap:8px;min-width:0;width:100%;border:0;background:none;color:#fff;font:inherit;text-align:start;
+  padding:2px 0;cursor:pointer;border-radius:8px}
+.ffv-head:hover .ffv-chan-name{text-decoration:underline}
+.ffv-head:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .ffv-live{flex:none;width:8px;height:8px;border-radius:50%;background:#4DD4A0;box-shadow:0 0 0 3px rgba(77,212,160,.22)}
-.ffv-chan{display:flex;align-items:center;gap:6px;min-width:0;font-size:13.5px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
-.ffv-chan-ico{flex:none;font-size:12px;line-height:1}
-.ffv-chan-name{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ffv-chan-name{flex:1;min-width:0;font-size:13.5px;font-weight:800;letter-spacing:-.01em;line-height:1.2;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ffv-count{flex:none;font-size:11.5px;font-weight:700;color:#C9C4D6}
 
-/* ---------- State chips: muted / sharing, visible without reading the buttons ---------- */
+/* State chips: visible without reading the buttons */
 .ffv-status{display:flex;flex-wrap:wrap;gap:6px;min-height:22px}
 .ffv-chip{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:999px;font-size:11.5px;font-weight:700;line-height:1}
 .ffv-chip svg{flex:none;width:13px;height:13px}
 .ffv-chip.is-muted{background:rgba(224,30,90,.24);color:#FFD2DE;box-shadow:inset 0 0 0 1px rgba(224,30,90,.6)}
 .ffv-chip.is-sharing{background:rgba(46,164,108,.22);color:#A8EFCD;box-shadow:inset 0 0 0 1px rgba(46,164,108,.6)}
+.ffv-chip.is-camera{background:rgba(88,101,242,.26);color:#C7CCFF;box-shadow:inset 0 0 0 1px rgba(88,101,242,.65)}
 
-/* ---------- Controls ---------- */
-.ffv-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.ffv-btn{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
-  min-height:58px;padding:8px 6px;
-  border:1px solid rgba(255,255,255,.22);border-radius:11px;
-  background:rgba(255,255,255,.12);color:#fff;
-  font:inherit;font-size:11.5px;font-weight:700;line-height:1.15;text-align:center;
-  cursor:pointer;
-  transition:background .12s ease,border-color .12s ease,color .12s ease
-}
-.ffv-btn:hover{background:rgba(255,255,255,.2)}
-.ffv-btn:active{transform:translateY(1px)}
-.ffv-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.ffv-btn .ffv-ico{display:grid;place-items:center}
-.ffv-btn .ffv-ico svg{width:22px;height:22px}
-.ffv-btn .ffv-txt{max-width:100%;overflow-wrap:anywhere}
-/* Muted: solid red, crossed-out mic, label flips to the action. */
-.ffv-btn.is-muted{background:#C81E4A;border-color:#E01E5A;color:#fff}
-.ffv-btn.is-muted:hover{background:#AD1740;border-color:#C81E4A}
-/* Sharing: solid green, crossed-out screen, label flips to "stop". */
-.ffv-btn.is-sharing{background:#0B6E4F;border-color:#12855F;color:#fff}
-.ffv-btn.is-sharing:hover{background:#0A6047;border-color:#0B6E4F}
-/* Leave: quiet outline until hovered, then the Slack red. */
-.ffv-leave{flex-direction:row;gap:8px;min-height:38px;background:transparent;border-color:rgba(255,255,255,.24);color:#FFB3C1;font-size:12.5px}
-.ffv-leave:hover{background:#E01E5A;border-color:#E01E5A;color:#fff}
-.ffv-leave .ffv-ico svg{width:17px;height:17px}
-html[dir="rtl"] .ffv-btn{text-align:center}
+/* Quick controls: four round icon buttons in one row */
+.ffv-actions{display:flex;gap:8px}
+.ffv-icon-btn{display:grid;place-items:center;flex:1 1 0;min-width:0;height:36px;border:1px solid rgba(255,255,255,.22);border-radius:11px;
+  background:rgba(255,255,255,.12);color:#fff;cursor:pointer;transition:background .12s ease,border-color .12s ease}
+.ffv-icon-btn:hover{background:rgba(255,255,255,.2)}
+.ffv-icon-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.ffv-icon-btn svg{width:18px;height:18px}
+.ffv-icon-btn.is-on{background:#0B6E4F;border-color:#12855F}
+.ffv-icon-btn.is-leave{background:transparent;border-color:rgba(255,255,255,.24);color:#FFB3C1}
+.ffv-icon-btn.is-leave:hover{background:#E01E5A;border-color:#E01E5A;color:#fff}
+html[dir="rtl"] .ffv-actions{direction:ltr}
 
-/* ---------- Mobile mini player: same icons, same red/green states ----------
+/* ================= Mobile mini player: same icons, same red/green states =================
    Not inside a width query on purpose: the bar itself is only displayed on phones,
    and this way the states stay right if the mobile breakpoint ever moves. */
 .m-voicebar-btn{background:rgba(255,255,255,.16);color:#fff}
 .m-voicebar-btn svg{width:19px;height:19px}
 .m-voicebar-btn:hover{background:rgba(255,255,255,.26)}
 .m-voicebar-btn.is-muted{background:rgba(224,30,90,.24);color:#FFD2DE;box-shadow:inset 0 0 0 1px rgba(224,30,90,.7)}
+.m-voicebar-btn.is-on{background:rgba(46,164,108,.28);color:#A8EFCD;box-shadow:inset 0 0 0 1px rgba(46,164,108,.7)}
 .m-voicebar-btn.is-leave{background:#E01E5A;color:#fff}
 .m-voicebar-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+/* ---- phones: the call view drops its header padding and the bar gets tighter ---- */
+@media (max-width:760px){
+  .ffc-head{padding:8px 10px}
+  .ffc-grid{gap:6px;padding:6px}
+  .ffc-bar{gap:8px;padding:10px 10px calc(14px + env(safe-area-inset-bottom))}
+  .ffc-btn{width:42px;height:42px}
+  .ffc-avatar-img{width:60px;height:60px;font-size:22px}
+  /* four buttons now share the phone-width bar with the channel name */
+  .m-voicebar{gap:6px}
+  .m-voicebar-btn{width:38px;height:38px}
+}

@@ -4,6 +4,10 @@
     ViewData["Page"] = "profile";
 }
 
+@section Head {
+  <link rel="stylesheet" href="~/css/profile-card.css" asp-append-version="true">
+}
+
 <main class="container page">
     <div class="page-header">
       <div class="page-header-main">
@@ -27,19 +31,24 @@
 
     <div class="profile-grid" id="profile-content" hidden>
       <div class="stack">
-        <section class="card card-pad">
-          <div class="profile-avatar-card">
-            <div id="profile-avatar"></div>
-            <div class="profile-details">
-              <div class="strong" id="profile-display-name"></div>
-              <div class="profile-email" id="profile-display-email"></div>
+        <section class="card pf-self-card">
+          <div class="pf-banner" id="profile-banner">
+            <button class="btn btn-sm pf-banner-action" type="button" id="change-cover">@L["Profile.ChangeCover"]</button>
+            <input id="cover-input" type="file" accept="image/png,image/jpeg" hidden>
+          </div>
+          <div class="pf-self-body">
+            <div class="pf-avatar" id="profile-avatar"></div>
+            <div class="pf-self-text">
+              <div class="pf-self-name" id="profile-display-name"></div>
+              <div class="pf-self-handle" id="profile-display-email"></div>
             </div>
-            <div class="profile-avatar-actions">
+            <div class="pf-self-actions">
+              <a class="btn btn-sm" id="view-public-profile" href="/profile">@L["Profile.ViewPublic"]</a>
               <button class="btn btn-sm" type="button" id="change-picture">@L["Profile.ChangePicture"]</button>
               <input id="picture-input" type="file" accept="image/png,image/jpeg" hidden>
-              <span class="small muted">@L["Profile.PNGJPGUp2MB"]</span>
             </div>
           </div>
+          <p class="small muted" style="margin:0;padding:0 16px 14px">@L["Profile.PNGJPGUp2MB"]</p>
         </section>
 
         <section class="card card-pad" aria-labelledby="profile-id-title">
@@ -66,6 +75,14 @@
               <label for="email">@L["Profile.Email"]</label>
               <input class="input" id="email" type="email" readonly>
               <div class="hint">@L["Profile.EmailChangesNotAvailableYet"]</div>
+            </div>
+            <div class="field pf-bio-form">
+              <label for="bio">@L["Profile.Bio"]</label>
+              <textarea class="input" id="bio" rows="3" maxlength="190"></textarea>
+              <div class="pf-bio-meta">
+                <span>@L["Profile.BioHint"]</span>
+                <span id="bio-count">0/190</span>
+              </div>
             </div>
             <label class="toggle"><input type="checkbox" id="email-notifications"> @L["Profile.EmailNotifications"]</label>
             <div class="row mt-4">

@@ -44,7 +44,8 @@ public class UnitOfWork : IUnitOfWork
         IDirectMessageRepository directMessages,
         IGenericRepository<DirectMessageReaction> directMessageReactions,
         IFriendshipRepository friendships,
-        IGenericRepository<UserBlock> userBlocks)
+        IGenericRepository<UserBlock> userBlocks,
+        IGenericRepository<UserNote> userNotes)
     {
         _context = context;
         Users = users;
@@ -84,6 +85,7 @@ public class UnitOfWork : IUnitOfWork
         DirectMessageReactions = directMessageReactions;
         Friendships = friendships;
         UserBlocks = userBlocks;
+        UserNotes = userNotes;
     }
 
     public IUserRepository Users { get; }
@@ -123,6 +125,7 @@ public class UnitOfWork : IUnitOfWork
     public IGenericRepository<DirectMessageReaction> DirectMessageReactions { get; }
     public IFriendshipRepository Friendships { get; }
     public IGenericRepository<UserBlock> UserBlocks { get; }
+    public IGenericRepository<UserNote> UserNotes { get; }
 
     public Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
         => _context.SaveChangesAsync(cancellationToken);

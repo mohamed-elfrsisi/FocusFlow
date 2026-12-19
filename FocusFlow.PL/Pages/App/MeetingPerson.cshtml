@@ -1,0 +1,56 @@
+@page "/meeting-person"
+@{
+    ViewData["Title"] = L["SR.MeetingPerson"].Value;
+    ViewData["Page"] = "session-room";
+    ViewData["Level"] = "detail";
+}
+
+<main class="container page">
+  <div id="mp-loading" class="loading-center"><span class="spinner" aria-hidden="true"></span><span>@L["Common.Loading"]</span></div>
+  <div id="mp-error" hidden></div>
+
+  <div id="mp-content" hidden>
+    <a class="back-link" id="mp-back" href="/teams">@L["SessionRoom.BackTeam"]</a>
+
+    <section class="card card-pad mp-hero">
+      <div class="mp-head">
+        <div id="mp-avatar"></div>
+        <div class="mp-ident">
+          <p class="eyebrow">@L["SR.MeetingPerson"]</p>
+          <h1 class="page-title" id="mp-name"></h1>
+          <div class="meta" id="mp-meta"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="mp-grid">
+      <section class="room-card">
+        <div class="room-card-head">
+          <h2 class="room-card-title">@L["SR.Camera"]</h2>
+          <span class="badge" id="mp-camera-state">@L["SR.CameraOff"]</span>
+        </div>
+        <div class="room-card-body mp-camera-wrap">
+          <video id="mp-video" class="mp-video" autoplay playsinline muted></video>
+          <div id="mp-camera-empty" class="mp-camera-empty">
+            <p class="muted">@L["SR.CameraOff"]</p>
+          </div>
+        </div>
+        <div class="mp-camera-actions" id="mp-camera-actions" hidden>
+          <button class="btn btn-primary" type="button" id="mp-camera-toggle">@L["SR.OpenCamera"]</button>
+        </div>
+      </section>
+
+      <section class="room-card">
+        <div class="room-card-head">
+          <h2 class="room-card-title">@L["SessionRoom.FocusBoxes"]</h2>
+          <span class="badge" id="mp-task-count">0</span>
+        </div>
+        <div class="room-card-body" id="mp-tasks"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+@section Scripts {
+  <script src="~/js/meeting-person.js" asp-append-version="true" defer></script>
+}

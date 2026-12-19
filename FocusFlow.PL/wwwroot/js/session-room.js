@@ -424,10 +424,24 @@
 
   function participantBox(participant) {
     const box = UI.el("article", { class: "participant-box" + (participant.isYou ? " you" : "") });
+    const nameLink = UI.el("a", {
+      class: "participant-name participant-name-link",
+      href: "/meeting-person?sessionId=" + sessionId + "&userId=" + encodeURIComponent(participant.userId),
+      text: participant.name + (participant.isYou ? " (" + T("SR.You") + ")" : "")
+    });
+    nameLink.title = T("SR.OpenPersonPage");
+    const openPage = UI.el("a", {
+      class: "btn btn-ghost btn-sm participant-open",
+      href: "/meeting-person?sessionId=" + sessionId + "&userId=" + encodeURIComponent(participant.userId),
+      text: "↗",
+      "aria-label": T("SR.OpenPersonPage"),
+      title: T("SR.OpenPersonPage")
+    });
     const head = UI.el("div", { class: "participant-head" }, [
       UI.avatarElement({ userId: participant.userId, name: participant.name, avatarUrl: participant.avatarUrl }, "avatar-sm"),
-      UI.el("div", { class: "participant-name", text: participant.name + (participant.isYou ? " (you)" : "") }),
-      participant.isHost ? UI.el("span", { class: "badge badge-primary", text: T("SR.HostBadge") }) : null
+      nameLink,
+      participant.isHost ? UI.el("span", { class: "badge badge-primary", text: T("SR.HostBadge") }) : null,
+      openPage
     ]);
     box.appendChild(head);
     const body = UI.el("div", { class: "participant-tasks" });
@@ -465,6 +479,13 @@
     box.appendChild(body);
 
     if (participant.isYou && session.status === "Active") {
+      const cam = UI.el("a", {
+        class: "btn btn-sm participant-camera-btn",
+        href: "/meeting-person?sessionId=" + sessionId + "&userId=" + encodeURIComponent(participant.userId),
+        text: T("SR.OpenCamera")
+      });
+      box.appendChild(UI.el("div", { class: "participant-camera-row" }, [cam]));
+
       const input = UI.el("input", { class: "input", type: "text", maxlength: "200", placeholder: T("SR.AddToBox"), "aria-label": T("SR.AddTaskToBox") });
       const priority = UI.el("select", { class: "select", "aria-label": T("SR.Priority") }, ["High", "Medium", "Low"].map((value) =>
         UI.el("option", { value, text: T("Common.Priority." + value), selected: value === "Medium" })

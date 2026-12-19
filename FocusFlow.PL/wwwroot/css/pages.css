@@ -550,3 +550,20 @@ body.user-dark .cm-search-row:hover,body.user-dark .cm-search-row.active{backgro
 .lib-chat-input{display:flex;gap:8px}
 .lib-chat-input .input{flex:1}
 .cm-spam-scan{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+/* Meeting person page */
+.mp-hero{margin-bottom:16px}
+.mp-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.mp-ident .eyebrow{margin:0 0 4px}
+.mp-ident .page-title{margin:0}
+.mp-ident .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.mp-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:16px;align-items:start}
+.mp-camera-wrap{position:relative;min-height:280px;display:grid;place-items:center;background:var(--c-bg);border-radius:12px;overflow:hidden}
+.mp-video{width:100%;max-height:420px;background:#111;border-radius:12px;object-fit:cover}
+.mp-camera-empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:16px}
+.mp-camera-actions{padding:12px 16px;border-top:1px solid var(--c-border);display:flex;gap:8px}
+.participant-name-link{color:inherit;text-decoration:none}
+.participant-name-link:hover{text-decoration:underline}
+.participant-open{margin-left:auto;padding:0 6px;line-height:1;text-decoration:none}
+@media (max-width: 900px){.mp-grid{grid-template-columns:1fr}}
+.participant-camera-row{padding:10px 16px 0}
+.participant-camera-btn{text-decoration:none}

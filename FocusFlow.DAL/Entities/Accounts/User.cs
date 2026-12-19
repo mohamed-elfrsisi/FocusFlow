@@ -13,6 +13,10 @@ public class User
     public DateTime? LastLoginAt { get; set; }
     public DateTime? LastActiveAt { get; set; }
     public string? ProfileImage { get; set; }
+    /// <summary>Cover banner shown behind the avatar on the profile card. Null falls back to a generated banner.</summary>
+    public string? CoverImage { get; set; }
+    /// <summary>Short self-description shown on the profile card.</summary>
+    public string? Bio { get; set; }
     public bool EmailNotificationsEnabled { get; set; } = true;
     public string? Nickname { get; set; }
     public DateTime CreatedAt { get; set; }

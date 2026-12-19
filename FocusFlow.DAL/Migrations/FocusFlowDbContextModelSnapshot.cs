@@ -117,6 +117,14 @@ namespace FocusFlow.DAL.Migrations
                         .HasMaxLength(450)
                         .HasColumnType("nvarchar(450)");
 
+                    b.Property<string>("Bio")
+                        .HasMaxLength(190)
+                        .HasColumnType("nvarchar(190)");
+
+                    b.Property<string>("CoverImage")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
                     b.Property<DateTime>("CreatedAt")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("datetime2")
@@ -738,6 +746,45 @@ namespace FocusFlow.DAL.Migrations
                         .HasDatabaseName("IX_UserBlocks_BlockedUser");
 
                     b.ToTable("UserBlocks", (string)null);
+                });
+
+            modelBuilder.Entity("FocusFlow.DAL.Entities.Community.UserNote", b =>
+                {
+                    b.Property<int>("UserNoteId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("UserNoteId"));
+
+                    b.Property<string>("Body")
+                        .IsRequired()
+                        .HasMaxLength(280)
+                        .HasColumnType("nvarchar(280)");
+
+                    b.Property<string>("OwnerId")
+                        .IsRequired()
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("TargetUserId")
+                        .IsRequired()
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("SYSUTCDATETIME()");
+
+                    b.HasKey("UserNoteId");
+
+                    b.HasIndex("TargetUserId");
+
+                    b.HasIndex("OwnerId", "TargetUserId")
+                        .IsUnique()
+                        .HasDatabaseName("UX_UserNotes_Owner_Target");
+
+                    b.ToTable("UserNotes", (string)null);
                 });
 
             modelBuilder.Entity("FocusFlow.DAL.Entities.Moderation.MessageInspection", b =>
@@ -2278,6 +2325,25 @@ namespace FocusFlow.DAL.Migrations
                     b.Navigation("BlockedUser");
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("FocusFlow.DAL.Entities.Community.UserNote", b =>
+                {
+                    b.HasOne("FocusFlow.DAL.Entities.Accounts.User", "Owner")
+                        .WithMany()
+                        .HasForeignKey("OwnerId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.HasOne("FocusFlow.DAL.Entities.Accounts.User", "TargetUser")
+                        .WithMany()
+                        .HasForeignKey("TargetUserId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("Owner");
+
+                    b.Navigation("TargetUser");
                 });
 
             modelBuilder.Entity("FocusFlow.DAL.Entities.Moderation.ModerationAppeal", b =>

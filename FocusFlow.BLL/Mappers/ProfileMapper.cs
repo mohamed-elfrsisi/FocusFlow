@@ -7,7 +7,9 @@ public static class ProfileMapper
         user.FullName,
         user.Email,
         ApiUrls.Avatar(user.UserId, user.ProfileImage),
-        user.EmailNotificationsEnabled);
+        user.EmailNotificationsEnabled,
+        ApiUrls.Cover(user.UserId, user.CoverImage),
+        user.Bio);
 
     public static UserDto ToUserDto(User user) => new(
         user.UserId,

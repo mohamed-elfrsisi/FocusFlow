@@ -752,6 +752,21 @@
   <data name="Voice.SharingScreen" xml:space="preserve"><value>Sharing screen</value></data>
   <data name="Voice.Muted" xml:space="preserve"><value>Muted</value></data>
   <data name="Voice.YourScreen" xml:space="preserve"><value>Your screen</value></data>
+  <data name="Voice.Camera" xml:space="preserve"><value>🎥 Camera</value></data>
+  <data name="Voice.StopCamera" xml:space="preserve"><value>Stop camera</value></data>
+  <data name="Voice.CameraOn" xml:space="preserve"><value>Camera on</value></data>
+  <data name="Voice.CameraOff" xml:space="preserve"><value>Camera off</value></data>
+  <data name="Voice.NoCamera" xml:space="preserve"><value>Camera access was denied. Allow it in your browser to turn your camera on.</value></data>
+  <data name="Voice.NoCameraSupport" xml:space="preserve"><value>Camera is not supported in this browser.</value></data>
+  <data name="Voice.TurnOnCamera" xml:space="preserve"><value>Turn on camera</value></data>
+  <data name="Voice.Deafen" xml:space="preserve"><value>🎧 Deafen</value></data>
+  <data name="Voice.Undeafen" xml:space="preserve"><value>Undeafen</value></data>
+  <data name="Voice.InCall" xml:space="preserve"><value>{0} in call</value></data>
+  <data name="Voice.Watch" xml:space="preserve"><value>Watch Stream</value></data>
+  <data name="Voice.ShowChat" xml:space="preserve"><value>Show chat</value></data>
+  <data name="Voice.OpenCall" xml:space="preserve"><value>Open call</value></data>
+  <data name="Voice.You" xml:space="preserve"><value>you</value></data>
+
 
   <!-- i18n batch2b - English -->
   <data name="Library.Summary" xml:space="preserve"><value>{0} · {1} stored</value></data>
@@ -815,6 +830,49 @@
   <data name="Focus.GoToTasks" xml:space="preserve"><value>Go to tasks</value></data>
   <data name="Focus.BreakSkipped" xml:space="preserve"><value>Break skipped. Back to focus.</value></data>
   <data name="Focus.LinkIncomplete" xml:space="preserve"><value>This session link is incomplete.</value></data>
+  <data name="Profile.Bio" xml:space="preserve"><value>Bio</value></data>
+  <data name="Profile.BioHint" xml:space="preserve"><value>A sentence or two about you. It shows on your profile card.</value></data>
+  <data name="Profile.ChangeCover" xml:space="preserve"><value>Change cover</value></data>
+  <data name="Profile.CoverUpdated" xml:space="preserve"><value>Cover updated.</value></data>
+  <data name="Profile.CoverType" xml:space="preserve"><value>Covers must be PNG or JPG.</value></data>
+  <data name="Profile.CoverSize" xml:space="preserve"><value>Covers must be no more than 2 MB.</value></data>
+  <data name="Profile.ViewPublic" xml:space="preserve"><value>View profile</value></data>
+  <data name="Members.ViewProfile" xml:space="preserve"><value>View profile</value></data>
+  <data name="PublicProfile.Profile" xml:space="preserve"><value>Profile</value></data>
+  <data name="PublicProfile.Loading" xml:space="preserve"><value>Loading profile...</value></data>
+  <data name="PublicProfile.AboutMe" xml:space="preserve"><value>About me</value></data>
+  <data name="PublicProfile.MemberSince" xml:space="preserve"><value>Member since</value></data>
+  <data name="PublicProfile.Connections" xml:space="preserve"><value>Connections</value></data>
+  <data name="PublicProfile.Note" xml:space="preserve"><value>Note (only visible to you)</value></data>
+  <data name="PublicProfile.AddBio" xml:space="preserve"><value>Add a bio</value></data>
+  <data name="PublicProfile.NoBio" xml:space="preserve"><value>No bio yet.</value></data>
+  <data name="PublicProfile.NotAvailable" xml:space="preserve"><value>This profile is not available.</value></data>
+  <data name="PublicProfile.Online" xml:space="preserve"><value>Online</value></data>
+  <data name="PublicProfile.Offline" xml:space="preserve"><value>Offline</value></data>
+  <data name="PublicProfile.BadgeAdmin" xml:space="preserve"><value>Admin</value></data>
+  <data name="PublicProfile.AdminHint" xml:space="preserve"><value>Focus Flow administrator</value></data>
+  <data name="PublicProfile.BadgeVerified" xml:space="preserve"><value>Verified</value></data>
+  <data name="PublicProfile.VerifiedHint" xml:space="preserve"><value>Email address verified</value></data>
+  <data name="PublicProfile.Message" xml:space="preserve"><value>Message</value></data>
+  <data name="PublicProfile.AddFriend" xml:space="preserve"><value>Add friend</value></data>
+  <data name="PublicProfile.Accept" xml:space="preserve"><value>Accept</value></data>
+  <data name="PublicProfile.Decline" xml:space="preserve"><value>Decline</value></data>
+  <data name="PublicProfile.Requested" xml:space="preserve"><value>Request sent</value></data>
+  <data name="PublicProfile.CancelRequest" xml:space="preserve"><value>Cancel request</value></data>
+  <data name="PublicProfile.EditProfile" xml:space="preserve"><value>Edit profile</value></data>
+  <data name="PublicProfile.CopyLink" xml:space="preserve"><value>Copy profile link</value></data>
+  <data name="PublicProfile.LinkCopied" xml:space="preserve"><value>Profile link copied.</value></data>
+  <data name="PublicProfile.RemoveFriend" xml:space="preserve"><value>Remove friend</value></data>
+  <data name="PublicProfile.FriendRemoved" xml:space="preserve"><value>Friend removed.</value></data>
+  <data name="PublicProfile.FriendAdded" xml:space="preserve"><value>You and {0} are now friends.</value></data>
+  <data name="PublicProfile.RequestSentTo" xml:space="preserve"><value>Friend request sent to {0}.</value></data>
+  <data name="PublicProfile.MoreActions" xml:space="preserve"><value>More actions</value></data>
+  <data name="PublicProfile.Linked" xml:space="preserve"><value>Linked</value></data>
+  <data name="PublicProfile.AddNote" xml:space="preserve"><value>Click to add a note</value></data>
+  <data name="PublicProfile.EditNote" xml:space="preserve"><value>Edit note</value></data>
+  <data name="PublicProfile.NotePlaceholder" xml:space="preserve"><value>Something only you will see...</value></data>
+  <data name="PublicProfile.SaveNote" xml:space="preserve"><value>Save note</value></data>
+  <data name="PublicProfile.NoteSaved" xml:space="preserve"><value>Note saved.</value></data>
   <data name="Profile.Updated" xml:space="preserve"><value>Profile updated.</value></data>
   <data name="Profile.NameInvalid" xml:space="preserve"><value>Full name must be between 2 and 100 characters.</value></data>
   <data name="Profile.AvatarType" xml:space="preserve"><value>Profile pictures must be PNG or JPG.</value></data>

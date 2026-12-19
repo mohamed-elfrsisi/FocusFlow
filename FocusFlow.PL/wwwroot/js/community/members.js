@@ -82,7 +82,9 @@
           copyId.addEventListener("click", () => copy(member.userId, T("Members.IdCopied")));
           const copyLink = UI.el("button", { type: "button", class: "btn btn-sm", text: T("Members.CopyLink") });
           copyLink.addEventListener("click", () => copy(window.App.friendLink(member.userId), T("Members.LinkCopied")));
-          buttons.push(copyId, copyLink);
+          const viewProfile = UI.el("button", { type: "button", class: "btn btn-sm btn-primary", text: T("Members.ViewProfile") });
+          viewProfile.addEventListener("click", () => { location.href = "/u/" + encodeURIComponent(member.userId); });
+          buttons.push(viewProfile, copyId, copyLink);
           if (C.state.isOwner && member.role !== "Owner") {
             if (isMuted(member)) {
               const unmute = UI.el("button", { type: "button", class: "btn btn-sm", text: T("Members.Unmute") });

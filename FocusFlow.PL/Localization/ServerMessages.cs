@@ -8,6 +8,13 @@ public static class ServerMessages
 {
     private static readonly Dictionary<string, string> Exact = new(StringComparer.OrdinalIgnoreCase)
     {
+        ["A note can be at most 280 characters."] = "يمكن أن تكون الملاحظة 280 حرفًا على الأكثر.",
+        ["Bio must be 190 characters or fewer."] = "يجب ألا تتجاوز النبذة 190 حرفًا.",
+        ["Profile covers must be PNG or JPG."] = "يجب أن تكون صورة الغلاف PNG أو JPG.",
+        ["Profile covers must be no more than 2 MB."] = "يجب ألا يتجاوز حجم صورة الغلاف 2 ميغابايت.",
+        ["This profile is not available."] = "هذا الملف غير متاح.",
+        ["This user has no cover picture."] = "لا يوجد صورة غلاف لهذا المستخدم.",
+        ["You cannot add a note to your own profile."] = "لا يمكنك إضافة ملاحظة إلى ملفك الشخصي.",
         ["A suspended or banned account cannot be promoted."] = "لا يمكن ترقية حساب موقوف أو محظور.",
         ["A suspended or banned member cannot own a team."] = "لا يمكن لعضو موقوف أو محظور أن يمتلك فريقًا.",
         ["A suspended or banned user cannot be added to a team."] = "لا يمكن إضافة مستخدم موقوف أو محظور إلى فريق.",

@@ -98,6 +98,42 @@ public class FileStorage : IFileStorage
         }
     }
 
+    public async Task<string> SaveCoverAsync(string userId, FileUpload upload, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            var extension = GetExtension(upload.FileName);
+            var relative = $"covers/{userId}{extension}";
+            var absolute = GetAbsolutePath(relative);
+            Directory.CreateDirectory(Path.GetDirectoryName(absolute)!);
+
+            foreach (var existing in Directory.GetFiles(Path.GetDirectoryName(absolute)!, $"{userId}.*"))
+            {
+                if (!string.Equals(existing, absolute, StringComparison.OrdinalIgnoreCase))
+                {
+                    File.Delete(existing);
+                }
+            }
+
+            await using var stream = new FileStream(absolute, FileMode.Create, FileAccess.Write, FileShare.None, 81920, useAsync: true);
+            await upload.Content.CopyToAsync(stream, cancellationToken);
+            return relative;
+        }
+        catch (AppException)
+        {
+            throw;
+        }
+        catch (System.Exception ex)
+        {
+            if (ex.Message.StartsWith(":(", System.StringComparison.Ordinal))
+            {
+                throw;
+            }
+
+            throw new System.Exception($":( {ex.Message}", ex);
+        }
+    }
+
     public async Task<string> SaveChatAttachmentAsync(FileUpload upload, CancellationToken cancellationToken = default)
     {
         try

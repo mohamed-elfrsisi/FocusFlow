@@ -752,6 +752,21 @@
   <data name="Voice.SharingScreen" xml:space="preserve"><value>مشاركة الشاشة</value></data>
   <data name="Voice.Muted" xml:space="preserve"><value>مكتوم</value></data>
   <data name="Voice.YourScreen" xml:space="preserve"><value>شاشتك</value></data>
+  <data name="Voice.Camera" xml:space="preserve"><value>🎥 الكاميرا</value></data>
+  <data name="Voice.StopCamera" xml:space="preserve"><value>إيقاف الكاميرا</value></data>
+  <data name="Voice.CameraOn" xml:space="preserve"><value>الكاميرا شغالة</value></data>
+  <data name="Voice.CameraOff" xml:space="preserve"><value>الكاميرا مقفولة</value></data>
+  <data name="Voice.NoCamera" xml:space="preserve"><value>تم رفض الوصول إلى الكاميرا. اسمح به في متصفحك لتشغيل الكاميرا.</value></data>
+  <data name="Voice.NoCameraSupport" xml:space="preserve"><value>الكاميرا غير مدعومة في هذا المتصفح.</value></data>
+  <data name="Voice.TurnOnCamera" xml:space="preserve"><value>شغّل الكاميرا</value></data>
+  <data name="Voice.Deafen" xml:space="preserve"><value>🎧 كتم الصوت بالكامل</value></data>
+  <data name="Voice.Undeafen" xml:space="preserve"><value>إلغاء كتم الصوت</value></data>
+  <data name="Voice.InCall" xml:space="preserve"><value>{0} في المكالمة</value></data>
+  <data name="Voice.Watch" xml:space="preserve"><value>مشاهدة البث</value></data>
+  <data name="Voice.ShowChat" xml:space="preserve"><value>عرض الدردشة</value></data>
+  <data name="Voice.OpenCall" xml:space="preserve"><value>فتح المكالمة</value></data>
+  <data name="Voice.You" xml:space="preserve"><value>أنت</value></data>
+
 
   <!-- i18n batch2b - Arabic -->
   <data name="Library.Summary" xml:space="preserve"><value>{0} · {1} مخزّن</value></data>
@@ -815,6 +830,49 @@
   <data name="Focus.GoToTasks" xml:space="preserve"><value>الذهاب إلى المهام</value></data>
   <data name="Focus.BreakSkipped" xml:space="preserve"><value>تم تخطي الراحة. عودة إلى التركيز.</value></data>
   <data name="Focus.LinkIncomplete" xml:space="preserve"><value>رابط الجلسة غير مكتمل.</value></data>
+  <data name="Profile.Bio" xml:space="preserve"><value>نبذة</value></data>
+  <data name="Profile.BioHint" xml:space="preserve"><value>سطر أو سطران عنك، يظهران في بطاقة ملفك.</value></data>
+  <data name="Profile.ChangeCover" xml:space="preserve"><value>تغيير الغلاف</value></data>
+  <data name="Profile.CoverUpdated" xml:space="preserve"><value>تم تحديث الغلاف.</value></data>
+  <data name="Profile.CoverType" xml:space="preserve"><value>يجب أن يكون الغلاف PNG أو JPG.</value></data>
+  <data name="Profile.CoverSize" xml:space="preserve"><value>يجب ألا يتجاوز حجم الغلاف 2 ميغابايت.</value></data>
+  <data name="Profile.ViewPublic" xml:space="preserve"><value>عرض الملف</value></data>
+  <data name="Members.ViewProfile" xml:space="preserve"><value>عرض الملف</value></data>
+  <data name="PublicProfile.Profile" xml:space="preserve"><value>الملف الشخصي</value></data>
+  <data name="PublicProfile.Loading" xml:space="preserve"><value>جارٍ تحميل الملف...</value></data>
+  <data name="PublicProfile.AboutMe" xml:space="preserve"><value>نبذة عني</value></data>
+  <data name="PublicProfile.MemberSince" xml:space="preserve"><value>عضو منذ</value></data>
+  <data name="PublicProfile.Connections" xml:space="preserve"><value>الحسابات المرتبطة</value></data>
+  <data name="PublicProfile.Note" xml:space="preserve"><value>ملاحظة (تظهر لك وحدك)</value></data>
+  <data name="PublicProfile.AddBio" xml:space="preserve"><value>أضف نبذة</value></data>
+  <data name="PublicProfile.NoBio" xml:space="preserve"><value>لا توجد نبذة بعد.</value></data>
+  <data name="PublicProfile.NotAvailable" xml:space="preserve"><value>هذا الملف غير متاح.</value></data>
+  <data name="PublicProfile.Online" xml:space="preserve"><value>متصل</value></data>
+  <data name="PublicProfile.Offline" xml:space="preserve"><value>غير متصل</value></data>
+  <data name="PublicProfile.BadgeAdmin" xml:space="preserve"><value>مسؤول</value></data>
+  <data name="PublicProfile.AdminHint" xml:space="preserve"><value>مسؤول في Focus Flow</value></data>
+  <data name="PublicProfile.BadgeVerified" xml:space="preserve"><value>موثّق</value></data>
+  <data name="PublicProfile.VerifiedHint" xml:space="preserve"><value>البريد الإلكتروني موثّق</value></data>
+  <data name="PublicProfile.Message" xml:space="preserve"><value>رسالة</value></data>
+  <data name="PublicProfile.AddFriend" xml:space="preserve"><value>إضافة صديق</value></data>
+  <data name="PublicProfile.Accept" xml:space="preserve"><value>قبول</value></data>
+  <data name="PublicProfile.Decline" xml:space="preserve"><value>رفض</value></data>
+  <data name="PublicProfile.Requested" xml:space="preserve"><value>تم إرسال الطلب</value></data>
+  <data name="PublicProfile.CancelRequest" xml:space="preserve"><value>إلغاء الطلب</value></data>
+  <data name="PublicProfile.EditProfile" xml:space="preserve"><value>تعديل الملف</value></data>
+  <data name="PublicProfile.CopyLink" xml:space="preserve"><value>نسخ رابط الملف</value></data>
+  <data name="PublicProfile.LinkCopied" xml:space="preserve"><value>تم نسخ رابط الملف.</value></data>
+  <data name="PublicProfile.RemoveFriend" xml:space="preserve"><value>إزالة صديق</value></data>
+  <data name="PublicProfile.FriendRemoved" xml:space="preserve"><value>تمت إزالة الصديق.</value></data>
+  <data name="PublicProfile.FriendAdded" xml:space="preserve"><value>أنت و{0} صديقان الآن.</value></data>
+  <data name="PublicProfile.RequestSentTo" xml:space="preserve"><value>تم إرسال طلب صداقة إلى {0}.</value></data>
+  <data name="PublicProfile.MoreActions" xml:space="preserve"><value>إجراءات أخرى</value></data>
+  <data name="PublicProfile.Linked" xml:space="preserve"><value>مرتبط</value></data>
+  <data name="PublicProfile.AddNote" xml:space="preserve"><value>اضغط لإضافة ملاحظة</value></data>
+  <data name="PublicProfile.EditNote" xml:space="preserve"><value>تعديل الملاحظة</value></data>
+  <data name="PublicProfile.NotePlaceholder" xml:space="preserve"><value>شيء لا يراه غيرك...</value></data>
+  <data name="PublicProfile.SaveNote" xml:space="preserve"><value>حفظ الملاحظة</value></data>
+  <data name="PublicProfile.NoteSaved" xml:space="preserve"><value>تم حفظ الملاحظة.</value></data>
   <data name="Profile.Updated" xml:space="preserve"><value>تم تحديث الملف الشخصي.</value></data>
   <data name="Profile.NameInvalid" xml:space="preserve"><value>يجب أن يكون الاسم بين 2 و100 حرف.</value></data>
   <data name="Profile.AvatarType" xml:space="preserve"><value>يجب أن تكون صورة الملف بصيغة PNG أو JPG.</value></data>

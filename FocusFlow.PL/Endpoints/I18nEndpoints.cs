@@ -28,13 +28,18 @@ public static class I18nEndpoints
         app.MapGet("/api/i18n/{culture}", (string culture, HttpContext http, IMemoryCache cache) =>
         {
             var normalized = NormalizeCulture(culture);
-            var strings = cache.GetOrCreate(CacheKeyPrefix + normalized, entry =>
+            // Keyed by build as well as culture: a resx change under hot reload keeps the same
+            // process, and without the build stamp the old map would survive for 30 minutes.
+            var strings = cache.GetOrCreate(CacheKeyPrefix + normalized + ":" + I18nVersion.Value, entry =>
             {
                 entry.AbsoluteExpirationRelativeToNow = TimeSpan.FromMinutes(30);
                 return LoadStrings(normalized);
             }) ?? new Dictionary<string, string>(StringComparer.Ordinal);
 
-            http.Response.Headers.CacheControl = "public, max-age=600";
+            // Revalidated on every page load: a stale copy makes client-rendered text show
+            // raw keys until the browser cache expires, which is what happened after the last deploy.
+            http.Response.Headers.CacheControl = "no-store, no-cache, must-revalidate";
+            http.Response.Headers.Pragma = "no-cache";
 
             if (http.Request.Query.ContainsKey("js"))
             {

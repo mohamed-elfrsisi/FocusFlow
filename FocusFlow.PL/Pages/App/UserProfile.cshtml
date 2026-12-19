@@ -1,0 +1,62 @@
+@page "/u/{userId}"
+@{
+    var userId = ViewContext.RouteData.Values["userId"] as string ?? string.Empty;
+    ViewData["Title"] = L["PublicProfile.Profile"].Value;
+    ViewData["Page"] = "user-profile";
+    ViewData["Level"] = "detail";
+}
+
+@section Head {
+  <link rel="stylesheet" href="~/css/profile-card.css" asp-append-version="true">
+}
+
+<main class="container page pf-page" id="pf-root" data-user-id="@userId">
+  <div id="pf-loading" class="loading-center">
+    <span class="spinner" aria-hidden="true"></span>
+    <span>@L["PublicProfile.Loading"]</span>
+  </div>
+  <div id="pf-error" hidden></div>
+
+  <article class="pf-card" id="pf-card" hidden>
+    <div class="pf-banner" id="pf-banner" aria-hidden="true"></div>
+    <div class="pf-body">
+      <div class="pf-avatar-row">
+        <div class="pf-avatar" id="pf-avatar"></div>
+      </div>
+
+      <header>
+        <h1 class="pf-name" id="pf-name"></h1>
+        <div class="pf-handles">
+          <span class="pf-username" id="pf-username"></span>
+          <span class="pf-badges" id="pf-badges"></span>
+        </div>
+      </header>
+
+      <div class="pf-actions" id="pf-actions"></div>
+
+      <section class="pf-block" id="pf-bio-block">
+        <h2 class="pf-label">@L["PublicProfile.AboutMe"]</h2>
+        <p class="pf-bio" id="pf-bio"></p>
+      </section>
+
+      <section class="pf-block">
+        <h2 class="pf-label">@L["PublicProfile.MemberSince"]</h2>
+        <p class="pf-value" id="pf-member-since"></p>
+      </section>
+
+      <section class="pf-block" id="pf-connections-block" hidden>
+        <h2 class="pf-label">@L["PublicProfile.Connections"]</h2>
+        <div class="pf-connections" id="pf-connections"></div>
+      </section>
+
+      <section class="pf-block" id="pf-note-block" hidden>
+        <h2 class="pf-label">@L["PublicProfile.Note"]</h2>
+        <div class="pf-note" id="pf-note"></div>
+      </section>
+    </div>
+  </article>
+</main>
+
+@section Scripts {
+  <script src="~/js/user-profile.js" asp-append-version="true" defer></script>
+}

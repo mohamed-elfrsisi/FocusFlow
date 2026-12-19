@@ -55,6 +55,7 @@ public static class DataAccessExtensions
         services.AddScoped<IGenericRepository<DirectMessageReaction>, GenericRepository<DirectMessageReaction>>();
         services.AddScoped<IFriendshipRepository, FriendshipRepository>();
         services.AddScoped<IGenericRepository<UserBlock>, GenericRepository<UserBlock>>();
+        services.AddScoped<IGenericRepository<UserNote>, GenericRepository<UserNote>>();
         services.AddScoped<IUnitOfWork, UnitOfWork>();
 
         return services;

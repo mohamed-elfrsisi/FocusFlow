@@ -11,6 +11,12 @@
   const errorBox = document.getElementById("profile-error");
   const content = document.getElementById("profile-content");
   const avatarBox = document.getElementById("profile-avatar");
+  const banner = document.getElementById("profile-banner");
+  const changeCoverButton = document.getElementById("change-cover");
+  const coverInput = document.getElementById("cover-input");
+  const bioInput = document.getElementById("bio");
+  const bioCount = document.getElementById("bio-count");
+  const viewPublicLink = document.getElementById("view-public-profile");
   const displayName = document.getElementById("profile-display-name");
   const displayEmail = document.getElementById("profile-display-email");
   const profileForm = document.getElementById("profile-form");
@@ -32,6 +38,7 @@
 
   let profile = null;
   let avatarVersion = 0;
+  let coverVersion = 0;
 
   function setStoredUser(updated) {
     const current = Api.getUser() || {};
@@ -55,6 +62,36 @@
       name: profile.fullName,
       avatarUrl: url
     }, "avatar-xl"));
+  }
+
+  /** Cover banner: the uploaded cover when there is one, otherwise a hue derived from the user id. */
+  function renderBanner() {
+    if (!banner || !profile) return;
+    const id = profile.userId || "focusflow";
+    let hue = 0;
+    for (let i = 0; i < id.length; i += 1) {
+      hue = (hue * 31 + id.charCodeAt(i)) % 360;
+    }
+    banner.style.backgroundImage =
+      "linear-gradient(135deg, hsl(" + hue + " 58% 46%), hsl(" + ((hue + 46) % 360) + " 54% 32%))";
+    if (!profile.coverUrl) return;
+
+    let path = profile.coverUrl.startsWith("/api") ? profile.coverUrl.slice(4) : profile.coverUrl;
+    if (coverVersion) path += (path.indexOf("?") >= 0 ? "&" : "?") + "v=" + coverVersion;
+    Api.fetchBlob(path)
+      .then((blob) => {
+        const url = URL.createObjectURL(blob);
+        banner.style.backgroundImage = "url(\"" + url + "\")";
+        banner.style.backgroundSize = "cover";
+        banner.style.backgroundPosition = "center";
+      })
+      .catch(() => { /* keep the generated banner */ });
+  }
+
+  function renderBio() {
+    if (!bioInput) return;
+    bioInput.value = profile.bio || "";
+    if (bioCount) bioCount.textContent = bioInput.value.length + "/190";
   }
 
   function getStoredTheme() {
@@ -106,6 +143,9 @@
     emailInput.value = profile.email;
     notificationsInput.checked = Boolean(profile.emailNotificationsEnabled);
     renderAvatar();
+    renderBanner();
+    renderBio();
+    if (viewPublicLink) viewPublicLink.href = "/u/" + encodeURIComponent(profile.userId);
     document.title = profile.fullName + " — Focus Flow";
   }
 
@@ -153,7 +193,8 @@
     try {
       profile = await Api.put("/profile", {
         fullName,
-        emailNotificationsEnabled: notificationsInput.checked
+        emailNotificationsEnabled: notificationsInput.checked,
+        bio: bioInput ? bioInput.value : null
       });
       setStoredUser(profile);
       displayName.textContent = profile.fullName;
@@ -166,6 +207,50 @@
       UI.setLoading(saveProfileButton, false);
     }
   });
+
+  if (bioInput) {
+    bioInput.addEventListener("input", () => {
+      if (bioCount) bioCount.textContent = bioInput.value.length + "/190";
+    });
+  }
+
+  if (changeCoverButton && coverInput) {
+    changeCoverButton.addEventListener("click", () => coverInput.click());
+    coverInput.addEventListener("change", async () => {
+      const file = coverInput.files && coverInput.files[0];
+      if (!file) return;
+
+      const extension = file.name.slice(file.name.lastIndexOf(".")).toLowerCase();
+      const typeOk = file.type === "image/png" || file.type === "image/jpeg" ||
+        (!file.type && [".png", ".jpg", ".jpeg"].includes(extension));
+      if (!typeOk) {
+        UI.toast(T("Profile.CoverType"), "error");
+        coverInput.value = "";
+        return;
+      }
+      if (file.size <= 0 || file.size > 2 * 1024 * 1024) {
+        UI.toast(T("Profile.CoverSize"), "error");
+        coverInput.value = "";
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append("file", file, file.name);
+
+      UI.setLoading(changeCoverButton, true, T("Library.Uploading"));
+      try {
+        profile = await Api.upload("/profile/cover", formData);
+        coverVersion = Date.now();
+        renderBanner();
+        UI.toast(T("Profile.CoverUpdated"), "success");
+      } catch (error) {
+        UI.toast(error.message, "error");
+      } finally {
+        UI.setLoading(changeCoverButton, false);
+        coverInput.value = "";
+      }
+    });
+  }
 
   changePictureButton.addEventListener("click", () => pictureInput.click());
 

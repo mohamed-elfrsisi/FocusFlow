@@ -17,6 +17,8 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
         builder.Property(u => u.LastLoginAt).HasColumnType("datetime2");
         builder.Property(u => u.LastActiveAt).HasColumnType("datetime2");
         builder.Property(u => u.ProfileImage).HasMaxLength(500);
+        builder.Property(u => u.CoverImage).HasMaxLength(500);
+        builder.Property(u => u.Bio).HasMaxLength(190);
         builder.Property(u => u.EmailNotificationsEnabled).HasDefaultValue(true);
         builder.Property(u => u.Nickname).HasMaxLength(32);
         builder.Property(u => u.CreatedAt).HasColumnType("datetime2").HasDefaultValueSql("SYSUTCDATETIME()");
