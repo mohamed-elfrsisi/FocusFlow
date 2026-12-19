@@ -1,12 +1,13 @@
 /* Sign-in / sign-up pages — modelled on Slack's sign-in screen:
    white page, logo top-left, one centered column, aubergine primary button. */
+@import url("tokens.css");
 
 :root{
-  --sl-aubergine:#4A154B; --sl-aubergine-hover:#611F69;
-  --sl-ink:#1D1C1D; --sl-ink-2:#454245; --sl-ink-3:#616061;
-  --sl-line:#DDDDDD; --sl-field:#868686; --sl-blue:#1264A3;
-  --sl-red:#E01E5A; --sl-green:#007A5A;
-  --c-danger:#E01E5A; --c-medium:#ECB22E; --c-success:#2EB67D;
+  --sl-aubergine:var(--brand); --sl-aubergine-hover:var(--brand-hover);
+  --sl-ink:var(--text); --sl-ink-2:var(--text-muted); --sl-ink-3:var(--text-muted);
+  --sl-line:#DDDDDD; --sl-field:#868686; --sl-blue:var(--brand);
+  --sl-red:var(--danger); --sl-green:var(--success);
+  --c-danger:var(--danger); --c-medium:var(--warning); --c-success:var(--success);
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -79,15 +80,15 @@ body.sl-auth{
 
 /* alerts */
 .sl-alert{margin:0 0 20px;padding:12px 14px;border:1px solid;border-radius:6px;font-size:14px;line-height:1.45;text-align:left}
-.sl-alert.error{background:#FFF0F5;border-color:rgba(140,140,150,.22);color:#8F0F3A}
-.sl-alert.info{background:#E8F5FA;border-color:rgba(140,140,150,.22);color:#0B4F6C}
+.sl-alert.error{background:var(--danger-soft);border-color:rgba(140,140,150,.22);color:var(--danger)}
+.sl-alert.info{background:var(--info-soft);border-color:rgba(140,140,150,.22);color:var(--info)}
 
 /* state screens (sent / verified / invalid) */
 .sl-state{text-align:center}
 .sl-state-icon{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 14px;border-radius:50%;font-size:26px;font-weight:900}
-.sl-state-icon.ok{background:#E6F6EF;color:var(--sl-green)}
-.sl-state-icon.bad{background:#FFF0F5;color:var(--sl-red)}
-.sl-state-icon.info{background:#E8F5FA;color:var(--sl-blue)}
+.sl-state-icon.ok{background:var(--success-soft);color:var(--sl-green)}
+.sl-state-icon.bad{background:var(--danger-soft);color:var(--sl-red)}
+.sl-state-icon.info{background:var(--info-soft);color:var(--sl-blue)}
 .sl-state .sl-form{margin-top:0}
 .sl-spinner{width:44px;height:44px;margin:0 auto 18px;border:3px solid #E8E8E8;border-top-color:var(--sl-aubergine);border-radius:50%;animation:slSpin .8s linear infinite}
 @keyframes slSpin{to{transform:rotate(360deg)}}
@@ -107,9 +108,9 @@ body.sl-auth{
 @media(max-width:560px){.sl-logo img{height:48px}.sl-logo{font-size:26px}}
 
 /* ---------- Card + background snake + Bemo (see /js/auth-fx.js) ---------- */
-body.sl-auth{position:relative;overflow-x:hidden;background:#FBF9FF;min-height:100vh;min-height:100dvh;-webkit-tap-highlight-color:transparent}
+body.sl-auth{position:relative;overflow-x:hidden;background:var(--bg);min-height:100vh;min-height:100dvh;-webkit-tap-highlight-color:transparent}
 .sl-top,.sl-main,.sl-foot{position:relative;z-index:1}
-.sl-card{position:relative;z-index:1;align-self:flex-start;padding:26px 30px 30px;border-radius:20px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.8);box-shadow:0 10px 40px rgba(74,21,75,.12)}
+.sl-card{position:relative;z-index:1;align-self:flex-start;padding:26px 30px 30px;border-radius:20px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.8);box-shadow:0 10px 40px color-mix(in srgb,var(--brand) 12%,transparent)}
 /* blur only where the GPU can comfortably afford it */
 @media (min-width:900px) and (pointer:fine){.sl-card{-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);background:rgba(255,255,255,.66)}}
 
@@ -128,8 +129,8 @@ body.sl-auth{position:relative;overflow-x:hidden;background:#FBF9FF;min-height:1
 .bemo-wrap{display:flex;align-items:center;justify-content:center;gap:10px;margin:-4px 0 6px;min-height:118px}
 .bemo{width:104px;height:114px;flex:none;cursor:pointer;touch-action:manipulation}
 .bemo svg{width:100%;height:100%;overflow:visible;display:block}
-.bemo-bubble{position:relative;max-width:190px;padding:9px 13px;border-radius:14px;background:#fff;border:1px solid #E4D9F7;color:var(--sl-ink);font-size:14px;font-weight:700;line-height:1.35;text-align:start;box-shadow:0 4px 14px rgba(109,40,217,.12);opacity:0;visibility:hidden}
-.bemo-bubble::before{content:"";position:absolute;top:50%;left:-6px;width:10px;height:10px;margin-top:-5px;background:#fff;border-left:1px solid #E4D9F7;border-bottom:1px solid #E4D9F7;transform:rotate(45deg)}
+.bemo-bubble{position:relative;max-width:190px;padding:9px 13px;border-radius:14px;background:#fff;border:1px solid var(--brand-soft);color:var(--sl-ink);font-size:14px;font-weight:700;line-height:1.35;text-align:start;box-shadow:0 4px 14px color-mix(in srgb,var(--brand-hover) 12%,transparent);opacity:0;visibility:hidden}
+.bemo-bubble::before{content:"";position:absolute;top:50%;left:-6px;width:10px;height:10px;margin-top:-5px;background:#fff;border-left:1px solid var(--brand-soft);border-bottom:1px solid var(--brand-soft);transform:rotate(45deg)}
 [dir="rtl"] .bemo-bubble::before{left:auto;right:-6px;transform:rotate(-135deg)}
 
 /* touch, notches, right-to-left */
@@ -191,9 +192,9 @@ body.sl-auth{position:relative;overflow-x:hidden;background:#FBF9FF;min-height:1
 @media (max-width:640px){
   html{height:auto;overflow-y:auto}
   body.sl-auth{background:#fff;overflow:visible;overflow-x:clip}
-  .ff-snake{height:116px;background:#FBF9FF}
+  .ff-snake{height:116px;background:var(--bg)}
   .ff-snake-box{width:200px}
-  .sl-top{padding-top:calc(10px + env(safe-area-inset-top));background:#FBF9FF}
+  .sl-top{padding-top:calc(10px + env(safe-area-inset-top));background:var(--bg)}
   .sl-main{padding:0 20px calc(24px + env(safe-area-inset-bottom));display:block}
   .sl-card{width:100%;max-width:440px;margin:0 auto;padding:16px 0;border:0;box-shadow:none;border-radius:0}
   .bemo-wrap{display:none}

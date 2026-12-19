@@ -18,8 +18,8 @@
 .ffv-status{display:flex;flex-wrap:wrap;gap:6px;min-height:22px}
 .ffv-chip{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:999px;font-size:11.5px;font-weight:700;line-height:1}
 .ffv-chip svg{flex:none;width:13px;height:13px}
-.ffv-chip.is-muted{background:rgba(224,30,90,.24);color:#FFD2DE;box-shadow:inset 0 0 0 1px rgba(224,30,90,.6)}
-.ffv-chip.is-sharing{background:rgba(46,164,108,.22);color:#A8EFCD;box-shadow:inset 0 0 0 1px rgba(46,164,108,.6)}
+.ffv-chip.is-muted{background:color-mix(in srgb,var(--danger) 24%,transparent);color:var(--danger-on-dark);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--danger) 60%,transparent)}
+.ffv-chip.is-sharing{background:color-mix(in srgb,var(--success) 22%,transparent);color:var(--success-on-dark);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--success) 60%,transparent)}
 
 /* ---------- Controls ---------- */
 .ffv-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -39,14 +39,14 @@
 .ffv-btn .ffv-ico svg{width:22px;height:22px}
 .ffv-btn .ffv-txt{max-width:100%;overflow-wrap:anywhere}
 /* Muted: solid red, crossed-out mic, label flips to the action. */
-.ffv-btn.is-muted{background:#C81E4A;border-color:#E01E5A;color:#fff}
-.ffv-btn.is-muted:hover{background:#AD1740;border-color:#C81E4A}
+.ffv-btn.is-muted{background:var(--danger-button);border-color:var(--danger-button);color:#fff}
+.ffv-btn.is-muted:hover{background:var(--danger-button);border-color:var(--danger-button)}
 /* Sharing: solid green, crossed-out screen, label flips to "stop". */
 .ffv-btn.is-sharing{background:#0B6E4F;border-color:#12855F;color:#fff}
 .ffv-btn.is-sharing:hover{background:#0A6047;border-color:#0B6E4F}
 /* Leave: quiet outline until hovered, then the Slack red. */
-.ffv-leave{flex-direction:row;gap:8px;min-height:38px;background:transparent;border-color:rgba(255,255,255,.24);color:#FFB3C1;font-size:12.5px}
-.ffv-leave:hover{background:#E01E5A;border-color:#E01E5A;color:#fff}
+.ffv-leave{flex-direction:row;gap:8px;min-height:38px;background:transparent;border-color:rgba(255,255,255,.24);color:var(--danger-on-dark);font-size:12.5px}
+.ffv-leave:hover{background:var(--danger-button);border-color:var(--danger-button);color:#fff}
 .ffv-leave .ffv-ico svg{width:17px;height:17px}
 html[dir="rtl"] .ffv-btn{text-align:center}
 
@@ -56,6 +56,6 @@ html[dir="rtl"] .ffv-btn{text-align:center}
 .m-voicebar-btn{background:rgba(255,255,255,.16);color:#fff}
 .m-voicebar-btn svg{width:19px;height:19px}
 .m-voicebar-btn:hover{background:rgba(255,255,255,.26)}
-.m-voicebar-btn.is-muted{background:rgba(224,30,90,.24);color:#FFD2DE;box-shadow:inset 0 0 0 1px rgba(224,30,90,.7)}
-.m-voicebar-btn.is-leave{background:#E01E5A;color:#fff}
+.m-voicebar-btn.is-muted{background:color-mix(in srgb,var(--danger) 24%,transparent);color:var(--danger-on-dark);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--danger) 70%,transparent)}
+.m-voicebar-btn.is-leave{background:var(--danger-button);color:#fff}
 .m-voicebar-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
