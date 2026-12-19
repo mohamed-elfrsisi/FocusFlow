@@ -71,6 +71,8 @@ public static class BusinessLayerExtensions
         services.AddSingleton<IRequestMetricsCollector, RequestMetricsCollector>();
         services.AddSingleton<IAiQuotaService, AiQuotaService>();
         services.AddScoped<IAiAssistantService, AiAssistantService>();
+        services.AddSingleton<IFileTextExtractor, FileTextExtractor>();
+        services.AddScoped<ILibraryChatService, LibraryChatService>();
 
         services.Configure<CommunityOptions>(configuration.GetSection("Community"));
         services.AddSingleton<IPresenceTracker, PresenceTracker>();

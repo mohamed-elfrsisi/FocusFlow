@@ -73,3 +73,13 @@ public record AiSpamMessageDto(string Content, DateTime CreatedAt);
 public record AiSpamReportRequest(IReadOnlyList<AiSpamMessageDto> Messages);
 
 public record AiSpamReportDto(bool IsSpamming, string Risk, string Summary, IReadOnlyList<string> Signals, IReadOnlyList<string> Advice);
+
+public record AiLibraryChatRequest(string Question);
+
+public record AiLibraryChatDto(string Answer, bool ReadFileContent);
+
+public record AiChannelSpamMessageDto(string UserId, string SenderName, string Content, DateTime CreatedAt);
+
+public record AiSpammerDto(string UserId, string SenderName, string Risk, int MessageCount, IReadOnlyList<string> Signals, string? AiReason);
+
+public record AiChannelSpamScanDto(string Summary, IReadOnlyList<AiSpammerDto> Flagged);

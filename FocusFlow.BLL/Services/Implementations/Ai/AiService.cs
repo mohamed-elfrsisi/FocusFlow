@@ -24,7 +24,7 @@ public sealed class AiService : IAiService
         _logger = logger;
     }
 
-    public async Task<string?> AskAsync(string systemPrompt, string userPrompt, CancellationToken cancellationToken = default)
+    public async Task<string?> AskAsync(string systemPrompt, string userPrompt, CancellationToken cancellationToken = default, bool matchUserLanguage = false)
     {
         if (!_options.Enabled || string.IsNullOrWhiteSpace(_options.ApiKey))
         {
@@ -48,7 +48,7 @@ public sealed class AiService : IAiService
             }
 
             attempted = true;
-            var content = await TryModelAsync(model, systemPrompt, userPrompt, cancellationToken);
+            var content = await TryModelAsync(model, systemPrompt, userPrompt, matchUserLanguage, cancellationToken);
             if (!string.IsNullOrWhiteSpace(content))
             {
                 return content;
@@ -84,7 +84,7 @@ public sealed class AiService : IAiService
         }
     }
 
-    private async Task<string?> TryModelAsync(string model, string systemPrompt, string userPrompt, CancellationToken cancellationToken)
+    private async Task<string?> TryModelAsync(string model, string systemPrompt, string userPrompt, bool matchUserLanguage, CancellationToken cancellationToken)
     {
         try
         {
@@ -94,7 +94,7 @@ public sealed class AiService : IAiService
                 ["model"] = model,
                 ["messages"] = new[]
                 {
-                    new Dictionary<string, string> { ["role"] = "system", ["content"] = WithLanguage(systemPrompt) },
+                    new Dictionary<string, string> { ["role"] = "system", ["content"] = matchUserLanguage ? systemPrompt : WithLanguage(systemPrompt) },
                     new Dictionary<string, string> { ["role"] = "user", ["content"] = userPrompt }
                 },
                 ["temperature"] = 0.4,

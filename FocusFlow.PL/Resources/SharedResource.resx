@@ -1751,4 +1751,17 @@
   <data name="Admin.Weekday.Monday" xml:space="preserve"><value>Monday</value></data>
   <data name="Admin.Weekday.Saturday" xml:space="preserve"><value>Saturday</value></data>
   <data name="Admin.Weekday.Sunday" xml:space="preserve"><value>Sunday</value></data>
+  <data name="Library.AskAi" xml:space="preserve"><value>Ask AI</value></data>
+  <data name="Library.AskAiTitle" xml:space="preserve"><value>Ask about {0}</value></data>
+  <data name="Library.AskPlaceholder" xml:space="preserve"><value>Ask about this file…</value></data>
+  <data name="Library.Send" xml:space="preserve"><value>Send</value></data>
+  <data name="Library.ExplainFile" xml:space="preserve"><value>Explain this file</value></data>
+  <data name="Library.SummarizeFile" xml:space="preserve"><value>Summarize</value></data>
+  <data name="Library.AskThinking" xml:space="preserve"><value>Reading the file…</value></data>
+  <data name="Library.AskNoContent" xml:space="preserve"><value>I could not read the text of this file, so this answer uses only its name and type.</value></data>
+  <data name="Library.ExplainPrompt" xml:space="preserve"><value>Explain this file simply and list its main points.</value></data>
+  <data name="Library.SummarizePrompt" xml:space="preserve"><value>Summarize this file in a few sentences.</value></data>
+  <data name="Spam.AiScan" xml:space="preserve"><value>AI scan of this channel</value></data>
+  <data name="Spam.AiScanning" xml:space="preserve"><value>Scanning…</value></data>
+  <data name="Spam.AiMessages" xml:space="preserve"><value>{0} messages</value></data>
 </root>

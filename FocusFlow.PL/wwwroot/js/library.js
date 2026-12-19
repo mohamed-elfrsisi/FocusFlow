@@ -65,6 +65,8 @@
       download.addEventListener("click", () => downloadItem(item, download));
       const rename = UI.el("button", { class: "btn btn-ghost btn-sm", type: "button", text: T("Library.Rename") });
       rename.addEventListener("click", () => renameItem(item));
+      const ask = UI.el("button", { class: "btn btn-sm", type: "button", text: T("Library.AskAi") });
+      ask.addEventListener("click", () => askAi(item));
       const remove = UI.el("button", { class: "btn btn-ghost btn-sm danger", type: "button", text: T("Common.Delete") });
       remove.addEventListener("click", () => deleteItem(item));
 
@@ -76,7 +78,7 @@
             UI.el("div", { class: "library-meta", text: UI.formatBytes(item.fileSize) + " · " + UI.formatDate(item.uploadedAt) })
           ])
         ]),
-        UI.el("div", { class: "library-actions" }, [download, rename, remove])
+        UI.el("div", { class: "library-actions" }, [ask, download, rename, remove])
       ]));
     });
   }
@@ -299,6 +301,66 @@
         }
       ]
     });
+  }
+
+  /** Chat about one file: the server reads the file text and answers only from it. */
+  function askAi(item) {
+    const log = UI.el("div", { class: "lib-chat-log", "aria-live": "polite" });
+    const input = UI.el("input", { class: "input", type: "text", maxlength: "500", placeholder: T("Library.AskPlaceholder"), autocomplete: "off" });
+    const send = UI.el("button", { class: "btn btn-primary", type: "button", text: T("Library.Send") });
+    const explain = UI.el("button", { class: "btn btn-sm", type: "button", text: T("Library.ExplainFile") });
+    const summarize = UI.el("button", { class: "btn btn-sm", type: "button", text: T("Library.SummarizeFile") });
+    let busy = false;
+
+    function bubble(kind, text) {
+      const node = UI.el("div", { class: "lib-chat-msg " + kind, text });
+      log.appendChild(node);
+      log.scrollTop = log.scrollHeight;
+      return node;
+    }
+
+    async function ask(question) {
+      const text = String(question || "").trim();
+      if (!text || busy) return;
+      busy = true;
+      input.value = "";
+      [send, explain, summarize].forEach((b) => { b.disabled = true; });
+      bubble("user", text);
+      const pending = bubble("bot muted", T("Library.AskThinking"));
+      try {
+        const result = await Api.post("/ai/library/" + item.itemId + "/chat", { question: text });
+        pending.className = "lib-chat-msg bot";
+        pending.textContent = result.answer;
+        if (!result.readFileContent) bubble("note muted small", T("Library.AskNoContent"));
+      } catch (error) {
+        pending.className = "lib-chat-msg bot error";
+        pending.textContent = error.message;
+      } finally {
+        busy = false;
+        [send, explain, summarize].forEach((b) => { b.disabled = false; });
+        input.focus();
+      }
+    }
+
+    send.addEventListener("click", () => ask(input.value));
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") { event.preventDefault(); ask(input.value); }
+    });
+    explain.addEventListener("click", () => ask(T("Library.ExplainPrompt")));
+    summarize.addEventListener("click", () => ask(T("Library.SummarizePrompt")));
+
+    const body = UI.el("div", { class: "lib-chat" }, [
+      UI.el("div", { class: "lib-chat-quick" }, [explain, summarize]),
+      log,
+      UI.el("div", { class: "lib-chat-input" }, [input, send])
+    ]);
+    UI.modal({
+      title: T("Library.AskAiTitle", item.name),
+      body,
+      size: "lg",
+      actions: [{ label: T("Common.Close"), className: "btn-ghost" }]
+    });
+    window.setTimeout(() => input.focus(), 50);
   }
 
   async function summarizeLibrary() {

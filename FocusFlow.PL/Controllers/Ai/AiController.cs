@@ -9,10 +9,16 @@ namespace FocusFlow.PL.Controllers.Ai;
 public class AiController : ControllerBase
 {
     private readonly IAiAssistantService _assistant;
+    private readonly ILibraryChatService _libraryChat;
+    private readonly ITeamAccessGuard _guard;
+    private readonly IChannelMessageService _messages;
 
-    public AiController(IAiAssistantService assistant)
+    public AiController(IAiAssistantService assistant, ILibraryChatService libraryChat, ITeamAccessGuard guard, IChannelMessageService messages)
     {
         _assistant = assistant;
+        _libraryChat = libraryChat;
+        _guard = guard;
+        _messages = messages;
     }
 
     [HttpPost("tasks/breakdown")]
@@ -46,6 +52,24 @@ public class AiController : ControllerBase
     [HttpPost("team/spam-report")]
     public async Task<IActionResult> SpamReport([FromBody] AiSpamReportRequest request, CancellationToken cancellationToken)
         => await RunAsync(() => _assistant.SpamReportAsync(User.GetUserId(), request, cancellationToken));
+
+    [HttpPost("library/{itemId:int}/chat")]
+    public async Task<IActionResult> LibraryChat(int itemId, [FromBody] AiLibraryChatRequest request, CancellationToken cancellationToken)
+        => await RunAsync(() => _libraryChat.AskAsync(User.GetUserId(), itemId, request, cancellationToken));
+
+    /// <summary>Owner-only: reads the latest channel messages and flags members who look like spammers.</summary>
+    [HttpPost("teams/{teamId:int}/channels/{channelId:int}/spam-scan")]
+    public async Task<IActionResult> ChannelSpamScan(int teamId, int channelId, CancellationToken cancellationToken)
+    {
+        var ownerId = User.GetUserId();
+        await _guard.EnsureOwnerAsync(ownerId, teamId, cancellationToken);
+        var recent = await _messages.GetMessagesAsync(ownerId, teamId, channelId, null, null, 100, cancellationToken);
+        var batch = recent
+            .Where(m => !m.IsDeleted && !string.IsNullOrWhiteSpace(m.Content))
+            .Select(m => new AiChannelSpamMessageDto(m.SenderId, m.SenderName, m.Content, m.CreatedAt))
+            .ToList();
+        return await RunAsync(() => _assistant.ScanChannelSpamAsync(ownerId, batch, cancellationToken));
+    }
 
     private async Task<IActionResult> RunAsync<T>(Func<Task<T?>> action) where T : class
     {

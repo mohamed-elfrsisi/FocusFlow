@@ -15,10 +15,43 @@
   C.openSpamLog = async function () {
     const body = UI.el("div", { class: "cm-spam" }, UI.loadingBlock(T("Spam.Loading")));
     const dialog = UI.modal({ title: T("Spam.Title"), body, size: "lg", actions: [{ label: "Close", className: "btn-ghost" }] });
+    const scanOut = UI.el("div", { class: "ai-result" });
+    const scanBtn = UI.el("button", { type: "button", class: "btn btn-sm", text: T("Spam.AiScan") });
+    scanBtn.addEventListener("click", async () => {
+      const channelId = C.state.channelId || ((C.allChannels().find((item) => item.type === T("Community.Text")) || {}).channelId);
+      if (!channelId) { UI.toast(T("Community.OpenTextFirst"), "info"); return; }
+      UI.setLoading(scanBtn, true, T("Spam.AiScanning"));
+      UI.clear(scanOut);
+      try {
+        const result = await Api.post("/ai/teams/" + C.state.teamId + "/channels/" + channelId + "/spam-scan");
+        UI.clear(scanOut);
+        scanOut.appendChild(UI.el("p", { text: result.summary }));
+        result.flagged.forEach((member) => {
+          const badgeClass = member.risk === "high" ? "badge-danger" : "badge-warning";
+          scanOut.appendChild(UI.el("div", { class: "cm-spam-row" }, [
+            UI.el("div", null, [
+              UI.el("strong", { text: member.senderName }),
+              UI.el("span", { class: "badge " + badgeClass, text: member.risk.toUpperCase() }),
+              UI.el("span", { class: "small muted", text: " " + T("Spam.AiMessages", member.messageCount) }),
+              member.aiReason ? UI.el("div", { class: "small", text: member.aiReason }) : null,
+              member.signals.length ? UI.el("ul", { class: "small" }, member.signals.map((signal) => UI.el("li", { text: signal }))) : null
+            ])
+          ]));
+        });
+      } catch (error) {
+        UI.clear(scanOut);
+        scanOut.appendChild(UI.el("p", { class: "small muted", text: error.message }));
+      } finally {
+        UI.setLoading(scanBtn, false);
+      }
+    });
+    const scanSection = UI.el("div", { class: "cm-spam-scan" }, [scanBtn, scanOut]);
+
     async function render() {
       try {
         const overview = await Api.get(C.teamPath("/spam"));
         UI.clear(body);
+        body.appendChild(scanSection);
         body.appendChild(UI.el("p", { class: "small muted", text: "Members who send too many messages, repeat themselves or flood links are blocked automatically. Three strikes in ten minutes mutes them for ten minutes." }));
         body.appendChild(UI.el("h3", { class: "cm-section-title", text: T("Spam.MutedMembers", overview.mutedMembers.length) }));
         if (!overview.mutedMembers.length) body.appendChild(UI.el("p", { class: "small muted", text: T("Spam.Nobody") }));

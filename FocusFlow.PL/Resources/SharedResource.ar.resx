@@ -1751,4 +1751,17 @@
   <data name="Admin.Weekday.Monday" xml:space="preserve"><value>الاثنين</value></data>
   <data name="Admin.Weekday.Saturday" xml:space="preserve"><value>السبت</value></data>
   <data name="Admin.Weekday.Sunday" xml:space="preserve"><value>الأحد</value></data>
+  <data name="Library.AskAi" xml:space="preserve"><value>اسأل الذكاء الاصطناعي</value></data>
+  <data name="Library.AskAiTitle" xml:space="preserve"><value>اسأل عن {0}</value></data>
+  <data name="Library.AskPlaceholder" xml:space="preserve"><value>اسأل عن هذا الملف…</value></data>
+  <data name="Library.Send" xml:space="preserve"><value>إرسال</value></data>
+  <data name="Library.ExplainFile" xml:space="preserve"><value>اشرح هذا الملف</value></data>
+  <data name="Library.SummarizeFile" xml:space="preserve"><value>لخّص</value></data>
+  <data name="Library.AskThinking" xml:space="preserve"><value>جارٍ قراءة الملف…</value></data>
+  <data name="Library.AskNoContent" xml:space="preserve"><value>لم أتمكن من قراءة نص هذا الملف، لذلك تعتمد هذه الإجابة على اسمه ونوعه فقط.</value></data>
+  <data name="Library.ExplainPrompt" xml:space="preserve"><value>اشرح هذا الملف ببساطة واذكر أهم نقاطه.</value></data>
+  <data name="Library.SummarizePrompt" xml:space="preserve"><value>لخّص هذا الملف في بضع جمل.</value></data>
+  <data name="Spam.AiScan" xml:space="preserve"><value>فحص القناة بالذكاء الاصطناعي</value></data>
+  <data name="Spam.AiScanning" xml:space="preserve"><value>جارٍ الفحص…</value></data>
+  <data name="Spam.AiMessages" xml:space="preserve"><value>{0} رسالة</value></data>
 </root>

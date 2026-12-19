@@ -204,7 +204,7 @@ public sealed class AiAssistantService : IAiAssistantService
     public async Task<AiSpamReportDto?> SpamReportAsync(string userId, AiSpamReportRequest request, CancellationToken cancellationToken = default)
     {
         var messages = request.Messages ?? Array.Empty<AiSpamMessageDto>();
-        var assessment = BuildSpamReport(messages);
+        var assessment = BuildSpamReport(messages.Select(m => (m.Content, m.CreatedAt)).ToList());
         if (messages.Count == 0)
         {
             return Reconcile(assessment, null);
@@ -214,6 +214,54 @@ public sealed class AiAssistantService : IAiAssistantService
         var aiReport = string.IsNullOrWhiteSpace(aiText) ? null : TryDeserialize<SpamReportPayload>(aiText);
 
         return Reconcile(assessment, aiReport);
+    }
+
+    public async Task<AiChannelSpamScanDto?> ScanChannelSpamAsync(string ownerId, IReadOnlyList<AiChannelSpamMessageDto> messages, CancellationToken cancellationToken = default)
+    {
+        // The caller (controller) must verify ownerId owns the team (ITeamAccessGuard.EnsureOwnerAsync) before calling.
+        if (messages.Count == 0)
+        {
+            return new AiChannelSpamScanDto(
+                CultureText.T("No recent messages in this channel.", "لا توجد رسائل حديثة في هذه القناة."),
+                Array.Empty<AiSpammerDto>());
+        }
+
+        // 1) Rules per sender: reuse the same assessment as the personal spam report.
+        var perUser = new Dictionary<string, (string Name, SpamAssessment Assessment, int Count)>();
+        foreach (var group in messages.GroupBy(m => m.UserId))
+        {
+            var items = group.Select(m => (m.Content, m.CreatedAt)).ToList();
+            var name = group.Select(m => m.SenderName).FirstOrDefault(n => !string.IsNullOrWhiteSpace(n)) ?? string.Empty;
+            perUser[group.Key] = (name, BuildSpamReport(items), items.Count);
+        }
+
+        // 2) AI second opinion on the whole channel (may only raise the level, never lower it).
+        var aiText = await TryEnrichAsync(AiPromptTemplates.TeamSpamScanSystem, AiPromptTemplates.BuildTeamSpamScan(messages), cancellationToken);
+        var aiScan = string.IsNullOrWhiteSpace(aiText) ? null : TryDeserialize<TeamSpamScanPayload>(aiText);
+
+        var flagged = new List<AiSpammerDto>();
+        foreach (var (userId, entry) in perUser)
+        {
+            var aiUser = aiScan?.Users?.FirstOrDefault(u => string.Equals(u.UserId, userId, StringComparison.Ordinal));
+            var level = Math.Max(entry.Assessment.Level, VerdictLevel(aiUser?.Verdict));
+            if (level == 0)
+            {
+                continue;
+            }
+
+            flagged.Add(new AiSpammerDto(userId, entry.Name, RiskName(level), entry.Count,
+                entry.Assessment.Signals, string.IsNullOrWhiteSpace(aiUser?.Reason) ? null : aiUser!.Reason!.Trim()));
+        }
+
+        flagged = flagged.OrderByDescending(f => f.Risk == "high").ThenByDescending(f => f.MessageCount).ToList();
+
+        var summary = flagged.Count == 0
+            ? CultureText.T("No spam pattern found in this channel.", "لم يتم العثور على نمط مزعج في هذه القناة.")
+            : CultureText.T(
+                flagged.Count + " " + Plural(flagged.Count, "member") + " look like spammers in this channel. Review before muting.",
+                "يبدو أن " + flagged.Count + " من الأعضاء يرسلون رسائل مزعجة في هذه القناة. راجع قبل الكتم.");
+
+        return new AiChannelSpamScanDto(summary, flagged);
     }
 
     /// <summary>The rules set the floor, the model may raise it, and the wording always follows the final level.</summary>
@@ -517,7 +565,7 @@ public sealed class AiAssistantService : IAiAssistantService
             "جرّب جلسة تركيز لمدة " + minutes + " دقيقة، ثم شارك تقدمك مع الفريق.");
     }
 
-    private SpamAssessment BuildSpamReport(IReadOnlyList<AiSpamMessageDto> messages)
+    private SpamAssessment BuildSpamReport(IReadOnlyList<(string Content, DateTime CreatedAt)> messages)
     {
         var signals = new List<string>();
         var advice = new List<string>();
@@ -694,6 +742,19 @@ public sealed class AiAssistantService : IAiAssistantService
         var start = trimmed.IndexOf('{');
         var end = trimmed.LastIndexOf('}');
         return start >= 0 && end > start ? trimmed[start..(end + 1)] : null;
+    }
+
+    private sealed class TeamSpamScanPayload
+    {
+        public List<TeamSpamUserPayload>? Users { get; set; }
+        public string? Summary { get; set; }
+    }
+
+    private sealed class TeamSpamUserPayload
+    {
+        public string? UserId { get; set; }
+        public string? Verdict { get; set; }
+        public string? Reason { get; set; }
     }
 
     private sealed class SpamReportPayload
