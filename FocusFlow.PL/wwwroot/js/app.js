@@ -15,31 +15,33 @@
   let renderThemeIcon = () => {};
 
   function applyUserTheme() {
+    // The default accent is the stylesheet itself: tokens.css owns the brand hue and every
+    // neutral, radius and shadow. Only a non-default accent overrides the brand hue inline.
     const accents = {
-      purple: { primary: "#611F69", dark: "#7C3085", soft: "#F3E6F5", bg: "#F8F4EC", surface: "#FFFDF8", border: "#E6DEC9" },
-      amber: { primary: "#D97706", dark: "#B45309", soft: "#FEF3C7", bg: "#FAF4E8", surface: "#FFFDF7", border: "#E6D6B8" },
-      slate: { primary: "#0284C7", dark: "#0369A1", soft: "#E4F0F7", bg: "#F6F5EE", surface: "#FDFCF8", border: "#D7DFD8" },
-      mint: { primary: "#16A34A", dark: "#15803D", soft: "#E3F5E8", bg: "#F6F6ED", surface: "#FCFDF8", border: "#D2E0C8" }
+      amber: { primary: "#D97706", dark: "#B45309", soft: "#FEF3C7" },
+      slate: { primary: "#0284C7", dark: "#0369A1", soft: "#E4F0F7" },
+      mint: { primary: "#16A34A", dark: "#15803D", soft: "#E3F5E8" }
     };
     try {
       const name = localStorage.getItem("ff_admin_accent") || "purple";
       const isDark = (localStorage.getItem("ff_admin_theme") || "light") === "dark";
-      const p = accents[name] || accents.purple;
+      const p = name === "purple" ? null : accents[name];
       const root = document.documentElement;
-      document.body.classList.toggle("user-dark", isDark); document.querySelector('meta[name="theme-color"]')?.setAttribute("content", isDark ? "#1A1D21" : "#F6F4FB");
-      root.style.setProperty("--c-primary", p.primary);
-      root.style.setProperty("--c-primary-dark", p.dark);
-      root.style.setProperty("--c-primary-soft", isDark ? p.primary + "2E" : p.soft);
-      if (!isDark) {
-        root.style.setProperty("--c-bg", p.bg);
-        root.style.setProperty("--c-surface", p.surface);
-        root.style.setProperty("--c-border", p.border);
-        document.body.style.backgroundColor = p.bg;
-      } else {
-        root.style.removeProperty("--c-bg");
-        root.style.removeProperty("--c-surface");
-        root.style.removeProperty("--c-border");
-        document.body.style.backgroundColor = "";
+      document.body.classList.toggle("user-dark", isDark);
+      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", isDark ? "#171321" : "#F6F4FB");
+      ["--c-primary", "--c-primary-dark", "--c-primary-soft", "--c-bg", "--c-surface", "--c-border"]
+        .forEach((k) => root.style.removeProperty(k));
+      document.body.style.backgroundColor = "";
+      if (p) {
+        root.style.setProperty("--c-primary", p.primary);
+        root.style.setProperty("--c-primary-dark", p.dark);
+        root.style.setProperty("--c-primary-soft", isDark ? p.primary + "2E" : p.soft);
+        if (!isDark) {
+          root.style.setProperty("--c-bg", "#F6F4FB");
+          root.style.setProperty("--c-surface", "#FFFFFF");
+          root.style.setProperty("--c-border", "#E9E4F4");
+          document.body.style.backgroundColor = "#F6F4FB";
+        }
       }
       document.body.style.backgroundImage = "none";
     } catch {}

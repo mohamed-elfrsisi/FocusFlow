@@ -209,10 +209,10 @@
   function themeColors() {
     const style = getComputedStyle(document.body);
     return {
-      text: style.getPropertyValue("--c-text-muted").trim() || "#9292AC",
-      grid: style.getPropertyValue("--c-border").trim() || "#383B40",
-      bar: style.getPropertyValue("--c-primary-dark").trim() || "#7C3085",
-      today: "#ECB22E"
+      text: style.getPropertyValue("--c-text-muted").trim() || "#B8AACF",
+      grid: style.getPropertyValue("--c-border").trim() || "#3A304A",
+      bar: style.getPropertyValue("--c-primary-dark").trim() || "#6D28D9",
+      today: "#FFB703"
     };
   }
 

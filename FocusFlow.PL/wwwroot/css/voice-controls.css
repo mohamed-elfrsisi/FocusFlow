@@ -4,25 +4,25 @@
    The call surface is always dark, in both themes, like a call window. */
 
 /* ================= Call view: takes over the main column while connected ================= */
-.cm-stage.ff-call{padding:0;border:0;background:#0b0b0d;max-height:none;overflow:hidden;display:flex;flex-direction:column;min-height:0;color:#dbdee1}
+.cm-stage.ff-call{padding:0;border:0;background:#0b0b0d;max-height:none;overflow:hidden;display:flex;flex-direction:column;min-height:0;color:var(--brand-contrast)}
 .cm-stage.ff-call[hidden]{display:none}
 .ws-main.ffc-open .cm-main-head{display:none}
 .ws-main.ffc-open .cm-main-body{display:none}
 .ws-main.ffc-open .cm-stage.ff-call{flex:1;min-height:0}
 
-.ffc-head{display:flex;align-items:center;gap:9px;padding:10px 14px;border-bottom:1px solid #1e1f22;flex:none;min-width:0}
+.ffc-head{display:flex;align-items:center;gap:9px;padding:10px 14px;border-bottom:1px solid var(--dark-bg);flex:none;min-width:0}
 .ffc-live{flex:none;width:8px;height:8px;border-radius:50%;background:#23a55a;box-shadow:0 0 0 3px rgba(35,165,90,.2)}
 .ffc-head-main{display:flex;align-items:baseline;gap:8px;min-width:0;flex:1}
-.ffc-title{font-size:14px;font-weight:800;color:#f2f3f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ffc-count{font-size:12px;font-weight:600;color:#949ba4;white-space:nowrap}
-.ffc-head-btn{flex:none;display:grid;place-items:center;width:30px;height:30px;border:0;border-radius:8px;background:#2b2d31;color:#dbdee1;cursor:pointer}
-.ffc-head-btn:hover{background:#3a3d42;color:#fff}
+.ffc-title{font-size:14px;font-weight:800;color:var(--dark-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ffc-count{font-size:12px;font-weight:600;color:var(--dark-text-muted);white-space:nowrap}
+.ffc-head-btn{flex:none;display:grid;place-items:center;width:30px;height:30px;border:0;border-radius:8px;background:var(--dark-surface);color:var(--brand-contrast);cursor:pointer}
+.ffc-head-btn:hover{background:var(--dark-border);color:#fff}
 .ffc-head-btn svg{width:16px;height:16px}
-.ffc-head-btn:focus-visible{outline:2px solid #5865f2;outline-offset:2px}
+.ffc-head-btn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 
 /* ---- tiles ---- */
 .ffc-grid{flex:1;min-height:0;display:grid;gap:8px;justify-content:center;align-content:center;padding:10px;overflow:hidden}
-.ffc-tile{position:relative;border-radius:8px;overflow:hidden;background:#1e1f22;min-width:0;min-height:0;isolation:isolate}
+.ffc-tile{position:relative;border-radius:8px;overflow:hidden;background:var(--dark-bg);min-width:0;min-height:0;isolation:isolate}
 .ffc-tile::after{content:"";position:absolute;inset:0;border-radius:8px;box-shadow:inset 0 0 0 2px transparent;transition:box-shadow .12s ease;pointer-events:none}
 .ffc-tile.is-speaking::after{box-shadow:inset 0 0 0 2px #23a55a}
 .ffc-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;display:none}
@@ -42,10 +42,10 @@
 .ffc-cam-cta[hidden]{display:none}
 
 .ffc-label{position:absolute;left:8px;bottom:8px;right:8px;display:flex;align-items:center;gap:6px;pointer-events:none}
-.ffc-name-text{min-width:0;padding:2px 8px;border-radius:6px;background:rgba(0,0,0,.62);color:#fff;font-size:12.5px;font-weight:700;
+.ffc-name-text{min-width:0;padding:2px 8px;border-radius:8px;background:rgba(0,0,0,.62);color:#fff;font-size:12.5px;font-weight:700;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ffc-flags{display:flex;gap:4px;margin-left:auto}
-.ffc-flag{display:grid;place-items:center;width:24px;height:24px;border-radius:6px;background:rgba(0,0,0,.62);color:#dbdee1}
+.ffc-flag{display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:rgba(0,0,0,.62);color:var(--brand-contrast)}
 .ffc-flag svg{width:14px;height:14px}
 .ffc-flag.is-muted{background:#ed4245;color:#fff}
 
@@ -57,17 +57,17 @@
 
 /* ---- bottom control bar ---- */
 .ffc-bar{flex:none;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 14px 16px}
-.ffc-btn{display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:50%;background:#2b2d31;color:#dbdee1;cursor:pointer;
+.ffc-btn{display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:50%;background:var(--dark-surface);color:var(--brand-contrast);cursor:pointer;
   transition:background .12s ease,color .12s ease}
-.ffc-btn:hover{background:#3a3d42;color:#fff}
+.ffc-btn:hover{background:var(--dark-border);color:#fff}
 .ffc-btn:active{transform:translateY(1px)}
-.ffc-btn:focus-visible{outline:2px solid #5865f2;outline-offset:2px}
+.ffc-btn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 .ffc-btn svg{width:21px;height:21px}
 .ffc-btn.is-off{background:#ed4245;color:#fff}
 .ffc-btn.is-off:hover{background:#f25c5f}
 .ffc-btn.is-on{background:#248046;color:#fff}
 .ffc-btn.is-on:hover{background:#1f6f3d}
-.ffc-btn.is-leave{background:#ed4245;color:#fff;width:auto;padding:0 18px;border-radius:24px}
+.ffc-btn.is-leave{background:#ed4245;color:#fff;width:auto;padding:0 18px;border-radius:16px}
 .ffc-btn.is-leave:hover{background:#f25c5f}
 
 /* ================= Sidebar dock: who is connected ================= */
@@ -91,11 +91,11 @@
 .ffv-chip svg{flex:none;width:13px;height:13px}
 .ffv-chip.is-muted{background:rgba(224,30,90,.24);color:#FFD2DE;box-shadow:inset 0 0 0 1px rgba(224,30,90,.6)}
 .ffv-chip.is-sharing{background:rgba(46,164,108,.22);color:#A8EFCD;box-shadow:inset 0 0 0 1px rgba(46,164,108,.6)}
-.ffv-chip.is-camera{background:rgba(88,101,242,.26);color:#C7CCFF;box-shadow:inset 0 0 0 1px rgba(88,101,242,.65)}
+.ffv-chip.is-camera{background:rgba(var(--brand-rgb),.26);color:var(--brand-contrast);box-shadow:inset 0 0 0 1px rgba(var(--brand-rgb),.65)}
 
 /* Quick controls: four round icon buttons in one row */
 .ffv-actions{display:flex;gap:8px}
-.ffv-icon-btn{display:grid;place-items:center;flex:1 1 0;min-width:0;height:36px;border:1px solid rgba(255,255,255,.22);border-radius:11px;
+.ffv-icon-btn{display:grid;place-items:center;flex:1 1 0;min-width:0;height:36px;border:1px solid rgba(255,255,255,.22);border-radius:8px;
   background:rgba(255,255,255,.12);color:#fff;cursor:pointer;transition:background .12s ease,border-color .12s ease}
 .ffv-icon-btn:hover{background:rgba(255,255,255,.2)}
 .ffv-icon-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}

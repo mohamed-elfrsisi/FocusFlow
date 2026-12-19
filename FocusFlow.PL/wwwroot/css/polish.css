@@ -1,15 +1,15 @@
 /* focus session, number cards, hover colours */
-:root{--ff-violet:#7C3AED;--ff-amber:#F5B301;--ff-hover:rgba(124,58,237,.18)}
+:root{--ff-violet:var(--brand);--ff-amber:var(--accent);--ff-hover:color-mix(in srgb,var(--brand) 18%,transparent)}
 .focus-wrap{max-width:720px;margin-inline:auto}
-.timer-card,body.user-dark .timer-card{display:flex;flex-direction:column;align-items:center;background-color:var(--c-surface,transparent);border-radius:24px}
+.timer-card,body.user-dark .timer-card{display:flex;flex-direction:column;align-items:center;background-color:var(--c-surface,transparent);border-radius:16px}
 .timer-ring{display:grid;place-items:center;width:min(300px,74vw);aspect-ratio:1;margin:12px 0 20px;border-radius:50%;background:none}
 .timer-ring .timer-value{margin:0;font-size:clamp(48px,15vw,72px)}
 .timer-dots{display:none}
 .timer-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;width:100%}
 .timer-actions .btn{min-height:48px;min-width:140px;border-radius:999px;background:rgba(255,255,255,.1);border-color:transparent;color:#fff}
-.timer-actions #timer-toggle{background:var(--ff-amber);color:#1B1430;font-weight:800}
-.timer-actions .btn-danger{background:transparent;border-color:#FF6B8E;color:#FF9BB1}
-.box-card{border-radius:20px}
+.timer-actions #timer-toggle{background:var(--ff-amber);color:var(--accent-text);font-weight:800}
+.timer-actions .btn-danger{background:transparent;border-color:var(--danger);color:var(--danger)}
+.box-card{border-radius:16px}
 #focus-box{display:grid;gap:8px;padding:12px 16px}
 #focus-box .mini-task{margin:0;padding:14px;align-items:center;gap:12px;font-size:15px;border:1px solid var(--c-border);border-radius:12px}
 #focus-box .mini-task input{width:22px;height:22px;accent-color:var(--ff-violet)}
@@ -32,46 +32,46 @@
 @media (hover:hover){
   .btn:not(.btn-danger):hover,.ff-side-item:hover,.ff-rail-item:hover,#focus-box .mini-task:hover{background:var(--ff-hover);border-color:var(--ff-violet)}
   .btn-primary.btn:hover{background:var(--ff-violet);color:#fff}
-  .timer-actions #timer-toggle:hover{background:#FFCB3D;color:#1B1430}
+  .timer-actions #timer-toggle:hover{background:var(--accent);color:var(--accent-text)}
   .sl-auth .sl-btn:not(.secondary):hover{background:var(--ff-violet);border-color:var(--ff-violet)}
 }
 
 /* timer box in the Focus Flow theme: app aubergine, logo violet and amber */
 .timer-card,body.user-dark .timer-card{background-color:var(--c-surface,transparent);border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 44px rgba(53,13,54,.45);color:#fff}
-.timer-card .timer-phase,.timer-card .timer-sub{color:#E9D5EC}
+.timer-card .timer-phase,.timer-card .timer-sub{color:var(--brand-contrast)}
 .timer-ring{position:relative;background:none}
 .timer-progress-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);pointer-events:none}
 .timer-progress-track,.timer-progress-arc{fill:none;stroke-width:8}
 .timer-progress-track{stroke:rgba(255,255,255,.14)}
-.timer-progress-arc{stroke:#ECB22E;stroke-linecap:butt;transition:stroke-dashoffset .2s linear}
+.timer-progress-arc{stroke:var(--accent);stroke-linecap:butt;transition:stroke-dashoffset .2s linear}
 .timer-ring .timer-value{position:relative;z-index:1}
-.timer-actions #timer-toggle{background:#ECB22E;color:#350D36}
-.timer-actions .btn-danger{border-color:rgba(140,140,150,.22);color:#FFC2D4}
-@media (hover:hover){.timer-actions #timer-toggle:hover{background:#F5C04A;color:#350D36}.timer-actions .btn-danger:hover{background:#E01E5A;color:#fff}}
-.timer-card .timer-actions .btn.btn-danger{background:transparent;border:1px solid rgba(140,140,150,.22);color:#FFC2D4}
-.timer-card .timer-actions .btn.btn-danger:hover{background:#E01E5A;color:#fff}
+.timer-actions #timer-toggle{background:var(--accent);color:var(--accent-text)}
+.timer-actions .btn-danger{border-color:rgba(140,140,150,.22);color:var(--danger)}
+@media (hover:hover){.timer-actions #timer-toggle:hover{background:var(--accent);color:var(--accent-text)}.timer-actions .btn-danger:hover{background:var(--danger-button);color:#fff}}
+.timer-card .timer-actions .btn.btn-danger{background:transparent;border:1px solid rgba(140,140,150,.22);color:var(--danger)}
+.timer-card .timer-actions .btn.btn-danger:hover{background:var(--danger-button);color:#fff}
 
 /* phone refresh: tab bar, headers, team rows, activity */
 @media (max-width:900px){
-  .m-tabbar{background:#350D36;border-top:0;border-radius:20px 20px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.35)}
-  .m-tab.active .m-tab-ico{background:#ECB22E;color:#350D36}
+  .m-tabbar{background:var(--brand-dark);border-top:0;border-radius:16px 16px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.35)}
+  .m-tab.active .m-tab-ico{background:var(--accent);color:var(--accent-text)}
   .m-head,.notif-head{background-color:var(--c-surface,transparent);color:#fff}
   .m-teams-list{padding:12px}
   .m-teams-list .m-row,.notif-list>*{margin-bottom:10px;border:1px solid var(--c-border);border-radius:16px;background:var(--c-surface)}
   .m-teams-list .m-row{min-height:72px}
-  .m-row-ico{display:grid;place-items:center;background:#611F69;color:#fff;font-weight:800}
+  .m-row-ico{display:grid;place-items:center;background:var(--brand);color:#fff;font-weight:800}
   .notif-list{padding:12px;overflow-y:auto}
   .page{padding-inline:12px}
-  .dx-card,.box-card{border-radius:18px}
+  .dx-card,.box-card{border-radius:16px}
   .page .btn{border-radius:12px}
 }
 
 /* flat colours, neutral borders, one card size everywhere */
-.timer-card,body.user-dark .timer-card{background:#4A154B;box-shadow:none;border:0}
-.timer-progress-arc{stroke:#ECB22E}
+.timer-card,body.user-dark .timer-card{background:var(--brand-dark);box-shadow:none;border:0}
+.timer-progress-arc{stroke:var(--accent)}
 .timer-progress-track{stroke:rgba(255,255,255,.14)}
-.m-head,.notif-head{background:#4A154B}
-.timer-card .timer-actions .btn.btn-danger{border-color:transparent;background:#E01E5A;color:#fff}
+.m-head,.notif-head{background:var(--brand-dark)}
+.timer-card .timer-actions .btn.btn-danger{border-color:transparent;background:var(--danger-button);color:#fff}
 .dx-kpi,.dx-kpi[class*="pri-"],body.admin-body .admin-stat,body.admin-body .admin-kpi-tile,body.admin-body .admin-card,.dx-card{border:1px solid rgba(140,140,150,.22)!important;box-shadow:none}
 .btn:hover,#focus-box .mini-task:hover{border-color:transparent!important}
 .dx-kpis,body.admin-body .admin-bento.active #overview-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:16px}
@@ -82,7 +82,7 @@
   .dx-kpi[class*="pri-"],body.admin-body .admin-bento.active #overview-stats>.admin-stat{min-height:116px;padding:14px}
 }
 /* admin sidebar stays put and scrolls on its own */
-body.admin-body{color-scheme:dark;scrollbar-color:#5b5f66 transparent}
+body.admin-body{color-scheme:dark;scrollbar-color:var(--dark-input-border) transparent}
 body.admin-body.admin-light{color-scheme:light}
 body.admin-body .admin-nav{flex:none}
 body.admin-body .admin-nav-link:not(.active){color:var(--a-muted)}
@@ -104,7 +104,7 @@ body.admin-body .admin-sidebar{overflow-y:auto;overscroll-behavior:contain;scrol
   .page h1{font-size:26px;line-height:1.2}
   .page h2{font-size:18px}
   .page .grid,.page .grid-2,.page .grid-3,.page .profile-grid,.page .dx-grid{grid-template-columns:minmax(0,1fr)!important}
-  .page .card,.page .dx-card,.page .box-card{padding:16px;border-radius:18px;margin-bottom:12px}
+  .page .card,.page .dx-card,.page .box-card{padding:16px;border-radius:16px;margin-bottom:12px}
   .page .btn{min-height:46px}
   .page .btn-row,.page .dx-actions,.page .page-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
   .page .btn-row>:first-child,.page .dx-actions>:first-child,.page .page-actions>:first-child{grid-column:1/-1}

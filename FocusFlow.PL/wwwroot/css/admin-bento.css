@@ -41,7 +41,7 @@ body.admin-body .admin-content {
 }
 
 body.admin-body .admin-sidebar {
-  border-radius: 0 28px 28px 0;
+  border-radius: 0 16px 16px 0;
   border-right: 1px solid var(--a-border);
   gap: 16px;
   padding: 20px 14px;
@@ -148,7 +148,7 @@ body.admin-body .admin-form select {
 }
 
 body.admin-body .admin-toolbar {
-  border-radius: 24px;
+  border-radius: 16px;
   padding: 12px;
   min-width: 0;
 }
@@ -432,7 +432,7 @@ body.admin-body .admin-mobile-nav {
     width: min(320px, 86vw);
     transform: translateX(-104%);
     transition: transform 0.22s ease;
-    border-radius: 0 24px 24px 0;
+    border-radius: 0 16px 16px 0;
     box-shadow: none;
     z-index: 40;
   }
@@ -498,7 +498,7 @@ body.admin-body .admin-mobile-nav {
     width: min(320px, 88vw);
     transform: translateX(-104%);
     transition: transform 0.22s ease;
-    border-radius: 0 24px 24px 0;
+    border-radius: 0 16px 16px 0;
     box-shadow: none;
     z-index: 50;
   }
@@ -638,7 +638,7 @@ body.admin-body .admin-mobile-nav {
     gap: 4px;
     padding: 6px;
     border: 1px solid var(--a-border);
-    border-radius: 24px;
+    border-radius: 16px;
     background: var(--a-surface);
     box-shadow: none;
   }
@@ -706,7 +706,7 @@ body.admin-body .admin-mobile-nav {
 [dir="rtl"] body.admin-body .admin-sidebar {
   inset: 0 0 0 auto;
   transform: translateX(104%);
-  border-radius: 28px 0 0 28px;
+  border-radius: 16px 0 0 16px;
 }
 
 [dir="rtl"] body.admin-body .admin-sidebar.open {

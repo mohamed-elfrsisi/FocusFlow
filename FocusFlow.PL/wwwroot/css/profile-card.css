@@ -11,7 +11,7 @@
 .pf-card {
   background: var(--c-surface);
   border: 1px solid var(--c-border);
-  border-radius: 18px;
+  border-radius: 16px;
   box-shadow: var(--shadow-lg);
   overflow: hidden;
 }
@@ -37,7 +37,7 @@
   inset-block-start: 10px;
   inset-inline-end: 10px;
   background: rgba(255, 255, 255, .92);
-  color: #2A251D;
+  color: var(--text);
   border: 0;
   box-shadow: 0 2px 8px rgba(0, 0, 0, .18);
 }
@@ -92,8 +92,8 @@
 }
 
 body.user-dark .pf-avatar .avatar {
-  background: rgba(155, 79, 168, .24);
-  color: #E7D4EC;
+  background: rgba(var(--brand-hover-rgb), .24);
+  color: var(--brand-contrast);
 }
 
 /* ---------------------------------------------------------------- identity */
@@ -138,37 +138,37 @@ body.user-dark .pf-avatar .avatar {
   letter-spacing: .02em;
   background: var(--c-primary-soft);
   color: var(--c-primary-dark);
-  border: 1px solid rgba(97, 31, 105, .18);
+  border: 1px solid rgba(var(--brand-rgb), .18);
 }
 
 .pf-badge.pf-badge-gold {
   background: var(--c-medium-soft);
-  color: #6b4a00;
-  border-color: rgba(236, 178, 46, .45);
+  color: var(--warning);
+  border-color: rgba(var(--accent-rgb), .45);
 }
 
 .pf-badge.pf-badge-green {
   background: var(--c-low-soft);
-  color: #14532d;
-  border-color: rgba(48, 164, 108, .35);
+  color: var(--success);
+  border-color: rgba(var(--success-rgb), .35);
 }
 
 body.user-dark .pf-badge {
-  background: rgba(155, 79, 168, .22);
-  color: #E7D4EC;
-  border-color: rgba(155, 79, 168, .45);
+  background: rgba(var(--brand-hover-rgb), .22);
+  color: var(--brand-contrast);
+  border-color: rgba(var(--brand-hover-rgb), .45);
 }
 
 body.user-dark .pf-badge.pf-badge-gold {
-  background: rgba(236, 178, 46, .18);
-  color: #F6D98A;
-  border-color: rgba(236, 178, 46, .4);
+  background: rgba(var(--accent-rgb), .18);
+  color: var(--warning-on-dark);
+  border-color: rgba(var(--accent-rgb), .4);
 }
 
 body.user-dark .pf-badge.pf-badge-green {
-  background: rgba(48, 164, 108, .18);
-  color: #9BE0B8;
-  border-color: rgba(48, 164, 108, .4);
+  background: rgba(var(--success-rgb), .18);
+  color: var(--success-on-dark);
+  border-color: rgba(var(--success-rgb), .4);
 }
 
 /* ---------------------------------------------------------------- icons */
@@ -450,7 +450,7 @@ body.user-dark .pf-badge.pf-badge-green {
   }
 
   .pf-card {
-    border-radius: 14px;
+    border-radius: 12px;
   }
 
   .pf-banner {

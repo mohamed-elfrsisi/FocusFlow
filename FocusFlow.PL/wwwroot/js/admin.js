@@ -237,7 +237,7 @@
 
   function chartDefaults() {
     if (!window.Chart) return false;
-    Chart.defaults.color = isLightMode() ? "#4A4336" : "#9292AC";
+    Chart.defaults.color = isLightMode() ? "#6B6480" : "#B8AACF";
     Chart.defaults.borderColor = isLightMode() ? "rgba(74, 67, 54, 0.1)" : "rgba(255,255,255,.06)";
     Chart.defaults.font.family = 'Inter, "Segoe UI", system-ui, sans-serif';
     Chart.defaults.font.size = 10;
@@ -254,8 +254,8 @@
     }
     const labels = (points || []).map((p) => p.label);
     const values = (points || []).map((p) => p.value);
-    const color = (options && options.color) || "#8B7CFF";
-    const fill = (options && options.fill) || "rgba(108,99,255,.16)";
+    const color = (options && options.color) || "#6D28D9";
+    const fill = (options && options.fill) || "rgba(91,33,182,.16)";
     const isHorizontal = type === "bar" && options && options.horizontal;
 
     let dataset;
@@ -304,11 +304,11 @@
         plugins: {
           legend: { display: false },
           tooltip: {
-            backgroundColor: "#1A1A2C",
-            borderColor: "#2B2B44",
+            backgroundColor: "#211A2D",
+            borderColor: "#3A304A",
             borderWidth: 1,
-            titleColor: "#F3F3FA",
-            bodyColor: "#C9C9DC",
+            titleColor: "#F7F3FF",
+            bodyColor: "#E9E2F8",
             padding: 10
           }
         },
@@ -338,7 +338,7 @@
         datasets: [{
           data: values,
           backgroundColor: colors,
-          borderColor: getComputedStyle(document.body).getPropertyValue("--a-surface").trim() || (isLightMode() ? "#FFFDF8" : "#12121F"),
+          borderColor: getComputedStyle(document.body).getPropertyValue("--a-surface").trim() || (isLightMode() ? "#FFFFFF" : "#171321"),
           borderWidth: hasData ? 3 : 0,
           borderRadius: hasData ? 6 : 0,
           hoverOffset: hasData ? 4 : 0
@@ -352,11 +352,11 @@
           legend: { display: false },
           tooltip: {
             enabled: hasData,
-            backgroundColor: "#1A1A2C",
-            borderColor: "#2B2B44",
+            backgroundColor: "#211A2D",
+            borderColor: "#3A304A",
             borderWidth: 1,
-            titleColor: "#F3F3FA",
-            bodyColor: "#C9C9DC",
+            titleColor: "#F7F3FF",
+            bodyColor: "#E9E2F8",
             padding: 10,
             callbacks: {
               label: (ctx) => {
@@ -531,7 +531,7 @@
     const regularActive = Math.max(0, (ov.activeUsers || 0) - (ov.adminUsers || 0));
     const userSegments = [
       { label: T("Admin.Kpi.ActiveMembers"), value: regularActive, color: "#4ADE9A" },
-      { label: T("Admin.Kpi.Admins"), value: ov.adminUsers || 0, color: "#8B7CFF" },
+      { label: T("Admin.Kpi.Admins"), value: ov.adminUsers || 0, color: "#6D28D9" },
       { label: T("Admin.Kpi.Suspended"), value: ov.suspendedUsers || 0, color: "#F7B955" },
       { label: T("Admin.Kpi.Banned"), value: ov.bannedUsers || 0, color: "#FF6B6B" }
     ];
@@ -605,7 +605,7 @@
           body: T("Admin.Audience.ActiveWarnings", fmtNum(ov.activeWarnings || 0), fmtNum(ov.escalatedReports || 0), fmtNum(ov.pendingAppeals || 0))
         },
         {
-          color: "#8B7CFF",
+          color: "#6D28D9",
           title: T("Admin.Insight.HoursLogged", fmtHours(ov.totalStudyHours || 0)),
           body: T("Admin.Insight.TasksSummary", fmtNum(ov.totalTasks || 0), fmtNum(ov.pendingTasks || 0), fmtNum(ov.totalTasksCompleted || 0), tasksPerUser, fmtNum(ov.totalMessages || 0))
         }
@@ -650,7 +650,7 @@
     options.theme = { mode: light ? "light" : "dark" };
     // Flat look: never let ApexCharts apply its gradient fill.
     options.fill = Object.assign({}, options.fill || {}, { type: "solid" });
-    if (options.chart) options.chart.foreColor = light ? "#4E4538" : "#9292AC";
+    if (options.chart) options.chart.foreColor = light ? "#6B6480" : "#B8AACF";
     if (options.grid) options.grid.borderColor = light ? "rgba(66,52,24,0.10)" : "rgba(255,255,255,0.06)";
     if (options.tooltip) options.tooltip.theme = light ? "light" : "dark";
     const chart = new ApexCharts(host, options);
@@ -669,7 +669,7 @@
       renderApex("#apex-overview-trend", {
         chart: { type: "area", height: 270, toolbar: { show: false }, background: "transparent", fontFamily: "inherit" },
         theme: { mode: "dark" },
-        colors: ["#7C3085", "#ECB22E"],
+        colors: ["#6D28D9", "#FFB703"],
         series: [
           { name: T("Admin.Chart.Registrations"), data: trendLabels.map((l) => regMap.get(l) || 0) },
           { name: T("Admin.Chart.PlatformActivity"), data: trendLabels.map((l) => actMap.get(l) || 0) }
@@ -678,9 +678,9 @@
         stroke: { curve: "smooth", width: 2.5 },
         fill: { type: "solid", opacity: 0.16 },
         grid: { borderColor: "rgba(255,255,255,0.06)", strokeDashArray: 4 },
-        xaxis: { categories: trendLabels, labels: { style: { colors: "#9292AC", fontSize: "11px" }, rotate: 0 }, axisBorder: { show: false }, axisTicks: { show: false } },
-        yaxis: { labels: { style: { colors: "#9292AC", fontSize: "11px" }, formatter: (v) => Math.round(v) } },
-        legend: { position: "top", horizontalAlign: "right", labels: { colors: "#C9C9DC" } },
+        xaxis: { categories: trendLabels, labels: { style: { colors: "#B8AACF", fontSize: "11px" }, rotate: 0 }, axisBorder: { show: false }, axisTicks: { show: false } },
+        yaxis: { labels: { style: { colors: "#B8AACF", fontSize: "11px" }, formatter: (v) => Math.round(v) } },
+        legend: { position: "top", horizontalAlign: "right", labels: { colors: "#E9E2F8" } },
         tooltip: { theme: "dark" }
       });
     } else {
@@ -694,12 +694,12 @@
         chart: { type: "bar", height: 270, toolbar: { show: false }, background: "transparent", fontFamily: "inherit" },
         theme: { mode: "dark" },
         plotOptions: { bar: { horizontal: true, borderRadius: 6, barHeight: "62%", distributed: true } },
-        colors: ["#4ADE9A", "#5CC8FF", "#8B7CFF", "#F7B955", "#6C63FF", "#34D399", "#38BDF8", "#A78BFA", "#FBBF24", "#FB7185"],
+        colors: ["#4ADE9A", "#5CC8FF", "#6D28D9", "#F7B955", "#5B21B6", "#34D399", "#38BDF8", "#A78BFA", "#FBBF24", "#FB7185"],
         series: [{ name: T("Admin.Chart.Visitors"), data: countries.map((c) => c.visitors) }],
-        dataLabels: { enabled: true, style: { colors: ["#F3F3FA"], fontSize: "11px" }, formatter: (val) => fmtNum(val) },
+        dataLabels: { enabled: true, style: { colors: ["#F7F3FF"], fontSize: "11px" }, formatter: (val) => fmtNum(val) },
         grid: { borderColor: "rgba(255,255,255,0.06)", xaxis: { lines: { show: true } }, yaxis: { lines: { show: false } } },
-        xaxis: { categories: countries.map((c) => (c.countryCode && c.countryCode !== "??" ? c.countryCode + " · " : "") + c.country), labels: { style: { colors: "#9292AC", fontSize: "11px" } } },
-        yaxis: { labels: { style: { colors: "#E2E2F0", fontSize: "11.5px" } } },
+        xaxis: { categories: countries.map((c) => (c.countryCode && c.countryCode !== "??" ? c.countryCode + " · " : "") + c.country), labels: { style: { colors: "#B8AACF", fontSize: "11px" } } },
+        yaxis: { labels: { style: { colors: "#F7F3FF", fontSize: "11.5px" } } },
         legend: { show: false },
         tooltip: { theme: "dark" }
       });
@@ -714,12 +714,12 @@
         chart: { type: "bar", height: 270, toolbar: { show: false }, background: "transparent", fontFamily: "inherit" },
         theme: { mode: "dark" },
         plotOptions: { bar: { borderRadius: 7, columnWidth: "48%", distributed: true } },
-        colors: ["#6C63FF", "#4ADE9A", "#5CC8FF", "#F7B955", "#8B7CFF", "#FB7185"],
+        colors: ["#5B21B6", "#4ADE9A", "#5CC8FF", "#F7B955", "#6D28D9", "#FB7185"],
         series: [{ name: T("Admin.Chart.Actions"), data: features.map((f) => f.count) }],
-        dataLabels: { enabled: true, style: { colors: ["#F3F3FA"], fontSize: "11px" } },
+        dataLabels: { enabled: true, style: { colors: ["#F7F3FF"], fontSize: "11px" } },
         grid: { borderColor: "rgba(255,255,255,0.06)", strokeDashArray: 4 },
-        xaxis: { categories: features.map((f) => f.feature), labels: { style: { colors: "#9292AC", fontSize: "11px" } }, axisBorder: { show: false } },
-        yaxis: { labels: { style: { colors: "#9292AC", fontSize: "11px" }, formatter: (v) => Math.round(v) } },
+        xaxis: { categories: features.map((f) => f.feature), labels: { style: { colors: "#B8AACF", fontSize: "11px" } }, axisBorder: { show: false } },
+        yaxis: { labels: { style: { colors: "#B8AACF", fontSize: "11px" }, formatter: (v) => Math.round(v) } },
         legend: { show: false },
         tooltip: { theme: "dark" }
       });
@@ -748,12 +748,12 @@
         chart: { type: "bar", height: 240, toolbar: { show: false }, background: "transparent", fontFamily: "inherit" },
         theme: { mode: "dark" },
         plotOptions: { bar: { borderRadius: 4, columnWidth: "60%", distributed: true } },
-        colors: peakHours.map((p) => (p.value === maxVal && maxVal > 0 ? "#F7B955" : "#6C63FF")),
+        colors: peakHours.map((p) => (p.value === maxVal && maxVal > 0 ? "#F7B955" : "#5B21B6")),
         series: [{ name: T("Admin.Chart.Events"), data: peakHours.map((p) => p.value) }],
         dataLabels: { enabled: false },
         grid: { borderColor: "rgba(255,255,255,0.06)", strokeDashArray: 4 },
-        xaxis: { categories: peakHours.map((p) => p.label.slice(0, 2)), labels: { style: { colors: "#9292AC", fontSize: "10.5px" } }, axisBorder: { show: false } },
-        yaxis: { labels: { style: { colors: "#9292AC", fontSize: "11px" }, formatter: (v) => Math.round(v) } },
+        xaxis: { categories: peakHours.map((p) => p.label.slice(0, 2)), labels: { style: { colors: "#B8AACF", fontSize: "10.5px" } }, axisBorder: { show: false } },
+        yaxis: { labels: { style: { colors: "#B8AACF", fontSize: "11px" }, formatter: (v) => Math.round(v) } },
         legend: { show: false },
         tooltip: {
           theme: "dark",
@@ -793,14 +793,14 @@
         startOnLoad: false,
         theme: isLightMode() ? "default" : "dark",
         themeVariables: isLightMode()
-          ? { primaryColor: "#F3EDE0", primaryTextColor: "#1D1913", primaryBorderColor: "#5B5BD6", lineColor: "#5B5BD6", fontSize: "12px" }
+          ? { primaryColor: "#F2EDF9", primaryTextColor: "#1D1430", primaryBorderColor: "#5B21B6", lineColor: "#5B21B6", fontSize: "12px" }
           : {
-              primaryColor: "#1E1E31",
-              primaryTextColor: "#F3F3FA",
-              primaryBorderColor: "#6C63FF",
-              lineColor: "#8B7CFF",
-              secondaryColor: "#171727",
-              tertiaryColor: "#12121F",
+              primaryColor: "#211A2D",
+              primaryTextColor: "#F7F3FF",
+              primaryBorderColor: "#5B21B6",
+              lineColor: "#6D28D9",
+              secondaryColor: "#171321",
+              tertiaryColor: "#171321",
               fontSize: "12px"
             },
         flowchart: { curve: "basis", htmlLabels: false }
@@ -1877,10 +1877,10 @@
     $("#an-new").textContent = fmtNum(data.newRegistrations30d);
     $("#an-sessions").textContent = fmtNum(data.totalSessions);
     $("#an-messages").textContent = fmtNum(data.totalMessages);
-    drawChart("#chart-registrations", "line", data.registrationsTrend, { color: "#8B7CFF", label: T("Admin.Chart.Registrations") });
+    drawChart("#chart-registrations", "line", data.registrationsTrend, { color: "#6D28D9", label: T("Admin.Chart.Registrations") });
     drawChart("#chart-activity", "line", data.activityTrend, { color: "#F7B955", fill: "rgba(247,185,85,.14)", label: T("Admin.Analytics.Activity") });
     drawChart("#chart-features", "bar", data.featureUsage.map((item) => ({ label: item.feature, value: item.count })), {
-      horizontal: true, color: "#6C63FF", fill: "rgba(108,99,255,.55)", label: T("Admin.Analytics.Usage")
+      horizontal: true, color: "#5B21B6", fill: "rgba(91,33,182,.55)", label: T("Admin.Analytics.Usage")
     });
     drawChart("#chart-countries", "bar", audience.countries.map((item) => ({ label: item.country, value: item.visitors })), {
       horizontal: true, color: "#4ADE9A", fill: "rgba(74,222,154,.55)", label: T("Admin.Chart.Visitors")
@@ -1889,7 +1889,7 @@
       horizontal: true, color: "#F7B955", fill: "rgba(247,185,85,.55)", label: T("Admin.Analytics.Visits")
     });
     drawChart("#chart-browsers", "bar", audience.browserDistribution, {
-      horizontal: true, color: "#8B7CFF", fill: "rgba(139,124,255,.55)", label: T("Admin.Analytics.Visits")
+      horizontal: true, color: "#6D28D9", fill: "rgba(109,40,217,.55)", label: T("Admin.Analytics.Visits")
     });
     const visitBody = $("#analytics-recent-visits");
     if (visitBody) {
@@ -2027,18 +2027,18 @@
       theme: { mode: "dark" },
       series: [overall, successRate, dbScore],
       labels: [T("Admin.Perf.Overall"), T("Admin.Perf.SuccessRate"), T("Admin.Perf.DbSpeed")],
-      colors: ["#4ADE9A", "#8B7CFF", "#5CC8FF"],
+      colors: ["#4ADE9A", "#6D28D9", "#5CC8FF"],
       plotOptions: {
         radialBar: {
           track: { background: "rgba(255,255,255,0.06)" },
           dataLabels: {
-            name: { fontSize: "11px", color: isLightMode() ? "#4E4538" : "#9292AC" },
-            value: { fontSize: "15px", color: isLightMode() ? "#1D1913" : "#F3F3FA", fontWeight: 700, formatter: (v) => Math.round(v) + "%" },
-            total: { show: true, label: T("Admin.Perf.Health"), color: isLightMode() ? "#4E4538" : "#9292AC", formatter: () => overall + "/100" }
+            name: { fontSize: "11px", color: isLightMode() ? "#6B6480" : "#B8AACF" },
+            value: { fontSize: "15px", color: isLightMode() ? "#1D1430" : "#F7F3FF", fontWeight: 700, formatter: (v) => Math.round(v) + "%" },
+            total: { show: true, label: T("Admin.Perf.Health"), color: isLightMode() ? "#6B6480" : "#B8AACF", formatter: () => overall + "/100" }
           }
         }
       },
-      legend: { show: true, position: "bottom", labels: { colors: "#C9C9DC" } }
+      legend: { show: true, position: "bottom", labels: { colors: "#E9E2F8" } }
     });
   }
 
@@ -2287,28 +2287,34 @@
     });
   }
 
+  // Only the brand hue changes per accent. Surfaces, borders and radii always come
+  // from tokens.css so the admin console and the app share one set of neutrals.
   const ACCENTS = {
-    purple: {
-      dark:  { bg: "#1A1D21", bg2: "#141619", s1: "#222529", s2: "#2A2D32", s3: "#30343A", br: "#383B40", bs: "#2E3237", p: "#611F69", p2: "#7C3085", ps: "rgba(124,48,133,.20)", ac: "#ECB22E", g1: "rgba(97,31,105,.35)", g2: "rgba(124,48,133,.14)" },
-      light: { bg: "#F8F4EC", bg2: "#FFFDF8", s1: "#FFFDF8", s2: "#F3EDE0", s3: "#EBE2D0", br: "#E6DEC9", bs: "#EFE8D8", p: "#611F69", p2: "#4A154B", ps: "rgba(97,31,105,.12)", ac: "#D69E1B", g1: "rgba(97,31,105,.14)", g2: "rgba(236,178,46,.12)" }
-    },
     amber: {
-      dark:  { bg: "#0F0B07", bg2: "#140F0A", s1: "#1B140E", s2: "#221911", s3: "#2B2016", br: "#3B2C1D", bs: "#2F2317", p: "#E59F28", p2: "#F7B955", ps: "rgba(247,185,85,.20)", ac: "#FCD98A", g1: "rgba(247,185,85,.32)", g2: "rgba(245,158,11,.12)" },
-      light: { bg: "#FAF4E8", bg2: "#FFFDF7", s1: "#FFFDF7", s2: "#F5EBDA", s3: "#ECE0C8", br: "#E6D6B8", bs: "#EFE3CC", p: "#D97706", p2: "#F59E0B", ps: "rgba(217,119,6,.13)", ac: "#B45309", g1: "rgba(245,185,80,.26)", g2: "rgba(217,119,6,.12)" }
+      dark:  { bg: "#171321", bg2: "#171321", s1: "#211A2D", s2: "#30263D", s3: "#30263D", br: "#3A304A", bs: "#3A304A", p: "#E59F28", p2: "#F7B955", ps: "rgba(247,185,85,.20)", ac: "#FCD98A", g1: "rgba(247,185,85,.32)", g2: "rgba(245,158,11,.12)" },
+      light: { bg: "#F6F4FB", bg2: "#FFFFFF", s1: "#FFFFFF", s2: "#F2EDF9", s3: "#EFE8FD", br: "#E9E4F4", bs: "#F2EDF9", p: "#D97706", p2: "#F59E0B", ps: "rgba(217,119,6,.13)", ac: "#B45309", g1: "rgba(245,185,80,.26)", g2: "rgba(217,119,6,.12)" }
     },
     slate: {
-      dark:  { bg: "#060B14", bg2: "#0A111E", s1: "#0E1726", s2: "#131F33", s3: "#192840", br: "#223654", bs: "#1B2B44", p: "#0EA5E9", p2: "#5CC8FF", ps: "rgba(56,189,248,.18)", ac: "#7DD3FC", g1: "rgba(56,189,248,.30)", g2: "rgba(14,165,233,.12)" },
-      light: { bg: "#F6F5EE", bg2: "#FDFCF8", s1: "#FDFCF8", s2: "#ECEFE9", s3: "#E1E7E0", br: "#D7DFD8", bs: "#E5EAE5", p: "#0284C7", p2: "#0EA5E9", ps: "rgba(2,132,199,.12)", ac: "#0369A1", g1: "rgba(245,205,130,.20)", g2: "rgba(14,165,233,.14)" }
+      dark:  { bg: "#171321", bg2: "#171321", s1: "#211A2D", s2: "#30263D", s3: "#30263D", br: "#3A304A", bs: "#3A304A", p: "#0EA5E9", p2: "#5CC8FF", ps: "rgba(56,189,248,.18)", ac: "#7DD3FC", g1: "rgba(56,189,248,.30)", g2: "rgba(14,165,233,.12)" },
+      light: { bg: "#F6F4FB", bg2: "#FFFFFF", s1: "#FFFFFF", s2: "#F2EDF9", s3: "#EFE8FD", br: "#E9E4F4", bs: "#F2EDF9", p: "#0284C7", p2: "#0EA5E9", ps: "rgba(2,132,199,.12)", ac: "#0369A1", g1: "rgba(245,205,130,.20)", g2: "rgba(14,165,233,.14)" }
     },
     mint: {
-      dark:  { bg: "#06100C", bg2: "#091611", s1: "#0D1D16", s2: "#12261D", s3: "#183126", br: "#204233", bs: "#1A3529", p: "#16A34A", p2: "#4ADE9A", ps: "rgba(74,222,154,.18)", ac: "#86EFAC", g1: "rgba(74,222,154,.30)", g2: "rgba(34,197,94,.12)" },
-      light: { bg: "#F6F6ED", bg2: "#FCFDF8", s1: "#FCFDF8", s2: "#EBF1E5", s3: "#DFEAD6", br: "#D2E0C8", bs: "#E3ECE0", p: "#15803D", p2: "#22C55E", ps: "rgba(21,128,61,.12)", ac: "#166534", g1: "rgba(245,205,130,.20)", g2: "rgba(34,197,94,.14)" }
+      dark:  { bg: "#171321", bg2: "#171321", s1: "#211A2D", s2: "#30263D", s3: "#30263D", br: "#3A304A", bs: "#3A304A", p: "#16A34A", p2: "#4ADE9A", ps: "rgba(74,222,154,.18)", ac: "#86EFAC", g1: "rgba(74,222,154,.30)", g2: "rgba(34,197,94,.12)" },
+      light: { bg: "#F6F4FB", bg2: "#FFFFFF", s1: "#FFFFFF", s2: "#F2EDF9", s3: "#EFE8FD", br: "#E9E4F4", bs: "#F2EDF9", p: "#15803D", p2: "#22C55E", ps: "rgba(21,128,61,.12)", ac: "#166534", g1: "rgba(245,205,130,.20)", g2: "rgba(34,197,94,.14)" }
     }
   };
 
+  const PALETTE_PROPS = ["--a-bg","--a-bg-2","--a-surface","--a-surface-2","--a-surface-3","--a-border",
+    "--a-border-soft","--a-primary","--a-primary-2","--a-primary-soft","--a-accent","--a-bg-glow","--a-bg-glow-2"];
+
   function applyPalette(name, mode) {
-    const t = (ACCENTS[name] || ACCENTS.purple)[mode === "light" ? "light" : "dark"];
     const s = document.body.style;
+    if (!name || name === "purple" || !ACCENTS[name]) {
+      // Default accent: clear the inline overrides so tokens.css/aubergine.css drive the palette.
+      PALETTE_PROPS.forEach((k) => s.removeProperty(k));
+      return;
+    }
+    const t = ACCENTS[name][mode === "light" ? "light" : "dark"];
     s.setProperty("--a-bg", t.bg);
     s.setProperty("--a-bg-2", t.bg2);
     s.setProperty("--a-surface", t.s1);
