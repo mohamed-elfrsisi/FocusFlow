@@ -105,7 +105,7 @@
     right:0;
     bottom:0;
     max-height:calc(var(--app-h) * .9);
-    background:var(--c-surface,#1F2226);
+    background:var(--c-surface,var(--dark-surface));
     color:var(--c-text,#fff);
     border-radius:16px 16px 0 0;
     padding-bottom:var(--sab);

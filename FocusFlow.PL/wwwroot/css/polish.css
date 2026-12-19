@@ -82,7 +82,7 @@
   .dx-kpi[class*="pri-"],body.admin-body .admin-bento.active #overview-stats>.admin-stat{min-height:116px;padding:14px}
 }
 /* admin sidebar stays put and scrolls on its own */
-body.admin-body{color-scheme:dark;scrollbar-color:#5b5f66 transparent}
+body.admin-body{color-scheme:dark;scrollbar-color:var(--dark-input-border) transparent}
 body.admin-body.admin-light{color-scheme:light}
 body.admin-body .admin-nav{flex:none}
 body.admin-body .admin-nav-link:not(.active){color:var(--a-muted)}

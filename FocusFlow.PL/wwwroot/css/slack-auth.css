@@ -5,7 +5,7 @@
 :root{
   --sl-aubergine:var(--brand); --sl-aubergine-hover:var(--brand-hover);
   --sl-ink:var(--text); --sl-ink-2:var(--text-muted); --sl-ink-3:var(--text-muted);
-  --sl-line:#DDDDDD; --sl-field:#868686; --sl-blue:var(--brand);
+  --sl-line:var(--border); --sl-field:var(--text-muted); --sl-blue:var(--brand);
   --sl-red:var(--danger); --sl-green:var(--success);
   --c-danger:var(--danger); --c-medium:var(--warning); --c-success:var(--success);
 }
@@ -39,7 +39,7 @@ body.sl-auth{
 /* social buttons */
 .sl-oauth{display:grid;gap:12px}
 .sl-oauth-btn{display:flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 16px;border:1px solid var(--sl-field);border-radius:4px;background:#fff;color:var(--sl-ink)!important;font-size:16px;font-weight:700;text-decoration:none!important;transition:background .1s,box-shadow .1s}
-.sl-oauth-btn:hover{background:#F8F8F8;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.sl-oauth-btn:hover{background:var(--surface-hover);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .sl-oauth-btn svg{flex:none}
 .sl-or{display:flex;align-items:center;gap:14px;margin:22px 0;color:var(--sl-ink-3);font-size:13px;font-weight:700;letter-spacing:.06em}
 .sl-or::before,.sl-or::after{content:"";flex:1;height:1px;background:var(--sl-line)}
@@ -51,19 +51,19 @@ body.sl-auth{
 .sl-label-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .sl-label-row a{font-size:13px;font-weight:700}
 .sl-input{display:block;width:100%;height:44px;padding:0 12px;border:1px solid var(--sl-field);border-radius:4px;background:#fff;color:var(--sl-ink);font:inherit;font-size:16px;transition:border-color .1s,box-shadow .1s}
-.sl-input::placeholder{color:#8C8B8D}
-.sl-input:hover{border-color:#5E5D60}
+.sl-input::placeholder{color:var(--text-muted)}
+.sl-input:hover{border-color:var(--text)}
 .sl-input:focus{outline:0;border-color:var(--sl-blue);box-shadow:0 0 0 1px var(--sl-blue),0 0 0 5px rgba(18,100,163,.3)}
 .sl-input.input-validation-error{border-color:var(--sl-red)}
 .input-wrap{position:relative}
 .input-wrap .sl-input{padding-right:64px}
 .reveal{position:absolute;right:6px;top:50%;transform:translateY(-50%);height:32px;padding:0 10px;border:0;border-radius:4px;background:transparent;color:var(--sl-ink-3);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
-.reveal:hover{background:#F2F2F2;color:var(--sl-ink)}
+.reveal:hover{background:var(--surface-hover);color:var(--sl-ink)}
 .sl-error{font-size:13px;color:var(--sl-red)}
 .sl-error:empty{display:none}
 .sl-hint{font-size:12.5px;color:var(--sl-ink-3)}
 .sl-meter-row{display:flex;align-items:center;gap:12px;margin-top:4px}
-.sl-meter{flex:1;height:6px;border-radius:99px;background:#EAEAEA;overflow:hidden}
+.sl-meter{flex:1;height:6px;border-radius:99px;background:var(--border);overflow:hidden}
 .sl-meter span{display:block;width:0;height:100%;border-radius:99px;transition:width .15s,background .15s}
 
 /* primary button */
@@ -72,7 +72,7 @@ body.sl-auth{
 .sl-btn:active{transform:translateY(1px)}
 .sl-btn:disabled{opacity:.7;cursor:progress}
 .sl-btn.secondary{background:#fff;color:var(--sl-ink)!important;border-color:var(--sl-field)}
-.sl-btn.secondary:hover{background:#F8F8F8}
+.sl-btn.secondary:hover{background:var(--surface-hover)}
 .sl-state .sl-btn{margin-top:0}
 
 .sl-note{margin:26px 0 0;font-size:14px;color:var(--sl-ink-3)}
@@ -90,7 +90,7 @@ body.sl-auth{
 .sl-state-icon.bad{background:var(--danger-soft);color:var(--sl-red)}
 .sl-state-icon.info{background:var(--info-soft);color:var(--sl-blue)}
 .sl-state .sl-form{margin-top:0}
-.sl-spinner{width:44px;height:44px;margin:0 auto 18px;border:3px solid #E8E8E8;border-top-color:var(--sl-aubergine);border-radius:50%;animation:slSpin .8s linear infinite}
+.sl-spinner{width:44px;height:44px;margin:0 auto 18px;border:3px solid var(--border);border-top-color:var(--sl-aubergine);border-radius:50%;animation:slSpin .8s linear infinite}
 @keyframes slSpin{to{transform:rotate(360deg)}}
 
 /* footer */
